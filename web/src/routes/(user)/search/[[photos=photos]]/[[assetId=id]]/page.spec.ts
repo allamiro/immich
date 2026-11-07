@@ -1,3 +1,4 @@
+import { QueryParameter } from '#lib/constants.ts';
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
 import { searchManager } from '#lib/managers/search-manager.svelte.ts';
 import { searchResultsOrderManager } from '#lib/managers/search-results-order-manager.svelte.ts';
@@ -50,6 +51,21 @@ test('untagged replaces the tags and toggling it off restores none', async ({ ro
 
   await app.search.tags.untaggedButton().click();
   expect([...(searchManager.filter.tagIds ?? [])]).toEqual([]);
+});
+
+test('unknown city searches for a missing city', async ({ router, render, settle, api, app }) => {
+  api.on({
+    getSearchSuggestions: ({ params }) => ({ json: (params.includeNull ? [null] : []) as unknown as string[] }),
+  });
+  await router.goto(Route.search({ isFavorite: true }));
+  await render(Page, load);
+  await settle();
+  await app.search.openFilter('places');
+  await app.search.pick('city', 'unknown');
+
+  await app.search.submit();
+
+  expect(JSON.parse(router.url.searchParams.get(QueryParameter.QUERY) ?? '{}')).toMatchObject({ city: null });
 });
 
 describe('results in date order', () => {

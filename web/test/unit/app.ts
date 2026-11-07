@@ -34,6 +34,11 @@ export const createApp = () => {
         await page.getByRole('combobox', { name: 'search_your_photos' }).click();
         await searchFilters.getByRole('button', { name, exact: true }).click();
       },
+      submit: () => searchFilters.getByRole('button', { name: 'search', exact: true }).click(),
+      pick: async (label: string, option: string) => {
+        await searchFilters.getByRole('combobox', { name: label, exact: true }).click();
+        await page.getByRole('option', { name: option, exact: true }).click();
+      },
       tags: {
         section: tagsSection,
         chip: (name: string) => tagsSection().getByRole('button', { name, exact: true }),
