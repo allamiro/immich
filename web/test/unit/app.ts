@@ -70,6 +70,11 @@ export const createApp = () => {
       emptyTrashButton: button('empty_trash'),
       restoreAllButton: button('restore_all'),
     },
+    auth: {
+      input: (label: string) => page.getByLabelText(label, { exact: true }),
+      changePasswordButton: button('to_change_password'),
+      text: (text: string) => page.getByText(text, { exact: true }),
+    },
     settings: {
       manageOauthAccountLink: page.getByRole('link', { name: 'manage_oauth_account', exact: true }),
       section: (title: string) => page.getByRole('button', { name: new RegExp(`^${title}`) }),
