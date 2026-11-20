@@ -123,6 +123,12 @@ export const createApp = (page: Page, data: MockData) => {
 
     timeline: createTimeline(page, data),
 
+    geolocation: {
+      thumbnail: (asset: Asset) => page.locator(`[data-asset="${asset.id}"]`),
+      applyButton: button('apply_count'),
+      unselectAllButton: button('unselect_all'),
+    },
+
     duplicates: {
       viewButton: button('view'),
     },
