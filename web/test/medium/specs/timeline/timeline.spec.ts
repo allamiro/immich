@@ -61,6 +61,34 @@ test.describe('timeline', () => {
       await expect(app.timeline.thumbnail(assets[15])).toBeInViewport();
       await app.timeline.expectAtBottom(assets[15]);
     });
+
+    test('go back lands on the viewed asset below the memory lane', async ({ page, data, api, app }) => {
+      const assets = data.addTimeline({ years: 3 });
+      data.addMemories(
+        factory.memories(assets, [
+          { year: 2025, assetCount: 3 },
+          { year: 2024, assetCount: 3 },
+        ]),
+      );
+      api.on({ getExploreData: () => ({ json: [] }) });
+      await page.goto(Route.explore());
+      await expect.poll(() => api.memoriesStatistics.calls.length).toBeGreaterThan(0);
+      await app.navbar.logoLink.click();
+      await expect(app.timeline.memoryLane).toBeVisible();
+      await app.timeline.thumbnail(assets[3]).click();
+      await app.viewer.waitForAsset(assets[3]);
+      for (let index = 4; index <= 15; index++) {
+        await app.viewer.nextButton.click();
+        await app.viewer.waitForAsset(assets[index]);
+      }
+
+      await app.viewer.backButton.click();
+      await page.waitForURL(/\/photos\?at=/);
+      await expect(app.timeline.memoryLane).toBeVisible();
+      await app.timeline.waitForLayout();
+
+      await expect(app.timeline.thumbnail(assets[15])).toBeInViewport({ ratio: 0.9 });
+    });
   });
 
   test.describe('keyboard', () => {

@@ -263,6 +263,13 @@ const createTimeline = (page: Page, data: MockData) => {
 
     expectAtTop: (asset: Asset) => alignedWith(asset, 'top'),
     expectAtBottom: (asset: Asset) => alignedWith(asset, 'bottom'),
+    memoryLane: page.locator('#virtual-timeline').getByTestId('memory-card').first(),
+    waitForLayout: () =>
+      page.evaluate(async () => {
+        for (let frame = 0; frame < 3; frame++) {
+          await new Promise(requestAnimationFrame);
+        }
+      }),
   };
 };
 
