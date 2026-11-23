@@ -101,7 +101,7 @@ export class BaseModule implements OnModuleInit, OnModuleDestroy {
       this.authService.authenticate({
         headers: client.request.headers,
         queryParams: {},
-        metadata: { adminRoute: false, sharedLinkRoute: false, uri: '/api/socket.io' },
+        metadata: { adminRoute: false, sharedLinkRoute: false, uri: '/api/socket.io', method: client.request.method },
       }),
     );
 
@@ -134,7 +134,12 @@ export class BaseModule implements OnModuleInit, OnModuleDestroy {
           authService.authenticate({
             headers: client.request.headers,
             queryParams: {},
-            metadata: { adminRoute: true, sharedLinkRoute: false, uri: '/api/futo-backups/socket.io' },
+            metadata: {
+              adminRoute: true,
+              sharedLinkRoute: false,
+              uri: '/api/futo-backups/socket.io',
+              method: client.request.method,
+            },
           }),
       }),
     }),
@@ -160,7 +165,7 @@ export class ApiModule extends BaseModule {}
         requireLock: true,
         developmentMode: isFutoBackupsDevelopmentMode,
         authenticate: async (client) => {
-          await maintenanceWorkerService.authenticate(client.request.headers);
+          await maintenanceWorkerService.authenticate(client.request.headers, client.request.method);
           return { user: { isAdmin: true } };
         },
       }),
