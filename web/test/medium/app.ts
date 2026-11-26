@@ -345,6 +345,12 @@ const createViewer = (page: Page) => {
 
     faceEditor: createFaceEditor(page),
 
+    editor: {
+      openButton: page.getByRole('button', { name: 'editor', exact: true }),
+      rotateRightButton: page.getByLabel('editor_rotate_right', { exact: true }),
+      closeButton: root.getByRole('button', { name: 'close', exact: true }),
+    },
+
     waitForAsset: (asset: Asset) => expect(media(asset)).toBeVisible(),
 
     openSlideshow: () => moreMenuItem('slideshow'),
