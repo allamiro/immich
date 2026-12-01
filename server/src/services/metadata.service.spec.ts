@@ -1972,7 +1972,9 @@ describe(MetadataService.name, () => {
       await sut.handleQueueSidecar({ force: true });
 
       expect(mocks.assetJob.streamForSidecar).toHaveBeenCalledWith(true);
-      expect(mocks.job.queueAll).toHaveBeenCalledWith([{ name: JobName.SidecarCheck, data: { id: asset.id } }]);
+      expect(mocks.job.queueAll).toHaveBeenCalledWith([
+        { name: JobName.SidecarCheck, data: { id: asset.id, force: true } },
+      ]);
     });
 
     it('should queue assets without sidecar files', async () => {
@@ -1982,7 +1984,9 @@ describe(MetadataService.name, () => {
       await sut.handleQueueSidecar({ force: false });
 
       expect(mocks.assetJob.streamForSidecar).toHaveBeenCalledWith(false);
-      expect(mocks.job.queueAll).toHaveBeenCalledWith([{ name: JobName.SidecarCheck, data: { id: asset.id } }]);
+      expect(mocks.job.queueAll).toHaveBeenCalledWith([
+        { name: JobName.SidecarCheck, data: { id: asset.id, force: false } },
+      ]);
     });
   });
 
