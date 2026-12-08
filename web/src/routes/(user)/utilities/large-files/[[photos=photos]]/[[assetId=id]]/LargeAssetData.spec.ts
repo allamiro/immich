@@ -9,7 +9,6 @@ describe('LargeAssetData', () => {
     type: 'IMAGE' as AssetTypeEnum,
     originalPath: '/photos/photo1.jpg',
     originalFileName: 'photo1.jpg',
-    resized: false,
     thumbhash: null,
     fileCreatedAt: '2026-01-01T00:00:00.000Z',
     fileModifiedAt: '2026-01-01T00:00:00.000Z',
