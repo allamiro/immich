@@ -1,18 +1,27 @@
 # Keeps the fork up to date with upstream and proves the fork's "Move to album" feature still works.
 #
-#   1. sync        merges upstream into the default branch (mode merge) or into a sync branch with a pull
-#                  request (mode pr). Conflicts stop the run and are reported in one issue labelled
-#                  upstream-sync-conflict.
-#   2. gate        calls Fork Regression and Fork Mutation Test on the merged commit. Workflows are called
-#                  directly because pushes and pull requests made with GITHUB_TOKEN do not start other
-#                  workflows.
-#   3. gate-report opens or updates one issue labelled feature-regression-failure when the gate is red
-#                  and closes it when the gate is green.
-#   4. release     tags <upstream release>-fork.N and starts the image and Android builds, only when the
-#                  gate is green for the exact commit on the default branch and its server/package.json
-#                  already reads <upstream release without v>-fork.N. Fork Build Image refuses any other
-#                  release tag. When the version does not match, nothing is tagged and one issue labelled
-#                  fork-release-blocked says how to cut the release by hand.
+#   1. sync          merges upstream into the default branch (mode merge) or into a sync branch with a
+#                    pull request (mode pr). Conflicts stop the merge, are reported in one issue labelled
+#                    upstream-sync-conflict titled "Upstream sync conflict", and turn the job red.
+#   2. gate          calls Fork Regression and Fork Mutation Test on the merged commit. Workflows are
+#                    called directly because pushes and pull requests made with GITHUB_TOKEN do not start
+#                    other workflows.
+#   3. gate-report   opens or updates one issue labelled feature-regression-failure when the gate is red
+#                    and closes it when the gate is green.
+#   4. release       tags <upstream release>-fork.N and starts the image and Android builds, only when the
+#                    gate is green for the exact commit on the default branch and its server/package.json
+#                    already reads <upstream release without v>-fork.N. Fork Build Image refuses any other
+#                    release tag. When the version does not match, nothing is tagged and one issue labelled
+#                    fork-release-blocked says how to cut the release by hand.
+#   5. alerts        turns the run red when an upstream release waits for a fork release, or when the
+#                    default branch is more than UPSTREAM_BEHIND_ALERT commits (default 50) behind upstream
+#                    and no conflict issue explains it, for example a rejected token or a pull request that
+#                    is never merged.
+#
+# Every problem that needs the owner ends the run red, so GitHub's failed-run notification reaches the
+# owner; the issues hold the details. A conflict issue's description is refreshed on every run, but a
+# comment is added only when the conflicted files or the oldest unmerged upstream commit change, and
+# otherwise at most once every 24 hours.
 #
 # The gate also runs without a new merge while the regression issue is open or an upstream release is
 # waiting for its fork tag, so a fix pushed by hand closes the issue and releases on the next run.
@@ -66,6 +75,9 @@ env:
   RELEASE_BLOCKED_LABEL: fork-release-blocked
   FORK_TAG_PATTERN: '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?-fork\.[0-9]+$'
   WORKFLOWS_DIRECTORY: .github/workflows
+  CONFLICT_ISSUE_TITLE: Upstream sync conflict
+  SYNC_HELPER: .sync-tools/.github/fork/sync-issue.sh
+  COMMENT_INTERVAL_SECONDS: 86400
 
 jobs:
   sync:
@@ -93,9 +105,15 @@ jobs:
       release-tag: ${{ steps.release.outputs.fork-tag }}
       release-state: ${{ steps.release.outputs.state }}
       upstream-release: ${{ steps.release.outputs.upstream-release }}
+      release-blocked-tag: ${{ steps.release.outputs.blocked-tag }}
+      release-blocked-issue-url: ${{ steps.release-blocked.outputs.issue-url }}
       regression-issue: ${{ steps.gate.outputs.regression-issue }}
       gate-ref: ${{ steps.gate.outputs.gate-ref }}
       gate-reason: ${{ steps.gate.outputs.gate-reason }}
+      behind-count: ${{ steps.behind.outputs.behind-count }}
+      behind-threshold: ${{ steps.behind.outputs.behind-threshold }}
+      behind-alarm: ${{ steps.behind.outputs.behind-alarm }}
+      conflict-issue-url: ${{ steps.behind.outputs.conflict-issue-url }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -103,6 +121,7 @@ jobs:
       SYNC_MODE: ${{ inputs.mode || vars.UPSTREAM_SYNC_MODE || 'merge' }}
       HAS_SYNC_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      BEHIND_ALERT: ${{ vars.UPSTREAM_BEHIND_ALERT || '50' }}
     steps:
       - name: Read fork settings
         id: fork
@@ -127,8 +146,18 @@ jobs:
           persist-credentials: true
           token: ${{ secrets.SYNC_TOKEN || github.token }}
 
+      - name: Checkout the sync helper
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: .sync-tools
+          sparse-checkout: .github/fork
+          persist-credentials: false
+
       - name: Fetch upstream branch and tags
         run: |
+          echo '/.sync-tools/' >> .git/info/exclude
+
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
@@ -202,9 +231,11 @@ jobs:
 
           conflicted_files=$(git diff --name-only --diff-filter=U)
           if [[ -n "$conflicted_files" ]]; then
+            oldest_upstream_commit=$(git rev-list --reverse "${FORK_SHA}..${UPSTREAM_SHA}" | sed -n 1p)
+            state_key=$(printf '%s\n%s\n' "$oldest_upstream_commit" "$(sort <<< "$conflicted_files")" | sha256sum | cut -d ' ' -f 1)
             issue_body="${RUNNER_TEMP}/conflict-issue.md"
             {
-              echo "The automatic upstream sync stopped because the merge has conflicts. Nothing was pushed."
+              echo "The automatic upstream sync stopped because the merge has conflicts. Nothing was pushed, and every sync run ends red until this is resolved."
               echo
               echo "## Range"
               echo
@@ -212,8 +243,9 @@ jobs:
               echo "- Fork \`${DEFAULT_BRANCH}\`: \`${FORK_SHA}\`"
               echo "- Upstream \`${UPSTREAM_BRANCH}\`: \`${UPSTREAM_SHA}\`"
               echo "- Merge base: \`${merge_base}\`"
+              echo "- Oldest unmerged upstream commit: \`${oldest_upstream_commit}\`"
               echo "- New upstream commits: ${NEW_UPSTREAM_COMMITS}"
-              echo "- Workflow run: ${RUN_URL}"
+              echo "- Workflow run: ${RUN_URL} (checked $(date -u +%Y-%m-%dT%H:%MZ))"
               echo
               echo "## Conflicted files"
               echo
@@ -300,7 +332,7 @@ jobs:
               echo "- [ ] Regenerated API clients are up to date (\`mise //:open-api\` leaves \`git status --short\` empty)"
               echo "- [ ] \`${WORKFLOWS_DIRECTORY}\` is identical to the fork default branch"
               echo
-              echo "This issue is closed automatically by the next sync run that merges cleanly."
+              echo "This issue is closed automatically by the next sync run that merges cleanly. Its description is refreshed on every run; a comment is added only when the conflicted files or the oldest unmerged upstream commit change, otherwise at most once a day."
             } > "$issue_body"
 
             git merge --abort
@@ -308,6 +340,8 @@ jobs:
               echo "result=conflict"
               echo "conflicted-file-count=$(grep -c . <<< "$conflicted_files")"
               echo "issue-body=${issue_body}"
+              echo "state-key=${state_key}"
+              echo "oldest-upstream-commit=${oldest_upstream_commit}"
             } | tee -a "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -327,12 +361,16 @@ jobs:
           } | tee -a "$GITHUB_OUTPUT"
 
       - name: Report the merge conflict in an issue
+        id: conflict
         if: ${{ steps.merge.outputs.result == 'conflict' }}
         env:
           HAS_ISSUES: ${{ steps.fork.outputs.has-issues }}
           ISSUE_BODY: ${{ steps.merge.outputs.issue-body }}
+          STATE_KEY: ${{ steps.merge.outputs.state-key }}
+          OLDEST_UPSTREAM_COMMIT: ${{ steps.merge.outputs.oldest-upstream-commit }}
           COMMIT_RANGE: ${{ steps.compare.outputs.fork-sha }}..${{ steps.compare.outputs.upstream-sha }}
           CONFLICTED_FILE_COUNT: ${{ steps.merge.outputs.conflicted-file-count }}
+          NEW_UPSTREAM_COMMITS: ${{ steps.compare.outputs.new-upstream-commits }}
         run: |
           if [[ "$HAS_ISSUES" != true ]]; then
             echo "::error::The merge conflicts and issues are disabled in ${REPOSITORY}. Enable them under Settings, General, Features."
@@ -343,26 +381,9 @@ jobs:
           gh label create "$CONFLICT_LABEL" --repo "$REPOSITORY" --force \
             --color D93F0B --description "The automatic upstream sync stopped on merge conflicts"
 
-          issue_number=$(gh issue list --repo "$REPOSITORY" --state open --label "$CONFLICT_LABEL" \
-            --json number --jq '.[0].number // empty')
-
-          if [[ -z "$issue_number" ]]; then
-            gh issue create --repo "$REPOSITORY" --label "$CONFLICT_LABEL" \
-              --title "Upstream sync conflict" --body-file "$ISSUE_BODY"
-            echo "::warning::Upstream sync stopped on ${CONFLICTED_FILE_COUNT} conflicted file(s)."
-            exit 0
-          fi
-
-          current_issue_body=$(gh issue view "$issue_number" --repo "$REPOSITORY" --json body --jq .body)
-          if [[ "$current_issue_body" == *"$COMMIT_RANGE"* ]]; then
-            echo "Issue ${issue_number} already describes ${COMMIT_RANGE}."
-          else
-            gh issue edit "$issue_number" --repo "$REPOSITORY" --body-file "$ISSUE_BODY"
-            gh issue comment "$issue_number" --repo "$REPOSITORY" \
-              --body "The conflict changed. The description now covers \`${COMMIT_RANGE}\` with ${CONFLICTED_FILE_COUNT} conflicted file(s). Run: ${RUN_URL}"
-          fi
-
-          echo "::warning::Upstream sync stopped on ${CONFLICTED_FILE_COUNT} conflicted file(s)."
+          export CHANGED_COMMENT="The conflict changed: ${CONFLICTED_FILE_COUNT} conflicted file(s), oldest unmerged upstream commit \`${OLDEST_UPSTREAM_COMMIT::10}\`, range \`${COMMIT_RANGE}\`. The description is updated. Run: ${RUN_URL}"
+          export REMINDER_COMMENT="Still blocked by the same ${CONFLICTED_FILE_COUNT} conflicted file(s); ${NEW_UPSTREAM_COMMITS} upstream commits are waiting. Run: ${RUN_URL}"
+          "$SYNC_HELPER" open "$CONFLICT_LABEL" "$CONFLICT_ISSUE_TITLE" "$ISSUE_BODY" "$STATE_KEY"
 
       - name: Publish the merge
         id: publish
@@ -469,11 +490,8 @@ jobs:
         env:
           UPSTREAM_SHA: ${{ steps.compare.outputs.upstream-sha }}
         run: |
-          gh issue list --repo "$REPOSITORY" --state open --label "$CONFLICT_LABEL" --json number --jq '.[].number' |
-            while IFS= read -r issue_number; do
-              gh issue close "$issue_number" --repo "$REPOSITORY" \
-                --comment "Upstream \`${UPSTREAM_BRANCH}\` at \`${UPSTREAM_SHA}\` merges cleanly now. Run: ${RUN_URL}"
-            done
+          "$SYNC_HELPER" close "$CONFLICT_LABEL" "$CONFLICT_ISSUE_TITLE" \
+            "Upstream \`${UPSTREAM_BRANCH}\` at \`${UPSTREAM_SHA}\` merges cleanly now. Run: ${RUN_URL}"
 
       - name: Find an upstream release without a fork tag
         id: release
@@ -540,6 +558,7 @@ jobs:
           } | tee -a "$GITHUB_OUTPUT"
 
       - name: Report a fork release that needs a version bump
+        id: release-blocked
         if: ${{ steps.release.outputs.state == 'blocked' }}
         env:
           HAS_ISSUES: ${{ steps.fork.outputs.has-issues }}
@@ -563,7 +582,7 @@ jobs:
             echo "4. Tag that commit and push only the tag: \`git tag -a ${BLOCKED_TAG} -m \"Upstream ${UPSTREAM_RELEASE} with fork changes\"\` then \`git push origin refs/tags/${BLOCKED_TAG}\`."
             echo "5. Build and release it: \`gh workflow run fork-build-image.yml --repo ${REPOSITORY} --ref ${DEFAULT_BRANCH} -f ref=${BLOCKED_TAG}\`."
             echo
-            echo "This issue is closed automatically by the next sync run that finds a fork tag for ${UPSTREAM_RELEASE}."
+            echo "This issue is closed automatically by the next sync run that finds a fork tag for ${UPSTREAM_RELEASE}. Until then every sync run ends red."
           } > "$issue_body"
           cat "$issue_body" >> "$GITHUB_STEP_SUMMARY"
 
@@ -578,11 +597,13 @@ jobs:
           issue_number=$(gh issue list --repo "$REPOSITORY" --state open --label "$RELEASE_BLOCKED_LABEL" \
             --json number --jq '.[0].number // empty')
           if [[ -z "$issue_number" ]]; then
-            gh issue create --repo "$REPOSITORY" --label "$RELEASE_BLOCKED_LABEL" \
-              --title "Fork release ${BLOCKED_TAG} needs a version bump" --body-file "$issue_body"
+            issue_url=$(gh issue create --repo "$REPOSITORY" --label "$RELEASE_BLOCKED_LABEL" \
+              --title "Fork release ${BLOCKED_TAG} needs a version bump" --body-file "$issue_body" | tail -n 1)
+            echo "issue-url=${issue_url}" | tee -a "$GITHUB_OUTPUT"
             exit 0
           fi
 
+          gh issue view "$issue_number" --repo "$REPOSITORY" --json url --jq '"issue-url=\(.url)"' | tee -a "$GITHUB_OUTPUT"
           current_issue_body=$(gh issue view "$issue_number" --repo "$REPOSITORY" --json body --jq .body)
           if [[ "$current_issue_body" == "$(cat "$issue_body")" ]]; then
             echo "Issue ${issue_number} already describes ${BLOCKED_TAG}."
@@ -654,6 +675,50 @@ jobs:
             echo "gate-reason=${gate_reason}"
           } | tee -a "$GITHUB_OUTPUT"
 
+      - name: Count the commits the default branch is behind upstream
+        id: behind
+        if: ${{ always() && steps.compare.outputs.upstream-sha != '' }}
+        env:
+          HAS_ISSUES: ${{ steps.fork.outputs.has-issues }}
+          DEFAULT_BRANCH: ${{ steps.fork.outputs.default-branch }}
+          FORK_SHA: ${{ steps.compare.outputs.fork-sha }}
+          UPSTREAM_SHA: ${{ steps.compare.outputs.upstream-sha }}
+          PUBLISHED_SHA: ${{ steps.publish.outputs.published-sha }}
+          PUSHED_TO_DEFAULT_BRANCH: ${{ steps.publish.outputs.pushed-to-default-branch }}
+          MERGE_RESULT: ${{ steps.merge.outputs.result }}
+          CONFLICT_ISSUE_URL: ${{ steps.conflict.outputs.issue-url }}
+        run: |
+          threshold="$BEHIND_ALERT"
+          if [[ ! "$threshold" =~ ^[0-9]+$ ]]; then
+            echo "::warning::The variable UPSTREAM_BEHIND_ALERT must be a whole number, got '${threshold}'. Using 50."
+            threshold=50
+          fi
+
+          default_branch_sha="$FORK_SHA"
+          if [[ "$PUSHED_TO_DEFAULT_BRANCH" == true && -n "$PUBLISHED_SHA" ]]; then
+            default_branch_sha="$PUBLISHED_SHA"
+          fi
+          behind=$(git rev-list --count "${default_branch_sha}..${UPSTREAM_SHA}")
+
+          conflict_issue_url="$CONFLICT_ISSUE_URL"
+          if [[ -z "$conflict_issue_url" && "$HAS_ISSUES" == true ]]; then
+            open_issue=$("$SYNC_HELPER" find "$CONFLICT_LABEL" "$CONFLICT_ISSUE_TITLE")
+            conflict_issue_url="${open_issue#* }"
+          fi
+
+          alarm=false
+          if ((behind > threshold)) && [[ "$MERGE_RESULT" != conflict && -z "$conflict_issue_url" ]]; then
+            alarm=true
+          fi
+
+          {
+            echo "behind-count=${behind}"
+            echo "behind-threshold=${threshold}"
+            echo "behind-alarm=${alarm}"
+            echo "conflict-issue-url=${conflict_issue_url}"
+          } | tee -a "$GITHUB_OUTPUT"
+          echo "${DEFAULT_BRANCH} at ${default_branch_sha::10} is ${behind} commit(s) behind upstream ${UPSTREAM_BRANCH}."
+
       - name: Summarize
         if: ${{ always() }}
         env:
@@ -662,15 +727,50 @@ jobs:
           UPSTREAM_SHA: ${{ steps.compare.outputs.upstream-sha }}
           NEW_UPSTREAM_COMMITS: ${{ steps.compare.outputs.new-upstream-commits }}
           MERGE_RESULT: ${{ steps.merge.outputs.result }}
+          MERGE_OUTCOME: ${{ steps.merge.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish.outcome }}
           PUSHED_TO_DEFAULT_BRANCH: ${{ steps.publish.outputs.pushed-to-default-branch }}
+          PUSHED_TO_SYNC_BRANCH: ${{ steps.publish.outputs.pushed-to-sync-branch }}
           PUBLISH_METHOD: ${{ steps.publish.outputs.method }}
+          PULL_REQUEST: ${{ steps.publish.outputs.pull-request }}
           FORK_TAG: ${{ steps.release.outputs.fork-tag }}
+          RELEASE_STATE: ${{ steps.release.outputs.state }}
+          RELEASE_BLOCKED_ISSUE_URL: ${{ steps.release-blocked.outputs.issue-url }}
           GATE_REF: ${{ steps.gate.outputs.gate-ref }}
           GATE_REASON: ${{ steps.gate.outputs.gate-reason }}
+          BEHIND_COUNT: ${{ steps.behind.outputs.behind-count }}
+          BEHIND_THRESHOLD: ${{ steps.behind.outputs.behind-threshold }}
+          BEHIND_ALARM: ${{ steps.behind.outputs.behind-alarm }}
+          CONFLICT_ISSUE_URL: ${{ steps.behind.outputs.conflict-issue-url || steps.conflict.outputs.issue-url }}
         run: |
+          if [[ "$MERGE_RESULT" == conflict ]]; then
+            state='conflict'
+          elif [[ "$MERGE_OUTCOME" == failure ]]; then
+            state='merge failed'
+          elif [[ "$PUBLISH_OUTCOME" == failure ]]; then
+            state='push failed'
+          elif [[ "$UP_TO_DATE" == true ]]; then
+            state='up to date'
+          elif [[ "$PUSHED_TO_DEFAULT_BRANCH" == true ]]; then
+            state='merged'
+          elif [[ "$PUSHED_TO_SYNC_BRANCH" == true || "$MERGE_RESULT" == already-merged-on-sync-branch ]]; then
+            state='pull request waiting'
+          else
+            state='failed'
+          fi
+
           {
-            echo "### Upstream sync"
+            echo "### Upstream sync: ${state}"
             echo
+            echo "- Behind upstream \`${UPSTREAM_BRANCH}\`: ${BEHIND_COUNT:-unknown} commit(s) (alert above ${BEHIND_THRESHOLD:-unknown})"
+            if [[ "$BEHIND_ALARM" == true ]]; then
+              echo "- **Alert:** the default branch is falling behind without a conflict issue; this run ends red"
+            fi
+            echo "- Conflict issue: ${CONFLICT_ISSUE_URL:-none open}"
+            if [[ -n "$PULL_REQUEST" ]]; then
+              echo "- Sync pull request: #${PULL_REQUEST}"
+            fi
+            echo "- Release state: ${RELEASE_STATE:-not checked}${RELEASE_BLOCKED_ISSUE_URL:+, issue ${RELEASE_BLOCKED_ISSUE_URL}}"
             echo "- Mode: \`${SYNC_MODE}\`"
             echo "- Fork: \`${FORK_SHA}\`"
             echo "- Upstream: \`${UPSTREAM_SHA}\`"
@@ -686,6 +786,16 @@ jobs:
               echo "- Gate: not needed"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail on the merge conflict
+        if: ${{ steps.merge.outputs.result == 'conflict' }}
+        env:
+          CONFLICTED_FILE_COUNT: ${{ steps.merge.outputs.conflicted-file-count }}
+          CONFLICT_ISSUE_URL: ${{ steps.conflict.outputs.issue-url }}
+          BEHIND_COUNT: ${{ steps.behind.outputs.behind-count }}
+        run: |
+          echo "::error::Upstream ${UPSTREAM_BRANCH} does not merge: ${CONFLICTED_FILE_COUNT} conflicted file(s), the default branch is ${BEHIND_COUNT:-an unknown number of} commit(s) behind. Resolve it as described in ${CONFLICT_ISSUE_URL:-the issue labelled ${CONFLICT_LABEL}}."
+          exit 1
 
   regression:
     name: Regression
@@ -1059,3 +1169,58 @@ jobs:
             echo "- Gated commit: \`${DEFAULT_BRANCH_SHA}\`"
             echo "- New fork tag: ${PUSHED_FORK_TAG:-none}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  alerts:
+    name: Fail when the fork needs attention
+    needs: sync
+    if: ${{ always() && github.repository_owner != 'immich-app' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    env:
+      REPOSITORY: ${{ github.repository }}
+      SYNC_RESULT: ${{ needs.sync.result }}
+      DEFAULT_BRANCH: ${{ needs.sync.outputs.default-branch }}
+      MERGE_RESULT: ${{ needs.sync.outputs.merge-result }}
+      BEHIND_COUNT: ${{ needs.sync.outputs.behind-count }}
+      BEHIND_THRESHOLD: ${{ needs.sync.outputs.behind-threshold }}
+      BEHIND_ALARM: ${{ needs.sync.outputs.behind-alarm }}
+      PULL_REQUEST: ${{ needs.sync.outputs.pull-request }}
+      RELEASE_STATE: ${{ needs.sync.outputs.release-state }}
+      UPSTREAM_RELEASE: ${{ needs.sync.outputs.upstream-release }}
+      RELEASE_BLOCKED_TAG: ${{ needs.sync.outputs.release-blocked-tag }}
+      RELEASE_BLOCKED_ISSUE_URL: ${{ needs.sync.outputs.release-blocked-issue-url }}
+    steps:
+      - name: Fail on a stalled sync or a blocked release
+        run: |
+          problems=()
+          if [[ "$BEHIND_ALARM" == true ]]; then
+            if [[ -n "$PULL_REQUEST" ]]; then
+              cause="the sync pull request #${PULL_REQUEST} is waiting to be merged"
+            else
+              cause="no conflict issue is open, so the sync is stalled for another reason: a rejected push or token, a failed merge-upstream call, or runs that did not happen"
+            fi
+            problems+=("${DEFAULT_BRANCH:-The default branch} is ${BEHIND_COUNT} commits behind upstream ${UPSTREAM_BRANCH} (alert above ${BEHIND_THRESHOLD}, variable UPSTREAM_BEHIND_ALERT), and ${cause}. Check the latest Fork Sync Upstream runs.")
+          fi
+          if [[ "$RELEASE_STATE" == blocked ]]; then
+            problems+=("Upstream ${UPSTREAM_RELEASE} is in ${DEFAULT_BRANCH} but the fork release ${RELEASE_BLOCKED_TAG} is not tagged. Cut it as described in ${RELEASE_BLOCKED_ISSUE_URL:-the issue labelled ${RELEASE_BLOCKED_LABEL}}.")
+          fi
+
+          {
+            echo "### Fork attention check"
+            echo
+            echo "- Sync job: ${SYNC_RESULT}${MERGE_RESULT:+, merge ${MERGE_RESULT}}"
+            echo "- Behind upstream: ${BEHIND_COUNT:-unknown} commit(s), alert above ${BEHIND_THRESHOLD:-unknown}"
+            echo "- Release state: ${RELEASE_STATE:-not checked}"
+            for problem in "${problems[@]}"; do
+              echo "- **Needs attention:** ${problem}"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if ((${#problems[@]} == 0)); then
+            echo "Nothing beyond the sync job's own result needs attention."
+            exit 0
+          fi
+          for problem in "${problems[@]}"; do
+            echo "::error::${problem}"
+          done
+          exit 1
