@@ -462,6 +462,30 @@ describe('TimelineManager', () => {
     });
   });
 
+  describe('destroy', () => {
+    test('does not subscribe to live events when destroyed while the timeline is still loading', async ({ api }) => {
+      const requested = Promise.withResolvers<void>();
+      const response = Promise.withResolvers<{ json: TimeBucketsResponseDto[] }>();
+      api.on({
+        getTimeBuckets: () => {
+          requested.resolve();
+          return response.promise;
+        },
+      });
+      const subscribe = vi.spyOn(websocketEvents, 'on');
+      const sut = new TimelineManager();
+      const loading = sut.updateOptions({});
+      await requested.promise;
+
+      sut.destroy();
+
+      response.resolve({ json: [] });
+      await loading;
+      expect(subscribe).not.toHaveBeenCalled();
+      expect(sut.isInitialized).toBe(false);
+    });
+  });
+
   describe('AssetUpdate events', () => {
     let timelineManager: TimelineManager;
 
