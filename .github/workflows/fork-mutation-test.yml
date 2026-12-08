@@ -72,6 +72,7 @@ defaults:
     shell: bash
 
 env:
+  MISE_ENV: ci
   STRYKER_VERSION: 10.1.1
 
 jobs:
@@ -192,7 +193,7 @@ jobs:
           echo "mutate=${mutate}" | tee -a "$GITHUB_OUTPUT"
 
       - name: Setup Mise
-        uses: immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06
+        uses: immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3 # use-mise-action-v3.2.5
         with:
           github_token: ${{ github.token }}
 
@@ -328,7 +329,7 @@ jobs:
             fork-mobile-rust-${{ runner.os }}-
 
       - name: Setup Mise
-        uses: immich-app/devtools/actions/use-mise@caac7f7e4298458a14238959504f411fc6cc7f06
+        uses: immich-app/devtools/actions/use-mise@e92a4508ccceb1df90266909c3d6a11346af1ca3 # use-mise-action-v3.2.5
         with:
           github_token: ${{ github.token }}
           working_directory: ./mobile
