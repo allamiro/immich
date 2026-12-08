@@ -1360,7 +1360,7 @@ jobs:
             range_description="\`${FORK_SHA}..${UPSTREAM_SHA}\` (${NEW_UPSTREAM_COMMITS} upstream commits, merged in this run)"
           elif [[ -n "$REGRESSION_ISSUE" ]]; then
             recorded_range=$(gh issue view "$REGRESSION_ISSUE" --repo "$REPOSITORY" --json body --jq .body |
-              grep --max-count 1 'Upstream commit range:' |
+              grep 'Upstream commit range:' |
               grep --only-matching --extended-regexp '[0-9a-f]{40}\.\.[0-9a-f]{40}' | sed -n 1p || true)
             if [[ -n "$recorded_range" ]]; then
               base_sha="${recorded_range%%..*}"
