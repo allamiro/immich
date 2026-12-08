@@ -90,7 +90,7 @@ jobs:
         env:
           REQUESTED_TARGET: ${{ inputs.target || 'all' }}
           WEB_TARGET: '{"target":"web","directory":"web","functions":"moveAssetsToAlbumMutation notifyMoveToAlbum","setup-tasks":"//:sdk:install //:sdk:build //web:install //web:playwright-install"}'
-          SERVER_TARGET: '{"target":"server","directory":"server","functions":"moveAssets","setup-tasks":"//server:install //:plugins"}'
+          SERVER_TARGET: '{"target":"server","directory":"server","functions":"moveAssets","setup-tasks":"//server:install //:plugins //native:node:build","container":"ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34"}'
         run: |
           mobile=false
           case "$REQUESTED_TARGET" in
@@ -119,6 +119,7 @@ jobs:
     needs: select-targets
     if: ${{ github.repository_owner != 'immich-app' && needs.select-targets.outputs.targets != '[]' }}
     runs-on: ubuntu-latest
+    container: ${{ matrix.container || '' }}
     permissions:
       contents: read
     strategy:

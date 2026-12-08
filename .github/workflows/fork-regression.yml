@@ -85,6 +85,8 @@ jobs:
     name: OpenAPI clients
     if: ${{ github.repository_owner != 'immich-app' }}
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34
     permissions:
       contents: read
     steps:
@@ -161,6 +163,8 @@ jobs:
     name: Server
     if: ${{ github.repository_owner != 'immich-app' }}
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34
     permissions:
       contents: read
     steps:
@@ -181,6 +185,7 @@ jobs:
           mise run //server:install
           mise run //:plugins
           mise run //packages/plugin-core:build
+          mise run //native:node:build
 
       - name: Lint
         run: mise run //server:lint
