@@ -367,7 +367,8 @@ export class AlbumService extends BaseService {
         auth.user.id,
       );
 
-      const userIds = targetAlbum.albumUsers.map(({ user }) => user.id);
+      const userIds = getUserIds(targetAlbum);
+      this.resourceRepository.send({ userIds, changed: [Resource.album({ id: targetAlbumId })] });
       const recipientIds = userIds.filter((userId) => userId !== auth.user.id);
       await this.eventRepository.emit('AlbumUpdate', { id: targetAlbumId, userIds, recipientIds });
     }
@@ -376,11 +377,9 @@ export class AlbumService extends BaseService {
       await this.albumRepository.updateThumbnails();
     }
 
-    await this.eventRepository.emit('AlbumUpdate', {
-      id,
-      userIds: sourceAlbum.albumUsers.map(({ user }) => user.id),
-      recipientIds: [],
-    });
+    const sourceUserIds = getUserIds(sourceAlbum);
+    this.resourceRepository.send({ userIds: sourceUserIds, changed: [Resource.album({ id })] });
+    await this.eventRepository.emit('AlbumUpdate', { id, userIds: sourceUserIds, recipientIds: [] });
 
     return results;
   }

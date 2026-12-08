@@ -1714,6 +1714,11 @@ describe(AlbumService.name, () => {
         userIds: source.albumUsers.map(({ user }) => user.id),
         recipientIds: [],
       });
+      expectResourceEvents(
+        mocks,
+        { userIds: target.albumUsers.map(({ user }) => user.id), changed: [Resource.album(target)] },
+        { userIds: source.albumUsers.map(({ user }) => user.id), changed: [Resource.album(source)] },
+      );
     });
 
     it('should move assets that are already in the target album', async () => {
@@ -1741,6 +1746,10 @@ describe(AlbumService.name, () => {
         id: source.id,
         userIds: source.albumUsers.map(({ user }) => user.id),
         recipientIds: [],
+      });
+      expectResourceEvents(mocks, {
+        userIds: source.albumUsers.map(({ user }) => user.id),
+        changed: [Resource.album(source)],
       });
     });
 
@@ -1785,6 +1794,7 @@ describe(AlbumService.name, () => {
       expect(mocks.album.update).not.toHaveBeenCalled();
       expect(mocks.album.updateThumbnails).not.toHaveBeenCalled();
       expect(mocks.event.emit).not.toHaveBeenCalled();
+      expect(mocks.resource.send).not.toHaveBeenCalled();
     });
 
     it('should skip assets the user is not allowed to add to the target album', async () => {
