@@ -363,6 +363,8 @@ const createViewer = (page: Page) => {
       await page.getByRole('dialog').getByRole('button', { name: 'delete', exact: true }).click();
     },
 
+    personThumbnail: (name: string) => detailPanel.getByRole('img', { name, exact: true }),
+
     openDetailPanel: async () => {
       await expect(root).toBeVisible();
       if (!(await detailPanel.isVisible())) {

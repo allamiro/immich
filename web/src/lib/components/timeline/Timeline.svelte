@@ -71,7 +71,8 @@
     isSelectionMode = false,
     singleSelect = false,
     enableRouting,
-    timelineManager = $bindable(),
+    // eslint-disable-next-line no-useless-assignment
+    timelineManager: boundTimelineManager = $bindable(),
     options,
     assetInteraction,
     removeAction = null,
@@ -89,7 +90,9 @@
     onThumbnailClick,
   }: Props = $props();
 
-  timelineManager = new TimelineManager();
+  const timelineManager = new TimelineManager();
+  // eslint-disable-next-line no-useless-assignment
+  boundTimelineManager = timelineManager;
   onDestroy(() => timelineManager.destroy());
   $effect(() => options && void timelineManager.updateOptions(options));
 

@@ -38,6 +38,7 @@ import {
 
 export type TimelineFilter = {
   albumId?: string;
+  personId?: string;
   isFavorite?: boolean;
   isTrashed?: boolean;
   visibility?: AssetVisibility;
@@ -178,6 +179,7 @@ export class MockData {
       .filter(
         (asset) =>
           (members === undefined || members.has(asset.id)) &&
+          (filter.personId === undefined || asset.people?.some(({ id }) => id === filter.personId)) &&
           (filter.visibility === undefined
             ? !hiddenVisibilities.has(asset.visibility)
             : asset.visibility === filter.visibility) &&
