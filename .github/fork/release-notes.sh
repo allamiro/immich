@@ -92,4 +92,9 @@ cat << EOF
 ## License and warranty
 
 Published under the GNU Affero General Public License v3 (AGPL-3.0), like upstream; upstream copyright notices are unchanged. There is no warranty and no support. See [FORK.md](${DOCS_URL}) for what differs from upstream and how to report problems to this fork, never to the upstream project.
+
+## Support
+
+- Support this fork's work: [Buy Me a Coffee](https://buymeacoffee.com/pcileky2q) takes a card and needs no account; [GitHub Sponsors](https://github.com/sponsors/allamiro) offers monthly tiers and needs a GitHub login. Both pay the fork's maintainer, not the Immich team, and do not buy an Immich supporter key.
+- Support Immich itself: [buy a supporter key from the Immich team](https://buy.immich.app/).
 EOF

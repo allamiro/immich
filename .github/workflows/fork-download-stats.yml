@@ -1,0 +1,123 @@
+name: Fork Download Stats
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  workflow_run: # zizmor: ignore[dangerous-triggers] runs the default branch and uses no data of the triggering run
+    workflows: [Fork Build Image]
+    types: [requested, completed]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  collect:
+    name: Read the download counts
+    if: ${{ github.repository_owner != 'immich-app' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+      actions: read
+    outputs:
+      status: ${{ steps.stats.outputs.status }}
+    steps:
+      - name: Checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/fork
+
+      - name: Wait for the counter to include the finished build
+        if: ${{ github.event_name == 'workflow_run' && github.event.action == 'completed' }}
+        run: sleep 180
+
+      - name: Read the published history
+        run: |
+          owner=${GITHUB_REPOSITORY_OWNER,,}
+          site_url="https://${owner}.github.io/${GITHUB_REPOSITORY#*/}"
+          mkdir -p "${RUNNER_TEMP}/previous"
+          history="${RUNNER_TEMP}/previous/history.json"
+          code=$(curl -sS --retry 4 --retry-delay 5 -o "$history" -w '%{http_code}' -H 'Cache-Control: no-cache' \
+            "${site_url}/stats/history.json?run=${GITHUB_RUN_ID}") || code=000
+          case "$code" in
+            200)
+              python3 -I -c 'import json, sys; json.load(open(sys.argv[1]))' "$history"
+              echo "Read the published history."
+              ;;
+            404)
+              badge=$(curl -sS --retry 4 --retry-delay 5 -o /dev/null -w '%{http_code}' \
+                "${site_url}/badges/downloads.json?run=${GITHUB_RUN_ID}") || badge=000
+              if [[ "$badge" != 404 ]]; then
+                echo "::error::The site has badges (HTTP ${badge}) but no history; refusing to start tracking again."
+                exit 1
+              fi
+              rm -f "$history"
+              echo "Nothing published yet: tracking starts with this run."
+              ;;
+            *)
+              echo "::error::Could not read ${site_url}/stats/history.json (HTTP ${code}); the published numbers stay as they are."
+              exit 1
+              ;;
+          esac
+
+      - name: Read the counts and build the site
+        id: stats
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STATS_WINDOW_HOURS: ${{ vars.STATS_WINDOW_HOURS || '3' }}
+          STATS_RUN_LEAD_MINUTES: ${{ vars.STATS_RUN_LEAD_MINUTES || '5' }}
+          STATS_RUN_SLACK_MINUTES: ${{ vars.STATS_RUN_SLACK_MINUTES || '10' }}
+          STATS_OWN_WORKFLOWS: ${{ vars.STATS_OWN_WORKFLOWS || 'fork-build-image.yml' }}
+          STATS_FAILURE_THRESHOLD: ${{ vars.STATS_FAILURE_THRESHOLD || '2' }}
+        run: |
+          set +e
+          python3 -I .github/fork/download-stats.py \
+            --owner "$GITHUB_REPOSITORY_OWNER" \
+            --previous "${RUNNER_TEMP}/previous/history.json" \
+            --out "${RUNNER_TEMP}/site"
+          code=$?
+          set -e
+          case "$code" in
+            0) status=ok ;;
+            2) status=partial ;;
+            3) status=failing ;;
+            *) exit "$code" ;;
+          esac
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: End red after repeated read failures
+        if: ${{ needs.collect.outputs.status == 'failing' }}
+        run: |
+          echo "::error::The download counts could not be read in several runs in a row; the site keeps the last numbers that were read. See the job summary of the collect job."
+          exit 1

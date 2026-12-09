@@ -1,0 +1,54 @@
+name: Fork Script Tests
+
+on:
+  pull_request:
+    paths:
+      - '.github/fork/**'
+      - '.github/mise.toml'
+      - '.github/workflows/fork-script-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/fork/**'
+      - '.github/mise.toml'
+      - '.github/workflows/fork-script-tests.yml'
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  MISE_ENV: ci
+  MISE_TASK_RUN_AUTO_INSTALL: 'false'
+
+jobs:
+  test:
+    name: Test the fork scripts
+    if: ${{ github.repository_owner != 'immich-app' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+
+      - name: Set up mise
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: 2026.12.0
+          github_token: ${{ github.token }}
+          install: false
+          cache: false
+
+      - name: Run the fork script tests
+        run: mise run //.github:fork-test

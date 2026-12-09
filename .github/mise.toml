@@ -8,3 +8,10 @@ run = "prettier --check ."
 [tasks."format-fix"]
 env._.path = "./node_modules/.bin"
 run = "prettier --write ."
+
+[tasks."fork-test"]
+run = [
+  "python3 -I fork/test-download-stats.py",
+  "bash fork/test-registry.sh",
+  "bash fork/test-release-notes.sh",
+]

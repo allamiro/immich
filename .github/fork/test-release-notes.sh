@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/release-notes.sh"
+failures=0
+
+pass() { echo "ok   $*"; }
+flunk() {
+  echo "FAIL $*"
+  failures=$((failures + 1))
+}
+
+expected_support=$(
+  cat << 'EOF'
+## Support
+
+- Support this fork's work: [Buy Me a Coffee](https://buymeacoffee.com/pcileky2q) takes a card and needs no account; [GitHub Sponsors](https://github.com/sponsors/allamiro) offers monthly tiers and needs a GitHub login. Both pay the fork's maintainer, not the Immich team, and do not buy an Immich supporter key.
+- Support Immich itself: [buy a supporter key from the Immich team](https://buy.immich.app/).
+EOF
+)
+
+write_notes() {
+  env \
+    TAG=v3.4.1-fork.2 \
+    BASE=v3.4.1 \
+    UPSTREAM_BASE_COMMIT=0123456789abcdef0123456789abcdef01234567 \
+    SOURCE_COMMIT=89abcdef0123456789abcdef0123456789abcdef \
+    REPOSITORY=allamiro/immich \
+    IMAGE=ghcr.io/allamiro/immich-server-allamiro \
+    DIGEST="sha256:$(printf '0123456789abcdef%.0s' 1 2 3 4)" \
+    PLATFORMS='linux/amd64 linux/arm64' \
+    DOCS_URL=https://github.com/allamiro/immich/blob/v3.4.1-fork.2/FORK.md \
+    "$@" \
+    "$script"
+}
+
+check_notes() {
+  local name=$1
+  shift
+  local notes
+  if ! notes=$(write_notes "$@" 2>&1); then
+    flunk "${name}: exited with an error: ${notes}"
+    return
+  fi
+
+  local support_lines
+  support_lines=$(wc -l <<< "$expected_support")
+  if [[ "$(tail -n "$support_lines" <<< "$notes")" == "$expected_support" ]]; then
+    pass "${name}: ends with the support block"
+  else
+    flunk "${name}: does not end with the support block"
+  fi
+
+  if [[ $(grep -c '^## Support$' <<< "$notes") -eq 1 ]]; then
+    pass "${name}: one support heading"
+  else
+    flunk "${name}: support heading missing or repeated"
+  fi
+
+  local heading
+  for heading in '## Base' '## Source' '## Container image' '## Database' '## License and warranty'; do
+    if grep -qx -- "$heading" <<< "$notes"; then
+      pass "${name}: keeps ${heading}"
+    else
+      flunk "${name}: lost ${heading}"
+    fi
+  done
+
+  if [[ "$(head -n 1 <<< "$notes")" == '**Unofficial fork build.**'* ]]; then
+    pass "${name}: starts with the unofficial notice"
+  else
+    flunk "${name}: does not start with the unofficial notice"
+  fi
+}
+
+check_notes 'first release, no migrations' PREVIOUS_TAG= MIGRATION_CHANGES=
+check_notes 'later release, migrations unknown' PREVIOUS_TAG=v3.4.1-fork.1 MIGRATION_CHANGES=unknown
+check_notes 'changed migrations' PREVIOUS_TAG=v3.4.1-fork.1 \
+  MIGRATION_CHANGES=$'server/src/schema/migrations/1-a.ts\nserver/src/schema/migrations/2-b.ts'
+
+if [[ $failures -gt 0 ]]; then
+  echo "${failures} check(s) failed"
+  exit 1
+fi
+echo "all checks passed"
