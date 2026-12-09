@@ -102,7 +102,7 @@ class MoveToAlbumAction extends AssetActionBuilder {
         duplicateCount: duplicateIds.length,
         totalCount: assetIds.length,
       );
-      if (choice == null) {
+      if (choice == null || !context.mounted) {
         return;
       }
 
@@ -128,14 +128,25 @@ class MoveToAlbumAction extends AssetActionBuilder {
     final notMovedMessage = translations.assets_cannot_be_moved_to_album_count(count: notMovedCount);
 
     if (movedIds.isEmpty) {
-      toastService.error(notMovedMessage);
+      toastService.error(
+        skippedCount > 0
+            ? '$notMovedMessage\n${translations.assets_skipped_already_in_album_count(count: skippedCount)}'
+            : notMovedMessage,
+      );
       return;
     }
 
-    final movedMessage = switch ((duplicateIds.length == assetIds.length, skippedCount)) {
-      (true, _) => translations.assets_removed_already_in_album_count(count: movedIds.length, album: targetAlbum.name),
-      (false, 0) => translations.assets_moved_to_album_count(count: movedIds.length),
-      _ => translations.assets_moved_to_album_skipped_count(moved: movedIds.length, skipped: skippedCount),
+    final removedCount = movedIds.where(duplicateIds.contains).length;
+    final addedCount = movedIds.length - removedCount;
+    final removedMessage = translations.assets_removed_already_in_album_count(
+      count: removedCount,
+      album: targetAlbum.name,
+    );
+    final movedMessage = switch ((addedCount, removedCount, skippedCount)) {
+      (0, _, _) => removedMessage,
+      (_, > 0, _) => '${translations.assets_moved_to_album_count(count: addedCount)}\n$removedMessage',
+      (_, _, > 0) => translations.assets_moved_to_album_skipped_count(moved: addedCount, skipped: skippedCount),
+      _ => translations.assets_moved_to_album_count(count: addedCount),
     };
 
     clearSelection();

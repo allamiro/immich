@@ -66,14 +66,22 @@ void main() {
     await context.dispose();
   });
 
-  Future<void> pumpAction(WidgetTester tester, {Set<BaseAsset>? selection, bool ownsAlbum = true}) {
+  Future<void> pumpAction(
+    WidgetTester tester, {
+    Set<BaseAsset>? selection,
+    bool ownsAlbum = true,
+    bool showAction = true,
+  }) {
     return tester.pumpTestWidget(
       context,
       Center(
-        child: ActionColumnButton(
-          action: MoveToAlbumAction(source: .timeline, albumId: sourceAlbum.id, ownsAlbum: ownsAlbum),
-        ),
+        child: showAction
+            ? ActionColumnButton(
+                action: MoveToAlbumAction(source: .timeline, albumId: sourceAlbum.id, ownsAlbum: ownsAlbum),
+              )
+            : const SizedBox.shrink(),
       ),
+      expectSettle: showAction,
       overrides: [
         ...context.selected(selection ?? selectedAssets.toSet()),
         remoteAlbumServiceProvider.overrideWithValue(
@@ -295,8 +303,30 @@ void main() {
       await choose(tester, translations.move_to_album_duplicates_move_all);
 
       verify(() => albumApiRepository.moveAssets(sourceAlbum.id, targetAlbum.id, selectedIds)).called(1);
-      expect(successToast(), translations.assets_moved_to_album_count(count: 2));
+      expect(
+        successToast(),
+        '${translations.assets_moved_to_album_count(count: 1)}\n'
+        '${translations.assets_removed_already_in_album_count(count: 1, album: targetAlbum.name)}',
+      );
       expect(selectionOf(tester), isEmpty);
+    });
+
+    testWidgets('moves nothing when the action is gone before the question is answered', (tester) async {
+      stubAlreadyInTarget({selectedIds.first});
+      stubMove(moved: selectedIds, failed: []);
+      await pumpAction(tester);
+      await openPicker(tester);
+      await pickTargetAlbumWithDuplicates(tester);
+
+      await pumpAction(tester, showAction: false);
+      expect(find.byType(ActionColumnButton), findsNothing);
+      expect(find.byType(MoveDuplicatesDialog), findsOneWidget);
+
+      await choose(tester, translations.move_to_album_duplicates_move_all);
+
+      verifyNever(() => albumApiRepository.moveAssets(any(), any(), any()));
+      verifyNever(() => context.service.toast.success(any()));
+      verifyNever(() => context.service.toast.error(any()));
     });
 
     testWidgets('moves only the other assets when the duplicates are skipped', (tester) async {
@@ -312,6 +342,25 @@ void main() {
       verify(() => remoteAlbumRepository.moveAssets(sourceAlbum.id, targetAlbum.id, [selectedIds.last])).called(1);
       expect(successToast(), translations.assets_moved_to_album_skipped_count(moved: 1, skipped: 1));
       expect(selectionOf(tester), isEmpty);
+    });
+
+    testWidgets('names the skipped assets when the others could not be moved', (tester) async {
+      stubAlreadyInTarget({selectedIds.first});
+      stubMove(moved: [], failed: [selectedIds.last], requested: [selectedIds.last]);
+      await pumpAction(tester);
+      await openPicker(tester);
+      await pickTargetAlbumWithDuplicates(tester);
+
+      await choose(tester, translations.move_to_album_duplicates_skip(count: 1));
+
+      verifyNever(() => remoteAlbumRepository.moveAssets(any(), any(), any()));
+      expect(
+        errorToast(),
+        '${translations.assets_cannot_be_moved_to_album_count(count: 1)}\n'
+        '${translations.assets_skipped_already_in_album_count(count: 1)}',
+      );
+      verifyNever(() => context.service.toast.success(any()));
+      expect(selectionOf(tester), selectedAssets.toSet());
     });
 
     testWidgets('moves nothing and keeps the selection when the question is cancelled', (tester) async {
