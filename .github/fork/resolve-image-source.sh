@@ -59,10 +59,10 @@ TODAY=${TODAY:-$(date -u +%Y-%m-%d)}
 [[ "$TODAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "TODAY '${TODAY}' is not a YYYY-MM-DD date."
 
 owner=$(tr '[:upper:]' '[:lower:]' <<< "${REPOSITORY%%/*}")
-package=allamiro-photos-server
+package=$FORK_PACKAGE
 image="ghcr.io/${owner}/${package}"
-legacy_package=immich-server-allamiro
-legacy_until=2027-06-09
+legacy_package=$FORK_LEGACY_PACKAGE
+legacy_until=$FORK_LEGACY_UNTIL
 legacy_image=''
 if [[ ! "$TODAY" > "$legacy_until" ]]; then
   legacy_image="ghcr.io/${owner}/${legacy_package}"
@@ -140,8 +140,8 @@ unique_tags=$(printf '%s\n' "${tags[@]}" | awk 'NF && !seen[$0]++' | paste -sd '
 unique_promote_tags=$(printf '%s\n' "${promote_tags[@]+"${promote_tags[@]}"}" | awk 'NF && !seen[$0]++' | paste -sd ' ' -)
 
 created="$CREATED"
-title='Allamiro Photos (unofficial fork of Immich)'
-description="Allamiro Photos is an unofficial fork of Immich. This image is upstream Immich ${description_base} with the changes of ${REPOSITORY}. It is not affiliated with or endorsed by FUTO or the Immich team."
+title="${FORK_PRODUCT} (unofficial fork of Immich)"
+description="${FORK_PRODUCT} is an unofficial fork of Immich. This image is upstream Immich ${description_base} with the changes of ${REPOSITORY}. It is not affiliated with or endorsed by FUTO or the Immich team."
 source_url="${SERVER_URL}/${REPOSITORY}"
 
 docs_commit="$SOURCE_COMMIT"

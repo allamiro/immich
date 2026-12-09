@@ -120,6 +120,19 @@ for platform in $platforms; do
     fi
   done <<< "$EXPECTED_LABELS"
 
+  title=$(jq -r '.config.Labels["org.opencontainers.image.title"] // ""' <<< "$config")
+  if [[ "$title" == "${FORK_PRODUCT} "* ]]; then
+    ok "${platform}: title '${title}' names ${FORK_PRODUCT}"
+  else
+    problem "${platform}: title '${title}' does not start with ${FORK_PRODUCT}"
+  fi
+  retired_labels=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" '.config.Labels // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | "\(.key)=\(.value)"' <<< "$config")
+  if [[ -z "$retired_labels" ]]; then
+    ok "${platform}: no LABEL names ${FORK_RETIRED_PRODUCT}"
+  else
+    problem "${platform}: LABEL names ${FORK_RETIRED_PRODUCT}: ${retired_labels}"
+  fi
+
   upstream_labels=$(jq -r '.config.Labels // {} | to_entries[] | select(.value | test("immich-app"; "i")) | "\(.key)=\(.value)"' <<< "$config")
   if [[ -z "$upstream_labels" ]]; then
     ok "${platform}: no LABEL names immich-app"
@@ -169,6 +182,13 @@ while IFS= read -r pair; do
     problem "index: annotation ${key}='${actual}', expected '${pair#*=}'"
   fi
 done <<< "$EXPECTED_LABELS"
+
+retired_annotations=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" '.annotations // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | "\(.key)=\(.value)"' <<< "$manifest")
+if [[ -z "$retired_annotations" ]]; then
+  ok "index: no annotation names ${FORK_RETIRED_PRODUCT}"
+else
+  problem "index: annotation names ${FORK_RETIRED_PRODUCT}: ${retired_annotations}"
+fi
 
 repository_path=${image#*/}
 registry=${image%%/*}

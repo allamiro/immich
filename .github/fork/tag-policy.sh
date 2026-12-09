@@ -21,6 +21,16 @@
 FORK_TAG_PATTERN='^v([0-9]+\.[0-9]+\.[0-9]+)(-([A-Za-z0-9.]+))?-fork\.([0-9]+)$'
 # shellcheck disable=SC2034
 PROMOTED_TAGS='latest edge main'
+# shellcheck disable=SC2034
+FORK_PRODUCT='Allamiro Photos'
+# shellcheck disable=SC2034
+FORK_RETIRED_PRODUCT='Immich Allamiro'
+# shellcheck disable=SC2034
+FORK_PACKAGE=allamiro-photos-server
+# shellcheck disable=SC2034
+FORK_LEGACY_PACKAGE=immich-server-allamiro
+# shellcheck disable=SC2034
+FORK_LEGACY_UNTIL=2027-06-09
 
 lowercase() {
   tr '[:upper:]' '[:lower:]' <<< "$1"
