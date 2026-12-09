@@ -13,59 +13,80 @@ const onAlbumAssetsChange = (ids: string[]) =>
 
 const searchPageSize = 1000;
 
-export const getAssetIdsInAllAlbums = async (albumIds: string[]) => {
-  const assetIds = new Set<string>();
-  let page: number | null = 1;
-  while (page) {
-    const { assets } = await searchAssets({ metadataSearchDto: { albumIds, page, size: searchPageSize } });
+export const getAssetIdsAlreadyInAlbum = async (sourceAlbumId: string, targetAlbumId: string, assetIds: string[]) => {
+  const found = new Set<string>();
+  for (let start = 0; start < assetIds.length; start += searchPageSize) {
+    const ids = assetIds.slice(start, start + searchPageSize);
+    const { assets } = await searchAssets({
+      metadataSearchDto: {
+        filter: { albumIds: { all: [sourceAlbumId, targetAlbumId] }, or: ids.map((id) => ({ id: { eq: id } })) },
+        size: searchPageSize,
+      },
+    });
     for (const { id } of assets.items) {
-      assetIds.add(id);
+      found.add(id);
     }
-    page = assets.nextPage ? Number(assets.nextPage) : null;
   }
-  return assetIds;
+  return found;
 };
 
-export type MoveNotice = { skippedCount?: number; alreadyInAlbumName?: string };
+export type MoveNotice = { skippedCount?: number; alreadyInAlbumIds?: string[]; albumName?: string };
 
-const getMovedMessage = (
-  $t: MessageFormatter,
-  movedCount: number,
-  { skippedCount, alreadyInAlbumName }: MoveNotice,
-) => {
-  if (alreadyInAlbumName !== undefined) {
-    return $t('assets_removed_already_in_album_count', { values: { count: movedCount, album: alreadyInAlbumName } });
+type MoveCounts = { addedCount: number; removedCount: number; notMovedCount: number; skippedCount: number };
+
+const getMovedToast = ($t: MessageFormatter, { addedCount, removedCount, skippedCount }: MoveCounts, album: string) => {
+  const removed = $t('assets_removed_already_in_album_count', { values: { count: removedCount, album } });
+  if (addedCount === 0) {
+    return { description: removed };
   }
 
-  if (skippedCount) {
-    return $t('assets_moved_to_album_skipped_count', { values: { moved: movedCount, skipped: skippedCount } });
+  if (removedCount > 0) {
+    return { title: $t('assets_moved_to_album_count', { values: { count: addedCount } }), description: removed };
   }
 
-  return $t('assets_moved_to_album_count', { values: { count: movedCount } });
+  if (skippedCount > 0) {
+    return {
+      description: $t('assets_moved_to_album_skipped_count', { values: { moved: addedCount, skipped: skippedCount } }),
+    };
+  }
+
+  return { description: $t('assets_moved_to_album_count', { values: { count: addedCount } }) };
 };
 
-const notifyMoveToAlbum = (
-  $t: MessageFormatter,
-  targetAlbumId: string,
-  { movedCount, notMovedCount }: { movedCount: number; notMovedCount: number },
-  notice: MoveNotice,
-) => {
+const notifyMoveToAlbum = ($t: MessageFormatter, targetAlbumId: string, counts: MoveCounts, album: string) => {
+  const { addedCount, removedCount, notMovedCount, skippedCount } = counts;
+  const movedCount = addedCount + removedCount;
   if (movedCount > 0) {
     toastManager.primary(
       {
-        description: getMovedMessage($t, movedCount, notice),
+        ...getMovedToast($t, counts, album),
         button: { label: $t('view_album'), onclick: () => goto(Route.viewAlbum({ id: targetAlbumId })) },
       },
       { timeout: 5000 },
     );
   }
 
-  if (notMovedCount > 0) {
-    toastManager.warning($t('assets_cannot_be_moved_to_album_count', { values: { count: notMovedCount } }));
+  if (notMovedCount === 0) {
+    return;
   }
+
+  const notMoved = $t('assets_cannot_be_moved_to_album_count', { values: { count: notMovedCount } });
+  if (movedCount === 0 && skippedCount > 0) {
+    toastManager.warning({
+      title: notMoved,
+      description: $t('assets_skipped_already_in_album_count', { values: { count: skippedCount } }),
+    });
+    return;
+  }
+
+  toastManager.warning(notMoved);
 };
 
-export const moveAssetsToAlbumMutation = (notice: MoveNotice = {}) =>
+export const moveAssetsToAlbumMutation = ({
+  skippedCount = 0,
+  alreadyInAlbumIds = [],
+  albumName = '',
+}: MoveNotice = {}) =>
   asMutation(moveAssetsToAlbum, {
     onSuccess: async (results, [{ id, albumMoveAssetsDto }]) => {
       const { targetAlbumId, assetIds } = albumMoveAssetsDto;
@@ -74,14 +95,17 @@ export const moveAssetsToAlbumMutation = (notice: MoveNotice = {}) =>
         eventManager.emit('AlbumRemoveAssets', { assetIds: movedIds, albumIds: [id] });
       }
 
+      const removedCount = movedIds.filter((assetId) => alreadyInAlbumIds.includes(assetId)).length;
       notifyMoveToAlbum(
         await getFormatter(),
         targetAlbumId,
         {
-          movedCount: movedIds.length,
+          addedCount: movedIds.length - removedCount,
+          removedCount,
           notMovedCount: assetIds.length - movedIds.length,
+          skippedCount,
         },
-        notice,
+        albumName,
       );
       await onAlbumAssetsChange([id, targetAlbumId]);
     },

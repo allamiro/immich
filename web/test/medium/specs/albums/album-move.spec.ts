@@ -49,7 +49,13 @@ test('asks about the assets already in the target and moves only the others', as
   await expect(app.dialogButton('cancel')).toBeVisible();
   await expect(app.dialogButton('move_to_album_duplicates_move_all')).toBeVisible();
   expect(api.searchAssets).toHaveBeenCalledWith({
-    body: { albumIds: [source.id, target.id], page: 1, size: 1000 },
+    body: {
+      filter: {
+        albumIds: { all: [source.id, target.id] },
+        or: expect.arrayContaining(assets.map(({ id }) => ({ id: { eq: id } }))),
+      },
+      size: 1000,
+    },
   });
 
   await app.dialogButton('move_to_album_duplicates_skip').click();
