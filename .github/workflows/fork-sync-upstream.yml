@@ -31,11 +31,12 @@
 #
 # Resolution layers for a conflicted merge of upstream main, in this order:
 #   a. rule                 .github/fork/resolve-conflicts.sh: generated files and lockfiles take upstream's
-#                           version and are regenerated afterwards, locale files under i18n/ get the union of
-#                           both sides' keys, files changed on the fork side only by carried upstream pull
-#                           requests that upstream has merged take upstream's version and lose their row in
-#                           .github/fork/upstream-prs.md. .github/workflows and .github/fork always keep the
-#                           fork's version. A rule that does not match a file exactly leaves it alone.
+#                           version and are regenerated afterwards, locale files under i18n/ get a three-way
+#                           merge per key (additions and deletions of either side kept), files changed on the
+#                           fork side only by carried upstream pull requests that upstream has merged take
+#                           upstream's version and lose their row in .github/fork/upstream-prs.md.
+#                           .github/workflows and .github/fork always keep the fork's version. A rule that
+#                           does not match a file exactly leaves it alone.
 #   b. recorded resolution  git rerere with the resolutions stored in .github/fork/rerere, which a
 #                           resolution commit extends with the assisted resolutions it contains, so they are
 #                           reviewed in its pull request and replayed by later syncs.

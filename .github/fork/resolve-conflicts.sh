@@ -17,9 +17,10 @@
 #                inputs are identical to upstream's is taken. mise.lock, mise.dev.lock and
 #                mobile/ios/Podfile.lock: upstream's version only when their inputs are identical to
 #                upstream's, never regenerated.
-#     locale     i18n/<name>.json: union of the keys of both sides, nested objects included. A value
-#                changed on one side only takes that side, a key only one side has is kept, a key
-#                changed differently on both sides refuses the file. Written sorted like
+#     locale     i18n/<name>.json: three-way merge per key against the merge base, nested objects
+#                included. A key changed or deleted on one side only takes that side, a key added on
+#                one side only is kept, a key changed differently on both sides (or changed on one
+#                side and deleted on the other) refuses the file. Written sorted like
 #                `mise //:i18n:format-fix` (task i18n-format).
 #     carried    a path whose fork-side commits since the merge base all belong to pull requests
 #                listed in CARRIED_PRS_FILE that upstream merged into UPSTREAM_BRANCH, inside the
@@ -140,8 +141,6 @@ merge_locale() {
   jq -n -S --indent 2 --slurpfile base "$1" --slurpfile ours "$2" --slurpfile theirs "$3" '
     def merge3($b; $o; $t; $path):
       if $o == $t then $o
-      elif $o == null then $t
-      elif $t == null then $o
       elif $o == $b then $t
       elif $t == $b then $o
       elif ($o | type) == "object" and ($t | type) == "object" and (($b | type) == "object" or $b == null) then
@@ -176,7 +175,7 @@ rule_locale() {
   fi
   cp "$merged" "$path"
   git add -- "$path"
-  report resolved "$path" locale "union of both sides' keys"
+  report resolved "$path" locale "three-way merge per key"
   if [[ "$no_regenerate" != true ]]; then
     regenerate_once i18n-format
   fi

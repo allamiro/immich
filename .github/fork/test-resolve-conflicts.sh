@@ -185,7 +185,7 @@ commit upstream > /dev/null
 start_merge
 run_rules
 expect 'en.json resolved by the locale rule' 'resolved locale' "$(decision i18n/en.json)"
-expect 'en.json union' '{"album":"Albums","errors":{"a":"A","b":"B","cannot_move":"Could not move"},"hello":"Hello","move_to_album":"Move to album","removed_upstream":"Old","zebra":"Zebra"}' "$(jq -c . i18n/en.json)"
+expect 'en.json merges both sides and drops the key upstream deleted' '{"album":"Albums","errors":{"a":"A","b":"B","cannot_move":"Could not move"},"hello":"Hello","move_to_album":"Move to album","zebra":"Zebra"}' "$(jq -c . i18n/en.json)"
 expect 'en.json written sorted with two spaces' "$(jq -S --indent 2 . i18n/en.json)" "$(cat i18n/en.json)"
 expect 'de.json keeps the fork keys and the rewritten plural' '{"album":"Fotoalbum","assets_count":"{count, plural, one {# Element} other {# Elemente}}","assets_moved_to_album_count":"{count, plural, one {# Datei verschoben} other {# Dateien verschoben}}","hello":"Hallo","move_to_album":"In Album verschieben","new_upstream":"Neu"}' "$(jq -c . i18n/de.json)"
 expect 'ar.json keeps all six plural categories of both sides' 'zero one two few many other|zero one two few many other' "$(jq -r '[.assets_count, .assets_moved_to_album_count] | map([scan("(zero|one|two|few|many|other) [{]") | .[0]] | join(" ")) | join("|")' i18n/ar.json)"
@@ -202,6 +202,40 @@ commit 'fork flattens errors' > /dev/null
 start_merge
 run_rules
 expect 'an object on one side and a string on the other is refused' 'refused locale' "$(decision i18n/en.json)"
+git merge --abort
+
+echo '# locale deletions and additions'
+new_repo locale-keys
+put i18n/ja.json $'{\n  "both_add_diff_neighbour": "N",\n  "errors": {\n    "fork_deletes_nested": "FN",\n    "upstream_deletes_nested": "UN"\n  },\n  "fork_deletes": "F",\n  "keep": "K",\n  "upstream_deletes": "U",\n  "zz": "Z"\n}\n'
+put i18n/ko.json $'{\n  "keep": "K"\n}\n'
+put i18n/it.json $'{\n  "keep": "K",\n  "translated": "Old"\n}\n'
+commit base > /dev/null
+git branch -q upstream
+git switch --quiet -c fork
+put i18n/ja.json $'{\n  "both_add_diff_neighbour": "N",\n  "both_add_same": "S",\n  "errors": {\n    "upstream_deletes_nested": "UN"\n  },\n  "fork_adds": "A",\n  "keep": "K",\n  "upstream_deletes": "U",\n  "zz": "Z fork"\n}\n'
+put i18n/ko.json $'{\n  "both_add": "fork",\n  "keep": "K"\n}\n'
+put i18n/it.json $'{\n  "keep": "K fork"\n}\n'
+commit fork > /dev/null
+git switch --quiet upstream
+put i18n/ja.json $'{\n  "both_add_diff_neighbour": "N upstream",\n  "both_add_same": "S",\n  "errors": {\n    "fork_deletes_nested": "FN"\n  },\n  "fork_deletes": "F",\n  "keep": "K",\n  "upstream_adds": "UA",\n  "zz": "Z"\n}\n'
+put i18n/ko.json $'{\n  "both_add": "upstream",\n  "keep": "K"\n}\n'
+put i18n/it.json $'{\n  "keep": "K",\n  "translated": "New"\n}\n'
+commit upstream > /dev/null
+start_merge
+run_rules
+expect 'ja.json resolved by the locale rule' 'resolved locale' "$(decision i18n/ja.json)"
+expect 'ja.json drops the keys upstream deleted and the fork did not touch' 'null null' "$(jq -c '[.upstream_deletes, .errors.upstream_deletes_nested] | map(tostring) | join(" ")' -r i18n/ja.json)"
+expect 'ja.json keeps the keys the fork deleted deleted' 'null null' "$(jq -c '[.fork_deletes, .errors.fork_deletes_nested] | map(tostring) | join(" ")' -r i18n/ja.json)"
+expect 'ja.json keeps the key the fork added' 'A' "$(jq -r .fork_adds i18n/ja.json)"
+expect 'ja.json keeps the key upstream added' 'UA' "$(jq -r .upstream_adds i18n/ja.json)"
+expect 'ja.json keeps a key both sides added with the same value' 'S' "$(jq -r .both_add_same i18n/ja.json)"
+expect 'ja.json takes each one-sided change' 'N upstream|Z fork|K' "$(jq -r '[.both_add_diff_neighbour, .zz, .keep] | join("|")' i18n/ja.json)"
+expect 'ja.json result' '{"both_add_diff_neighbour":"N upstream","both_add_same":"S","errors":{},"fork_adds":"A","keep":"K","upstream_adds":"UA","zz":"Z fork"}' "$(jq -c . i18n/ja.json)"
+expect 'ko.json with a key both sides added differently is refused' 'refused locale' "$(decision i18n/ko.json)"
+expect 'the ko.json refusal names the key' 'key both_add differs on both sides' "$(reason i18n/ko.json)"
+expect 'it.json with a key upstream changed and the fork deleted is refused' 'refused locale' "$(decision i18n/it.json)"
+expect 'the it.json refusal names the key' 'key translated differs on both sides' "$(reason i18n/it.json)"
+expect 'ko.json and it.json stay unmerged' 'i18n/it.json i18n/ko.json' "$(unmerged)"
 git merge --abort
 
 echo '# carried pull requests'
