@@ -569,7 +569,8 @@ def render_html(history: dict[str, Any], summary: dict[str, Any], config: argpar
     repo_url = f"https://github.com/{config.repository}"
     body_rows = "\n".join(
         "<tr>" + "".join(
-            f'<td{" class=num" if index >= 2 else ""}>{e(cell)}</td>' for index, cell in enumerate(row)
+            f'<td{" class=num" if index >= 2 else ""} data-label="{e(HEADERS[index])}">{e(cell)}</td>'
+            for index, cell in enumerate(row)
         ) + "</tr>"
         for row in render_rows(summary, config)
     ) or f'<tr><td colspan="{len(HEADERS)}">No versions read yet.</td></tr>'
@@ -606,7 +607,17 @@ tr:last-child td {{ border-bottom: 0; }}
 th {{ background: var(--card); font-weight: 600; }}
 .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
 .problems {{ border: 1px solid #d1242f; border-radius: 8px; padding: 0 16px 8px; margin-top: 24px; }}
-ul {{ margin: 0 0 12px; padding-left: 20px; }}
+ul {{ margin: 0 0 12px; padding-left: 24px; }}
+@media (max-width: 640px) {{
+  thead {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
+  table, tbody, tr, td {{ display: block; }}
+  tr {{ padding: 8px 0; border-bottom: 1px solid var(--line); }}
+  tr:last-child {{ border-bottom: 0; }}
+  td {{ display: flex; justify-content: space-between; gap: 16px; padding: 4px 12px; border: 0; white-space: normal; text-align: right; }}
+  td:first-child {{ font-weight: 600; text-align: left; }}
+  td[data-label]::before {{ content: attr(data-label); color: var(--muted); font-weight: 400; text-align: left; }}
+  td:first-child::before {{ content: none; }}
+}}
 </style>
 </head>
 <body>

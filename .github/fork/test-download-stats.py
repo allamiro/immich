@@ -174,7 +174,7 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(badge(out, "upstream-base.json")["message"], "v1.2.3")
         self.assertEqual(history["package_total"]["value"], 500)
         page = (out / "stats" / "index.html").read_text()
-        self.assertIn("<td>abc1234, latest, v1.2.3-fork.1</td>", page)
+        self.assertIn('<td data-label="Tags">abc1234, latest, v1.2.3-fork.1</td>', page)
         self.assertIn("prefers-color-scheme: dark", page)
         self.assertNotIn("<script", page)
 
