@@ -168,17 +168,30 @@ while IFS= read -r pair; do
   fi
 done <<< "$EXPECTED_LABELS"
 
+repository_path=${image#*/}
+registry=${image%%/*}
+scope="repository:${repository_path}:pull"
+if [[ -n "${REGISTRY_TOKEN:-}" ]]; then
+  token=$(retry curl -fsS -u "${REGISTRY_USER:-token}:${REGISTRY_TOKEN}" "https://${registry}/token?scope=${scope}" | jq -r .token)
+else
+  token=$(retry curl -fsS "https://${registry}/token?scope=${scope}" | jq -r .token)
+fi
+manifest_types='application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json'
+
 tag_digest() {
-  local output errors
-  errors=$(mktemp)
-  if output=$(retry docker buildx imagetools inspect "${image}:$1" --format '{{json .Manifest}}' 2> "$errors"); then
-    jq -r '.digest // empty' <<< "$output"
-  elif grep -qi 'not found' "$errors"; then
-    echo ''
-  else
-    echo "error: $(tail -n 1 "$errors")"
+  local response status
+  if ! response=$(curl -sS -I --retry "${RETRY_ATTEMPTS:-4}" --retry-delay 2 -w '%{http_code}' \
+    -H "Authorization: Bearer ${token}" -H "Accept: ${manifest_types}" \
+    "https://${registry}/v2/${repository_path}/manifests/$1" 2>&1); then
+    echo "error: $(tail -n 1 <<< "$response")"
+    return
   fi
-  rm -f "$errors"
+  status=$(tail -n 1 <<< "$response")
+  case "$status" in
+    200) awk 'tolower($1) == "docker-content-digest:" { sub(/\r$/, "", $2); print $2 }' <<< "$response" ;;
+    404) echo '' ;;
+    *) echo "error: HTTP ${status}" ;;
+  esac
 }
 
 for tag in $EXPECTED_TAGS; do
@@ -202,14 +215,6 @@ for tag in $PROMOTED_TAGS; do
   fi
 done
 
-repository_path=${image#*/}
-registry=${image%%/*}
-scope="repository:${repository_path}:pull"
-if [[ -n "${REGISTRY_TOKEN:-}" ]]; then
-  token=$(retry curl -fsS -u "${REGISTRY_USER:-token}:${REGISTRY_TOKEN}" "https://${registry}/token?scope=${scope}" | jq -r .token)
-else
-  token=$(retry curl -fsS "https://${registry}/token?scope=${scope}" | jq -r .token)
-fi
 headers=$(mktemp)
 trap 'rm -f "$headers"' EXIT
 all_tags=''
