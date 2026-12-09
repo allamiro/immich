@@ -1,26 +1,3 @@
-# Regression tests for the fork's "Move to album" feature (PUT /albums/:id/assets/move).
-#
-# An upstream merge can break the feature without a merge conflict, for example when upstream renames
-# something the feature calls. Fork Sync Upstream therefore calls this workflow after every merge and
-# only tags a release or starts builds when it and Fork Mutation Test are green.
-#
-# Jobs, each reported on its own:
-#   OpenAPI clients  regenerates the spec, the TypeScript SDK and the Dart client with `mise //:open-api`,
-#                    fails when the committed spec or SDK differ and when the move operation or its DTO is gone
-#   Server           lint, type check, the album and album-move unit specs and the album and album-move medium
-#                    specs, which run against a real Postgres that the medium suite starts itself through
-#                    testcontainers
-#   Web              SDK build, svelte-check and tsc, eslint on the feature files, the unit specs of the move
-#                    query, the move flow, the duplicates dialog and the add-to-album duplicates toast, and the
-#                    move Playwright spec against the production build with a mocked API
-#   Mobile           pinned Flutter from mobile/mise.toml, codegen including translations, the Dart analyzer,
-#                    the move tests and the OpenAPI patch coverage test, which compares the fork's spec with
-#                    upstream's spec of the branch's own line (main, or release/vX.Y for fork/vX.Y) so that only the fork's own API additions are checked
-#   End to end       the album and album-move API specs against the docker compose stack from e2e/
-#
-# Every test step also checks that the move tests still exist and ran, so deleting or skipping them fails
-# the job instead of passing with fewer tests. The expected counts are the env values below.
-
 name: Fork Regression
 
 on:
