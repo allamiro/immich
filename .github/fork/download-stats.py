@@ -135,6 +135,10 @@ def is_tracked_tag(tag: str) -> bool:
     return not tag.startswith("sha256-")
 
 
+def is_published_channel(tags: list[str]) -> bool:
+    return any(tag in CHANNEL_TAGS or release_key(tag) for tag in tags)
+
+
 def humanize(value: int) -> str:
     if value < 1000:
         return str(value)
@@ -352,14 +356,20 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
             listed = []
 
     by_id = {item["id"]: item for item in listed}
-    wanted = [item for item in listed if any(is_tracked_tag(tag) for tag in item["tags"])]
-    wanted.sort(key=lambda item: int(item["id"]), reverse=True)
-    wanted_ids = [item["id"] for item in wanted[: config.max_versions]]
-    if len(wanted) > config.max_versions:
-        errors.append(f"{len(wanted)} tagged versions, only the newest {config.max_versions} are read")
-    for version_id in versions:
-        if version_id not in wanted_ids and (not listed or version_id in by_id):
-            wanted_ids.append(version_id)
+    candidates = {item["id"]: item["tags"] for item in listed if any(is_tracked_tag(tag) for tag in item["tags"])}
+    for version_id, version in versions.items():
+        if version_id not in candidates and (not listed or version_id in by_id):
+            candidates[version_id] = by_id[version_id]["tags"] if version_id in by_id else version.get("tags", [])
+    ordered = sorted(candidates, key=lambda version_id: (is_published_channel(candidates[version_id]), int(version_id)),
+                     reverse=True)
+    wanted_ids = ordered[: config.max_versions]
+    notes: list[str] = []
+    skipped = len(ordered) - len(wanted_ids)
+    if skipped:
+        notes.append(
+            f"{skipped} older version{'s were' if skipped > 1 else ' was'} not read (--max-versions {config.max_versions}); "
+            f"{'their' if skipped > 1 else 'its'} last counts are kept"
+        )
 
     since = (utc(history["updated"]) or now) - dt.timedelta(days=1)
     runs: list[dict[str, Any]] | None = []
@@ -435,6 +445,7 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
 
     history["updated"] = iso(now)
     history["errors"] = errors
+    history["notes"] = notes
     history["consecutive_failures"] = history.get("consecutive_failures", 0) + 1 if errors else 0
     history["config"] = {
         "window_hours": config.window_hours,
@@ -559,6 +570,9 @@ def render_markdown(history: dict[str, Any], summary: dict[str, Any], config: ar
     if history.get("errors"):
         lines += ["", "Problems in this run (previous values kept):", ""]
         lines += [f"- {error}" for error in history["errors"]]
+    if history.get("notes"):
+        lines += ["", "Notes:", ""]
+        lines += [f"- {note}" for note in history["notes"]]
     return "\n".join(lines) + "\n"
 
 
@@ -579,6 +593,9 @@ def render_html(history: dict[str, Any], summary: dict[str, Any], config: argpar
     if history.get("errors"):
         items = "".join(f"<li>{e(error)}</li>" for error in history["errors"])
         problems = f'<section class="problems"><h2>Problems in the last run</h2><p>Previous values were kept.</p><ul>{items}</ul></section>'
+    if history.get("notes"):
+        items = "".join(f"<li>{e(note)}</li>" for note in history["notes"])
+        problems += f'<section><h2>Notes</h2><ul>{items}</ul></section>'
     window = config.window_hours
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -678,7 +695,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--run-slack-minutes", type=float, default=float(env("STATS_RUN_SLACK_MINUTES", "10")))
     parser.add_argument("--own-workflows", default=env("STATS_OWN_WORKFLOWS", BUILD_WORKFLOW))
     parser.add_argument("--failure-threshold", type=int, default=int(env("STATS_FAILURE_THRESHOLD", "2")))
-    parser.add_argument("--max-versions", type=int, default=60)
+    parser.add_argument("--max-versions", type=int, default=100)
     parser.add_argument("--max-api-pages", type=int, default=10)
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     parser.add_argument("--timeout", type=float, default=30.0)
@@ -716,6 +733,8 @@ def run(config: argparse.Namespace, source: Source | None = None) -> int:
             handle.write(markdown)
     else:
         print(markdown)
+    for note in history.get("notes", []):
+        print(f"::notice::{note}", file=sys.stderr)
     for error in errors:
         print(f"::warning::{error}", file=sys.stderr)
     if not errors:

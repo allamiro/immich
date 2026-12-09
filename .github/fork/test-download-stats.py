@@ -50,6 +50,7 @@ class FakeSource:
         self.pages: dict[str, object] = {}
         self.package: object = package_page(500)
         self.runs_result: dict[str, object] = {}
+        self.page_reads: list[str] = []
 
     @staticmethod
     def _give(value):
@@ -64,6 +65,7 @@ class FakeSource:
         return self._give(self.listing)
 
     def version_page(self, version_id):
+        self.page_reads.append(version_id)
         return self._give(self.pages[version_id])
 
     def package_page(self):
@@ -289,6 +291,33 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(history["versions"]["100"]["last"]["total"], 30)
         self.assertEqual(history["package_total"]["value"], 500)
         self.assertEqual(len(history["errors"]), 2)
+
+    def test_version_limit_is_a_note_not_a_failure(self):
+        code, history, out = self.run(self.source, "2026-12-01T00:00:00Z", "--max-versions", "1")
+        self.assertEqual(code, 0)
+        self.assertEqual(history["errors"], [])
+        self.assertEqual(history["consecutive_failures"], 0)
+        self.assertEqual(history["notes"], ["1 older version was not read (--max-versions 1); its last counts are kept"])
+        self.assertEqual(badge(out, "downloads.json")["color"], "blue")
+        self.assertIn("1 older version was not read", (self.run.dir / "summary.md").read_text())
+        self.assertIn("<li>1 older version was not read", (out / "stats" / "index.html").read_text())
+
+    def test_version_limit_bounds_the_versions_read_including_tracked_ones(self):
+        self.run(self.source, "2026-12-01T00:00:00Z")
+        self.source.versions_result.append(
+            api_version("110", "2026-12-01T05:00:00Z", ["fff0000"], NEW_DIGEST))
+        self.source.pages["110"] = version_page(6, 6, 6, NEW_DIGEST)
+        self.source.page_reads.clear()
+        code, history, _ = self.run(self.source, "2026-12-01T06:00:00Z", "--max-versions", "2")
+        self.assertEqual(code, 0)
+        self.assertEqual(sorted(self.source.page_reads), ["100", "90"])
+        self.assertEqual(history["notes"], ["1 older version was not read (--max-versions 2); its last counts are kept"])
+        self.source.page_reads.clear()
+        self.source.versions_result[0]["tags"] = ["abc1234"]
+        self.source.versions_result[2]["tags"] = ["def5678"]
+        self.source.versions_result[4]["tags"] = ["fff0000", "latest", "v1.2.4-fork.1"]
+        self.run(self.source, "2026-12-01T12:00:00Z", "--max-versions", "2")
+        self.assertEqual(sorted(self.source.page_reads), ["100", "110"])
 
     def test_api_failure_falls_back_to_the_versions_page(self):
         self.source.versions_result = stats.FetchError("HTTP 403")
