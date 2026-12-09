@@ -105,7 +105,7 @@
       ],
       "name": "api-repository",
       "scope": "Future<({List<String> moved, List<String> failed})> moveAssets(",
-      "tests": ["test/unit/repositories/*album_api_repository_test.dart"]
+      "tests": ["test/unit/repositories/*album_api_repository_move_test.dart"]
     },
     {
       "file": "lib/domain/services/remote_album.service.dart",
@@ -202,7 +202,7 @@
       "name": "service",
       "scope": "Future<List<String>> moveAssets(",
       "tests": [
-        "test/unit/services/remote_album_service_test.dart",
+        "test/unit/services/remote_album_service_move_test.dart",
         "test/unit/presentation/actions/move_to_album_action_test.dart"
       ]
     },
@@ -392,7 +392,9 @@
       ],
       "name": "local-repository",
       "scope": "Future<void> moveAssets(",
-      "tests": ["test/medium/repositories/remote_album_repository_test.dart"]
+      "tests": [
+        "test/medium/repositories/remote_album_repository_move_test.dart"
+      ]
     },
     {
       "file": "lib/providers/infrastructure/remote_album.provider.dart",
@@ -479,7 +481,7 @@
       "scope": "Future<List<String>> moveAssets(",
       "tests": [
         "test/unit/presentation/actions/move_to_album_action_test.dart",
-        "test/providers/infrastructure/remote_album_provider_test.dart"
+        "test/providers/infrastructure/remote_album_provider_move_test.dart"
       ]
     },
     {
