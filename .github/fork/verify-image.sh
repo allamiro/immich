@@ -23,6 +23,8 @@ set -euo pipefail
 
 # shellcheck source=SCRIPTDIR/tag-policy.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/tag-policy.sh"
+# shellcheck source=SCRIPTDIR/registry.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/registry.sh"
 
 if [[ $# -ne 2 ]]; then
   echo "usage: $0 <image> <manifest-list-digest>" >&2
@@ -176,30 +178,18 @@ if [[ -n "${REGISTRY_TOKEN:-}" ]]; then
 else
   token=$(retry curl -fsS "https://${registry}/token?scope=${scope}" | jq -r .token)
 fi
-manifest_types='application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json'
 
 tag_digest() {
-  local response status
-  if ! response=$(curl -sS -I --retry "${RETRY_ATTEMPTS:-4}" --retry-delay 2 -w '%{http_code}' \
-    -H "Authorization: Bearer ${token}" -H "Accept: ${manifest_types}" \
-    "https://${registry}/v2/${repository_path}/manifests/$1" 2>&1); then
-    echo "error: $(tail -n 1 <<< "$response")"
-    return
-  fi
-  status=$(tail -n 1 <<< "$response")
-  case "$status" in
-    200) awk 'tolower($1) == "docker-content-digest:" { sub(/\r$/, "", $2); print $2 }' <<< "$response" ;;
-    404) echo '' ;;
-    *) echo "error: HTTP ${status}" ;;
-  esac
+  RETRY_ATTEMPTS=3 registry_tag_digest "$registry" "$repository_path" "$token" "$1"
 }
 
 for tag in $EXPECTED_TAGS; do
-  actual=$(RETRY_ATTEMPTS=3 tag_digest "$tag")
-  if [[ "$actual" == "$digest" ]]; then
+  if ! actual=$(tag_digest "$tag"); then
+    problem "tag ${tag} could not be read: ${actual}"
+  elif [[ "$actual" == "$digest" ]]; then
     ok "tag ${tag} -> ${digest}"
   else
-    problem "tag ${tag} points at '${actual}'"
+    problem "tag ${tag} points at '${actual:-nothing}'"
   fi
 done
 
@@ -207,8 +197,9 @@ for tag in $PROMOTED_TAGS; do
   if grep -qxF "$tag" <<< "$(tr ' ' '\n' <<< "$EXPECTED_TAGS")"; then
     continue
   fi
-  actual=$(RETRY_ATTEMPTS=1 tag_digest "$tag")
-  if [[ "$actual" == "$digest" ]]; then
+  if ! actual=$(tag_digest "$tag"); then
+    problem "${tag} could not be read, so it is unknown whether this build moved it: ${actual}"
+  elif [[ "$actual" == "$digest" ]]; then
     problem "${tag} points at this build, which should not move it"
   else
     ok "${tag} not moved to this build (${actual:-absent})"
