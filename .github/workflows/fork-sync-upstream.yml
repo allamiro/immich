@@ -58,10 +58,12 @@
 #   those generated files may change. A merge that needed any resolution is never pushed to the default
 #   branch: job land commits it as "chore: merge upstream main at <sha>" on sync/resolved-<date>-<sha10>,
 #   the gate runs on it, and only when it is green does resolved-report open one pull request labelled
-#   upstream-sync-resolved. A red gate keeps the branch, updates the conflict issue and ends the run red.
+#   upstream-sync-resolved. Every gate result is recorded as the commit status fork-sync/resolution-gate
+#   on the gated commit. A red gate keeps the branch, updates the conflict issue and ends the run red.
 #   While that branch or pull request waits, later runs merge new upstream commits on top of it (or
-#   rebuild it when the default branch moved), re-gate it when it changed, and otherwise only report that
-#   it waits for review; the conflict issue then gets at most one comment a day.
+#   rebuild it when the default branch moved), re-gate it whenever its head has no successful
+#   fork-sync/resolution-gate status (a red gate, a hand fix pushed to it), and otherwise only report
+#   that it waits for review; the conflict issue then gets at most one comment a day.
 #
 # Cost of the assisted layer: every run that reaches it is billed to the ANTHROPIC_API_KEY account. The model is the
 # repository variable SYNC_RESOLVER_MODEL (default claude-opus-5-5, USD 4 per million input tokens and
@@ -140,6 +142,7 @@ env:
   CARRIED_PRS_FILE: .github/fork/upstream-prs.md
   RESOLVED_LABEL: upstream-sync-resolved
   RESOLVED_BRANCH_PATTERN: '^sync/resolved-[0-9]{8}-[0-9a-f]{10}$'
+  RESOLUTION_GATE_CONTEXT: fork-sync/resolution-gate
   GENERATED_OUTPUTS: open-api/immich-openapi-specs.json packages/sdk/src server/src/queries pnpm-lock.yaml i18n
   ASSIST_INTERVAL_SECONDS: 86400
 
@@ -152,6 +155,7 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
+      statuses: read
     outputs:
       default-branch: ${{ steps.fork.outputs.default-branch }}
       has-issues: ${{ steps.fork.outputs.has-issues }}
@@ -300,9 +304,12 @@ jobs:
           done < <(git ls-remote --heads origin 'refs/heads/sync/resolved-*')
 
           pull_request=''
+          gate_status=''
           if [[ -n "$branch" ]]; then
             pull_request=$(gh pr list --repo "$REPOSITORY" --state open --base "$DEFAULT_BRANCH" --head "$branch" \
               --json number --jq '.[0].number // empty')
+            gate_status=$(gh api "repos/${REPOSITORY}/commits/${head}/statuses?per_page=100" \
+              --jq "[.[] | select(.context == \"${RESOLUTION_GATE_CONTEXT}\")][0].state // empty" || true)
           fi
 
           issue_file="${RUNNER_TEMP}/conflict-issue-current.md"
@@ -318,6 +325,7 @@ jobs:
             echo "branch=${branch}"
             echo "head=${head}"
             echo "pull-request=${pull_request}"
+            echo "gate-status=${gate_status}"
             echo "rejected-file=${rejected_file}"
             echo "issue-body=${issue_file}"
           } | tee -a "$GITHUB_OUTPUT"
@@ -334,6 +342,7 @@ jobs:
           PENDING_BRANCH: ${{ steps.pending.outputs.branch }}
           PENDING_HEAD: ${{ steps.pending.outputs.head }}
           PENDING_PULL_REQUEST: ${{ steps.pending.outputs.pull-request }}
+          PENDING_GATE_STATUS: ${{ steps.pending.outputs.gate-status }}
           REJECTED_FILE: ${{ steps.pending.outputs.rejected-file }}
           CURRENT_ISSUE_BODY: ${{ steps.pending.outputs.issue-body }}
         run: |
@@ -345,7 +354,7 @@ jobs:
             if git merge-base --is-ancestor "$UPSTREAM_SHA" "$PENDING_HEAD" && git merge-base --is-ancestor "$FORK_SHA" "$PENDING_HEAD"; then
               {
                 echo "resolution-branch=${PENDING_BRANCH}"
-                if [[ -n "$PENDING_PULL_REQUEST" ]]; then
+                if [[ -n "$PENDING_PULL_REQUEST" && "$PENDING_GATE_STATUS" == success ]]; then
                   echo "result=waiting"
                 else
                   echo "result=regate"
@@ -2787,6 +2796,7 @@ jobs:
       actions: read
       issues: write
       pull-requests: write
+      statuses: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -2834,6 +2844,20 @@ jobs:
           fi
           echo "gate=${gate}" | tee -a "$GITHUB_OUTPUT"
 
+          case "$gate" in
+            green) status_state=success ;;
+            red) status_state=failure ;;
+            *) status_state=error ;;
+          esac
+          if ! gh api --method POST "repos/${REPOSITORY}/statuses/${GATE_REF}" \
+            -f state="$status_state" -f context="$RESOLUTION_GATE_CONTEXT" \
+            -f description="Regression and mutation gate: ${gate}" -f target_url="$RUN_URL" > /dev/null; then
+            echo "::warning::Could not record the gate result on ${GATE_REF}; the next sync run gates it again."
+          fi
+
+          open_pull_request=$(gh pr list --repo "$REPOSITORY" --state open --base "$DEFAULT_BRANCH" --head "$RESOLUTION_BRANCH" \
+            --json number --jq '.[0].number // empty')
+
           jobs_file="${RUNNER_TEMP}/gate-jobs.md"
           gh api --paginate "repos/${REPOSITORY}/actions/runs/${RUN_ID}/attempts/${RUN_ATTEMPT}/jobs" |
             jq --raw-output '.jobs[] | select(.name | test("on the resolution")) | "- [\(.name)](\(.html_url)): \(.conclusion // .status)"' > "$jobs_file" || true
@@ -2846,8 +2870,13 @@ jobs:
 
           if [[ "$gate" != green ]]; then
             issue_body="${RUNNER_TEMP}/gate-issue.md"
+            if [[ -n "$open_pull_request" ]]; then
+              pull_request_state="pull request #${open_pull_request} stays open with a failing \`${RESOLUTION_GATE_CONTEXT}\` status and must not be merged"
+            else
+              pull_request_state="no pull request was opened"
+            fi
             {
-              echo "The upstream merge had conflicts. They were resolved automatically on \`${RESOLUTION_BRANCH}\` (\`${GATE_REF}\`), but the regression and mutation gate is ${gate} on it, so no pull request was opened and nothing was pushed to \`${DEFAULT_BRANCH}\`."
+              echo "The upstream merge had conflicts. They were resolved automatically on \`${RESOLUTION_BRANCH}\` (\`${GATE_REF}\`), but the regression and mutation gate is ${gate} on it, so ${pull_request_state}, and nothing was pushed to \`${DEFAULT_BRANCH}\`."
               echo
               echo "## Gate"
               echo
@@ -2869,7 +2898,7 @@ jobs:
               echo "git push origin ${RESOLUTION_BRANCH}"
               echo '```'
               echo
-              echo "The next sync run gates the branch again and opens the pull request when the gate is green. Workflow run: ${RUN_URL}"
+              echo "The next sync run gates the branch again and opens or updates the pull request when the gate is green. Workflow run: ${RUN_URL}"
             } > "$issue_body"
             cat "$issue_body" >> "$GITHUB_STEP_SUMMARY"
             if [[ "$HAS_ISSUES" == true ]]; then
@@ -2929,8 +2958,7 @@ jobs:
           gh label create "$RESOLVED_LABEL" --repo "$REPOSITORY" --force \
             --color 0E8A16 --description "An upstream merge whose conflicts were resolved automatically and passed the gate"
           title="chore: merge upstream ${UPSTREAM_BRANCH} at ${short}"
-          pull_request=$(gh pr list --repo "$REPOSITORY" --state open --base "$DEFAULT_BRANCH" --head "$RESOLUTION_BRANCH" \
-            --json number --jq '.[0].number // empty')
+          pull_request="$open_pull_request"
           if [[ -z "$pull_request" ]]; then
             gh pr create --repo "$REPOSITORY" --base "$DEFAULT_BRANCH" --head "$RESOLUTION_BRANCH" \
               --title "$title" --body-file "$pull_request_body" --label "$RESOLVED_LABEL"
@@ -2972,7 +3000,7 @@ jobs:
         env:
           GATE: ${{ steps.report.outputs.gate }}
         run: |
-          echo "::error::The regression and mutation gate is ${GATE:-not known} for the resolution ${GATE_REF} on ${RESOLUTION_BRANCH}; no pull request was opened."
+          echo "::error::The regression and mutation gate is ${GATE:-not known} for the resolution ${GATE_REF} on ${RESOLUTION_BRANCH}; it must not be merged into the default branch."
           exit 1
 
   alerts:
