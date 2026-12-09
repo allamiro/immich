@@ -1965,7 +1965,7 @@ jobs:
             echo "(cd mobile && mise install)"
             echo "mise //mobile:install && mise //mobile:codegen"
             echo "(cd mobile && mise exec -- dart analyze --fatal-infos)"
-            echo "(cd mobile && mise exec -- flutter test \$(grep -rlE 'moveAssets|MoveToAlbum' test --include='*_test.dart'))"
+            echo "(cd mobile && mise exec -- flutter test \$(grep -rlE '(^|[^A-Za-z0-9_])moveAssets|MoveToAlbum' test --include='*_test.dart'))"
             echo
             echo "# End to end, needs docker"
             echo "git submodule update --init --depth 1 e2e/test-assets"
