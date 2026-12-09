@@ -285,6 +285,44 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(history["runs_checked"], "2027-01-10T06:00:00Z")
         self.assertEqual((history["versions"]["100"]["ours"], history["versions"]["100"]["external"]), (2, 0))
 
+    def test_rebuild_of_an_older_release_counts_its_tag_checks_as_ours(self):
+        self.source.versions_result[0]["tags"] = ["v1.2.3-fork.1", "abc1234"]
+        self.run(self.source, "2026-12-01T00:00:00Z")
+        self.source.runs_result["fork-build-image.yml"] = [{
+            "id": 11, "workflow": "fork-build-image.yml", "start": "2026-12-01T02:00:00Z",
+            "end": "2026-12-01T02:20:00Z", "head_sha": "abc1234ffff", "head_branch": "v1.2.3-fork.1", "url": "",
+        }]
+        self.source.versions_result[0]["tags"] = []
+        self.source.versions_result.append(
+            api_version("120", "2026-12-01T02:15:00Z", ["v1.2.3-fork.1", "abc1234"], NEW_DIGEST))
+        self.source.pages["120"] = version_page(1, 1, 1, NEW_DIGEST)
+        self.source.pages["100"] = version_page(32, 32, 12)
+        _, history, _ = self.run(self.source, "2026-12-01T03:00:00Z")
+        self.assertEqual(history["versions"]["100"]["tags"], [])
+        self.assertEqual((history["versions"]["100"]["ours"], history["versions"]["100"]["external"]), (2, 0))
+        self.assertEqual(history["versions"]["100"]["intervals"][-1]["reason"], "run 11")
+
+    def test_dispatched_build_of_another_ref_counts_as_ours(self):
+        self.source.versions_result[0]["tags"] = ["v1.2.3-fork.1", "abc1234"]
+        self.run(self.source, "2026-12-01T00:00:00Z")
+        self.source.runs_result["fork-build-image.yml"] = [{
+            "id": 12, "workflow": "fork-build-image.yml", "start": "2026-12-01T02:00:00Z",
+            "end": "2026-12-01T02:20:00Z", "head_sha": "9999999aaaa", "head_branch": "main",
+            "event": "workflow_dispatch", "title": "Fork Build Image of v1.2.3-fork.1", "url": "",
+        }]
+        self.source.pages["100"] = version_page(32, 32, 12)
+        _, history, _ = self.run(self.source, "2026-12-01T03:00:00Z")
+        self.assertEqual((history["versions"]["100"]["ours"], history["versions"]["100"]["external"]), (2, 0))
+
+    def test_run_names_cover_branches_tags_and_commits(self):
+        self.assertEqual(stats.run_names({"head_sha": "abcdef0123", "head_branch": "fork/identity", "title": ""}),
+                         {"abcdef0", "fork/identity", "fork-identity"})
+        self.assertEqual(
+            stats.run_names({"head_sha": "abcdef0123", "head_branch": "main",
+                             "title": "Fork Build Image of 0123456789abcdef0123456789abcdef01234567"}),
+            {"abcdef0", "main", "0123456789abcdef0123456789abcdef01234567", "0123456"},
+        )
+
     def test_listed_own_pulls_are_subtracted(self):
         self.run(self.source, "2026-12-01T00:00:00Z")
         self.run.own_pulls.write_text(json.dumps([{"version_id": "100", "count": 3, "at": "2026-12-01T04:00:00Z"}]))

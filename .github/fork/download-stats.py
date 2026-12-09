@@ -48,6 +48,8 @@ SCHEMA = 1
 CHANNEL_TAGS = ("latest", "main", "edge")
 BUILD_WORKFLOW = "fork-build-image.yml"
 RELEASE_TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.]+?))?-fork\.(\d+)$")
+DISPATCH_TITLE = re.compile(r"^Fork Build Image of (\S+)$")
+COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
 NUMBER = re.compile(r"^\d{1,3}(?:,\d{3})*$|^\d+$")
 MAX_INTERVALS = 400
 MAX_RUNS = 500
@@ -265,6 +267,8 @@ class Source:
                     "end": run.get("updated_at") if run.get("status") == "completed" else None,
                     "head_sha": run.get("head_sha", ""),
                     "head_branch": run.get("head_branch") or "",
+                    "event": run.get("event", ""),
+                    "title": run.get("display_title") or "",
                     "url": run.get("html_url", ""),
                 })
             if len(runs) < 100:
@@ -282,19 +286,49 @@ def tags_at(version: dict[str, Any], when: dt.datetime) -> list[str]:
     return current
 
 
+def tags_during(version: dict[str, Any], start: dt.datetime, end: dt.datetime) -> set[str]:
+    held = set(tags_at(version, start)) | set(version.get("tags", []))
+    for entry in version.get("tag_history") or []:
+        at = utc(entry["at"])
+        if at is not None and start < at <= end:
+            held.update(entry["tags"])
+    return held
+
+
+def sanitize_tag(name: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_.-]+", "-", name).lstrip(".-")[:128]
+
+
+def run_names(run: dict[str, Any]) -> set[str]:
+    names = set()
+    if run.get("head_sha"):
+        names.add(run["head_sha"][:7])
+    refs = [run.get("head_branch") or ""]
+    dispatched = DISPATCH_TITLE.match(run.get("title") or "")
+    if dispatched:
+        refs.append(dispatched.group(1))
+    for ref in refs:
+        ref = ref.removeprefix("refs/heads/").removeprefix("refs/tags/")
+        if not ref:
+            continue
+        names.update({ref, sanitize_tag(ref)})
+        if COMMIT.match(ref):
+            names.add(ref[:7])
+    return names
+
+
 def own_windows(version: dict[str, Any], runs: list[dict[str, Any]], config: argparse.Namespace,
                 now: dt.datetime) -> list[tuple[dt.datetime, dt.datetime, str]]:
     windows = []
     created = utc(version.get("created"))
     if created:
         windows.append((created, created + dt.timedelta(hours=config.window_hours), "publish window"))
-    tags = set(version.get("tags", []))
     for run in runs:
         start = utc(run["start"])
         if start is None:
             continue
         end = utc(run["end"]) or now
-        targets = run["head_sha"][:7] in tags or (run["head_branch"] and run["head_branch"] in tags)
+        targets = bool(run_names(run) & tags_during(version, start, end))
         if not targets and run["workflow"] == BUILD_WORKFLOW:
             targets = any(tag in CHANNEL_TAGS for tag in tags_at(version, start))
         if targets:
