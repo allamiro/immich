@@ -54,10 +54,11 @@ for key in "${keys[@]}"; do
   if [[ "$matches" -ne 1 ]]; then
     fail "Expected exactly one 'ENV ${key}=' line, found ${matches}. Upstream changed server/Dockerfile; update .github/fork/rebrand-dockerfile.sh."
   fi
-  if grep -E "^ENV[[:space:]]+${key}=" "$dockerfile" | grep -qE '\\[[:space:]]*$'; then
+  env_line=$(grep -E "^ENV[[:space:]]+${key}=" "$dockerfile")
+  if grep -qE '\\[[:space:]]*$' <<< "$env_line"; then
     fail "The 'ENV ${key}=' line continues on the next line; this script only rewrites single-line ENV instructions."
   fi
-  if grep -E "^ENV[[:space:]]+${key}=" "$dockerfile" | grep -qE "^ENV[[:space:]]+${key}=[^[:space:]]*[[:space:]]+[^[:space:]]"; then
+  if grep -qE "^ENV[[:space:]]+${key}=[^[:space:]]*[[:space:]]+[^[:space:]]" <<< "$env_line"; then
     fail "The 'ENV ${key}=' line sets more than one variable; this script only rewrites one variable per line."
   fi
 done

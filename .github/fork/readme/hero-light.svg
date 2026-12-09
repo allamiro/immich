@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t-light">
+<title id="t-light">Allamiro Photos: An unofficial fork of Immich</title>
+<rect x="1" y="1" width="1278" height="318" rx="28" fill="#F6F5FC" stroke="#E1DFEE" stroke-width="2"/>
+<g id="logo"><rect x="80" y="70" width="180" height="180" rx="40" fill="#1C1B33"/><g transform="translate(4 10)"><rect x="112" y="104" width="104" height="84" rx="12" fill="#6E66D9" transform="rotate(-9 164 146)"/><rect x="124" y="122" width="104" height="84" rx="12" fill="#FFFFFF"/><path d="M124,190 L157,156 L179,178 L193,165 L228,198 V194 Q228,206 216,206 H136 Q124,206 124,194 Z" fill="#3E7BEA"/><circle cx="203" cy="145" r="10" fill="#F5B33E"/></g>
+<rect x="80.75" y="70.75" width="178.5" height="178.5" rx="39.5" fill="none" stroke="#1C1B33" stroke-opacity="0.35" stroke-width="1.5"/></g>
+<text x="312" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1" fill="#1C1B33">Allamiro Photos</text>
+<text x="314" y="212" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="32" font-weight="400" fill="#4A4866">An unofficial fork of Immich</text>
+</svg>
