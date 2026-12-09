@@ -248,6 +248,15 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
     });
   }
 
+  Future<Set<String>> getAssetIdsInAlbum(String albumId, Iterable<String> assetIds) async {
+    final query = _db.remoteAlbumAssetEntity.selectOnly()
+      ..addColumns([_db.remoteAlbumAssetEntity.assetId])
+      ..where(_db.remoteAlbumAssetEntity.albumId.equals(albumId) & _db.remoteAlbumAssetEntity.assetId.isIn(assetIds));
+
+    final rows = await query.get();
+    return rows.map((row) => row.read(_db.remoteAlbumAssetEntity.assetId)!).toSet();
+  }
+
   Stream<(DateTime, DateTime)> watchDateRange(String albumId) {
     final query = _db.remoteAlbumAssetEntity.selectOnly()
       ..where(_db.remoteAlbumAssetEntity.albumId.equals(albumId))
