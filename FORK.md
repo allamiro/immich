@@ -16,6 +16,10 @@ Changes begin on 14 November 2026.
 
 Everything else is upstream code. The fork merges upstream regularly, and conflicts are tracked as issues in this repository.
 
+## Translations
+
+Upstream's strings are translated in upstream's Weblate project and reach the fork through its regular merge of upstream. Strings that exist only in this fork, such as the Move to album labels and messages, are not part of that Weblate project, so they are added to `i18n/en.json` and translated directly in this repository's other locale files: currently 75 of them, while the remaining locales show the English text. This is the fork's only exception to the rule in `AGENTS.md` that only `i18n/en.json` is edited by hand. These translations have not been reviewed by native speakers; if one reads wrong, please open an issue in this repository with the language, the string and a better wording.
+
 ## Container image
 
 ```
