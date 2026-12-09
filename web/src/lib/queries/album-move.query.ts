@@ -100,9 +100,8 @@ export const moveAssetsToAlbumMutation = ({ skippedCount = 0, alreadyInAlbum }: 
         eventManager.emit('AlbumRemoveAssets', { assetIds: movedIds, albumIds: [id] });
       }
 
-      const removedCount = alreadyInAlbum
-        ? movedIds.filter((assetId) => alreadyInAlbum.ids.includes(assetId)).length
-        : 0;
+      const alreadyInAlbumIds = new Set(alreadyInAlbum?.ids);
+      const removedCount = movedIds.filter((assetId) => alreadyInAlbumIds.has(assetId)).length;
       notifyMoveToAlbum(
         await getFormatter(),
         targetAlbumId,

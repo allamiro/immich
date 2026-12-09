@@ -52,7 +52,7 @@ test('asks about the assets already in the target and moves only the others', as
     body: {
       filter: {
         albumIds: { all: [source.id, target.id] },
-        or: expect.arrayContaining(assets.map(({ id }) => ({ id: { eq: id } }))),
+        or: assets.map(({ id }) => ({ id: { eq: id } })),
       },
       size: 1000,
     },
