@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Tests for download-stats.py against saved page snippets and a fake GitHub.
-
-Usage: python3 -I .github/fork/test-download-stats.py [-v]
-"""
 
 from __future__ import annotations
 

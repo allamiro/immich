@@ -1,16 +1,5 @@
 name: Fork Download Stats
 
-# Publishes how often the fork's container image was downloaded, split into the fork's own pulls and
-# everybody else's, as shields.io badge files (/badges/) and a stats page (/stats/) on GitHub Pages.
-# The history lives on the published site only: every run reads it back from there, adds a new reading
-# and publishes the result. If the published history cannot be read, nothing is published, so the
-# live numbers stay as they were. See .github/fork/download-stats.py for the counting rules.
-#
-# Runs every 6 hours, by hand, and when an image build is requested and when it finishes, so that the
-# build's own pulls fall into short readings of their own. The rules can be tuned with the repository
-# variables STATS_WINDOW_HOURS, STATS_RUN_LEAD_MINUTES, STATS_RUN_SLACK_MINUTES, STATS_OWN_WORKFLOWS
-# and STATS_FAILURE_THRESHOLD.
-
 on:
   schedule:
     - cron: '23 */6 * * *'

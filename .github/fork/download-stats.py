@@ -1,31 +1,4 @@
 #!/usr/bin/env python3
-"""Download statistics for the fork's container image.
-
-GHCR has no pull log and the REST API has no download counts, but the package's public GitHub
-pages show them: the package page shows the all-time total of every version, and each version page
-shows its own "Total downloads" and "Last week". This script reads those numbers for every tagged
-version, keeps a history of snapshots, and splits each version's growth between snapshots into
-pulls made by the fork's own workflows ("ours") and everybody else ("external").
-
-Attribution rule, per version and per interval between two snapshots:
-  * The interval is "ours" when it overlaps an own window of that version:
-      - the publish window: created_at .. created_at + --window-hours
-      - the window of every run of the --own-workflows that targets the version
-        (run start + --run-lead-minutes .. run end + --run-slack-minutes). A run targets the
-        version when the run's commit (7 characters) or branch/tag name is one of the version's
-        tags, or, for the image build workflow, when the version held a channel tag
-        (latest, main, edge) at the last snapshot before the run: the build checks those tags.
-  * Otherwise it is "external", minus pulls listed in --own-pulls (manual checks by the owner).
-Counts that existed before tracking started are reported as "before tracking" and never split.
-An interval that only partly overlaps a window is counted as ours, so "external" leans low; manual
-pulls by the owner that are not listed in --own-pulls lean it high. It is an estimate, not exact.
-
-Outputs in --out: badges/downloads.json, badges/releases-downloads.json, badges/latest-release.json,
-badges/upstream-base.json (shields.io endpoint format), stats/history.json, stats/index.html.
-
-Exit codes: 0 all numbers read; 1 fatal, nothing written; 2 some numbers could not be read (their
-previous values are kept); 3 like 2, but for --failure-threshold runs in a row.
-"""
 
 from __future__ import annotations
 
@@ -85,7 +58,6 @@ def parse_number(text: str, what: str) -> int:
 
 
 def parse_version_page(page: str, digest: str | None) -> dict[str, int]:
-    """Reads "Total downloads", "Last 30 days" and "Last week" from a version page."""
     if digest and digest not in page:
         raise ParseError(f"page does not mention {digest}")
     start = page.find(">Download activity<")
@@ -108,7 +80,6 @@ def parse_version_page(page: str, digest: str | None) -> dict[str, int]:
 
 
 def parse_package_page(page: str) -> int:
-    """Reads the all-time "Total downloads" of the whole package from the package page."""
     found = re.findall(r'>\s*Total downloads\s*</span\s*>\s*<h3 title="([^"]*)"\s*>', page)
     if len(found) != 1:
         raise ParseError(f"package 'Total downloads' found {len(found)} times")
@@ -116,7 +87,6 @@ def parse_package_page(page: str) -> int:
 
 
 def parse_versions_listing(page: str, package: str) -> dict[str, list[str]]:
-    """Fallback when the API is not available: version ids and tags from the versions page."""
     versions: dict[str, list[str]] = {}
     for version_id, tag in re.findall(re.escape(package) + r'/(\d+)\?tag=([^"&\s]+)', page):
         tag = urllib.parse.unquote(tag)
@@ -198,8 +168,6 @@ class Http:
 
 
 class Source:
-    """Everything read from GitHub. Tests replace it with fixtures."""
-
     def __init__(self, http: Http, owner: str, package: str, repository: str, max_api_pages: int):
         self.http = http
         self.owner = owner
@@ -724,7 +692,7 @@ def load_own_pulls(path: Path | None) -> list[dict[str, Any]]:
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     env = os.environ.get
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser = argparse.ArgumentParser(description="Download statistics for the fork's container image.")
     parser.add_argument("--owner", default=env("STATS_OWNER", "allamiro"))
     parser.add_argument("--package", default=env("STATS_PACKAGE", "immich-server-allamiro"))
     parser.add_argument("--repository", default=env("GITHUB_REPOSITORY", "allamiro/immich"))

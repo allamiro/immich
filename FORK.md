@@ -49,6 +49,24 @@ immich-server:
 
 Each `vX.Y.Z-fork.N` tag has a GitHub release in this repository: <https://github.com/allamiro/immich/releases>. Its notes are written by the build from facts: the upstream release it is based on, the fork commit and its changes, the image digest and platforms. Upstream's release notes describe upstream's changes only. Android APKs are attached to the same release only when they are signed with this repository's release keystore.
 
+## Download statistics
+
+The workflow Fork Download Stats (`.github/workflows/fork-download-stats.yml`) publishes how often the image was downloaded, on GitHub Pages: <https://allamiro.github.io/immich/stats/> with its data in `stats/history.json`, and shields.io endpoint badges in `badges/` (`downloads.json`, `releases-downloads.json`, `latest-release.json`, `upstream-base.json`).
+
+- GHCR has no pull log and the REST API has no download counts. `.github/fork/download-stats.py` reads the package's public pages instead: the all-time total of the package page, and "Total downloads" and "Last week" of the page of every tagged version.
+- The workflow runs every 6 hours, by hand, and when an image build is requested and three minutes after it finishes, so that the build's own pulls fall into short readings of their own.
+- The history lives only on the published site. Every run reads `stats/history.json` back, adds a reading and publishes the result. If the published history cannot be read, nothing is published and the live numbers stay as they are.
+- Per version, the growth between two readings counts as the fork's own ("ours") when the interval overlaps one of the version's own windows, otherwise as external:
+  - the publish window, from the version's creation for `STATS_WINDOW_HOURS` hours (default 3);
+  - the window of every run of the workflows in `STATS_OWN_WORKFLOWS` (default `fork-build-image.yml`) that targets the version, from `STATS_RUN_LEAD_MINUTES` (default 5) after its latest attempt started to `STATS_RUN_SLACK_MINUTES` (default 10) after it ended. A run targets a version when the run's commit (7 characters), branch or tag, or for a dispatched build the ref in the run name "Fork Build Image of <ref>", is one of the tags the version held during the run. An image build also targets every version that held `latest`, `main` or `edge` when it started, because the build checks those tags.
+- Pulls listed in `.github/fork/download-stats-own-pulls.json`, for example manual checks by the owner, are taken off the external count. Each entry is `{"version_id": "<package version id>", "count": <pulls>, "at": "<UTC time>", "note": "<what was done>"}` and counts in the reading interval that contains `at`, at most that interval's growth.
+- Downloads from before the first reading are shown as "before tracking" and never split. An interval that only partly overlaps a window counts as ours, so external leans low; manual pulls that are not listed lean it high. The numbers are an estimate.
+- A version counts as a release when it ever held a `vX.Y.Z-fork.N` tag, so a rebuild that moves the tag to a new image keeps the old image's downloads in the release badge.
+- At most 100 versions are read per run: versions that hold a release or channel tag first, then the newest. The others keep their last counts, and the run lists them as a note.
+- Workflow runs are listed from 31 days before the last successful listing, which covers GitHub's 30-day limit for re-running a workflow and any API outage in between.
+- A page or API answer that cannot be read keeps its previous value, and counts never go down. The script exits 0 when everything was read, 2 when something was not (the badges turn grey), 3 when that happened in `STATS_FAILURE_THRESHOLD` runs in a row (default 2; the workflow then ends red), and 1 on a fatal error, when nothing is written or published.
+- The `STATS_*` values above are repository variables. The tests, `python3 -I .github/fork/test-download-stats.py`, run in Fork Script Tests on every pull request that changes `.github/fork`.
+
 ## Verifying an image
 
 The build signs a provenance attestation for every published image. To check that an image was built by this repository's workflow:
