@@ -63,8 +63,7 @@ export const moveAssetsToAlbum = async (
     () =>
       moveAssetsToAlbumMutation({
         skippedCount: assetIds.length - idsToMove.length,
-        alreadyInAlbumIds: duplicateIds,
-        albumName: targetAlbum.albumName,
+        alreadyInAlbum: { ids: duplicateIds, name: targetAlbum.albumName },
       }),
     [{ id: sourceAlbum.id, albumMoveAssetsDto: { targetAlbumId: targetAlbum.id, assetIds: idsToMove } }],
   );

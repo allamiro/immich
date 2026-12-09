@@ -30,11 +30,15 @@ export const getAssetIdsAlreadyInAlbum = async (sourceAlbumId: string, targetAlb
   return found;
 };
 
-export type MoveNotice = { skippedCount?: number; alreadyInAlbumIds?: string[]; albumName?: string };
+export type MoveNotice = { skippedCount?: number; alreadyInAlbum?: { ids: string[]; name: string } };
 
 type MoveCounts = { addedCount: number; removedCount: number; notMovedCount: number; skippedCount: number };
 
-const getMovedToast = ($t: MessageFormatter, { addedCount, removedCount, skippedCount }: MoveCounts, album: string) => {
+const getMovedToast = (
+  $t: MessageFormatter,
+  { addedCount, removedCount, skippedCount }: MoveCounts,
+  album: string | undefined,
+) => {
   const removed = $t('assets_removed_already_in_album_count', { values: { count: removedCount, album } });
   if (addedCount === 0) {
     return { description: removed };
@@ -53,7 +57,12 @@ const getMovedToast = ($t: MessageFormatter, { addedCount, removedCount, skipped
   return { description: $t('assets_moved_to_album_count', { values: { count: addedCount } }) };
 };
 
-const notifyMoveToAlbum = ($t: MessageFormatter, targetAlbumId: string, counts: MoveCounts, album: string) => {
+const notifyMoveToAlbum = (
+  $t: MessageFormatter,
+  targetAlbumId: string,
+  counts: MoveCounts,
+  album: string | undefined,
+) => {
   const { addedCount, removedCount, notMovedCount, skippedCount } = counts;
   const movedCount = addedCount + removedCount;
   if (movedCount > 0) {
@@ -82,11 +91,7 @@ const notifyMoveToAlbum = ($t: MessageFormatter, targetAlbumId: string, counts: 
   toastManager.warning(notMoved);
 };
 
-export const moveAssetsToAlbumMutation = ({
-  skippedCount = 0,
-  alreadyInAlbumIds = [],
-  albumName = '',
-}: MoveNotice = {}) =>
+export const moveAssetsToAlbumMutation = ({ skippedCount = 0, alreadyInAlbum }: MoveNotice = {}) =>
   asMutation(moveAssetsToAlbum, {
     onSuccess: async (results, [{ id, albumMoveAssetsDto }]) => {
       const { targetAlbumId, assetIds } = albumMoveAssetsDto;
@@ -95,7 +100,9 @@ export const moveAssetsToAlbumMutation = ({
         eventManager.emit('AlbumRemoveAssets', { assetIds: movedIds, albumIds: [id] });
       }
 
-      const removedCount = movedIds.filter((assetId) => alreadyInAlbumIds.includes(assetId)).length;
+      const removedCount = alreadyInAlbum
+        ? movedIds.filter((assetId) => alreadyInAlbum.ids.includes(assetId)).length
+        : 0;
       notifyMoveToAlbum(
         await getFormatter(),
         targetAlbumId,
@@ -105,7 +112,7 @@ export const moveAssetsToAlbumMutation = ({
           notMovedCount: assetIds.length - movedIds.length,
           skippedCount,
         },
-        albumName,
+        alreadyInAlbum?.name,
       );
       await onAlbumAssetsChange([id, targetAlbumId]);
     },

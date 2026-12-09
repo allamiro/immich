@@ -214,7 +214,7 @@ describe('moveAssetsToAlbumMutation', () => {
   test('reports a removal when every asset was already in the target', async ({ api, settle }) => {
     api.on({ moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), succeeded('asset-2')] }) });
 
-    await move(['asset-1', 'asset-2'], { alreadyInAlbumIds: ['asset-1', 'asset-2'], albumName: 'Trip' });
+    await move(['asset-1', 'asset-2'], { alreadyInAlbum: { ids: ['asset-1', 'asset-2'], name: 'Trip' } });
     await settle();
 
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
@@ -236,7 +236,7 @@ describe('moveAssetsToAlbumMutation', () => {
       moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), failed('asset-2', BulkIdErrorReason.NotFound)] }),
     });
 
-    await move(['asset-1', 'asset-2'], { alreadyInAlbumIds: ['asset-1', 'asset-2'], albumName: 'Trip' });
+    await move(['asset-1', 'asset-2'], { alreadyInAlbum: { ids: ['asset-1', 'asset-2'], name: 'Trip' } });
     await settle();
 
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
@@ -252,7 +252,7 @@ describe('moveAssetsToAlbumMutation', () => {
       moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), succeeded('asset-2'), succeeded('asset-3')] }),
     });
 
-    await move(['asset-1', 'asset-2', 'asset-3'], { alreadyInAlbumIds: ['asset-3'], albumName: 'Trip' });
+    await move(['asset-1', 'asset-2', 'asset-3'], { alreadyInAlbum: { ids: ['asset-3'], name: 'Trip' } });
     await settle();
 
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
@@ -267,6 +267,22 @@ describe('moveAssetsToAlbumMutation', () => {
     expect(warning).not.toHaveBeenCalled();
   });
 
+  test('keeps the skipped assets in the success toast when some others failed', async ({ api, settle }) => {
+    api.on({
+      moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), failed('asset-2', BulkIdErrorReason.NotFound)] }),
+    });
+
+    await move(['asset-1', 'asset-2'], { skippedCount: 1, alreadyInAlbum: { ids: ['asset-3'], name: 'Trip' } });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ description: 'Moved 1 asset to the album. Skipped 1 that was already there.' }),
+      { timeout: 5000 },
+    );
+    expect(warning).toHaveBeenCalledExactlyOnceWith('Could not move 1 asset to the album');
+  });
+
   test('names the skipped assets when none of the others could be moved', async ({ api, settle }) => {
     api.on({
       moveAssetsToAlbum: () => ({
@@ -274,7 +290,7 @@ describe('moveAssetsToAlbumMutation', () => {
       }),
     });
 
-    await move(['asset-1', 'asset-2'], { skippedCount: 1, alreadyInAlbumIds: ['asset-3'], albumName: 'Trip' });
+    await move(['asset-1', 'asset-2'], { skippedCount: 1, alreadyInAlbum: { ids: ['asset-3'], name: 'Trip' } });
     await settle();
 
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
