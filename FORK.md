@@ -65,7 +65,7 @@ The workflow Fork Download Stats (`.github/workflows/fork-download-stats.yml`) p
 - At most 100 versions are read per run: versions that hold a release or channel tag first, then the newest. The others keep their last counts, and the run lists them as a note.
 - Workflow runs are listed from 31 days before the last successful listing, which covers GitHub's 30-day limit for re-running a workflow and any API outage in between.
 - A page or API answer that cannot be read keeps its previous value, and counts never go down. The script exits 0 when everything was read, 2 when something was not (the badges turn grey), 3 when that happened in `STATS_FAILURE_THRESHOLD` runs in a row (default 2; the workflow then ends red), and 1 on a fatal error, when nothing is written or published.
-- The `STATS_*` values above are repository variables. The tests, `python3 -I .github/fork/test-download-stats.py`, run in Fork Script Tests on every pull request that changes `.github/fork`.
+- The `STATS_*` values above are repository variables. The tests, `mise //.github:fork-test`, run in Fork Script Tests on every pull request that changes `.github/fork`.
 
 ## Verifying an image
 
