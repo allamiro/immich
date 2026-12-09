@@ -84,6 +84,8 @@
   "are_these_the_same_person": "Itong tao na ito ay parehas?",
   "asset_adding_to_album": "Dinadagdag sa album...",
   "asset_uploading": "Ina-upload...",
+  "assets_cannot_be_moved_to_album_count": "Hindi mailipat ang {count, plural, one {# asset} other {# na asset}} sa album",
+  "assets_moved_to_album_count": "Nailipat ang {count, plural, one {# asset} other {# na asset}} sa album",
   "change_your_password": "Palitan ang iyong password",
   "country": "Bansa",
   "create_album_page_untitled": "Walang pamagat",
@@ -96,6 +98,9 @@
   "edit_birthday": "I-edit ang birthday",
   "edit_date": "I-edit ang petsa",
   "edit_date_and_time": "I-edit ang petsa at oras",
+  "errors": {
+    "error_moving_assets_to_album": "Nagkaproblema sa paglipat ng mga asset sa album"
+  },
   "explore": "I-explore",
   "export": "I-export",
   "has_quota": "May quota",
@@ -104,6 +109,7 @@
   "jobs": "Mga trabaho",
   "language": "Wika",
   "leave": "Umalis",
+  "move_to_album": "Ilipat sa album",
   "no_results": "Walang resulta",
   "shared_link_edit_expire_after_option_minutes": "{count} minuto",
   "shared_link_edit_expire_after_option_months": "{count} buwan",

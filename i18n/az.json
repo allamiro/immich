@@ -168,6 +168,12 @@
     "machine_learning_facial_recognition_description": "Şəkillərdəki üzləri aşkarla, tanı və qruplaşdır",
     "machine_learning_facial_recognition_model": "Üz tanıma modeli"
   },
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# resurs} other {# resurs}} alboma köçürülə bilmədi",
+  "assets_moved_to_album_count": "{count, plural, one {# resurs} other {# resurs}} alboma köçürüldü",
   "discord": "Discord",
+  "errors": {
+    "error_moving_assets_to_album": "Resursları alboma köçürərkən xəta baş verdi"
+  },
+  "move_to_album": "Alboma köçür",
   "timeline": "Zaman şkalası"
 }

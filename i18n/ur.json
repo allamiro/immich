@@ -77,6 +77,8 @@
     "image_quality": "معیار",
     "image_settings": "تصویر کی ترتیبات"
   },
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# اثاثہ البم میں منتقل نہیں کیا جا سکا} other {# اثاثے البم میں منتقل نہیں کیے جا سکے}}",
+  "assets_moved_to_album_count": "{count, plural, one {# اثاثہ البم میں منتقل کر دیا گیا} other {# اثاثے البم میں منتقل کر دیے گئے}}",
   "change_pin_code": "پن کوڈ تبدیل کریں",
   "confirm_new_pin_code": "نئے پن کوڈ کی تصدیق کریں",
   "crop_aspect_ratio_free": "آزاد",
@@ -84,9 +86,13 @@
   "current_pin_code": "موجودہ پن کوڈ",
   "custom_date": "اپنی تاریخ",
   "download_original": "صل ڈاؤن لوڈ کریں",
+  "errors": {
+    "error_moving_assets_to_album": "اثاثوں کو البم میں منتقل کرنے میں خرابی"
+  },
   "errors_text": "غلطیاں",
   "free_up_space": "جگہ خالی کریں",
   "keep_favorites": "پسندیدہ رکھیں",
+  "move_to_album": "البم میں منتقل کریں",
   "new_pin_code": "نیا پن کوڈ",
   "pin_code_changed_successfully": "پن کوڈ کو کامیابی سے تبدیل کر دیا گیا",
   "pin_code_reset_successfully": "پن کوڈ کامیابی کے ساتھ ری سیٹ ہو گیا",
