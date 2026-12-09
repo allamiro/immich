@@ -632,6 +632,7 @@
   "assets_removed_count": "{count, plural, other {# elem}} eltávolítva",
   "assets_restore_confirmation": "Biztos, hogy visszaállítod a lomtárban lévő összes elemet? Ez a művelet nem visszavonható! Megjegyzés: az offline elemeket nem lehet így visszaállítani.",
   "assets_restored_count": "{count, plural, other {# elem}} visszaállítva",
+  "assets_skipped_already_in_album_count": "{count, plural, other {# elem}} kihagyva, mert már benne volt.",
   "assets_trashed": "{count} elem lomtárba helyezve",
   "assets_trashed_count": "{count, plural, other {# elem}} a lomtárba helyezve",
   "assets_were_part_of_album_count": "{count, plural, other {# elem}} már szerepelt az albumban",

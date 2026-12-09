@@ -90,6 +90,7 @@
   "assets_moved_to_album_count": "Nailipat ang {count, plural, one {# asset} other {# na asset}} sa album",
   "assets_moved_to_album_skipped_count": "Nailipat ang {moved, plural, one {# asset} other {# na asset}} sa album. Nilaktawan ang {skipped, plural, one {# asset na nandoon na} other {# na asset na nandoon na}}.",
   "assets_removed_already_in_album_count": "Inalis ang {count, plural, one {# asset} other {# na asset}} sa album na ito. Nasa {album} pa rin {count, plural, one {ito} other {ang mga ito}}.",
+  "assets_skipped_already_in_album_count": "Nilaktawan ang {count, plural, one {# asset na nandoon na} other {# na asset na nandoon na}}.",
   "change_your_password": "Palitan ang iyong password",
   "country": "Bansa",
   "create_album_page_untitled": "Walang pamagat",

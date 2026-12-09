@@ -632,6 +632,7 @@
   "assets_removed_count": "{count, plural, one {S’ha eliminat # recurs} other {S’han eliminat # recursos}}",
   "assets_restore_confirmation": "Segur que voleu restaurar tots els recursos de la paperera? Aquesta acció no es pot desfer! Tingueu en compte que els recursos fora de línia no es poden restaurar d’aquesta manera.",
   "assets_restored_count": "{count, plural, one {S’ha restaurat # recurs} other {S’han restaurat # recursos}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {S’ha omès # recurs que ja hi era.} other {S’han omès # recursos que ja hi eren.}}",
   "assets_trashed": "{count, plural, one {S’ha enviat # recurs} other {S’han enviat # recursos}} a la paperera",
   "assets_trashed_count": "{count, plural, one {S’ha enviat # recurs} other {S’han enviat # recursos}} a la paperera",
   "assets_were_part_of_album_count": "{count, plural, one {El recurs ja era} other {Els recursos ja eren}} part de l’àlbum",

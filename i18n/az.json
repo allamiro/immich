@@ -174,6 +174,7 @@
   "assets_moved_to_album_count": "{count, plural, one {# resurs} other {# resurs}} alboma köçürüldü",
   "assets_moved_to_album_skipped_count": "Alboma {moved, plural, one {# resurs} other {# resurs}} köçürüldü. Artıq orada olan {skipped} {skipped, plural, one {resurs} other {resurs}} ötürüldü.",
   "assets_removed_already_in_album_count": "Bu albomdan {count, plural, one {# resurs} other {# resurs}} silindi. {count, plural, one {O} other {Onlar}} hələ də {album} albomundadır.",
+  "assets_skipped_already_in_album_count": "Artıq orada olan {count, plural, one {# resurs} other {# resurs}} ötürüldü.",
   "discord": "Discord",
   "errors": {
     "error_moving_assets_to_album": "Resursları alboma köçürərkən xəta baş verdi"

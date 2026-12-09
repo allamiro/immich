@@ -5,6 +5,7 @@
   "assets_moved_to_album_count": "{count, plural, one {Kipengee # kimehamishwa} other {Vipengee # vimehamishwa}} kwenye albamu",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {Kipengee # kimehamishwa} other {Vipengee # vimehamishwa}} kwenye albamu. {skipped, plural, one {Kipengee # ambacho kilikuwa tayari kipo humo kimerukwa} other {Vipengee # ambavyo vilikuwa tayari vipo humo vimerukwa}}.",
   "assets_removed_already_in_album_count": "{count, plural, one {Kipengee # kimeondolewa} other {Vipengee # vimeondolewa}} kwenye albamu hii. {count, plural, =1 {Bado kipo} other {Bado vipo}} kwenye {album}.",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Kipengee # ambacho kilikuwa tayari kipo humo kimerukwa.} other {Vipengee # ambavyo vilikuwa tayari vipo humo vimerukwa.}}",
   "errors": {
     "error_moving_assets_to_album": "Hitilafu wakati wa kuhamisha vipengee kwenye albamu"
   },

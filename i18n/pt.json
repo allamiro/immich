@@ -631,6 +631,7 @@
   "assets_removed_count": "{count, plural, one {# ficheiro eliminado} other {# ficheiros eliminados}}",
   "assets_restore_confirmation": "Tem a certeza de que quer recuperar todos os ficheiros apagados? Não é possível anular esta ação! Tenha em conta de que quaisquer ficheiros indisponíveis não podem ser restaurados desta forma.",
   "assets_restored_count": "{count, plural, one {# ficheiro restaurado} other {# ficheiros restaurados}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# ficheiro ignorado porque já lá estava.} other {# ficheiros ignorados porque já lá estavam.}}",
   "assets_trashed": "{count} ficheiro(s) enviado(s) para a reciclagem",
   "assets_trashed_count": "{count, plural, one {# ficheiro enviado} other {# ficheiros enviados}} para a reciclagem",
   "assets_were_part_of_album_count": "{count, plural, one {O ficheiro já fazia} other {Os ficheiros já faziam}} parte do álbum",

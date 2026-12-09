@@ -632,6 +632,7 @@
   "assets_removed_count": "Đã xóa {count, plural, one {# tài nguyên} other {# tài nguyên}}",
   "assets_restore_confirmation": "Bạn có chắc muốn khôi phục tất cả tài nguyên đã xóa của mình không? Bạn không thể hoàn tác hành động này! Lưu ý rằng không thể khôi phục các tài nguyên ngoại tuyến theo cách này.",
   "assets_restored_count": "Đã khôi phục {count, plural, one {# tài nguyên} other {# tài nguyên}}",
+  "assets_skipped_already_in_album_count": "Đã bỏ qua {count, plural, other {# tài nguyên}} đã có sẵn ở đó.",
   "assets_trashed": "Đã chuyển {count} tài nguyên vào thùng rác",
   "assets_trashed_count": "Đã chuyển {count, plural, one {# tài nguyên} other {# tài nguyên}} vào thùng rác",
   "assets_were_part_of_album_count": "{count, plural, one {Tài nguyên đã} other {Tài nguyên đã}} có sẵn trong album",

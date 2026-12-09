@@ -613,6 +613,7 @@
   "assets_removed_count": "{count, plural, one {Baliabidea ezabatu da} other {# baliabide ezabatu dira}}",
   "assets_restore_confirmation": "Ziur zaude zaborrontziko baliabide guztiak berreskuratu nahi dituzula? Ezin duzu ekintza hau desegin! Kontuan izan konexiorik gabeko baliabideak ezin direla modu honetan berreskuratu.",
   "assets_restored_count": "{count, plural, one {Baliabidea berreskuratu da} other {# baliabide berreskuratu dira}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Bertan zegoen baliabide bat alde batera utzi da.} other {Bertan zeuden # baliabide alde batera utzi dira.}}",
   "assets_trashed": "{count, plural, one {Baliabidea zakarrontzira eraman da} other {# baliabide zakarrontzira eraman dira}}",
   "assets_trashed_count": "{count, plural, one {Baliabidea zakarrontzira eraman da} other {# baliabide zakarrontzira eraman dira}}",
   "assets_were_part_of_album_count": "{count, plural, one {Baliabidea iada albumaren parte da} other {Baliabideak iada albumaren parte dira}}",

@@ -257,6 +257,7 @@
   "assets_moved_to_album_count": "{count, plural, one {# Datei} other {# Dateien}} ins Album verschoben",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {# Datei} other {# Dateien}} ins Album verschoben. {skipped} bereits {skipped, plural, one {vorhandene Datei} other {vorhandene Dateien}} übersprungen.",
   "assets_removed_already_in_album_count": "{count, plural, one {# Datei} other {# Dateien}} aus diesem Album entfernt. {count, plural, one {Sie ist} other {Sie sind}} weiterhin in {album}.",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# bereits vorhandene Datei übersprungen.} other {# bereits vorhandene Dateien übersprungen.}}",
   "errors": {
     "error_moving_assets_to_album": "Fehler beim Verschieben von Dateien ins Album"
   },

@@ -83,6 +83,7 @@
   "assets_moved_to_album_count": "{count, plural, one {# اثاثہ البم میں منتقل کر دیا گیا} other {# اثاثے البم میں منتقل کر دیے گئے}}",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {# اثاثہ البم میں منتقل کر دیا گیا} other {# اثاثے البم میں منتقل کر دیے گئے}}۔ {skipped, plural, one {# اثاثہ جو پہلے سے وہاں موجود تھا، چھوڑ دیا گیا} other {# اثاثے جو پہلے سے وہاں موجود تھے، چھوڑ دیے گئے}}۔",
   "assets_removed_already_in_album_count": "{count, plural, one {# اثاثہ اس البم سے ہٹا دیا گیا} other {# اثاثے اس البم سے ہٹا دیے گئے}}۔ {count, plural, one {یہ اب بھی {album} میں ہے} other {یہ اب بھی {album} میں ہیں}}۔",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# اثاثہ جو پہلے سے وہاں موجود تھا، چھوڑ دیا گیا} other {# اثاثے جو پہلے سے وہاں موجود تھے، چھوڑ دیے گئے}}۔",
   "change_pin_code": "پن کوڈ تبدیل کریں",
   "confirm_new_pin_code": "نئے پن کوڈ کی تصدیق کریں",
   "crop_aspect_ratio_free": "آزاد",

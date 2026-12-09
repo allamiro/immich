@@ -632,6 +632,7 @@
   "assets_removed_count": "{count, plural, one {# média supprimé} other {# médias supprimés}}",
   "assets_restore_confirmation": "Êtes-vous sûr de vouloir restaurer tous vos médias de la corbeille ? Vous ne pouvez pas annuler cette action ! Notez que les médias hors ligne ne peuvent être restaurés de cette façon.",
   "assets_restored_count": "{count, plural, one {# média restauré} other {# médias restaurés}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# média ignoré car il y était déjà.} other {# médias ignorés car ils y étaient déjà.}}",
   "assets_trashed": "{count} média(s) déplacé(s) vers la corbeille",
   "assets_trashed_count": "{count, plural, one {# média} other {# médias}} mis à la corbeille",
   "assets_were_part_of_album_count": "{count, plural, one {Un média est} other {Des médias sont}} déjà dans l'album",

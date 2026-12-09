@@ -570,6 +570,7 @@
   "assets_removed_count": "{count, plural, one {# asset} other {# assets}} हटा दिया गया",
   "assets_restore_confirmation": "क्या आप वाकई अपनी सभी नष्ट की गई संपत्तियों को पुनर्स्थापित करना चाहते हैं? आप इस क्रिया को पूर्ववत नहीं कर सकते।",
   "assets_restored_count": "पुनर्स्थापित {count, plural, one {# asset} other {# assets}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {पहले से मौजूद # आइटम छोड़ दिया गया} other {पहले से मौजूद # आइटम्स छोड़ दिए गए}}।",
   "assets_trashed": "{count} संपत्ति(याँ) कचरे में डाली गईं",
   "assets_trashed_count": "ट्रैश की गई {count, plural, one {# asset} other {# assets}}",
   "assets_were_part_of_album_count": "{count, plural, one {Asset was} other {Assets were}}एल्बम का पहले से ही हिस्सा थे",

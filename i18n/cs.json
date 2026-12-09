@@ -632,6 +632,7 @@
   "assets_removed_count": "{count, plural, one {Odstraněna # položka} few {Odstraněny # položky} other {Odstraněno # položek}}",
   "assets_restore_confirmation": "Opravdu chcete obnovit všechny vyhozené položky? Tuto akci nelze vrátit zpět! Upozorňujeme, že tímto způsobem nelze obnovit žádné offline položky.",
   "assets_restored_count": "{count, plural, one {Obnovena # položka} few {Obnoveny # položky} other {Obnoveno # položek}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Přeskočena # položka, která už tam byla.} few {Přeskočeny # položky, které už tam byly.} many {Přeskočeno # položky, které už tam byly.} other {Přeskočeno # položek, které už tam byly.}}",
   "assets_trashed": "{count} položek vyhozeno do koše",
   "assets_trashed_count": "{count, plural, one {Vyhozena # položka} few {Vyhozeny # položky} other {Vyhozeno # položek}}",
   "assets_were_part_of_album_count": "{count, plural, one {Položka byla} other {Položky byly}} součástí alba",

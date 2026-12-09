@@ -632,6 +632,7 @@
   "assets_removed_count": "Odstranjeno {count, plural, one {# sredstvo} two {# sredstvi} few {# sredstva} other {# sredstev}}",
   "assets_restore_confirmation": "Ali ste prepričani, da želite obnoviti vsa sredstva, ki ste jih odstranili? Tega dejanja ne morete razveljaviti! Upoštevajte, da sredstev brez povezave ni mogoče obnoviti na ta način.",
   "assets_restored_count": "Obnovljeno {count, plural, one {# sredstvo} two {# sredstvi} few {# sredstva} other {# sredstev}}",
+  "assets_skipped_already_in_album_count": "Preskočeno {count, plural, one {# sredstvo, ki je že bilo tam} two {# sredstvi, ki sta že bili tam} few {# sredstva, ki so že bila tam} other {# sredstev, ki so že bila tam}}.",
   "assets_trashed": "sredstva v smetnjaku {count}",
   "assets_trashed_count": "V smetnjak {count, plural, one {# sredstvo} two {# sredstvi} few {# sredstva} other {# sredstev}}",
   "assets_were_part_of_album_count": "{count, plural, one {sredstvo je} two {sredstvi sta} few {sredstva so} other {sredstev je}} že del albuma",

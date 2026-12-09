@@ -625,6 +625,7 @@
   "assets_removed_count": "Eliminat {count, plural, one {# resursă} other {# resurse}}",
   "assets_restore_confirmation": "Ești sigur că vrei să restaurezi toate resursele tale din coșul de gunoi? Nu poți anula această acțiune! Ține minte că resursele offline nu se restaurează astfel.",
   "assets_restored_count": "Restaurat {count, plural, one {# resursă} other {# resurse}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Am omis # resursă care era deja acolo.} few {Am omis # resurse care erau deja acolo.} other {Am omis # de resurse care erau deja acolo.}}",
   "assets_trashed": "{count} resursă(e) eliminate",
   "assets_trashed_count": "Mutat în coșul de gunoi {count, plural, one {# resursă} other {# resurse}}",
   "assets_were_part_of_album_count": "{count, plural, one {Resursa era} other {Resursele erau}} deja parte din album",

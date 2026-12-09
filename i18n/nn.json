@@ -321,6 +321,7 @@
   "assets_moved_to_album_count": "Flytta {count, plural, one {# element} other {# element}} til albumet",
   "assets_moved_to_album_skipped_count": "Flytta {moved, plural, one {# element} other {# element}} til albumet. Hoppa over {skipped, plural, one {# element som var der frå før} other {# element som var der frå før}}.",
   "assets_removed_already_in_album_count": "Fjerna {count, plural, one {# element} other {# element}} frå dette albumet. {count, plural, one {Det er} other {Dei er}} framleis i {album}.",
+  "assets_skipped_already_in_album_count": "Hoppa over {count, plural, one {# element som var der frå før} other {# element som var der frå før}}.",
   "back": "Tilbake",
   "backward": "Bakover",
   "camera": "Kamera",

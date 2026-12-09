@@ -632,6 +632,7 @@
   "assets_removed_count": "Αφαιρέθηκαν {count, plural, one {# αρχείο} other {# αρχεία}}",
   "assets_restore_confirmation": "Είστε βέβαιοι ότι θέλετε να επαναφέρετε όλα τα στοιχεία που βρίσκονται στον κάδο απορριμμάτων; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί! Λάβετε υπόψη ότι δεν θα είναι δυνατή η επαναφορά στοιχείων εκτός σύνδεσης.",
   "assets_restored_count": "Έγινε επαναφορά {count, plural, one {# στοιχείου} other {# στοιχείων}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Παραλείφθηκε # αρχείο που υπήρχε ήδη εκεί.} other {Παραλείφθηκαν # αρχεία που υπήρχαν ήδη εκεί.}}",
   "assets_trashed": "{count} στοιχεία μεταφέρθηκαν στον κάδο απορριμμάτων",
   "assets_trashed_count": "Μετακιν. στον κάδο απορριμάτων {count, plural, one {# στοιχείο} other {# στοιχεία}}",
   "assets_were_part_of_album_count": "{count, plural, one {Το στοιχείο ανήκει} other {Τα στοιχεία ανήκουν}} ήδη στο άλμπουμ",

@@ -584,6 +584,7 @@
   "assets_removed_count": "{count, plural, one {# media} other {# mediaa}} poistettu",
   "assets_restore_confirmation": "Haluatko varmasti palauttaa kaikki roskakoriisi siirretyt kohteet? Tätä toimintoa ei voi peruuttaa! Huomaa, että offline-kohteita ei voida palauttaa tällä tavalla.",
   "assets_restored_count": "{count, plural, one {# media} other {# mediaa}} palautettu",
+  "assets_skipped_already_in_album_count": "Ohitettiin {count, plural, one {# kohde, joka oli} other {# kohdetta, jotka olivat}} jo albumissa.",
   "assets_trashed": "{count} kohdetta siirretty roskakoriin",
   "assets_trashed_count": "{count, plural, one {# media} other {# mediaa}} siirretty roskakoriin",
   "assets_were_part_of_album_count": "{count, plural, one {Media oli} other {Mediat olivat}} jo albumissa",

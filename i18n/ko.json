@@ -632,6 +632,7 @@
   "assets_removed_count": "{count, plural, one {항목 #개} other {항목 #개}} 제거됨",
   "assets_restore_confirmation": "휴지통의 모든 항목을 복원하시겠습니까? 이 작업은 되돌릴 수 없습니다! 누락된 항목은 복원되지 않습니다.",
   "assets_restored_count": "{count, plural, one {항목 #개} other {항목 #개}} 복원됨",
+  "assets_skipped_already_in_album_count": "이미 앨범에 있던 항목 {count, plural, other {#개}}는 건너뛰었습니다.",
   "assets_trashed": "휴지통으로 항목 {count}개 이동됨",
   "assets_trashed_count": "휴지통으로 항목 {count, plural, one {#개} other {#개}} 이동됨",
   "assets_were_part_of_album_count": "앨범에 이미 포함된 {count, plural, one {항목} other {항목}}입니다.",

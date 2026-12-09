@@ -617,6 +617,7 @@
   "assets_removed_count": "Вилучено {count, plural, one {# елемент} few {# елементи} many {# елементів} other {# елементів}}",
   "assets_restore_confirmation": "Ви впевнені, що хочете відновити всі свої елементи з кошика? Цю дію не можна скасувати! Зверніть увагу, що недоступні елементи не вдасться відновити таким чином.",
   "assets_restored_count": "Відновлено {count, plural, one {# елемент} few {# елементи} many {# елементів} other {# елементів}}",
+  "assets_skipped_already_in_album_count": "Пропущено {count, plural, one {# елемент, який уже був} few {# елементи, які вже були} many {# елементів, які вже були} other {# елементів, які вже були}} там.",
   "assets_trashed": "Переміщено до кошика {count, plural, one {# елемент} few {# елементи} many {# елементів} other {# елементів}}",
   "assets_trashed_count": "Переміщено до кошика {count, plural, one {# елемент} few {# елементи} many {# елементів} other {# елементів}}",
   "assets_were_part_of_album_count": "{count, plural, one {Елемент був} few {Елементи були} many {Елементів було} other {Елементів було}} вже частиною альбому",

@@ -632,6 +632,7 @@
   "assets_removed_count": "Tog bort {count, plural, one {# objekt} other {# objekt}}",
   "assets_restore_confirmation": "Är du säker på att du vill återställa alla objekt i papperskorgen? Åtgärden kan inte ångras. Observera att offlineobjekt inte kan återställas på detta sätt.",
   "assets_restored_count": "Återställde {count, plural, one {# objekt} other {# objekt}}",
+  "assets_skipped_already_in_album_count": "Hoppade över {count, plural, one {# objekt} other {# objekt}} som redan fanns där.",
   "assets_trashed": "{count} objekt flyttades till papperskorgen",
   "assets_trashed_count": "{count, plural, one {# objekt flyttades} other {# objekt flyttades}} till papperskorgen",
   "assets_were_part_of_album_count": "{count, plural, one {Objektet} other {Objekten}} tillhör redan albumet",

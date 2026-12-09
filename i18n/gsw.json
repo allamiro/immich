@@ -556,6 +556,7 @@
   "assets_removed_count": "{count, plural, one {# Datei} other {# Dateie}} entfernt",
   "assets_restore_confirmation": "Bisch du sicher, dass du alli Date us em Papirkorb wiederherställe wotsch? Die Aktion cha nöd rückgängig gmacht werde! Beachte, dass Offline-Dateie uf die Wiis nöd wiederherställt werde chönnd.",
   "assets_restored_count": "{count, plural, one {# Datei} other {# Dateie}} wiederhergstellt",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# Datei, wo scho dinne gsi isch, isch} other {# Dateie, wo scho dinne gsi sind, sind}} übersprunge worde.",
   "assets_trashed": "{count} Element(e) glöscht",
   "assets_trashed_count": "{count, plural, one {# Datei} other {# Dateie}} ih de Papierkorb verschobe",
   "assets_were_part_of_album_count": "{count, plural, one {# Datei isch} other {# Dateie sind}} bereits im Album vorhanden",

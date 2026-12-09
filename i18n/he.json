@@ -625,6 +625,7 @@
   "assets_removed_count": "{count, plural, one {תמונה # הוסרה} other {# תמונות הוסרו}}",
   "assets_restore_confirmation": "האם באמת ברצונך לשחזר את כל התמונות שבאשפה? אין באפשרותך לבטל את הפעולה הזו! יש לשים לב שלא ניתן לשחזר תמונות לא מקוונות בדרך זו.",
   "assets_restored_count": "{count, plural, one {תמונה # שוחזרה} other {# תמונות שוחזרו}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {דולגה תמונה # שכבר הייתה באלבום.} other {דולגו # תמונות שכבר היו באלבום.}}",
   "assets_trashed": "{count} תמונות הועברו לאשפה",
   "assets_trashed_count": "{count, plural, one {תמונה # הושלכה} other {# תמונות הושלכו}} לאשפה",
   "assets_were_part_of_album_count": "{count, plural, one {תמונה הייתה} other {תמונות היו}} כבר חלק מהאלבום",

@@ -631,6 +631,7 @@
   "assets_removed_count": "{count, plural, one {# arquivo removido} other {# arquivos removidos}}",
   "assets_restore_confirmation": "Tem certeza de que deseja restaurar todos os seus arquivos na lixeira? Esta ação não pode ser desfeita! Nota: Arquivos externos não podem ser restaurados desta maneira.",
   "assets_restored_count": "{count, plural, one {# arquivo restaurado} other {# arquivos restaurados}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# arquivo ignorado porque já estava lá.} other {# arquivos ignorados porque já estavam lá.}}",
   "assets_trashed": "{count} arquivo enviado para a lixeira",
   "assets_trashed_count": "{count, plural, one {# arquivo movido para a lixeira} other {# arquivos movidos para a lixeira}}",
   "assets_were_part_of_album_count": "{count, plural, one {O arquivo já faz} other {Os arquivos já fazem}} parte do álbum",
