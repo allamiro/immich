@@ -26,7 +26,7 @@ IMMICH_BUNDLE_ID_DEV = io.github.allamiro.immichforkdev
 IMMICH_GROUP_ID = group.io.github.allamiro.immichfork
 
 // Home screen name. Debug and Profile builds append their suffix.
-IMMICH_DISPLAY_NAME = Immich Allamiro
+IMMICH_DISPLAY_NAME = Allamiro Photos
 IMMICH_DISPLAY_NAME_SUFFIX[config=Debug] = -Debug
 IMMICH_DISPLAY_NAME_SUFFIX[config=Profile] = -Profile
 

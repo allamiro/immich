@@ -75,7 +75,7 @@ Such a build keeps upstream's links in the About dialog. To point them at this r
 
 ## Mobile apps
 
-The mobile app of this fork is named Immich Allamiro and has its own identifiers, so it installs next to the official Immich app instead of replacing it:
+The mobile app of this fork is named Allamiro Photos and has its own identifiers, so it installs next to the official Immich app instead of replacing it:
 
 | Platform | Release | Debug |
 | --- | --- | --- |
