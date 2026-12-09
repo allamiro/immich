@@ -1736,7 +1736,7 @@ jobs:
     if: ${{ needs.sync.outputs.gate-ref != '' }}
     permissions:
       contents: read
-    uses: ./.github/workflows/fork-regression.yml
+    uses: $/.github/workflows/fork-regression.yml
     with:
       ref: ${{ needs.sync.outputs.gate-ref }}
 
@@ -1746,7 +1746,7 @@ jobs:
     if: ${{ needs.sync.outputs.gate-ref != '' }}
     permissions:
       contents: read
-    uses: ./.github/workflows/fork-mutation-test.yml
+    uses: $/.github/workflows/fork-mutation-test.yml
     with:
       ref: ${{ needs.sync.outputs.gate-ref }}
       target: all
@@ -2750,7 +2750,7 @@ jobs:
     if: ${{ always() && needs.sync.result == 'success' && (needs.land.outputs.gate-ref != '' || needs.sync.outputs.resolved-gate-ref != '') }}
     permissions:
       contents: read
-    uses: ./.github/workflows/fork-regression.yml
+    uses: $/.github/workflows/fork-regression.yml
     with:
       ref: ${{ needs.land.outputs.gate-ref || needs.sync.outputs.resolved-gate-ref }}
 
@@ -2760,7 +2760,7 @@ jobs:
     if: ${{ always() && needs.sync.result == 'success' && (needs.land.outputs.gate-ref != '' || needs.sync.outputs.resolved-gate-ref != '') }}
     permissions:
       contents: read
-    uses: ./.github/workflows/fork-mutation-test.yml
+    uses: $/.github/workflows/fork-mutation-test.yml
     with:
       ref: ${{ needs.land.outputs.gate-ref || needs.sync.outputs.resolved-gate-ref }}
       target: all
