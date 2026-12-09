@@ -4,7 +4,7 @@ import 'package:immich_mobile/repositories/album_api_repository.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:openapi/api.dart';
 
-import '../../api.mocks.dart';
+class MockAlbumsApi extends Mock implements AlbumsApi {}
 
 BulkIdResponseDto _moved(String id) => BulkIdResponseDto(id: id, success: true);
 
