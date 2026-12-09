@@ -1,6 +1,10 @@
-# About this fork
+# About Allamiro Photos
 
-This repository is an unofficial, personal fork of [immich-app/immich](https://github.com/immich-app/immich). It is not affiliated with, endorsed by or supported by the Immich project or its maintainers. For the official project, use the upstream repository and its documentation.
+Allamiro Photos is an unofficial, personal fork of Immich ([immich-app/immich](https://github.com/immich-app/immich)). It is not affiliated with or endorsed by FUTO or the Immich team, and they do not support it. For the official project, use the upstream repository and its documentation.
+
+## Name
+
+IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the pages of this repository do not use Immich's logo; the fork's own logo is still being designed, and the front page shows a placeholder until then. It uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app inside the image is still upstream's interface and shows upstream's name and logo in some places, and the launcher icon of the fork's mobile builds is still derived from upstream's logo until the fork's own icon replaces it.
 
 The fork is published under the same license as upstream, the GNU Affero General Public License v3 (see [LICENSE](LICENSE)). All upstream copyright notices are unchanged. The source for every published image or app build is this repository, at the commit named in the image tag.
 
@@ -19,8 +23,12 @@ Everything else is upstream code. The fork merges upstream regularly, and confli
 ## Container image
 
 ```
-ghcr.io/allamiro/immich-server-allamiro
+ghcr.io/allamiro/allamiro-photos-server
 ```
+
+The image used to be called `ghcr.io/allamiro/immich-server-allamiro`. Until 9 June 2027 every build is published under both names with the same digest and tags, and the same run attests both. After that date the old name receives no updates: its tags stay where they are, so switch to the new name before then. The build stops publishing the old name by itself after that date.
+
+Releases made before the rename, starting with `v3.4.2-fork.1`, were copied to the new name without rebuilding, so they have the same digest under both names. Their image labels keep the old title, because changing a label would change the digest. A dispatch of Fork Build Image with the input `copy-release` set to a release tag makes such a copy: it copies the release tag, its commit tag and, if the old name's `latest` is that release, `latest`, never moves an existing tag to another image, checks the copy with `.github/fork/verify-image.sh` like a build, and attests it. The only check it relaxes is the title: a copy of a release built before the rename may keep exactly the old title label, and no other label may use the old name.
 
 The image contains the server and the bundled web app. The machine-learning container is the unmodified upstream image.
 
@@ -34,7 +42,7 @@ The image contains the server and the bundled web app. The machine-learning cont
 
 No image of this fork is ever tagged with an upstream release name such as `v3.4.1`, and a published `vX.Y.Z-fork.N` tag is never moved to another commit. `latest`, `edge` and `main` move only after the new image passed the build's checks.
 
-Every image names this repository as its source. The About dialog and `/api/server/about` link to this repository, to the workflow run that built the image and to the commit; the build rewrites those lines of `server/Dockerfile` with `.github/fork/rebrand-dockerfile.sh` before building. The image labels say the same: `org.opencontainers.image.title` is "Immich Allamiro (unofficial fork build)", `io.github.allamiro.fork.unofficial` is `true`, `io.github.allamiro.fork.base` names the upstream release (or the upstream `main` commit) the build is based on, and `org.opencontainers.image.revision` is the commit.
+Every image names this repository as its source. The About dialog and `/api/server/about` link to this repository, to the workflow run that built the image and to the commit; the build rewrites those lines of `server/Dockerfile` with `.github/fork/rebrand-dockerfile.sh` before building. The image labels say the same: `org.opencontainers.image.title` is "Allamiro Photos (unofficial fork of Immich)", `io.github.allamiro.fork.unofficial` is `true`, `io.github.allamiro.fork.base` names the upstream release (or the upstream `main` commit) the build is based on, and `org.opencontainers.image.revision` is the commit.
 
 A `vX.Y.Z-fork.N` build uses the same database schema as upstream release `vX.Y.Z`, because the fork adds no migration. An `edge` build follows upstream development, whose migrations only move forward. Use a separate test instance or back up your database before trying it.
 
@@ -42,7 +50,7 @@ To use it, replace the server image in the upstream `docker-compose.yml` and lea
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/immich-server-allamiro:latest
+  image: ghcr.io/allamiro/allamiro-photos-server:latest
 ```
 
 ## Releases
@@ -54,13 +62,13 @@ Each `vX.Y.Z-fork.N` tag has a GitHub release in this repository: <https://githu
 The build signs a provenance attestation for every published image. To check that an image was built by this repository's workflow:
 
 ```bash
-gh attestation verify oci://ghcr.io/allamiro/immich-server-allamiro:<tag> -R allamiro/immich
+gh attestation verify oci://ghcr.io/allamiro/allamiro-photos-server:<tag> -R allamiro/immich
 ```
 
 To read its labels and build metadata:
 
 ```bash
-docker buildx imagetools inspect ghcr.io/allamiro/immich-server-allamiro:<tag> --format '{{json .Image}}'
+docker buildx imagetools inspect ghcr.io/allamiro/allamiro-photos-server:<tag> --format '{{json .Image}}'
 ```
 
 ## Building it yourself
@@ -68,10 +76,10 @@ docker buildx imagetools inspect ghcr.io/allamiro/immich-server-allamiro:<tag> -
 To build the image yourself from a checkout, run from the repository root:
 
 ```bash
-docker build -f server/Dockerfile -t immich-server-allamiro .
+docker build -f server/Dockerfile -t allamiro-photos-server .
 ```
 
-Such a build keeps upstream's links in the About dialog. To point them at this repository, run `.github/fork/rebrand-dockerfile.sh server/Dockerfile allamiro/immich <run id> <commit> immich-server-allamiro` first and do not commit the changed `server/Dockerfile`.
+Such a build keeps upstream's links in the About dialog. To point them at this repository, run `.github/fork/rebrand-dockerfile.sh server/Dockerfile allamiro/immich <run id> <commit> allamiro-photos-server` first and do not commit the changed `server/Dockerfile`.
 
 ## Mobile apps
 
