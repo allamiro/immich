@@ -185,6 +185,10 @@ class RemoteAlbumService {
     return (added: album.added.length, failed: album.failed.length);
   }
 
+  Future<Set<String>> getAssetIdsInAlbum({required String albumId, required List<String> assetIds}) {
+    return _repository.getAssetIdsInAlbum(albumId, assetIds);
+  }
+
   Future<List<String>> moveAssets({
     required String sourceAlbumId,
     required String targetAlbumId,

@@ -113,4 +113,30 @@ void main() {
       expect((await sut.get(target.id))?.thumbnailAssetId, isNull);
     });
   });
+
+  group('getAssetIdsInAlbum', () {
+    test('returns only the given assets that are in the album', () async {
+      final user = await ctx.newUser();
+      final album = await ctx.newRemoteAlbum(ownerId: user.id);
+      final otherAlbum = await ctx.newRemoteAlbum(ownerId: user.id);
+      final inAlbum = await ctx.newRemoteAsset(ownerId: user.id);
+      final inOtherAlbum = await ctx.newRemoteAsset(ownerId: user.id);
+      final notAsked = await ctx.newRemoteAsset(ownerId: user.id);
+      await ctx.newRemoteAlbumAsset(albumId: album.id, assetId: inAlbum.id);
+      await ctx.newRemoteAlbumAsset(albumId: album.id, assetId: notAsked.id);
+      await ctx.newRemoteAlbumAsset(albumId: otherAlbum.id, assetId: inOtherAlbum.id);
+
+      final ids = await sut.getAssetIdsInAlbum(album.id, [inAlbum.id, inOtherAlbum.id, 'unknown-asset']);
+
+      expect(ids, {inAlbum.id});
+    });
+
+    test('returns nothing when none of the assets is in the album', () async {
+      final user = await ctx.newUser();
+      final album = await ctx.newRemoteAlbum(ownerId: user.id);
+      final asset = await ctx.newRemoteAsset(ownerId: user.id);
+
+      expect(await sut.getAssetIdsInAlbum(album.id, [asset.id]), isEmpty);
+    });
+  });
 }

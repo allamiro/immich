@@ -10,6 +10,7 @@ import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/presentation/actions/action.widget.dart';
 import 'package:immich_mobile/presentation/actions/move_to_album.action.dart';
 import 'package:immich_mobile/presentation/widgets/album/album_tile.dart';
+import 'package:immich_mobile/presentation/widgets/album/move_duplicates_dialog.widget.dart';
 import 'package:immich_mobile/providers/album/album_sort_by_options.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/settings.provider.dart';
@@ -57,6 +58,7 @@ void main() {
     when(() => remoteAlbumRepository.get(any())).thenAnswer((_) async => null);
     when(() => remoteAlbumRepository.moveAssets(any(), any(), any())).thenAnswer((_) async {});
     when(() => remoteAlbumRepository.create(any(), any())).thenAnswer((_) async {});
+    when(() => remoteAlbumRepository.getAssetIdsInAlbum(any(), any())).thenAnswer((_) async => <String>{});
   });
 
   tearDown(() async {
@@ -106,10 +108,24 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  void stubMove({required List<String> moved, required List<String> failed}) {
+  void stubMove({required List<String> moved, required List<String> failed, List<String>? requested}) {
     when(
-      () => albumApiRepository.moveAssets(sourceAlbum.id, targetAlbum.id, selectedIds),
+      () => albumApiRepository.moveAssets(sourceAlbum.id, targetAlbum.id, requested ?? selectedIds),
     ).thenAnswer((_) async => (moved: moved, failed: failed));
+  }
+
+  void stubAlreadyInTarget(Set<String> assetIds) {
+    when(() => remoteAlbumRepository.getAssetIdsInAlbum(targetAlbum.id, selectedIds)).thenAnswer((_) async => assetIds);
+  }
+
+  Future<void> pickTargetAlbumWithDuplicates(WidgetTester tester) async {
+    await tester.tap(find.widgetWithText(AlbumTile, targetAlbum.name));
+    await pumpWhilePicking(tester);
+  }
+
+  Future<void> choose(WidgetTester tester, String label) async {
+    await tester.tap(find.widgetWithText(TextButton, label));
+    await tester.pumpAndSettle();
   }
 
   String successToast() => verify(() => context.service.toast.success(captureAny())).captured.single as String;
@@ -246,6 +262,135 @@ void main() {
       verify(() => albumApiRepository.moveAssets(sourceAlbum.id, newAlbum.id, selectedIds)).called(1);
       expect(successToast(), translations.assets_moved_to_album_count(count: 2));
       expect(selectionOf(tester), isEmpty);
+    });
+
+    testWidgets('looks for duplicates only in the target album', (tester) async {
+      stubMove(moved: selectedIds, failed: []);
+      await pumpAction(tester);
+      await openPicker(tester);
+
+      await pickTargetAlbum(tester);
+
+      verify(() => remoteAlbumRepository.getAssetIdsInAlbum(targetAlbum.id, selectedIds)).called(1);
+      expect(find.byType(MoveDuplicatesDialog), findsNothing);
+    });
+
+    testWidgets('asks once when some assets are already in the target and moves all of them', (tester) async {
+      stubAlreadyInTarget({selectedIds.first});
+      stubMove(moved: selectedIds, failed: []);
+      await pumpAction(tester);
+      await openPicker(tester);
+
+      await pickTargetAlbumWithDuplicates(tester);
+
+      expect(
+        find.text(translations.move_to_album_duplicates_some_title(count: 1, album: targetAlbum.name)),
+        findsOneWidget,
+      );
+      expect(find.text(translations.move_to_album_duplicates_some_description(count: 1)), findsOneWidget);
+      expect(find.widgetWithText(TextButton, translations.cancel), findsOneWidget);
+      expect(find.widgetWithText(TextButton, translations.move_to_album_duplicates_skip(count: 1)), findsOneWidget);
+      verifyNever(() => albumApiRepository.moveAssets(any(), any(), any()));
+
+      await choose(tester, translations.move_to_album_duplicates_move_all);
+
+      verify(() => albumApiRepository.moveAssets(sourceAlbum.id, targetAlbum.id, selectedIds)).called(1);
+      expect(successToast(), translations.assets_moved_to_album_count(count: 2));
+      expect(selectionOf(tester), isEmpty);
+    });
+
+    testWidgets('moves only the other assets when the duplicates are skipped', (tester) async {
+      stubAlreadyInTarget({selectedIds.first});
+      stubMove(moved: [selectedIds.last], failed: [], requested: [selectedIds.last]);
+      await pumpAction(tester);
+      await openPicker(tester);
+      await pickTargetAlbumWithDuplicates(tester);
+
+      await choose(tester, translations.move_to_album_duplicates_skip(count: 1));
+
+      verify(() => albumApiRepository.moveAssets(sourceAlbum.id, targetAlbum.id, [selectedIds.last])).called(1);
+      verify(() => remoteAlbumRepository.moveAssets(sourceAlbum.id, targetAlbum.id, [selectedIds.last])).called(1);
+      expect(successToast(), translations.assets_moved_to_album_skipped_count(moved: 1, skipped: 1));
+      expect(selectionOf(tester), isEmpty);
+    });
+
+    testWidgets('moves nothing and keeps the selection when the question is cancelled', (tester) async {
+      stubAlreadyInTarget({selectedIds.first});
+      await pumpAction(tester);
+      await openPicker(tester);
+      await pickTargetAlbumWithDuplicates(tester);
+
+      await choose(tester, translations.cancel);
+
+      expect(find.byType(MoveDuplicatesDialog), findsNothing);
+      verifyNever(() => albumApiRepository.moveAssets(any(), any(), any()));
+      verifyNever(() => context.service.toast.success(any()));
+      expect(selectionOf(tester), selectedAssets.toSet());
+    });
+
+    testWidgets('removes the assets from this album when all are already in the target', (tester) async {
+      stubAlreadyInTarget(selectedIds.toSet());
+      stubMove(moved: selectedIds, failed: []);
+      await pumpAction(tester);
+      await openPicker(tester);
+      await pickTargetAlbumWithDuplicates(tester);
+
+      expect(
+        find.text(translations.move_to_album_duplicates_all_title(count: 2, album: targetAlbum.name)),
+        findsOneWidget,
+      );
+      expect(find.text(translations.move_to_album_duplicates_all_description(count: 2)), findsOneWidget);
+      expect(find.widgetWithText(TextButton, translations.move_to_album_duplicates_move_all), findsNothing);
+
+      await choose(tester, translations.move_to_album_duplicates_remove);
+
+      verify(() => albumApiRepository.moveAssets(sourceAlbum.id, targetAlbum.id, selectedIds)).called(1);
+      expect(successToast(), translations.assets_removed_already_in_album_count(count: 2, album: targetAlbum.name));
+      expect(selectionOf(tester), isEmpty);
+    });
+
+    testWidgets('reports the removed count and the assets that could not be moved', (tester) async {
+      stubAlreadyInTarget(selectedIds.toSet());
+      stubMove(moved: [selectedIds.first], failed: [selectedIds.last]);
+      await pumpAction(tester);
+      await openPicker(tester);
+      await pickTargetAlbumWithDuplicates(tester);
+
+      await choose(tester, translations.move_to_album_duplicates_remove);
+
+      expect(
+        successToast(),
+        '${translations.assets_removed_already_in_album_count(count: 1, album: targetAlbum.name)}\n'
+        '${translations.assets_cannot_be_moved_to_album_count(count: 1)}',
+      );
+    });
+
+    testWidgets('keeps the assets in both albums when the person chooses so', (tester) async {
+      stubAlreadyInTarget(selectedIds.toSet());
+      await pumpAction(tester);
+      await openPicker(tester);
+      await pickTargetAlbumWithDuplicates(tester);
+
+      await choose(tester, translations.move_to_album_duplicates_keep_both);
+
+      verifyNever(() => albumApiRepository.moveAssets(any(), any(), any()));
+      verifyNever(() => context.service.toast.success(any()));
+      verifyNever(() => context.service.toast.error(any()));
+      expect(selectionOf(tester), selectedAssets.toSet());
+    });
+
+    testWidgets('moves nothing and shows the move error when the check fails', (tester) async {
+      when(
+        () => remoteAlbumRepository.getAssetIdsInAlbum(targetAlbum.id, selectedIds),
+      ).thenThrow(StateError('database closed'));
+      await pumpAction(tester);
+      await openPicker(tester);
+
+      await pickTargetAlbum(tester);
+
+      verifyNever(() => albumApiRepository.moveAssets(any(), any(), any()));
+      expect(errorToast(), translations.errors.error_moving_assets_to_album);
+      expect(selectionOf(tester), selectedAssets.toSet());
     });
   });
 }
