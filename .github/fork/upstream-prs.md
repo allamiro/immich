@@ -18,6 +18,6 @@ Add a row with the head SHA that was merged.
 
 ## Dropping an entry
 
-Once upstream has merged a pull request into its `main` and that upstream commit has been merged into this fork, remove the row. If upstream merged a later version of the pull request (new commits after the SHA listed here), check the upstream merge for conflicts with the carried version before removing the row.
+Once upstream has merged a pull request into its `main` and that upstream commit has been merged into this fork, remove the row. Fork Sync Upstream removes the row itself when a sync conflict in that pull request's files is resolved with upstream's version because upstream merged it. If upstream merged a later version of the pull request (new commits after the SHA listed here), check the upstream merge for conflicts with the carried version before removing the row.
 
 If upstream closes a pull request without merging it, decide whether to keep the change. To remove it from the fork, revert its merge commit with `git revert -m 1 <merge commit>` and remove the row.
