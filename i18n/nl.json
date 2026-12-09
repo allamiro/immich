@@ -644,6 +644,7 @@
   "assets_removed_count": "{count, plural, one {# item} other {# items}} verwijderd",
   "assets_restore_confirmation": "Weet je zeker dat je alle verwijderde items wilt herstellen? Je kunt deze actie niet ongedaan maken! Offline items kunnen op deze manier niet worden hersteld.",
   "assets_restored_count": "{count, plural, one {# item} other {# items}} hersteld",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# item stond er al in en is overgeslagen.} other {# items stonden er al in en zijn overgeslagen.}}",
   "assets_trashed": "{count, plural, one {# item} other {# items}} naar de prullenbak verplaatst",
   "assets_trashed_count": "{count, plural, one {# item} other {# items}} naar prullenbak verplaatst",
   "assets_were_part_of_album_count": "{count, plural, one {Item was} other {Items waren}} al onderdeel van het album",

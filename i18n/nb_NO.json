@@ -642,6 +642,7 @@
   "assets_removed_count": "Slettet {count, plural, one {# element} other {# elementer}}",
   "assets_restore_confirmation": "Vil du virkelig gjenopprette alle slettede eiendeler? Denne handlingen kan ikke angres! Vær oppmerksom på at frakoblede ressurser ikke kan gjenopprettes på denne måten.",
   "assets_restored_count": "Gjenopprettet {count, plural, one {# element} other {# elementer}}",
+  "assets_skipped_already_in_album_count": "Hoppet over {count, plural, one {# element som allerede var der} other {# elementer som allerede var der}}.",
   "assets_trashed": "{count} element(er) slettet",
   "assets_trashed_count": "Kastet {count, plural, one {# element} other {# elementer}}",
   "assets_were_part_of_album_count": "{count, plural, one {Objektet} other {Objektene}} er allerede lagt til i albumet",

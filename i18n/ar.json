@@ -637,6 +637,7 @@
   "assets_removed_count": "تمت إزالة {count, plural, one {# محتوى} other {# محتويات}}",
   "assets_restore_confirmation": "هل أنت متأكد من أنك تريد استعادة جميع الأصول المحذوفة؟ لا يمكنك التراجع عن هذا الإجراء! لاحظ أنه لا يمكن استعادة أي أصول غير متصلة بهذه الطريقة.",
   "assets_restored_count": "تمت استعادة {count, plural, one {# محتوى} other {# محتويات}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {تم تخطي محتوى واحد كان موجودًا فيه بالفعل.} two {تم تخطي محتويين كانا موجودَين فيه بالفعل.} few {تم تخطي # محتويات كانت موجودة فيه بالفعل.} many {تم تخطي # محتوى كان موجودًا فيه بالفعل.} other {تم تخطي # محتوى كان موجودًا فيه بالفعل.}}",
   "assets_trashed": "{count} الاصل(و) ل المنقوله الى سلة المهملات",
   "assets_trashed_count": "تم إرسال {count, plural, one {# محتوى} other {# محتويات}} إلى سلة المهملات",
   "assets_were_part_of_album_count": "{count, plural, one {هذا المحتوى} other {هذه المحتويات}} في الألبوم بالفعل",

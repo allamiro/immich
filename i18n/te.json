@@ -428,6 +428,7 @@
   "assets_removed_count": "{count, plural, one {# ఆస్తి} other {# ఆస్తులు}} తీసివేయబడినవి",
   "assets_restore_confirmation": "మీరు మీ చెత్తబుట్టలోని అన్ని ఆస్తులను పునరుద్ధరించాలనుకుంటున్నారా? మీరు ఈ చర్యను ఆపలేరు/రద్దు చేయలేరు! దయచేసి గమనించండి, ఆఫ్‌లైన్‌లో ఉన్న ఆస్తులు ఈ విధంగా పునరుద్ధరించబడవు.",
   "assets_restored_count": "{count, plural, one {# ఆస్తి} other {# ఆస్తులు}} పునరుద్ధరించబడినవి",
+  "assets_skipped_already_in_album_count": "ఇప్పటికే అక్కడ {count, plural, one {ఉన్న # ఆస్తి దాటవేయబడింది} other {ఉన్న # ఆస్తులు దాటవేయబడ్డాయి}}.",
   "assets_trashed_count": "తొలగించబడింది {count, plural, one {# అసెట్} other {# అసెట్‌లు}}",
   "assets_were_part_of_album_count": "{count, plural, one {అసెట్ ఇప్పటికే} other {అసెట్‌లు ఇప్పటికే}} ఆల్బమ్‌లో భాగంగా ఉన్నాయి",
   "authorized_devices": "అనుమతించబడిన పరికరాలు",

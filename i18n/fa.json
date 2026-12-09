@@ -624,6 +624,7 @@
   "assets_removed_count": "{count, plural, one {# دارایی} other {# دارایی}} حذف شد",
   "assets_restore_confirmation": "آیا مطمئن هستید که می‌خواهید همهٔ دارایی‌های سطل زباله را بازیابی کنید؟ این عمل قابل‌بازگشت نیست! توجه داشته باشید که دارایی‌های آفلاین به این روش قابل‌بازیابی نیستند.",
   "assets_restored_count": "{count, plural, one {# دارایی} other {# دارایی}} بازیابی شد",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# دارایی} other {# دارایی}} که از قبل در آلبوم بود رد شد.",
   "assets_trashed": "{count} دارایی به سطل زباله منتقل شد",
   "assets_trashed_count": "{count, plural, one {# دارایی} other {# دارایی}} به سطل زباله منتقل شد",
   "assets_were_part_of_album_count": "{count, plural, one {دارایی} other {دارایی‌ها}} قبلاً در آلبوم موجود بود",

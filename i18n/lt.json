@@ -642,6 +642,7 @@
   "assets_removed_count": "{count, plural, one {Pašalintas # elementas} few {Pašalinti # elementai} other {Pašalinta # elementų}}",
   "assets_restore_confirmation": "Ar tikrai norite atkurti visus šiukšliadėžėje esančius perkeltus elementus? Šio veiksmo atšaukti negalėsite! Pastaba: nepasiekiami elementai tokiu būdu atkurti nebus.",
   "assets_restored_count": "{count, plural, one {Atkurtas # elementas} few {Atkurti # elementai} other {Atkurta # elementų}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Praleistas # elementas, kuris jau buvo albume.} few {Praleisti # elementai, kurie jau buvo albume.} other {Praleista # elementų, kurie jau buvo albume.}}",
   "assets_trashed": "{count} {count, plural, one {elementas perkeltas} few {elementai perkelti} other {elementų perkelta}} į šiukšliadėžę",
   "assets_trashed_count": "Perkelta į šiukšliadėžę {count, plural, one {# elementas} few {# elementai} other {# elementų}}",
   "assets_were_part_of_album_count": "{count, plural, one {# elementas} few {# elementai} other {# elementų}} jau prieš tai buvo albume",

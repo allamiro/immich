@@ -622,6 +622,7 @@
   "assets_removed_count": "Fjarlægði {count, plural, one {# eign} other {# eignir}}",
   "assets_restore_confirmation": "Ertu viss um að þú viljir endurheimta allar eignir úr ruslinu? Þú getur ekki tekið þetta til baka! Athugið að ótengdar eignir geta ekki verið endurheimtar á þennan hátt.",
   "assets_restored_count": "Endurheimti {count, plural, one {# eign} other {# eignir}}",
+  "assets_skipped_already_in_album_count": "Sleppti {count, plural, one {# eign sem var} other {# eignum sem voru}} þegar til staðar.",
   "assets_trashed": "{count} eign/-um hent í ruslið",
   "assets_trashed_count": "Henti {count, plural, one {# eign} other {# eignum}} í ruslið",
   "assets_were_part_of_album_count": "{count, plural, one {Eign var} other {Eignir voru}} nú þegar í myndasafninu",

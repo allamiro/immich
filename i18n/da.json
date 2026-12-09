@@ -665,6 +665,7 @@
   "assets_removed_count": "Fjernede {count, plural, one {# mediefil} other {# mediefiler}}",
   "assets_restore_confirmation": "Er du sikker på, at du vil gendanne alle mediefilerne i papirkurven? Handlingen kan ikke fortrydes. Mediefiler, der er offline, kan ikke gendannes på denne måde.",
   "assets_restored_count": "{count, plural, one {# mediefil} other {# mediefiler}} gendannet",
+  "assets_skipped_already_in_album_count": "{count, plural, one {# mediefil, der allerede var der, blev sprunget over.} other {# mediefiler, der allerede var der, blev sprunget over.}}",
   "assets_trashed": "{count, plural, one {# mediefil} other {# mediefiler}} flyttet til papirkurven",
   "assets_trashed_count": "{count, plural, one {# mediefil} other {# mediefiler}} flyttet til papirkurven",
   "assets_were_part_of_album_count": "{count, plural, one {Mediefilen var} other {Mediefilerne var}} allerede i albummet",

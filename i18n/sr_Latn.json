@@ -618,6 +618,7 @@
   "assets_removed_count": "Uklonjeno {count, plural, one {# datoteka} few {# datoteke} other {# datoteka}}",
   "assets_restore_confirmation": "Da li ste sigurni da želite da vratite sve svoje datoteke koje su u otpadu? Ne možete poništiti ovu radnju! Imajte na umu da se vanmrežna sredstva ne mogu vratiti na ovaj način.",
   "assets_restored_count": "Vraćeno {count, plural, one {# datoteka} few {# datoteke} other {# datoteka}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Preskočena je # datoteka koja je već bila tamo.} few {Preskočene su # datoteke koje su već bile tamo.} other {Preskočeno je # datoteka koje su već bile tamo.}}",
   "assets_trashed": "{count} elemenata je prebačeno u otpad",
   "assets_trashed_count": "Bačeno u otpad {count, plural, one {# datoteka} few{# datoteke} other {# datoteka}}",
   "assets_were_part_of_album_count": "{count, plural, one {Datoteka je} other {Datoteke su}} već deo albuma",

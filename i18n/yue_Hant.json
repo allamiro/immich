@@ -642,6 +642,7 @@
   "assets_removed_count": "移除咗 {count, plural, one {# 件項目} other {# 件項目}}",
   "assets_restore_confirmation": "你係唔係要恢復垃圾桶入面嘅所有項目？呢個動作喺冇得收返嘅！任何離線嘅項目唔可以咁樣恢復。",
   "assets_restored_count": "恢復咗 {count, plural, one {# 件項目} other {# 件項目}}",
+  "assets_skipped_already_in_album_count": "跳過咗 {count, plural, other {# 件}}已經喺度嘅項目。",
   "assets_trashed": "{count}件項目揼咗落垃圾桶",
   "assets_trashed_count": "揼咗 {count, plural, one {# 件項目} other {# 件項目}} 入垃圾桶入面",
   "assets_were_part_of_album_count": "{count, plural, one {件項目} other {件項目}}已經喺嗰個相簿入面",

@@ -630,6 +630,7 @@
   "assets_removed_count": "{count, plural, other {#}} 項目を削除しました",
   "assets_restore_confirmation": "ゴミ箱の項目をすべて復元してもよろしいですか？この操作を元に戻すことはできません！オフラインの項目はこの方法では復元できません。",
   "assets_restored_count": "{count, plural, other {#}} 項目を復元しました",
+  "assets_skipped_already_in_album_count": "既にアルバムにあった {count, plural, other {#}} 項目はスキップしました。",
   "assets_trashed": "{count} 項目をゴミ箱に移動しました",
   "assets_trashed_count": "{count, plural, other {#}} 項目をゴミ箱に移動しました",
   "assets_were_part_of_album_count": "{count, plural, other{項目}} は既にアルバムに入っています",

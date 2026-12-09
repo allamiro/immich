@@ -642,6 +642,7 @@
   "assets_removed_count": "Baineadh {count, plural, one {# sócmhainn} other {# sócmhainní}}",
   "assets_restore_confirmation": "An bhfuil tú cinnte gur mian leat do shócmhainní uile atá curtha sa bhruscar a athchóiriú? Ní féidir leat an gníomh seo a chealú! Tabhair faoi deara nach féidir aon sócmhainní as líne a athchóiriú ar an mbealach seo.",
   "assets_restored_count": "Athchóirithe {count, plural, one {# sócmhainn} other {# sócmhainní}}",
+  "assets_skipped_already_in_album_count": "Scipeáladh {count, plural, one {# sócmhainn} two {# shócmhainn} few {# shócmhainn} other {# sócmhainn}} a bhí ann cheana féin.",
   "assets_trashed": "{count} sócmhainn(í) curtha sa bhruscar",
   "assets_trashed_count": "Bruscar {count, plural, one {# sócmhainn} other {# sócmhainní}}",
   "assets_were_part_of_album_count": "{count, plural, one {Sócmhainn a bhí} other {Sócmhainní a bhí}} mar chuid den albam cheana féin",

@@ -623,6 +623,7 @@
   "assets_removed_count": "{count, plural, one {# aset} other {# aset}} dihapus",
   "assets_restore_confirmation": "Yakin ingin memulihkan semua aset yang dibuang? Anda tidak dapat mengurungkan tindakan ini! Perlu diingat bahwa aset offline tidak dapat dipulihkan.",
   "assets_restored_count": "{count, plural, one {# aset} other {# aset}} dipulihkan",
+  "assets_skipped_already_in_album_count": "{count, plural, other {# aset}} yang sudah ada di album dilewati.",
   "assets_trashed": "{count} aset dipindahkan ke sampah",
   "assets_trashed_count": "{count, plural, one {# aset} other {# aset}} dibuang ke sampah",
   "assets_were_part_of_album_count": "{count, plural, one {Aset} other {Aset}} telah menjadi bagian dari album sebelumnya",

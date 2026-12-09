@@ -642,6 +642,7 @@
   "assets_removed_count": "{count, plural, one {Noņemts # vienums} other {Noņemti # vienumi}}",
   "assets_restore_confirmation": "Vai tiešām vēlaties atjaunot visus atkritnē esošos vienumus? Šo darbību nevar atsaukt! Ņemiet vērā, ka bezsaistes vienumus šādā veidā atjaunot nevar.",
   "assets_restored_count": "{count, plural, one {Atjaunots # vienums} other {Atjaunoti # vienumi}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Izlaists # vienums, kas jau bija albumā.} other {Izlaisti # vienumi, kas jau bija albumā.}}",
   "assets_trashed": "Uz atkritni pārvietoti vienumi: {count}",
   "assets_trashed_count": "Uz atkritni {count, plural, one {pārvietots # vienums} other {pārvietoti # vienumi}}",
   "assets_were_part_of_album_count": "{count, plural, one {Vienums jau bija} other {Vienumi jau bija}} albumā",

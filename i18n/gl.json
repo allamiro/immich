@@ -642,6 +642,7 @@
   "assets_removed_count": "Eliminados {count, plural, one {# activo} other {# activos}}",
   "assets_restore_confirmation": "Está seguro de que quere restaurar todos os activos no lixo? Non pode desfacer esta acción! Teña en conta que calquera activo fóra de liña non pode ser restaurado desta maneira.",
   "assets_restored_count": "Restaurados {count, plural, one {# activo} other {# activos}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Omitiuse # activo que xa estaba alí.} other {Omitíronse # activos que xa estaban alí.}}",
   "assets_trashed": "{count} activo(s) movido(s) ao lixo",
   "assets_trashed_count": "Movido {count, plural, one {# activo} other {# activos}} ao lixo",
   "assets_were_part_of_album_count": "{count, plural, one {O activo xa era} other {Os activos xa eran}} parte do álbum",

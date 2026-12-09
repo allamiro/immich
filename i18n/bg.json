@@ -642,6 +642,7 @@
   "assets_removed_count": "Премахнат(и) са {count, plural, one {# актив} other {# актива}}",
   "assets_restore_confirmation": "Сигурни ли сте, че искате да възстановите всички активи в кошчето? Не можете да отмените това действие! Имайте предвид, че активи, които са офлайн, не могат да бъдат възстановени по този начин.",
   "assets_restored_count": "Възстановен(и) са {count, plural, one {# актив} other {# актива}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Пропуснат е # актив, който вече беше там.} other {Пропуснати са # актива, които вече бяха там.}}",
   "assets_trashed": "{count} обекта са преместени в коша",
   "assets_trashed_count": "{count, plural, one {# файл е преместен в кошчето} other {# файла са преместени в кошчето}}",
   "assets_were_part_of_album_count": "{count, plural, one {Файлът е} other {Файловете са}} вече част от албума",

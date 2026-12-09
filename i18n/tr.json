@@ -644,6 +644,7 @@
   "assets_removed_count": "Kaldırıldı {count, plural, one {# öğe} other {# öğeler}}",
   "assets_restore_confirmation": "Tüm çöp kutusundaki öğeleri geri yüklemek istediğinizden emin misiniz? Bu işlemi geri alamazsınız! Ayrıca, çevrim dışı olan öğelerin bu şekilde geri yüklenemeyeceğini unutmayın.",
   "assets_restored_count": "{count, plural, one {# öğe} other {# öğeler}} geri yüklendi",
+  "assets_skipped_already_in_album_count": "Zaten orada olan {count, plural, one {# öğe} other {# öğe}} atlandı.",
   "assets_trashed": "{count} öğe çöpe atıldı",
   "assets_trashed_count": "{count, plural, one {# öğe} other {# öğeler}} çöp kutusuna taşındı",
   "assets_were_part_of_album_count": "{count, plural, one {Öğe zaten} other {Öğeler zaten}} albümün parçasıydı",

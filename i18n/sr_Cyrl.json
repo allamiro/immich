@@ -482,6 +482,7 @@
   "assets_removed_count": "Уклоњено {count, plural, one {# датотека} few {# датотеке} other {# датотека}}",
   "assets_restore_confirmation": "Да ли сте сигурни да желите да вратите све своје датотеке које су у отпаду? Не можете поништити ову радњу! Имајте на уму да се ванмрежна средства не могу вратити на овај начин.",
   "assets_restored_count": "Враћено {count, plural, one {# датотека} few {# датотеке} other {# датотека}}",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Прескочена је # датотека која је већ била тамо.} few {Прескочене су # датотеке које су већ биле тамо.} other {Прескочено је # датотека које су већ биле тамо.}}",
   "assets_trashed": "{count} елемената је пребачено у отпад",
   "assets_trashed_count": "Бачено у отпад {count, plural, one {# датотека} few{# датотеке} other {# датотека}}",
   "assets_were_part_of_album_count": "{count, plural, one {Датотека је} other {Датотеке су}} већ део албума",

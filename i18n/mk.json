@@ -151,6 +151,7 @@
   "assets_moved_to_album_count": "{count, plural, one {Преместено е # средство} other {Преместени се # средства}} во албумот",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {Преместено е # средство} other {Преместени се # средства}} во албумот. {skipped, plural, one {Прескокнато е # што веќе беше} other {Прескокнати се # што веќе беа}} во него.",
   "assets_removed_already_in_album_count": "{count, plural, one {Отстрането е # средство} other {Отстранети се # средства}} од овој албум. {count, plural, one {Сè уште е} other {Сè уште се}} во {album}.",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Прескокнато е # средство што веќе беше во албумот.} other {Прескокнати се # средства што веќе беа во албумот.}}",
   "authorized_devices": "Авторизирани уреди",
   "back": "Назад",
   "backup": "Резервна копија",

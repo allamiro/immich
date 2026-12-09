@@ -526,6 +526,7 @@
   "assets_moved_to_album_count": "{count, plural, one {# aset} other {# aset}} dipindahkan ke album",
   "assets_moved_to_album_skipped_count": "{moved, plural, other {# aset}} dipindahkan ke album. {skipped, plural, other {# aset}} yang sudah ada di sana dilangkau.",
   "assets_removed_already_in_album_count": "{count, plural, other {# aset}} dialih keluar daripada album ini. {count, plural, =1 {Ia} other {Semuanya}} masih ada dalam {album}.",
+  "assets_skipped_already_in_album_count": "{count, plural, other {# aset}} yang sudah ada di sana dilangkau.",
   "authorized_devices": "Peranti Yang Dibenarkan",
   "automatic_endpoint_switching_subtitle": "Sambung ke pelayan secara lokal melalui Wi-Fi yang ditetapkan dan gunakan sambungan alternatif selainnya",
   "automatic_endpoint_switching_title": "Penukaran URL automatik",

@@ -17,6 +17,7 @@
   "assets_moved_to_album_count": "{count, plural, one {# ta element} other {# ta element}} albomga koʻchirildi",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {# ta element} other {# ta element}} albomga koʻchirildi. Allaqachon u yerda boʻlgan {skipped, plural, one {# ta element} other {# ta element}} oʻtkazib yuborildi.",
   "assets_removed_already_in_album_count": "{count, plural, one {# ta element} other {# ta element}} bu albomdan olib tashlandi. {count, plural, =1 {U} other {Ular}} hali ham {album} albomida bor.",
+  "assets_skipped_already_in_album_count": "Allaqachon u yerda boʻlgan {count, plural, one {# ta element} other {# ta element}} oʻtkazib yuborildi.",
   "errors": {
     "error_moving_assets_to_album": "Elementlarni albomga koʻchirishda xatolik yuz berdi"
   },

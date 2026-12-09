@@ -635,6 +635,7 @@
   "assets_removed_count": "Forigis {count, plural, one {# elementon} other {# elementojn}}",
   "assets_restore_confirmation": "Ĉu vi certas, ke vi volas restaŭri ĉion el la rubujo? Ne eblos poste malfari tion. Notu, ke ne eblas tiel restaŭri eksterretajn elementojn.",
   "assets_restored_count": "Sukcese restaŭris {count, plural, one {# elementon} other {# elementojn}}",
+  "assets_skipped_already_in_album_count": "Preterlasis {count, plural, one {# elementon, kiu} other {# elementojn, kiuj}} jam estis tie.",
   "assets_trashed": "{count} elemento(j) enrubujigita(j)",
   "assets_trashed_count": "Sukcese enrubujigis {count, plural, one {# elementon} other {# elementojn}}",
   "assets_were_part_of_album_count": "{count, plural, one {# Tiu elemento} other {# Tiuj elementoj}} jam estis en la albumo",

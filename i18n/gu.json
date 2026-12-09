@@ -95,6 +95,7 @@
   "assets_moved_to_album_count": "{count, plural, one {# એસેટ આલ્બમમાં ખસેડવામાં આવ્યો} other {# એસેટ્સ આલ્બમમાં ખસેડવામાં આવ્યા}}",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {# એસેટ આલ્બમમાં ખસેડવામાં આવ્યો} other {# એસેટ્સ આલ્બમમાં ખસેડવામાં આવ્યા}}. પહેલેથી જ ત્યાં {skipped, plural, one {હતો તે # એસેટ છોડી દેવામાં આવ્યો} other {હતા તે # એસેટ્સ છોડી દેવામાં આવ્યા}}.",
   "assets_removed_already_in_album_count": "આ આલ્બમમાંથી {count, plural, one {# એસેટ દૂર કરવામાં આવ્યો} other {# એસેટ્સ દૂર કરવામાં આવ્યા}}. તે હજુ પણ {album} માં છે.",
+  "assets_skipped_already_in_album_count": "પહેલેથી જ ત્યાં {count, plural, one {હતો તે # એસેટ છોડી દેવામાં આવ્યો} other {હતા તે # એસેટ્સ છોડી દેવામાં આવ્યા}}.",
   "errors": {
     "error_moving_assets_to_album": "આલ્બમમાં એસેટ્સ ખસેડવામાં ભૂલ આવી"
   },
