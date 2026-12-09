@@ -1284,7 +1284,12 @@ jobs:
         web/src/lib/queries/album.query.spec.ts
         web/src/lib/services/asset.service.ts
         web/src/lib/modals/AssetMoveDuplicatesModal.svelte
+        web/src/lib/modals/AssetMoveDuplicatesModal.spec.ts
         web/src/lib/queries/album-add-notice.ts
+        web/src/lib/queries/album-add-notice.spec.ts
+        web/src/lib/services/album-move.service.spec.ts
+        web/test/medium/specs/albums/album-move.spec.ts
+        mobile/lib/presentation/widgets/album/move_duplicates_dialog.widget.dart
         web/src/lib/modals/AlbumPickerModal.svelte
         web/src/lib/components/asset-viewer/AlbumListItem.svelte
         web/src/routes/(user)/albums

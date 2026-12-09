@@ -38,6 +38,7 @@ on:
       - 'web/src/lib/components/asset-viewer/AlbumListItem.svelte'
       - 'web/src/routes/(user)/albums/**'
       - 'mobile/lib/**/*album*'
+      - 'mobile/lib/presentation/widgets/album/move_duplicates_dialog.widget.dart'
       - 'mobile/test/**/*album*'
       - 'e2e/src/specs/server/api/album.e2e-spec.ts'
       - 'e2e/src/specs/server/api/album-move.e2e-spec.ts'
@@ -67,13 +68,13 @@ env:
   SERVER_CONTROLLER_MOVE_TESTS: 2
   SERVER_MEDIUM_MOVE_TESTS: 7
   SERVER_MEDIUM_ROLLBACK_TEST: untouched when removing from the source album fails
-  WEB_MOVE_TESTS: 11
-  WEB_MOVE_LOOKUP_TESTS: 2
-  WEB_MOVE_FLOW_TESTS: 11
+  WEB_MOVE_TESTS: 13
+  WEB_MOVE_LOOKUP_TESTS: 3
+  WEB_MOVE_FLOW_TESTS: 12
   WEB_MOVE_DIALOG_TESTS: 5
   WEB_ADD_DUPLICATE_TESTS: 9
   WEB_MEDIUM_MOVE_TESTS: 4
-  MOBILE_MOVE_TESTS: 37
+  MOBILE_MOVE_TESTS: 39
   E2E_MOVE_TESTS: 71
 
 jobs:
@@ -295,7 +296,7 @@ jobs:
           status=0
           report="${RUNNER_TEMP}/web-unit.json"
           .github/fork/assert-vitest-tests.sh "$report" moveAssetsToAlbumMutation "$WEB_MOVE_TESTS" || status=1
-          .github/fork/assert-vitest-tests.sh "$report" getAssetIdsInAllAlbums "$WEB_MOVE_LOOKUP_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" getAssetIdsAlreadyInAlbum "$WEB_MOVE_LOOKUP_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" moveAssetsToAlbum "$WEB_MOVE_FLOW_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" AssetMoveDuplicatesModal "$WEB_MOVE_DIALOG_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'adding assets that are already in the album' \
