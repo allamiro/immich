@@ -23,6 +23,8 @@ set -euo pipefail
 
 # shellcheck source=SCRIPTDIR/tag-policy.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/tag-policy.sh"
+# shellcheck source=SCRIPTDIR/registry.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/registry.sh"
 
 if [[ $# -ne 2 ]]; then
   echo "usage: $0 <image> <manifest-list-digest>" >&2
@@ -168,40 +170,6 @@ while IFS= read -r pair; do
   fi
 done <<< "$EXPECTED_LABELS"
 
-tag_digest() {
-  local output errors
-  errors=$(mktemp)
-  if output=$(retry docker buildx imagetools inspect "${image}:$1" --format '{{json .Manifest}}' 2> "$errors"); then
-    jq -r '.digest // empty' <<< "$output"
-  elif grep -qi 'not found' "$errors"; then
-    echo ''
-  else
-    echo "error: $(tail -n 1 "$errors")"
-  fi
-  rm -f "$errors"
-}
-
-for tag in $EXPECTED_TAGS; do
-  actual=$(RETRY_ATTEMPTS=3 tag_digest "$tag")
-  if [[ "$actual" == "$digest" ]]; then
-    ok "tag ${tag} -> ${digest}"
-  else
-    problem "tag ${tag} points at '${actual}'"
-  fi
-done
-
-for tag in $PROMOTED_TAGS; do
-  if grep -qxF "$tag" <<< "$(tr ' ' '\n' <<< "$EXPECTED_TAGS")"; then
-    continue
-  fi
-  actual=$(RETRY_ATTEMPTS=1 tag_digest "$tag")
-  if [[ "$actual" == "$digest" ]]; then
-    problem "${tag} points at this build, which should not move it"
-  else
-    ok "${tag} not moved to this build (${actual:-absent})"
-  fi
-done
-
 repository_path=${image#*/}
 registry=${image%%/*}
 scope="repository:${repository_path}:pull"
@@ -210,6 +178,34 @@ if [[ -n "${REGISTRY_TOKEN:-}" ]]; then
 else
   token=$(retry curl -fsS "https://${registry}/token?scope=${scope}" | jq -r .token)
 fi
+
+tag_digest() {
+  RETRY_ATTEMPTS=3 registry_tag_digest "$registry" "$repository_path" "$token" "$1"
+}
+
+for tag in $EXPECTED_TAGS; do
+  if ! actual=$(tag_digest "$tag"); then
+    problem "tag ${tag} could not be read: ${actual}"
+  elif [[ "$actual" == "$digest" ]]; then
+    ok "tag ${tag} -> ${digest}"
+  else
+    problem "tag ${tag} points at '${actual:-nothing}'"
+  fi
+done
+
+for tag in $PROMOTED_TAGS; do
+  if grep -qxF "$tag" <<< "$(tr ' ' '\n' <<< "$EXPECTED_TAGS")"; then
+    continue
+  fi
+  if ! actual=$(tag_digest "$tag"); then
+    problem "${tag} could not be read, so it is unknown whether this build moved it: ${actual}"
+  elif [[ "$actual" == "$digest" ]]; then
+    problem "${tag} points at this build, which should not move it"
+  else
+    ok "${tag} not moved to this build (${actual:-absent})"
+  fi
+done
+
 headers=$(mktemp)
 trap 'rm -f "$headers"' EXIT
 all_tags=''
