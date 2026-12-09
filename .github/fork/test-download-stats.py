@@ -323,6 +323,23 @@ class HistoryTests(unittest.TestCase):
             {"abcdef0", "main", "0123456789abcdef0123456789abcdef01234567", "0123456"},
         )
 
+    def test_version_keeps_its_release_after_a_rebuild_moves_the_tag(self):
+        self.run(self.source, "2026-12-01T00:00:00Z")
+        self.source.pages["100"] = version_page(1037, 1037, 1017)
+        _, _, out = self.run(self.source, "2026-12-01T06:00:00Z")
+        self.assertEqual(badge(out, "releases-downloads.json")["message"], "~1k since 2026-12-01")
+        self.source.versions_result[0]["tags"] = []
+        self.source.versions_result.append(
+            api_version("120", "2026-12-01T08:00:00Z", ["v1.2.3-fork.1", "abc1234", "latest"], NEW_DIGEST))
+        self.source.pages["120"] = version_page(1, 1, 1, NEW_DIGEST)
+        _, history, out = self.run(self.source, "2026-12-01T12:00:00Z")
+        self.assertEqual(history["versions"]["100"]["tags"], [])
+        self.assertEqual(badge(out, "releases-downloads.json")["message"], "~1k since 2026-12-01")
+        self.assertEqual(badge(out, "latest-release.json")["message"], "v1.2.3-fork.1")
+        summary = stats.summarize(history)
+        self.assertEqual(summary["release_external"], 1007)
+        self.assertEqual([row["release"] for row in summary["rows"] if row["id"] == "100"], ["v1.2.3-fork.1"])
+
     def test_listed_own_pulls_are_subtracted(self):
         self.run(self.source, "2026-12-01T00:00:00Z")
         self.run.own_pulls.write_text(json.dumps([{"version_id": "100", "count": 3, "at": "2026-12-01T04:00:00Z"}]))

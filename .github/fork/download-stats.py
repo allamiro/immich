@@ -502,7 +502,8 @@ def summarize(history: dict[str, Any]) -> dict[str, Any]:
         if not version.get("last"):
             continue
         tags = [tag for tag in version.get("tags", []) if is_tracked_tag(tag)]
-        releases = sorted((tag for tag in tags if release_key(tag)), key=release_key)
+        held = set(tags).union(*(entry["tags"] for entry in version.get("tag_history") or []))
+        releases = sorted((tag for tag in held if release_key(tag)), key=release_key)
         rows.append({
             "id": version_id,
             "tags": tags,
