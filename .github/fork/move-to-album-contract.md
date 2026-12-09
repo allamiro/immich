@@ -4,28 +4,29 @@ Move to album is this fork's own feature: it moves selected assets from one albu
 
 ## Behaviour
 
-| Aspect               | Rule                                                                                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Action name          | "Move to album". Never "Transfer", "Relocate" or "Move to…".                                                                                      |
-| Picker title         | "Move to album", reusing the existing album picker, not a new design                                                                              |
-| Picker selection     | Single album only. No multi-select in move mode                                                                                                   |
-| New album            | Allowed from the picker, same as Add to album                                                                                                     |
-| Source album         | Excluded from the picker list                                                                                                                     |
-| Icon                 | `mdiTransferRight` on web. On mobile the closest Material equivalent, one icon everywhere                                                         |
-| Menu placement       | Next to "Remove from album" in the selection menu, shown only when the user owns the album or all selected assets                                 |
-| Success copy         | "Moved {count} asset(s) to the album" plus a "View album" action                                                                                  |
-| Partial failure copy | "Could not move {count} asset(s) to the album" (key `assets_cannot_be_moved_to_album_count`; `assets_cannot_be_removed_from_album_count` is gone) |
-| Count shown          | The number the server reports as moved (`success: true`), never the number requested                                                              |
-| Duplicates           | An asset already in the destination counts as moved if it leaves the source; the server reports it as plain success                               |
-| How it moves         | One call to the server move endpoint. Add and remove happen in one database transaction                                                           |
-| Failure safety       | A failed request moves nothing and shows one error toast. A per-asset failure leaves that asset exactly where it was                              |
-| After success        | Clear the selection, update the visible album, keep the user in the source album                                                                  |
+| Aspect               | Rule                                                                                                                                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Action name          | "Move to album". Never "Transfer", "Relocate" or "Move to…".                                                                                                                                             |
+| Picker title         | "Move to album", reusing the existing album picker, not a new design                                                                                                                                     |
+| Picker selection     | Single album only. No multi-select in move mode                                                                                                                                                          |
+| New album            | Allowed from the picker, same as Add to album                                                                                                                                                            |
+| Source album         | Excluded from the picker list                                                                                                                                                                            |
+| Icon                 | `mdiTransferRight` on web. On mobile the closest Material equivalent, one icon everywhere                                                                                                                |
+| Menu placement       | Next to "Remove from album" in the selection menu, shown only when the user owns the album or all selected assets                                                                                        |
+| Success copy         | "Moved {count} asset(s) to the album". Web adds a "View album" action; the mobile toast has no action                                                                                                    |
+| Partial failure copy | "Could not move {count} asset(s) to the album" (key `assets_cannot_be_moved_to_album_count`; `assets_cannot_be_removed_from_album_count` is gone)                                                        |
+| Count shown          | The number the server reports as moved (`success: true`), never the number requested                                                                                                                     |
+| Duplicates           | An asset already in the destination counts as moved if it leaves the source; the server reports it as plain success                                                                                      |
+| How it moves         | One call to the server move endpoint. Adding to the target and removing from the source happen in one database transaction                                                                               |
+| Failure safety       | A failed move transaction moves nothing and the client shows one error toast; the server steps after the commit are best effort (see Server). A per-asset failure leaves that asset exactly where it was |
+| After success        | Clear the selection, update the visible album, keep the user in the source album                                                                                                                         |
 
 ## Server (`server/`)
 
 - Endpoint `PUT /albums/:id/assets/move` in `AlbumMoveController` (`src/controllers/album-move.controller.ts`), operation id `moveAssetsToAlbum`, body `AlbumMoveAssetsDto` with `targetAlbumId` and `assetIds` in `src/dtos/album-move.dto.ts`. The controller and service are registered in `src/controllers/index.ts` and `src/services/index.ts`.
 - Logic in `AlbumMoveService.moveAssets` (`src/services/album-move.service.ts`); one transaction in `AlbumRepository.moveAssetIds` (`src/repositories/album.repository.ts`). `src/controllers/album.controller.ts`, `src/services/album.service.ts` and `src/dtos/album.dto.ts` hold no move code.
 - The same access checks as `addAssets` and `removeAssets`, for both albums.
+- Only the membership change is atomic. The steps after `moveAssetIds` commits (target album `updatedAt` and thumbnail, `updateThumbnails` for the source, `AlbumUpdate` events, resource updates) run outside the transaction, as in `addAssets` and `removeAssets`: if one of them throws, the request returns an error although the assets moved, and clients show the move after the next reload or sync.
 - Returns per-asset results in the `BulkIdResponseDto` shape.
 - Emits `AlbumUpdate` with `{ id, userIds, recipientIds }`: for the target album when it gained an asset (recipients are the other members), and for the source album whenever something moved (no recipients).
 - Next to each `AlbumUpdate` it calls `this.resourceRepository.send({ userIds, changed: [Resource.album({ id })] })`, once for the target album's users when the target gained an asset and once for the source album's users, like `addAssets` and `removeAssets`.
@@ -51,7 +52,7 @@ Move to album is this fork's own feature: it moves selected assets from one albu
 
 ## Strings
 
-- Keys live in `i18n/en.json` and every other `i18n/*.json`; web and mobile share the key names.
+- Keys live in `i18n/en.json`; web and mobile share the key names. Translations in the other `i18n/*.json` files are optional: a locale without a key shows the English text (currently bi, br, cv, kab, kmr, kxm, lb, lmo, mfa, mi, pa, si and swg have none of the move keys).
 - `move_to_album`, `assets_moved_to_album_count`, `assets_cannot_be_moved_to_album_count` and the related keys stay; files are key-sorted as `mise //:i18n:format-fix` writes them.
 
 ## Repository rules that apply to every change
