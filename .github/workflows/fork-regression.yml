@@ -7,13 +7,14 @@
 # Jobs, each reported on its own:
 #   OpenAPI clients  regenerates the spec, the TypeScript SDK and the Dart client with `mise //:open-api`,
 #                    fails when the committed spec or SDK differ and when the move operation or its DTO is gone
-#   Server           lint, type check, the album unit specs and the album medium spec, which runs against a
-#                    real Postgres that the medium suite starts itself through testcontainers
-#   Web              SDK build, svelte-check and tsc, eslint on the feature files, the album query spec
+#   Server           lint, type check, the album and album-move unit specs and the album and album-move medium
+#                    specs, which run against a real Postgres that the medium suite starts itself through
+#                    testcontainers
+#   Web              SDK build, svelte-check and tsc, eslint on the feature files, the album-move query spec
 #   Mobile           pinned Flutter from mobile/mise.toml, codegen including translations, the Dart analyzer,
 #                    the move tests and the OpenAPI patch coverage test, which compares the fork's spec with
 #                    the spec on upstream main so that only the fork's own API additions are checked
-#   End to end       the album API spec against the docker compose stack from e2e/
+#   End to end       the album and album-move API specs against the docker compose stack from e2e/
 #
 # Every test step also checks that the move tests still exist and ran, so deleting or skipping them fails
 # the job instead of passing with fewer tests. The expected counts are the env values below.
@@ -36,13 +37,21 @@ on:
   pull_request:
     paths:
       - 'server/src/controllers/album.controller*.ts'
+      - 'server/src/controllers/album-move.controller*.ts'
+      - 'server/src/controllers/index.ts'
       - 'server/src/services/album.service*.ts'
+      - 'server/src/services/album-move.service*.ts'
+      - 'server/src/services/index.ts'
       - 'server/src/repositories/album.repository.ts'
       - 'server/src/dtos/album.dto.ts'
+      - 'server/src/dtos/album-move.dto.ts'
       - 'server/src/queries/album.repository.sql'
       - 'server/test/medium/specs/services/album.service.spec.ts'
+      - 'server/test/medium/specs/services/album-move.service.spec.ts'
       - 'web/src/lib/queries/album.query*.ts'
+      - 'web/src/lib/queries/album-move.query*.ts'
       - 'web/src/lib/services/asset.service.ts'
+      - 'web/src/lib/services/album-move.service.ts'
       - 'web/src/lib/modals/AssetMoveToAlbumModal.svelte'
       - 'web/src/lib/modals/AlbumPickerModal.svelte'
       - 'web/src/lib/components/asset-viewer/AlbumListItem.svelte'
@@ -50,6 +59,7 @@ on:
       - 'mobile/lib/**/*album*'
       - 'mobile/test/**/*album*'
       - 'e2e/src/specs/server/api/album.e2e-spec.ts'
+      - 'e2e/src/specs/server/api/album-move.e2e-spec.ts'
       - 'open-api/immich-openapi-specs.json'
       - 'packages/sdk/src/fetch-client.ts'
       - 'i18n/en.json'
@@ -195,11 +205,12 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: mise run //server:check
 
-      - name: Run the album unit specs
+      - name: Run the album and album-move unit specs
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           mise run //server:test --run \
             src/services/album.service.spec.ts src/controllers/album.controller.spec.ts \
+            src/services/album-move.service.spec.ts src/controllers/album-move.controller.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/server-unit.json"
 
       - name: Check the move unit tests ran
@@ -210,10 +221,11 @@ jobs:
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'PUT /albums/:id/assets/move' "$SERVER_CONTROLLER_MOVE_TESTS" || status=1
           exit "$status"
 
-      - name: Run the album medium spec on Postgres
+      - name: Run the album and album-move medium specs on Postgres
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
-          mise run //server:test-medium --run test/medium/specs/services/album.service.spec.ts \
+          mise run //server:test-medium --run \
+            test/medium/specs/services/album.service.spec.ts test/medium/specs/services/album-move.service.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/server-medium.json"
 
       - name: Check the move medium tests and the rollback case ran
@@ -231,8 +243,10 @@ jobs:
     env:
       WEB_FEATURE_FILES: |
         src/lib/queries/album.query.ts
-        src/lib/queries/album.query.spec.ts
+        src/lib/queries/album-move.query.ts
+        src/lib/queries/album-move.query.spec.ts
         src/lib/services/asset.service.ts
+        src/lib/services/album-move.service.ts
         src/lib/modals/AssetMoveToAlbumModal.svelte
         src/lib/modals/AlbumPickerModal.svelte
         src/lib/components/asset-viewer/AlbumListItem.svelte
@@ -277,10 +291,10 @@ jobs:
           pnpm exec eslint --max-warnings 0 "${files[@]}"
           exit "$missing"
 
-      - name: Run the album query spec
+      - name: Run the album-move query spec
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
-          mise run //web:test --run src/lib/queries/album.query.spec.ts \
+          mise run //web:test --run src/lib/queries/album-move.query.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/web-unit.json"
 
       - name: Check the move tests ran
@@ -427,12 +441,12 @@ jobs:
           done
           exit 1
 
-      - name: Run the album API spec
+      - name: Run the album and album-move API specs
         working-directory: e2e
         env:
           VITEST_DISABLE_DOCKER_SETUP: true
         run: |
-          pnpm exec vitest --run src/specs/server/api/album.e2e-spec.ts \
+          pnpm exec vitest --run src/specs/server/api/album.e2e-spec.ts src/specs/server/api/album-move.e2e-spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/e2e-album.json"
 
       - name: Check the move tests ran

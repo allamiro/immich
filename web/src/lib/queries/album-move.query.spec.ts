@@ -1,5 +1,6 @@
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
-import { getAlbumInfoQuery, moveAssetsToAlbumMutation } from '#lib/queries/album.query.ts';
+import { moveAssetsToAlbumMutation } from '#lib/queries/album-move.query.ts';
+import { getAlbumInfoQuery } from '#lib/queries/album.query.ts';
 import { executeMutation, queryClient } from '#lib/queries/client.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';

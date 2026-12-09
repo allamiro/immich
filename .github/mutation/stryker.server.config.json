@@ -10,9 +10,9 @@
   "jsonReporter": {
     "fileName": "reports/mutation/mutation.json"
   },
-  "mutate": ["src/services/album.service.ts"],
+  "mutate": ["src/services/album-move.service.ts"],
   "reporters": ["clear-text", "html", "json"],
-  "testFiles": ["src/services/album.service.spec.ts"],
+  "testFiles": ["src/services/album-move.service.spec.ts"],
   "testRunner": "vitest",
   "thresholds": {
     "break": 60,

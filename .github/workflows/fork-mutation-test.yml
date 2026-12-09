@@ -1,8 +1,8 @@
 # Mutation tests for the fork's "Move to album" feature. Fork Sync Upstream calls this workflow together
 # with Fork Regression after every merge; both must be green before a release is tagged or a build starts.
 #
-#   web     Stryker on moveAssetsToAlbumMutation and notifyMoveToAlbum in web/src/lib/queries/album.query.ts
-#   server  Stryker on moveAssets in server/src/services/album.service.ts
+#   web     Stryker on moveAssetsToAlbumMutation and notifyMoveToAlbum in web/src/lib/queries/album-move.query.ts
+#   server  Stryker on moveAssets in server/src/services/album-move.service.ts
 #   mobile  Dart has no maintained mutation testing tool that parses the language. The pub.dev package
 #           mutation_test does regular expression replacements on line ranges: it counts mutants that no
 #           longer compile as detected and its line ranges move whenever upstream edits a file. The mobile
@@ -52,10 +52,10 @@ on:
         type: string
   pull_request:
     paths:
-      - 'web/src/lib/queries/album.query.ts'
-      - 'web/src/lib/queries/album.query.spec.ts'
-      - 'server/src/services/album.service.ts'
-      - 'server/src/services/album.service.spec.ts'
+      - 'web/src/lib/queries/album-move.query.ts'
+      - 'web/src/lib/queries/album-move.query.spec.ts'
+      - 'server/src/services/album-move.service.ts'
+      - 'server/src/services/album-move.service.spec.ts'
       - 'mobile/lib/**/*album*'
       - 'mobile/test/**/*album*'
       - '.github/mutation/**'
@@ -73,7 +73,6 @@ defaults:
 
 env:
   MISE_ENV: ci
-  STRYKER_VERSION: 10.1.1
 
 jobs:
   select-targets:
@@ -90,7 +89,7 @@ jobs:
         env:
           REQUESTED_TARGET: ${{ inputs.target || 'all' }}
           WEB_TARGET: '{"target":"web","directory":"web","functions":"moveAssetsToAlbumMutation notifyMoveToAlbum","setup-tasks":"//:sdk:install //:sdk:build //web:install //web:playwright-install"}'
-          SERVER_TARGET: '{"target":"server","directory":"server","functions":"moveAssets","setup-tasks":"//server:install //:plugins //native:node:build","container":"ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34"}'
+          SERVER_TARGET: '{"target":"server","directory":"server","functions":"moveAssets","setup-tasks":"//server:install //:plugins //native:node:build"}'
         run: |
           mobile=false
           case "$REQUESTED_TARGET" in
@@ -119,7 +118,7 @@ jobs:
     needs: select-targets
     if: ${{ github.repository_owner != 'immich-app' && needs.select-targets.outputs.targets != '[]' }}
     runs-on: ubuntu-latest
-    container: ${{ matrix.container || '' }}
+    container: ${{ matrix.target == 'server' && 'ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34' || '' }}
     permissions:
       contents: read
     strategy:
@@ -210,10 +209,8 @@ jobs:
         run: |
           stryker_home="${RUNNER_TEMP}/stryker"
           mkdir -p "$stryker_home"
-          npm install --prefix "$stryker_home" --no-audit --no-fund --no-package-lock --ignore-scripts --legacy-peer-deps \
-            "@stryker-mutator/core@${STRYKER_VERSION}" \
-            "@stryker-mutator/vitest-runner@${STRYKER_VERSION}" \
-            "@stryker-mutator/typescript-checker@${STRYKER_VERSION}"
+          cp .github/mutation/stryker/package.json .github/mutation/stryker/package-lock.json "$stryker_home/"
+          (cd "$stryker_home" && npm ci --no-audit --no-fund --ignore-scripts --legacy-peer-deps)
           for peer in vitest typescript; do
             ln -s "${GITHUB_WORKSPACE}/${TARGET_DIRECTORY}/node_modules/${peer}" "${stryker_home}/node_modules/${peer}"
           done
