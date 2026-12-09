@@ -525,12 +525,58 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(stats.summarize(history)["package_total"], 500)
         self.assertEqual(badge(out, "downloads.json")["color"], "blue")
 
-    def test_a_private_package_whose_pages_are_missing_is_a_note(self):
+    def test_a_package_whose_public_pages_are_missing_is_a_note(self):
         self.publish_new()
+        self.new.package = stats.FetchError("HTTP 404", 404)
         self.new.pages = {"300": stats.FetchError("HTTP 404", 404)}
         code, history, _ = self.run(self.source, "2026-12-01T06:00:00Z", packages=self.both)
         self.assertEqual((code, history["errors"]), (0, []))
-        self.assertEqual(len(history["notes"]), 1)
+        self.assertEqual(history["notes"], [
+            "new-image is not published or not public yet; its downloads are counted once it can be read",
+        ])
+        self.assertEqual(package_state(history, "new-image")["versions"], {})
+
+    def test_a_package_with_a_known_total_that_disappears_is_an_error(self):
+        self.publish_new()
+        self.run(self.source, "2026-12-01T06:00:00Z", packages=self.both)
+        package_state_file = json.loads(self.run.previous.read_text())
+        package_state_file["packages"]["new-image"]["versions"] = {}
+        self.run.previous.write_text(json.dumps(package_state_file))
+        self.new.package = stats.FetchError("HTTP 404", 404)
+        self.new.versions_result = stats.FetchError("HTTP 404", 404)
+        self.new.listing = stats.FetchError("HTTP 404", 404)
+        code, history, _ = self.run(self.source, "2026-12-01T09:00:00Z", packages=self.both)
+        self.assertEqual(code, 2)
+        self.assertEqual(history["notes"], [])
+        self.assertIn("new-image: package page: HTTP 404", history["errors"])
+        self.assertEqual(package_state(history, "new-image")["package_total"]["value"], 4)
+
+    def test_a_missing_version_page_of_a_readable_package_is_an_error(self):
+        self.publish_new()
+        self.new.pages = {"300": stats.FetchError("HTTP 404", 404)}
+        code, history, _ = self.run(self.source, "2026-12-01T06:00:00Z", packages=self.both)
+        self.assertEqual(code, 2)
+        self.assertEqual(history["errors"], ["new-image: version 300 (abc1234, latest, v1.2.3-fork.1): HTTP 404"])
+        self.assertEqual(history["notes"], [])
+
+    def test_a_versions_api_404_of_a_public_package_falls_back_to_the_listing(self):
+        self.publish_new()
+        self.new.versions_result = stats.FetchError("HTTP 404", 404)
+        self.new.listing = [{"id": "300", "digest": None, "created": None, "tags": ["v1.2.3-fork.1", "abc1234", "latest"]}]
+        code, history, _ = self.run(self.source, "2026-12-01T06:00:00Z", packages=self.both)
+        self.assertEqual(code, 2)
+        self.assertEqual(history["errors"], ["new-image: versions API: HTTP 404"])
+        self.assertEqual(package_state(history, "new-image")["versions"]["300"]["last"]["total"], 4)
+        self.assertEqual(history["notes"], [])
+
+    def test_the_sum_is_unknown_while_a_read_package_has_no_total(self):
+        self.publish_new()
+        self.new.package = stats.FetchError("HTTP 500", 500)
+        code, history, _ = self.run(self.source, "2026-12-01T06:00:00Z", packages=self.both)
+        self.assertEqual(code, 2)
+        self.assertIsNotNone(package_state(history, "new-image")["versions"]["300"].get("last"))
+        self.assertIsNone(stats.summarize(history)["package_total"])
+        self.assertIn("all-time total of every package: unknown", (self.run.dir / "summary.md").read_text())
 
     def test_a_known_package_that_disappears_is_an_error(self):
         self.run(self.source, "2026-12-01T00:00:00Z", packages=self.both)

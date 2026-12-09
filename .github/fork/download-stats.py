@@ -363,7 +363,7 @@ def upgrade(history: dict[str, Any]) -> dict[str, Any]:
 
 
 def is_unpublished(state: dict[str, Any], error: Exception) -> bool:
-    return isinstance(error, FetchError) and error.status == 404 and not any(
+    return isinstance(error, FetchError) and error.status == 404 and not state.get("package_total") and not any(
         version.get("last") for version in state["versions"].values())
 
 
@@ -420,11 +420,18 @@ def update_package(package: str, state: dict[str, Any], history: dict[str, Any],
     versions: dict[str, Any] = state["versions"]
     tracking_started = utc(history["tracking_started"])
 
+    package_html: str | None = None
+    package_error: Exception | None = None
+    try:
+        package_html = source.package_page(package)
+    except FetchError as error:
+        if is_unpublished(state, error):
+            return True
+        package_error = error
+
     try:
         listed = source.versions(package)
     except (FetchError, ValueError, KeyError) as error:
-        if is_unpublished(state, error):
-            return True
         errors.append(f"versions API: {error}")
         try:
             listed = source.versions_from_listing(package)
@@ -467,8 +474,6 @@ def update_package(package: str, state: dict[str, Any], history: dict[str, Any],
         try:
             counts = parse_version_page(source.version_page(package, version_id), version.get("digest"))
         except (FetchError, ParseError) as error:
-            if is_unpublished(state, error):
-                return True
             errors.append(f"version {version_id} ({', '.join(version.get('tags', [])) or 'untagged'}): {error}")
             versions.setdefault(version_id, version)
             continue
@@ -499,15 +504,15 @@ def update_package(package: str, state: dict[str, Any], history: dict[str, Any],
         versions[version_id] = version
 
     try:
-        total = parse_package_page(source.package_page(package))
+        if package_html is None:
+            raise package_error or FetchError("package page not read")
+        total = parse_package_page(package_html)
         previous = state.get("package_total")
         if previous and total < previous["value"]:
             errors.append(f"package total went down from {previous['value']} to {total}; kept {previous['value']}")
         else:
             state["package_total"] = {"value": total, "at": iso(now)}
     except (FetchError, ParseError) as error:
-        if is_unpublished(state, error):
-            return True
         errors.append(f"package page: {error}")
     return False
 
@@ -529,6 +534,8 @@ def summarize(history: dict[str, Any]) -> dict[str, Any]:
     stable = [row["release"] for row in releases if release_key(row["release"])[3]]
     newest = max(stable or [row["release"] for row in releases], key=release_key, default=None)
     totals = [package["total"] for package in packages.values() if package["total"] is not None]
+    if any(package["total"] is None and package["rows"] for package in packages.values()):
+        totals = []
     return {
         "rows": rows,
         "packages": packages,
