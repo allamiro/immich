@@ -27,7 +27,7 @@ write_notes() {
     UPSTREAM_BASE_COMMIT=0123456789abcdef0123456789abcdef01234567 \
     SOURCE_COMMIT=89abcdef0123456789abcdef0123456789abcdef \
     REPOSITORY=allamiro/immich \
-    IMAGE=ghcr.io/allamiro/immich-server-allamiro \
+    IMAGE=ghcr.io/allamiro/allamiro-photos-server \
     DIGEST="sha256:$(printf '0123456789abcdef%.0s' 1 2 3 4)" \
     PLATFORMS='linux/amd64 linux/arm64' \
     DOCS_URL=https://github.com/allamiro/immich/blob/v3.4.1-fork.2/FORK.md \
@@ -72,9 +72,39 @@ check_notes() {
   else
     flunk "${name}: does not start with the unofficial notice"
   fi
+
+  if grep -qF 'Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team' <<< "$notes"; then
+    pass "${name}: names Allamiro Photos as an unofficial fork of Immich"
+  else
+    flunk "${name}: lacks the Allamiro Photos notice"
+  fi
+
+  if grep -qi 'Immich Allamiro' <<< "$notes"; then
+    flunk "${name}: uses the retired name Immich Allamiro"
+  else
+    pass "${name}: does not use the retired name"
+  fi
+
+  if grep -qF 'docker pull ghcr.io/allamiro/allamiro-photos-server:v3.4.1-fork.2' <<< "$notes"; then
+    pass "${name}: pulls the new image name"
+  else
+    flunk "${name}: does not pull the new image name"
+  fi
+
+  local legacy_line="- The same image is also published under its old name \`ghcr.io/allamiro/immich-server-allamiro:v3.4.1-fork.2\` until 2027-06-09. After that date the old name receives no updates; switch to \`ghcr.io/allamiro/allamiro-photos-server\`."
+  local legacy_count expected_count=0
+  [[ -z "${LEGACY:-}" ]] || expected_count=1
+  legacy_count=$(grep -cxF -- "$legacy_line" <<< "$notes" || true)
+  if [[ "$legacy_count" -eq "$expected_count" ]] && { [[ "$expected_count" -eq 1 ]] || [[ "$notes" != *immich-server-allamiro* ]]; }; then
+    pass "${name}: old image name line count ${legacy_count}"
+  else
+    flunk "${name}: old image name line count ${legacy_count}, expected ${expected_count}"
+  fi
 }
 
 check_notes 'first release, no migrations' PREVIOUS_TAG= MIGRATION_CHANGES=
+LEGACY=1 check_notes 'release while the old name is published' PREVIOUS_TAG=v3.4.1-fork.1 MIGRATION_CHANGES= \
+  LEGACY_IMAGE=ghcr.io/allamiro/immich-server-allamiro LEGACY_UNTIL=2027-06-09
 check_notes 'later release, migrations unknown' PREVIOUS_TAG=v3.4.1-fork.1 MIGRATION_CHANGES=unknown
 check_notes 'changed migrations' PREVIOUS_TAG=v3.4.1-fork.1 \
   MIGRATION_CHANGES=$'server/src/schema/migrations/1-a.ts\nserver/src/schema/migrations/2-b.ts'
