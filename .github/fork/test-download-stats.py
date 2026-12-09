@@ -72,7 +72,8 @@ class FakeSource:
         return self._give(self.package)
 
     def runs(self, workflow, since):
-        return self._give(self.runs_result.get(workflow, []))
+        runs = self._give(self.runs_result.get(workflow, []))
+        return [run for run in runs if stats.utc(run.get("created") or run["start"]) >= since]
 
 
 def api_version(version_id: str, created: str, tags: list[str], digest: str) -> dict:
@@ -253,6 +254,36 @@ class HistoryTests(unittest.TestCase):
         self.source.pages["90"] = version_page(23, 8, 4, OLD_DIGEST)
         _, history, _ = self.run(self.source, "2026-12-01T03:00:00Z")
         self.assertEqual((history["versions"]["90"]["ours"], history["versions"]["90"]["external"]), (0, 3))
+
+    def test_rerun_of_an_older_build_counts_as_ours(self):
+        self.run(self.source, "2026-12-01T00:00:00Z")
+        self.source.runs_result["fork-build-image.yml"] = [{
+            "id": 9, "workflow": "fork-build-image.yml", "created": "2026-11-27T00:00:00Z",
+            "start": "2026-12-01T02:00:00Z", "end": "2026-12-01T02:20:00Z", "head_sha": "abc1234ffff",
+            "head_branch": "v1.2.3-fork.1", "url": "",
+        }]
+        self.source.pages["100"] = version_page(32, 32, 12)
+        _, history, _ = self.run(self.source, "2026-12-01T03:00:00Z")
+        self.assertEqual((history["versions"]["100"]["ours"], history["versions"]["100"]["external"]), (2, 0))
+        self.assertEqual(history["versions"]["100"]["intervals"][-1]["reason"], "run 9")
+
+    def test_build_during_a_long_runs_outage_is_found_after_recovery(self):
+        self.run(self.source, "2026-12-01T00:00:00Z")
+        self.source.runs_result["fork-build-image.yml"] = stats.FetchError("HTTP 500")
+        self.source.pages["100"] = version_page(32, 32, 12)
+        for day in ("2026-12-20", "2027-01-10"):
+            code, history, _ = self.run(self.source, f"{day}T00:00:00Z")
+            self.assertIn(code, (2, 3))
+        self.assertEqual(history["runs_checked"], "2026-12-01T00:00:00Z")
+        self.source.runs_result["fork-build-image.yml"] = [{
+            "id": 10, "workflow": "fork-build-image.yml", "created": "2026-12-05T00:00:00Z",
+            "start": "2026-12-05T00:00:00Z", "end": "2026-12-05T00:20:00Z", "head_sha": "abc1234ffff",
+            "head_branch": "v1.2.3-fork.1", "url": "",
+        }]
+        code, history, _ = self.run(self.source, "2027-01-10T06:00:00Z")
+        self.assertEqual(code, 0)
+        self.assertEqual(history["runs_checked"], "2027-01-10T06:00:00Z")
+        self.assertEqual((history["versions"]["100"]["ours"], history["versions"]["100"]["external"]), (2, 0))
 
     def test_listed_own_pulls_are_subtracted(self):
         self.run(self.source, "2026-12-01T00:00:00Z")

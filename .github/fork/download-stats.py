@@ -51,6 +51,7 @@ RELEASE_TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.]+?))?-fork\.(\d
 NUMBER = re.compile(r"^\d{1,3}(?:,\d{3})*$|^\d+$")
 MAX_INTERVALS = 400
 MAX_RUNS = 500
+RERUN_DAYS = 30
 
 
 class FetchError(Exception):
@@ -258,6 +259,8 @@ class Source:
                 result.append({
                     "id": run["id"],
                     "workflow": workflow,
+                    "created": run.get("created_at"),
+                    "attempt": run.get("run_attempt", 1),
                     "start": run.get("run_started_at") or run.get("created_at"),
                     "end": run.get("updated_at") if run.get("status") == "completed" else None,
                     "head_sha": run.get("head_sha", ""),
@@ -333,6 +336,7 @@ def empty_history(now: dt.datetime, config: argparse.Namespace) -> dict[str, Any
         "consecutive_failures": 0,
         "errors": [],
         "runs": [],
+        "runs_checked": None,
         "versions": {},
     }
 
@@ -371,7 +375,8 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
             f"{'their' if skipped > 1 else 'its'} last counts are kept"
         )
 
-    since = (utc(history["updated"]) or now) - dt.timedelta(days=1)
+    runs_checked = utc(history.get("runs_checked")) or utc(history["updated"]) or now
+    since = runs_checked - dt.timedelta(days=RERUN_DAYS + 1)
     runs: list[dict[str, Any]] | None = []
     for workflow in config.own_workflows:
         try:
@@ -384,6 +389,7 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
         known = {run["id"]: run for run in history.get("runs", [])}
         known.update({run["id"]: run for run in runs})
         history["runs"] = sorted(known.values(), key=lambda run: run["start"] or "")[-MAX_RUNS:]
+        history["runs_checked"] = iso(now)
         runs = history["runs"]
 
     for version_id in wanted_ids:
