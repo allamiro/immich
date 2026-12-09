@@ -13,4 +13,5 @@ run = "prettier --write ."
 run = [
   "python3 -I fork/test-download-stats.py",
   "bash fork/test-registry.sh",
+  "bash fork/test-release-notes.sh",
 ]
