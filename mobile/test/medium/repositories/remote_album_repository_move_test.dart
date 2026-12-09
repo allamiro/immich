@@ -138,5 +138,17 @@ void main() {
 
       expect(await sut.getAssetIdsInAlbum(album.id, [asset.id]), isEmpty);
     });
+
+    test('finds the assets of a selection larger than the SQLite variable limit', () async {
+      final user = await ctx.newUser();
+      final album = await ctx.newRemoteAlbum(ownerId: user.id);
+      final first = await ctx.newRemoteAsset(ownerId: user.id);
+      final last = await ctx.newRemoteAsset(ownerId: user.id);
+      await ctx.newRemoteAlbumAsset(albumId: album.id, assetId: first.id);
+      await ctx.newRemoteAlbumAsset(albumId: album.id, assetId: last.id);
+      final selection = [first.id, for (var i = 0; i < 40000; i++) 'unknown-asset-$i', last.id];
+
+      expect(await sut.getAssetIdsInAlbum(album.id, selection), {first.id, last.id});
+    });
   });
 }

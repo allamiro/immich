@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
+import 'package:immich_mobile/constants/constants.dart';
 import 'package:immich_mobile/constants/enums.dart';
 import 'package:immich_mobile/data/db/main/database.dart';
 import 'package:immich_mobile/data/db/main/table/remote/album.drift.dart';
@@ -249,12 +251,16 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
   }
 
   Future<Set<String>> getAssetIdsInAlbum(String albumId, Iterable<String> assetIds) async {
-    final query = _db.remoteAlbumAssetEntity.selectOnly()
-      ..addColumns([_db.remoteAlbumAssetEntity.assetId])
-      ..where(_db.remoteAlbumAssetEntity.albumId.equals(albumId) & _db.remoteAlbumAssetEntity.assetId.isIn(assetIds));
+    final found = <String>{};
+    for (final slice in assetIds.toSet().slices(kDriftMaxChunk)) {
+      final query = _db.remoteAlbumAssetEntity.selectOnly()
+        ..addColumns([_db.remoteAlbumAssetEntity.assetId])
+        ..where(_db.remoteAlbumAssetEntity.albumId.equals(albumId) & _db.remoteAlbumAssetEntity.assetId.isIn(slice));
 
-    final rows = await query.get();
-    return rows.map((row) => row.read(_db.remoteAlbumAssetEntity.assetId)!).toSet();
+      final rows = await query.get();
+      found.addAll(rows.map((row) => row.read(_db.remoteAlbumAssetEntity.assetId)!));
+    }
+    return found;
   }
 
   Stream<(DateTime, DateTime)> watchDateRange(String albumId) {
