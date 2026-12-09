@@ -532,7 +532,7 @@ jobs:
             --jq '"\(.name): \(.url) (prerelease: \(.isPrerelease))"'
 
   copy-release:
-    name: Copy ${{ inputs.copy-release }} to the new image name
+    name: Copy a release to the new image name
     if: ${{ github.repository_owner != 'immich-app' && github.event_name == 'workflow_dispatch' && inputs.copy-release }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
