@@ -11,10 +11,22 @@
   "activity": "Harakatlar",
   "add": "Qoʻshish",
   "add_a_description": "Tavsif kiriting",
+  "assets_added_to_album_skipped_count": "{added, plural, one {# ta element} other {# ta element}} albomga qoʻshildi. {skipped, plural, one {# tasi} other {# tasi}} allaqachon u yerda edi.",
+  "assets_already_in_album_nothing_changed_count": "{count, plural, =1 {Element} other {Barcha # ta element}} allaqachon u yerda edi, shuning uchun hech narsa oʻzgarmadi.",
   "assets_cannot_be_moved_to_album_count": "{count, plural, one {# ta elementni} other {# ta elementni}} albomga koʻchirib boʻlmadi",
   "assets_moved_to_album_count": "{count, plural, one {# ta element} other {# ta element}} albomga koʻchirildi",
+  "assets_moved_to_album_skipped_count": "{moved, plural, one {# ta element} other {# ta element}} albomga koʻchirildi. Allaqachon u yerda boʻlgan {skipped, plural, one {# ta element} other {# ta element}} oʻtkazib yuborildi.",
+  "assets_removed_already_in_album_count": "{count, plural, one {# ta element} other {# ta element}} bu albomdan olib tashlandi. {count, plural, =1 {U} other {Ular}} hali ham {album} albomida bor.",
   "errors": {
     "error_moving_assets_to_album": "Elementlarni albomga koʻchirishda xatolik yuz berdi"
   },
-  "move_to_album": "Albomga koʻchirish"
+  "move_to_album": "Albomga koʻchirish",
+  "move_to_album_duplicates_all_description": "{count, plural, =1 {Uni bu albomdan olib tashlang yoki ikkala albomda ham qoldiring.} other {Ularni bu albomdan olib tashlang yoki ikkala albomda ham qoldiring.}}",
+  "move_to_album_duplicates_all_title": "{count, plural, =1 {Bu element} other {Barcha # ta element}} allaqachon {album} albomida bor",
+  "move_to_album_duplicates_keep_both": "Ikkalasida qoldirish",
+  "move_to_album_duplicates_move_all": "Barchasini koʻchirish",
+  "move_to_album_duplicates_remove": "Olib tashlash",
+  "move_to_album_duplicates_skip": "{count, plural, =1 {Uni oʻtkazib yuborish} other {Bularni oʻtkazib yuborish}}",
+  "move_to_album_duplicates_some_description": "{count, plural, =1 {«Barchasini koʻchirish» uni bu albomdan ham olib tashlaydi. «Uni oʻtkazib yuborish» uni ikkala albomda ham qoldiradi.} other {«Barchasini koʻchirish» ularni bu albomdan ham olib tashlaydi. «Bularni oʻtkazib yuborish» ularni ikkala albomda ham qoldiradi.}}",
+  "move_to_album_duplicates_some_title": "{count, plural, one {# ta element} other {# ta element}} allaqachon {album} albomida bor"
 }

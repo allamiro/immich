@@ -36,10 +36,22 @@
   "add_url": "Magdagdag ng URL",
   "added_to_archive": "Isinama sa archive",
   "added_to_favorites": "Isinama sa favorites",
+  "assets_added_to_album_skipped_count": "Naidagdag ang {added, plural, one {# asset} other {# na asset}} sa album. Nandoon na dati ang {skipped, plural, one {#} other {#}}.",
+  "assets_already_in_album_nothing_changed_count": "{count, plural, =1 {Nandoon na ang asset} other {Nandoon na ang lahat ng # asset}}, kaya walang nagbago.",
   "assets_cannot_be_moved_to_album_count": "Hindi mailipat ang {count, plural, one {# asset} other {# na asset}} sa album",
   "assets_moved_to_album_count": "Nailipat ang {count, plural, one {# asset} other {# na asset}} sa album",
+  "assets_moved_to_album_skipped_count": "Nailipat ang {moved, plural, one {# asset} other {# na asset}} sa album. Nilaktawan ang {skipped, plural, one {#} other {#}} na nandoon na.",
+  "assets_removed_already_in_album_count": "Inalis ang {count, plural, one {# asset} other {# na asset}} sa album na ito. Nasa {album} pa rin {count, plural, =1 {ito} other {ang mga ito}}.",
   "errors": {
     "error_moving_assets_to_album": "Nagkaproblema sa paglipat ng mga asset sa album"
   },
-  "move_to_album": "Ilipat sa album"
+  "move_to_album": "Ilipat sa album",
+  "move_to_album_duplicates_all_description": "{count, plural, =1 {Alisin ito sa album na ito, o panatilihin ito sa parehong album.} other {Alisin ang mga ito sa album na ito, o panatilihin ang mga ito sa parehong album.}}",
+  "move_to_album_duplicates_all_title": "{count, plural, =1 {Nasa {album} na ang asset na ito} other {Nasa {album} na ang lahat ng # asset}}",
+  "move_to_album_duplicates_keep_both": "Panatilihin pareho",
+  "move_to_album_duplicates_move_all": "Ilipat lahat",
+  "move_to_album_duplicates_remove": "Alisin",
+  "move_to_album_duplicates_skip": "{count, plural, =1 {Laktawan ito} other {Laktawan ang mga ito}}",
+  "move_to_album_duplicates_some_description": "{count, plural, =1 {Inaalis din ito ng “Ilipat lahat” sa album na ito. Iniiwan ito ng “Laktawan ito” sa parehong album.} other {Inaalis din ang mga ito ng “Ilipat lahat” sa album na ito. Iniiwan ang mga ito ng “Laktawan ang mga ito” sa parehong album.}}",
+  "move_to_album_duplicates_some_title": "{count, plural, one {Nasa {album} na ang # asset} other {Nasa {album} na ang # na asset}}"
 }

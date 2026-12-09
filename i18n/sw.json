@@ -1,8 +1,20 @@
 {
+  "assets_added_to_album_skipped_count": "{added, plural, one {Kipengee # kimeongezwa} other {Vipengee # vimeongezwa}} kwenye albamu. {skipped, plural, one {# kilikuwa tayari kipo humo} other {# vilikuwa tayari vipo humo}}.",
+  "assets_already_in_album_nothing_changed_count": "{count, plural, =1 {Kipengee kilikuwa tayari kipo humo} other {Vipengee vyote # vilikuwa tayari vipo humo}}, kwa hiyo hakuna kilichobadilika.",
   "assets_cannot_be_moved_to_album_count": "Imeshindikana kuhamisha {count, plural, one {kipengee #} other {vipengee #}} kwenye albamu",
   "assets_moved_to_album_count": "{count, plural, one {Kipengee # kimehamishwa} other {Vipengee # vimehamishwa}} kwenye albamu",
+  "assets_moved_to_album_skipped_count": "{moved, plural, one {Kipengee # kimehamishwa} other {Vipengee # vimehamishwa}} kwenye albamu. {skipped, plural, one {Kipengee # ambacho kilikuwa tayari kipo humo kimerukwa} other {Vipengee # ambavyo vilikuwa tayari vipo humo vimerukwa}}.",
+  "assets_removed_already_in_album_count": "{count, plural, one {Kipengee # kimeondolewa} other {Vipengee # vimeondolewa}} kwenye albamu hii. {count, plural, =1 {Bado kipo} other {Bado vipo}} kwenye {album}.",
   "errors": {
     "error_moving_assets_to_album": "Hitilafu wakati wa kuhamisha vipengee kwenye albamu"
   },
-  "move_to_album": "Hamisha kwenye albamu"
+  "move_to_album": "Hamisha kwenye albamu",
+  "move_to_album_duplicates_all_description": "{count, plural, =1 {Kiondoe kwenye albamu hii, au kiweke kwenye albamu zote mbili.} other {Viondoe kwenye albamu hii, au viweke kwenye albamu zote mbili.}}",
+  "move_to_album_duplicates_all_title": "{count, plural, =1 {Kipengee hiki tayari kipo} other {Vipengee vyote # tayari vipo}} kwenye {album}",
+  "move_to_album_duplicates_keep_both": "Weka zote mbili",
+  "move_to_album_duplicates_move_all": "Hamisha vyote",
+  "move_to_album_duplicates_remove": "Ondoa",
+  "move_to_album_duplicates_skip": "{count, plural, =1 {Ruka hiki} other {Ruka hivi}}",
+  "move_to_album_duplicates_some_description": "{count, plural, =1 {“Hamisha vyote” pia hukiondoa kwenye albamu hii. “Ruka hiki” hukiacha kwenye albamu zote mbili.} other {“Hamisha vyote” pia huviondoa kwenye albamu hii. “Ruka hivi” huviacha kwenye albamu zote mbili.}}",
+  "move_to_album_duplicates_some_title": "{count, plural, one {Kipengee # tayari kipo} other {Vipengee # tayari vipo}} kwenye {album}"
 }
