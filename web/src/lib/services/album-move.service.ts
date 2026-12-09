@@ -58,7 +58,8 @@ export const moveAssetsToAlbum = async (
     return false;
   }
 
-  const idsToMove = choice === 'skip' ? assetIds.filter((id) => !duplicateIds.includes(id)) : assetIds;
+  const duplicates = new Set(duplicateIds);
+  const idsToMove = choice === 'skip' ? assetIds.filter((id) => !duplicates.has(id)) : assetIds;
   const results = await executeMutation(
     () =>
       moveAssetsToAlbumMutation({
