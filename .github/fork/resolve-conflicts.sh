@@ -91,6 +91,18 @@ regenerate_once() {
   grep -q -x -F "regenerate"$'\t'"$1" "$report_file" || report regenerate "$1"
 }
 
+regenerate_for_source() {
+  local path=$1
+  [[ "$no_regenerate" != true ]] || return 0
+  [[ "$path" == *.spec.ts ]] && return 0
+  if [[ "$path" == server/package.json || "$path" =~ ^server/src/.+\.ts$ ]]; then
+    regenerate_once open-api
+  fi
+  if [[ "$path" =~ ^server/src/(repositories|schema)/.+\.ts$ ]]; then
+    regenerate_once sql
+  fi
+}
+
 rule_generated() {
   local path=$1 task='' different
   local -a inputs=()
@@ -273,6 +285,7 @@ apply() {
   dropped=''
   touch "$report_file"
   while IFS= read -r -d '' path; do
+    regenerate_for_source "$path"
     rule_generated "$path" || rule_locale "$path" || rule_carried "$path" || true
   done < <(git diff --name-only --diff-filter=U -z)
   drop_rows

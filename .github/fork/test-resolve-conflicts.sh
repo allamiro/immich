@@ -160,6 +160,45 @@ run_rules --no-regenerate
 expect 'without regeneration that lock is refused' 'refused generated' "$(decision pnpm-lock.yaml)"
 git merge --abort
 
+echo '# regeneration for conflicted sources'
+new_repo sources
+put server/src/controllers/album.controller.ts $'base\n'
+put server/src/repositories/album.repository.ts $'base\n'
+put server/src/services/album.service.spec.ts $'base\n'
+put web/src/lib/a.ts $'base\n'
+commit base > /dev/null
+git branch -q upstream
+git switch --quiet -c fork
+for file in server/src/controllers/album.controller.ts server/src/repositories/album.repository.ts server/src/services/album.service.spec.ts web/src/lib/a.ts; do put "$file" $'fork\n'; done
+commit fork > /dev/null
+git switch --quiet upstream
+for file in server/src/controllers/album.controller.ts server/src/repositories/album.repository.ts server/src/services/album.service.spec.ts web/src/lib/a.ts; do put "$file" $'upstream\n'; done
+commit upstream > /dev/null
+start_merge
+run_rules
+expect 'a conflicted controller and repository ask for open-api and sql' 'open-api sql' "$(tasks)"
+expect 'the source files stay for the next layers' 'server/src/controllers/album.controller.ts server/src/repositories/album.repository.ts server/src/services/album.service.spec.ts web/src/lib/a.ts' "$(unmerged)"
+git merge --abort
+start_merge
+run_rules --no-regenerate
+expect 'without regeneration conflicted sources ask for nothing' '' "$(tasks)"
+git merge --abort
+new_repo sources-other
+put server/src/services/album.service.spec.ts $'base\n'
+put web/src/lib/a.ts $'base\n'
+commit base > /dev/null
+git branch -q upstream
+git switch --quiet -c fork
+for file in server/src/services/album.service.spec.ts web/src/lib/a.ts; do put "$file" $'fork\n'; done
+commit fork > /dev/null
+git switch --quiet upstream
+for file in server/src/services/album.service.spec.ts web/src/lib/a.ts; do put "$file" $'upstream\n'; done
+commit upstream > /dev/null
+start_merge
+run_rules
+expect 'a conflicted spec file or web file asks for nothing' '' "$(tasks)"
+git merge --abort
+
 echo '# locale files'
 new_repo locale
 en_base=$'{\n  "album": "Album",\n  "errors": {\n    "a": "A"\n  },\n  "hello": "Hello",\n  "removed_upstream": "Old"\n}\n'
