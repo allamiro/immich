@@ -10,5 +10,11 @@
   "active_count": "Faol: {count}",
   "activity": "Harakatlar",
   "add": "Qoʻshish",
-  "add_a_description": "Tavsif kiriting"
+  "add_a_description": "Tavsif kiriting",
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# ta elementni} other {# ta elementni}} albomga koʻchirib boʻlmadi",
+  "assets_moved_to_album_count": "{count, plural, one {# ta element} other {# ta element}} albomga koʻchirildi",
+  "errors": {
+    "error_moving_assets_to_album": "Elementlarni albomga koʻchirishda xatolik yuz berdi"
+  },
+  "move_to_album": "Albomga koʻchirish"
 }

@@ -250,6 +250,12 @@
     "memory_generate_job": "Erinnerungen Generierung",
     "metadata_extraction_job": "Metadaten extrahieren"
   },
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# Datei konnte} other {# Dateien konnten}} nicht ins Album verschoben werden",
+  "assets_moved_to_album_count": "{count, plural, one {# Datei} other {# Dateien}} ins Album verschoben",
+  "errors": {
+    "error_moving_assets_to_album": "Fehler beim Verschieben von Dateien ins Album"
+  },
+  "move_to_album": "In Album verschieben",
   "video_quality": "Videoqualität",
   "videos": "Videos",
   "view": "Aasicht",
