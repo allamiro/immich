@@ -1,1 +1,8 @@
-{}
+{
+  "assets_cannot_be_moved_to_album_count": "Nije moguće premjestiti {count, plural, one {# stavku} few {# stavke} other {# stavki}} u album",
+  "assets_moved_to_album_count": "{count, plural, one {Premještena # stavka} few {Premještene # stavke} other {Premješteno # stavki}} u album",
+  "errors": {
+    "error_moving_assets_to_album": "Greška pri premještanju stavki u album"
+  },
+  "move_to_album": "Premjesti u album"
+}

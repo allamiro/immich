@@ -610,7 +610,9 @@
   "assets_added_to_albums_count": "Bætti við {assetTotal, plural, one {# eign} other {# eignum}} í {albumTotal, plural, one {# myndasafn} other {# myndasöfn}}",
   "assets_cannot_be_added_to_album_count": "Ekki hægt að bæta {count, plural, one {eign} other {eignum}} í myndasafnið",
   "assets_cannot_be_added_to_albums": "Ekki hægt að bæta {count, plural, one {eign} other {eignum}} í neitt af þessum myndasöfnum",
+  "assets_cannot_be_moved_to_album_count": "Ekki tókst að færa {count, plural, one {# eign} other {# eignir}} í myndasafnið",
   "assets_count": "{count, plural, one {# eign} other {# eignir}}",
+  "assets_moved_to_album_count": "Færði {count, plural, one {# eign} other {# eignir}} í myndasafnið",
   "assets_moved_to_trash_count": "Færði {count, plural, one {# eign} other {# eignir}} í ruslið",
   "assets_permanently_deleted_count": "Eyddi {count, plural, one {# eign} other {# eignum}} fyrir fullt og allt",
   "assets_removed_count": "Fjarlægði {count, plural, one {# eign} other {# eignir}}",
@@ -959,6 +961,7 @@
     "error_deleting_shared_user": "Villa við að eyða deildum notanda",
     "error_downloading": "Villa við að hlaða niður {filename}",
     "error_hiding_buy_button": "Villa við að fela kauptakkann",
+    "error_moving_assets_to_album": "Villa við að færa eignir í safn",
     "error_removing_assets_from_album": "Villa við að fjarlægja eignir úr safni, athugið stjórnborð fyrir frekari upplýsingar",
     "error_selecting_all_assets": "Villa við að velja allar eignir",
     "exclusion_pattern_already_exists": "Útilokunarmynstur er nú þegar til.",
@@ -1183,6 +1186,7 @@
     "day_at_onepm": "Alla daga klukkan 13"
   },
   "map": "Kort",
+  "move_to_album": "Færa í albúm",
   "photos": "Ljósmyndir",
   "sharing": "Deiling",
   "yes": "Já"

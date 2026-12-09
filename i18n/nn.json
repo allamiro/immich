@@ -362,6 +362,8 @@
   "asset_skipped": "Hoppa over",
   "asset_uploaded": "Opplasta",
   "asset_uploading": "Lastar opp…",
+  "assets_cannot_be_moved_to_album_count": "Kunne ikkje flytte {count, plural, one {# element} other {# element}} til albumet",
+  "assets_moved_to_album_count": "Flytta {count, plural, one {# element} other {# element}} til albumet",
   "back": "Tilbake",
   "backward": "Bakover",
   "camera": "Kamera",
@@ -422,6 +424,9 @@
   "duration": "Lengde",
   "edit": "Rediger",
   "editor": "Redigeringsverktøy",
+  "errors": {
+    "error_moving_assets_to_album": "Feil ved flytting av element til albumet"
+  },
   "explore": "Utforsk",
   "explorer": "Utforsker",
   "folders_feature_description": "Bla gjennom mappe for bileta og videoane på filsystemet",
@@ -454,6 +459,7 @@
   "model": "Modell",
   "month": "Månad",
   "more": "Meir",
+  "move_to_album": "Flytt til album",
   "name": "Namn",
   "never": "Aldri",
   "next": "Neste",

@@ -145,6 +145,8 @@
   "asset_uploaded": "Прикачено",
   "asset_uploading": "Прикачување…",
   "assets": "Средства",
+  "assets_cannot_be_moved_to_album_count": "Неуспешно преместување на {count, plural, one {# средство} other {# средства}} во албумот",
+  "assets_moved_to_album_count": "{count, plural, one {Преместено е # средство} other {Преместени се # средства}} во албумот",
   "authorized_devices": "Авторизирани уреди",
   "back": "Назад",
   "backup": "Резервна копија",
@@ -212,6 +214,9 @@
   "enabled": "Овозможено",
   "end_date": "Краен датум",
   "error": "Грешка",
+  "errors": {
+    "error_moving_assets_to_album": "Грешка при преместување средства во албумот"
+  },
   "exif": "Exif",
   "expand_all": "Прошири ги сите",
   "expire_after": "Да истече после",
@@ -271,6 +276,7 @@
   "model": "Модел",
   "month": "Месец",
   "more": "Уште",
+  "move_to_album": "Премести во албум",
   "name": "Име",
   "never": "Никогаш",
   "new_password": "Нова лозинка",
