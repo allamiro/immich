@@ -108,6 +108,7 @@ jobs:
       - name: Check the committed spec and SDK are up to date
         if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           drift=$(git status --porcelain -- open-api/immich-openapi-specs.json packages/sdk/src)
           if [[ -n "$drift" ]]; then
             echo "::error::The committed OpenAPI spec or TypeScript SDK differ from what the server generates. Run 'mise //:open-api' and commit the result."
