@@ -25,6 +25,7 @@ describe('moveAssetsToAlbum', () => {
   let show: MockInstance<typeof modalManager.show>;
   let primary: MockInstance<typeof toastManager.primary>;
   let danger: MockInstance<typeof toastManager.danger>;
+  let warning: MockInstance<typeof toastManager.warning>;
 
   const answer = (...results: unknown[]) => {
     for (const result of results) {
@@ -43,6 +44,7 @@ describe('moveAssetsToAlbum', () => {
     show = vi.spyOn(modalManager, 'show');
     primary = vi.spyOn(toastManager, 'primary');
     danger = vi.spyOn(toastManager, 'danger');
+    warning = vi.spyOn(toastManager, 'warning');
   });
 
   afterEach(() => {
@@ -65,8 +67,15 @@ describe('moveAssetsToAlbum', () => {
       excludedAlbumIds: [sourceAlbum.id],
       multiple: false,
     });
+    expect(api.searchAssets.calls).toHaveLength(1);
     expect(api.searchAssets).toHaveBeenCalledWith({
-      body: { albumIds: [sourceAlbum.id, targetAlbum.id], page: 1, size: 1000 },
+      body: {
+        filter: {
+          albumIds: { all: [sourceAlbum.id, targetAlbum.id] },
+          or: assetIds.map((id) => ({ id: { eq: id } })),
+        },
+        size: 1000,
+      },
     });
     expect(api.moveAssetsToAlbum.calls).toHaveLength(1);
     expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
@@ -135,7 +144,10 @@ describe('moveAssetsToAlbum', () => {
       body: { targetAlbumId: targetAlbum.id, assetIds },
     });
     expect(primary).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ description: 'Moved 3 assets to the album' }),
+      expect.objectContaining({
+        title: 'Moved 2 assets to the album',
+        description: 'Removed 1 asset from this album. It is still in Trip.',
+      }),
       { timeout: 5000 },
     );
   });
@@ -240,6 +252,33 @@ describe('moveAssetsToAlbum', () => {
 
     expect(moved).toBe(true);
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+  });
+
+  test('names the skipped assets when the others could not be moved', async ({ api, settle }) => {
+    answer([targetAlbum], 'skip');
+    api.on({
+      searchAssets: () => searchResult(['asset-2']),
+      moveAssetsToAlbum: () => ({
+        json: [
+          { id: 'asset-1', success: false, error: BulkIdErrorReason.NotFound },
+          { id: 'asset-3', success: false, error: BulkIdErrorReason.NotFound },
+        ],
+      }),
+    });
+
+    const moved = await moveAssetsToAlbum($t, sourceAlbum, assetIds);
+    await settle();
+
+    expect(moved).toBe(false);
+    expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: sourceAlbum.id },
+      body: { targetAlbumId: targetAlbum.id, assetIds: ['asset-1', 'asset-3'] },
+    });
+    expect(primary).not.toHaveBeenCalled();
+    expect(warning).toHaveBeenCalledExactlyOnceWith({
+      title: 'Could not move 2 assets to the album',
+      description: 'Skipped 1 asset that was already there.',
+    });
   });
 
   test('reports no move when the move request fails', async ({ api, logger, settle }) => {

@@ -1,7 +1,7 @@
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
 import AlbumPickerModal from '#lib/modals/AlbumPickerModal.svelte';
 import AssetMoveDuplicatesModal from '#lib/modals/AssetMoveDuplicatesModal.svelte';
-import { getAssetIdsInAllAlbums, moveAssetsToAlbumMutation } from '#lib/queries/album-move.query.ts';
+import { getAssetIdsAlreadyInAlbum, moveAssetsToAlbumMutation } from '#lib/queries/album-move.query.ts';
 import { executeMutation } from '#lib/queries/client.ts';
 import { isAlbumOwner } from '#lib/services/album.service.ts';
 import { handleError } from '#lib/utils/handle-error.ts';
@@ -19,7 +19,7 @@ const findAssetsAlreadyInAlbum = async (
   assetIds: string[],
 ) => {
   try {
-    const inBothAlbums = await getAssetIdsInAllAlbums([sourceAlbum.id, targetAlbum.id]);
+    const inBothAlbums = await getAssetIdsAlreadyInAlbum(sourceAlbum.id, targetAlbum.id, assetIds);
     return assetIds.filter((id) => inBothAlbums.has(id));
   } catch (error) {
     handleError(error, $t('errors.error_moving_assets_to_album'));
@@ -59,9 +59,13 @@ export const moveAssetsToAlbum = async (
   }
 
   const idsToMove = choice === 'skip' ? assetIds.filter((id) => !duplicateIds.includes(id)) : assetIds;
-  const alreadyInAlbumName = duplicateIds.length === assetIds.length ? targetAlbum.albumName : undefined;
   const results = await executeMutation(
-    () => moveAssetsToAlbumMutation({ skippedCount: assetIds.length - idsToMove.length, alreadyInAlbumName }),
+    () =>
+      moveAssetsToAlbumMutation({
+        skippedCount: assetIds.length - idsToMove.length,
+        alreadyInAlbumIds: duplicateIds,
+        albumName: targetAlbum.albumName,
+      }),
     [{ id: sourceAlbum.id, albumMoveAssetsDto: { targetAlbumId: targetAlbum.id, assetIds: idsToMove } }],
   );
   return results?.some(({ success }) => success) ?? false;
