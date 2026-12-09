@@ -23,22 +23,22 @@ Move to album is this fork's own feature: it moves selected assets from one albu
 
 ## Server (`server/`)
 
-- Endpoint `PUT /albums/:id/assets/move` in `src/controllers/album.controller.ts`, operation id `moveAssetsToAlbum`, body `AlbumMoveAssetsDto` with `targetAlbumId` and `assetIds` in `src/dtos/album.dto.ts`.
-- Logic in `AlbumService.moveAssets` (`src/services/album.service.ts`); one transaction in `AlbumRepository.moveAssetIds` (`src/repositories/album.repository.ts`).
+- Endpoint `PUT /albums/:id/assets/move` in `AlbumMoveController` (`src/controllers/album-move.controller.ts`), operation id `moveAssetsToAlbum`, body `AlbumMoveAssetsDto` with `targetAlbumId` and `assetIds` in `src/dtos/album-move.dto.ts`. The controller and service are registered in `src/controllers/index.ts` and `src/services/index.ts`.
+- Logic in `AlbumMoveService.moveAssets` (`src/services/album-move.service.ts`); one transaction in `AlbumRepository.moveAssetIds` (`src/repositories/album.repository.ts`). `src/controllers/album.controller.ts`, `src/services/album.service.ts` and `src/dtos/album.dto.ts` hold no move code.
 - The same access checks as `addAssets` and `removeAssets`, for both albums.
 - Returns per-asset results in the `BulkIdResponseDto` shape.
 - Emits `AlbumUpdate` with `{ id, userIds, recipientIds }`: for the target album when it gained an asset (recipients are the other members), and for the source album whenever something moved (no recipients).
 - Next to each `AlbumUpdate` it calls `this.resourceRepository.send({ userIds, changed: [Resource.album({ id })] })`, once for the target album's users when the target gained an asset and once for the source album's users, like `addAssets` and `removeAssets`.
 - ESM imports with a `.js` suffix. After a controller or DTO change, `mise //:open-api` regenerates the spec and the clients; generated files are never edited by hand.
-- Tests: `src/services/album.service.spec.ts`, `src/controllers/album.controller.spec.ts`, `test/medium/specs/services/album.service.spec.ts`, `e2e/src/specs/server/api/album.e2e-spec.ts`.
+- Tests: `src/services/album-move.service.spec.ts`, `src/controllers/album-move.controller.spec.ts`, `test/medium/specs/services/album-move.service.spec.ts`, `e2e/src/specs/server/api/album-move.e2e-spec.ts`.
 
 ## Web (`web/`)
 
-- The request, the toasts and the `AlbumRemoveAssets` event live in `moveAssetsToAlbumMutation` and `notifyMoveToAlbum` in `src/lib/queries/album.query.ts`. `src/lib/services/album.service.ts` holds no move code.
-- The menu entry is the `MoveToAlbum` `ActionItem` in `getAssetBulkActions` (`src/lib/services/asset.service.ts`), next to `RemoveFromAlbum` with the same condition. The album page renders it with `<ActionMenuItem action={Actions.MoveToAlbum} />`.
+- The request, the toasts and the `AlbumRemoveAssets` event live in `moveAssetsToAlbumMutation` and `notifyMoveToAlbum` in `src/lib/queries/album-move.query.ts`. `src/lib/queries/album.query.ts` and `src/lib/services/album.service.ts` hold no move code.
+- The menu entry is the `ActionItem` from `getMoveToAlbumAction` (`src/lib/services/album-move.service.ts`), used as `MoveToAlbum` in `getAssetBulkActions` (`src/lib/services/asset.service.ts`) next to `RemoveFromAlbum` with the same condition. The album page renders it with `<ActionMenuItem action={Actions.MoveToAlbum} />`.
 - `src/lib/modals/AssetMoveToAlbumModal.svelte` wraps `AlbumPickerModal` (props `title`, `excludedAlbumIds`, `multiple`; `multiple` defaults to `true` so Add to album is unchanged) and resolves with `true` when at least one asset moved; the action then clears the selection.
 - Imports use the `#lib/*` alias with a `.ts` extension.
-- Tests: `src/lib/queries/album.query.spec.ts`.
+- Tests: `src/lib/queries/album-move.query.spec.ts`.
 
 ## Mobile (`mobile/`)
 
@@ -47,7 +47,7 @@ Move to album is this fork's own feature: it moves selected assets from one albu
 - `lib/presentation/widgets/album/album_selector.widget.dart` takes `excludedAlbumIds` and shows `MoveToAlbumHeader`; the existing album selection sheet is reused.
 - Strings come from `i18n/en.json` and are read with `context.t.<key>`.
 - The Dart client is generated into `mobile/generated/openapi/` and is not committed.
-- Tests: `test/medium/repositories/remote_album_repository_test.dart`, `test/unit/services/remote_album_service_test.dart`, `test/providers/infrastructure/remote_album_provider_test.dart` and every test that mentions `moveAssets` or `MoveToAlbum`.
+- Tests: `test/medium/repositories/remote_album_repository_move_test.dart`, `test/unit/services/remote_album_service_move_test.dart`, `test/providers/infrastructure/remote_album_provider_move_test.dart`, `test/unit/repositories/album_api_repository_move_test.dart`, `test/unit/presentation/actions/move_to_album_action_test.dart` and every test that mentions `moveAssets` or `MoveToAlbum`.
 
 ## Strings
 
