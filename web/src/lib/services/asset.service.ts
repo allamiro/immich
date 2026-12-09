@@ -7,7 +7,6 @@ import { featureFlagsManager } from '#lib/managers/feature-flags-manager.svelte.
 import type { TimelineAsset } from '#lib/managers/timeline-manager/types.ts';
 import AssetAddToAlbumModal from '#lib/modals/AssetAddToAlbumModal.svelte';
 import AssetDeleteConfirmModal from '#lib/modals/AssetDeleteConfirmModal.svelte';
-import AssetMoveToAlbumModal from '#lib/modals/AssetMoveToAlbumModal.svelte';
 import AssetSelectionChangeDateModal from '#lib/modals/AssetSelectionChangeDateModal.svelte';
 import AssetTagModal from '#lib/modals/AssetTagModal.svelte';
 import AssetUpdateDescriptionConfirmModal from '#lib/modals/AssetUpdateDescriptionConfirmModal.svelte';
@@ -26,6 +25,7 @@ import { executeMutation, queryClient, readPreloadedQuery, type ConfirmOptions }
 import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
 import { restoreAssetsMutation } from '#lib/queries/trash.query.ts';
 import { Route } from '#lib/route.ts';
+import { getMoveToAlbumAction } from '#lib/services/album-move.service.ts';
 import { showDeleteModal } from '#lib/stores/preferences.store.ts';
 import { SlideshowState, slideshowStore } from '#lib/stores/slideshow.store.ts';
 import type { LatLng } from '#lib/types.ts';
@@ -80,7 +80,6 @@ import {
   mdiTagMultipleOutline,
   mdiTagPlusOutline,
   mdiText,
-  mdiTransferRight,
   mdiTune,
 } from '@mdi/js';
 import { DateTime } from 'luxon';
@@ -177,17 +176,6 @@ export const getAssetBulkActions = ($t: MessageFormatter, album?: AlbumResponseD
     onAction: () => handleFavoriteAssets(ownedAssets, true),
   };
 
-  const MoveToAlbum: ActionItem = {
-    title: $t('move_to_album'),
-    icon: mdiTransferRight,
-    $if: () => !!album && (isAlbumOwner || assetMultiSelectManager.isAllUserOwned),
-    onAction: async () => {
-      if (await modalManager.show(AssetMoveToAlbumModal, { assetIds, sourceAlbum: album! })) {
-        assetMultiSelectManager.clear();
-      }
-    },
-  };
-
   const RemoveFromAlbum: ActionItem = {
     title: $t('remove_from_album'),
     icon: mdiImageRemoveOutline,
@@ -256,7 +244,7 @@ export const getAssetBulkActions = ($t: MessageFormatter, album?: AlbumResponseD
     ChangeLocation,
     CreateSharedLink,
     Favorite,
-    MoveToAlbum,
+    MoveToAlbum: getMoveToAlbumAction($t, album),
     RemoveFromAlbum,
     Tag,
     Unarchive,
