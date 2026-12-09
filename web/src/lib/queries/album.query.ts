@@ -1,5 +1,6 @@
 import { authManager } from '#lib/managers/auth-manager.svelte.ts';
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
+import { notifyAddedDuplicates } from '#lib/queries/album-add-notice.ts';
 import { asMutation, queryClient } from '#lib/queries/client.ts';
 import { Route } from '#lib/route.ts';
 import { getFormatter } from '#lib/utils/i18n.ts';
@@ -192,7 +193,9 @@ export const addAssetsToAlbumsMutation = ({ notify = true }: { notify?: boolean 
       if (notify) {
         const $t = await getFormatter();
         if (Array.isArray(results)) {
-          notifyAddToAlbum($t, albumIds[0], assetIds, results);
+          if (!(await notifyAddedDuplicates($t, albumIds[0], results))) {
+            notifyAddToAlbum($t, albumIds[0], assetIds, results);
+          }
         } else {
           notifyAddToAlbums($t, albumIds, assetIds, results);
         }
