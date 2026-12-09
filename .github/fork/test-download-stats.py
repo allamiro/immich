@@ -507,6 +507,8 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(history["schema"], 2)
         self.assertNotIn("package", history)
+        page = (out / "stats" / "index.html").read_text()
+        self.assertLess(page.index("ghcr.io/example/new-image</code></h2>"), page.index("ghcr.io/example/example-image</code></h2>"))
         self.assertEqual(history["tracking_started"], "2026-12-01T00:00:00Z")
         old = package_state(history)["versions"]["100"]
         self.assertEqual((old["baseline"]["total"], old["external"]), (30, 7))

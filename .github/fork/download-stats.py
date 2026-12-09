@@ -390,8 +390,9 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
     errors: list[str] = []
     notes: list[str] = []
     runs = read_runs(history, source, now, config, errors)
+    history["packages"] = {package: history["packages"].get(package) or empty_package() for package in config.packages}
     for package in config.packages:
-        state = history["packages"].setdefault(package, empty_package())
+        state = history["packages"][package]
         package_errors: list[str] = []
         unpublished = update_package(package, state, history, source, now, config, own_pulls, runs,
                                      package_errors, notes)
