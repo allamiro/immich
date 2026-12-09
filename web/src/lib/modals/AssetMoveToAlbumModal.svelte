@@ -1,6 +1,6 @@
 <script lang="ts">
   import AlbumPickerModal from '#lib/modals/AlbumPickerModal.svelte';
-  import { moveAssetsToAlbumMutation } from '#lib/queries/album.query.ts';
+  import { moveAssetsToAlbumMutation } from '#lib/queries/album-move.query.ts';
   import { executeMutation } from '#lib/queries/client.ts';
   import { type AlbumResponseDto } from '@immich/sdk';
   import { t } from 'svelte-i18n';
