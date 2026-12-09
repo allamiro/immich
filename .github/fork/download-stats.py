@@ -17,7 +17,9 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-SCHEMA = 1
+SCHEMA = 2
+PACKAGES = "allamiro-photos-server,immich-server-allamiro"
+PRODUCT = "Allamiro Photos"
 CHANNEL_TAGS = ("latest", "main", "edge")
 BUILD_WORKFLOW = "fork-build-image.yml"
 RELEASE_TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.]+?))?-fork\.(\d+)$")
@@ -30,7 +32,9 @@ RERUN_DAYS = 30
 
 
 class FetchError(Exception):
-    pass
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
 
 
 class ParseError(Exception):
@@ -156,7 +160,7 @@ class Http:
             except urllib.error.HTTPError as error:
                 last_error = f"HTTP {error.code}"
                 if error.code not in (429, 500, 502, 503, 504):
-                    raise FetchError(f"{url}: {last_error}") from None
+                    raise FetchError(f"{url}: {last_error}", error.code) from None
                 retry_after = error.headers.get("Retry-After", "")
                 wait = int(retry_after) if retry_after.isdigit() else 2 ** attempt
             except (urllib.error.URLError, TimeoutError, OSError) as error:
@@ -168,16 +172,17 @@ class Http:
 
 
 class Source:
-    def __init__(self, http: Http, owner: str, package: str, repository: str, max_api_pages: int):
+    def __init__(self, http: Http, owner: str, repository: str, max_api_pages: int):
         self.http = http
         self.owner = owner
-        self.package = package
         self.repository = repository
         self.max_api_pages = max_api_pages
-        self.package_url = f"https://github.com/{repository}/pkgs/container/{package}"
 
-    def versions(self) -> list[dict[str, Any]]:
-        quoted = urllib.parse.quote(self.package, safe="")
+    def package_url(self, package: str) -> str:
+        return f"https://github.com/{self.repository}/pkgs/container/{package}"
+
+    def versions(self, package: str) -> list[dict[str, Any]]:
+        quoted = urllib.parse.quote(package, safe="")
         result = []
         for page in range(1, self.max_api_pages + 1):
             body, _ = self.http.get(
@@ -198,22 +203,22 @@ class Source:
                 return result
         raise FetchError(f"more than {self.max_api_pages} pages of versions")
 
-    def versions_from_listing(self) -> list[dict[str, Any]]:
+    def versions_from_listing(self, package: str) -> list[dict[str, Any]]:
         found: dict[str, list[str]] = {}
         for page in range(1, self.max_api_pages + 1):
-            body, _ = self.http.get(f"{self.package_url}/versions?filters%5Bversion_type%5D=tagged&page={page}")
-            listed = parse_versions_listing(body, self.package)
+            body, _ = self.http.get(f"{self.package_url(package)}/versions?filters%5Bversion_type%5D=tagged&page={page}")
+            listed = parse_versions_listing(body, package)
             new = {k: v for k, v in listed.items() if k not in found}
             if not new:
                 break
             found.update(new)
         return [{"id": k, "digest": None, "created": None, "tags": v} for k, v in found.items()]
 
-    def version_page(self, version_id: str) -> str:
-        return self.http.get(f"{self.package_url}/{version_id}")[0]
+    def version_page(self, package: str, version_id: str) -> str:
+        return self.http.get(f"{self.package_url(package)}/{version_id}")[0]
 
-    def package_page(self) -> str:
-        return self.http.get(self.package_url)[0]
+    def package_page(self, package: str) -> str:
+        return self.http.get(self.package_url(package))[0]
 
     def runs(self, workflow: str, since: dt.datetime) -> list[dict[str, Any]]:
         result = []
@@ -331,30 +336,97 @@ def empty_history(now: dt.datetime, config: argparse.Namespace) -> dict[str, Any
     return {
         "schema": SCHEMA,
         "repository": config.repository,
-        "package": config.package,
+        "packages": {},
         "tracking_started": iso(now),
         "updated": None,
-        "package_total": None,
         "consecutive_failures": 0,
         "errors": [],
         "runs": [],
         "runs_checked": None,
-        "versions": {},
     }
+
+
+def empty_package() -> dict[str, Any]:
+    return {"package_total": None, "versions": {}}
+
+
+def upgrade(history: dict[str, Any]) -> dict[str, Any]:
+    if history.get("schema") == 1 and isinstance(history.get("package"), str):
+        package = history.pop("package")
+        history["packages"] = {
+            package: {"package_total": history.pop("package_total", None), "versions": history.pop("versions", {})},
+        }
+        history["schema"] = SCHEMA
+    if history.get("schema") != SCHEMA or not isinstance(history.get("packages"), dict):
+        raise ValueError("previous history has an unknown schema")
+    return history
+
+
+def is_unpublished(state: dict[str, Any], error: Exception) -> bool:
+    return isinstance(error, FetchError) and error.status == 404 and not any(
+        version.get("last") for version in state["versions"].values())
+
+
+def read_runs(history: dict[str, Any], source: Source, now: dt.datetime, config: argparse.Namespace,
+              errors: list[str]) -> list[dict[str, Any]] | None:
+    runs_checked = utc(history.get("runs_checked")) or utc(history["updated"]) or now
+    since = runs_checked - dt.timedelta(days=RERUN_DAYS + 1)
+    runs: list[dict[str, Any]] = []
+    for workflow in config.own_workflows:
+        try:
+            runs.extend(source.runs(workflow, since))
+        except (FetchError, ValueError, KeyError) as error:
+            errors.append(f"runs of {workflow}: {error}")
+            return None
+    known = {run["id"]: run for run in history.get("runs", [])}
+    known.update({run["id"]: run for run in runs})
+    history["runs"] = sorted(known.values(), key=lambda run: run["start"] or "")[-MAX_RUNS:]
+    history["runs_checked"] = iso(now)
+    return history["runs"]
 
 
 def update(history: dict[str, Any], source: Source, now: dt.datetime, config: argparse.Namespace,
            own_pulls: list[dict[str, Any]]) -> list[str]:
     errors: list[str] = []
-    versions: dict[str, Any] = history["versions"]
+    notes: list[str] = []
+    runs = read_runs(history, source, now, config, errors)
+    for package in config.packages:
+        state = history["packages"].setdefault(package, empty_package())
+        package_errors: list[str] = []
+        unpublished = update_package(package, state, history, source, now, config, own_pulls, runs,
+                                     package_errors, notes)
+        if unpublished:
+            notes.append(f"{package} is not published or not public yet; its downloads are counted once it can be read")
+        else:
+            errors.extend(f"{package}: {error}" for error in package_errors)
+
+    history["updated"] = iso(now)
+    history["errors"] = errors
+    history["notes"] = notes
+    history["consecutive_failures"] = history.get("consecutive_failures", 0) + 1 if errors else 0
+    history["config"] = {
+        "window_hours": config.window_hours,
+        "run_lead_minutes": config.run_lead_minutes,
+        "run_slack_minutes": config.run_slack_minutes,
+        "own_workflows": config.own_workflows,
+    }
+    return errors
+
+
+def update_package(package: str, state: dict[str, Any], history: dict[str, Any], source: Source, now: dt.datetime,
+                   config: argparse.Namespace, own_pulls: list[dict[str, Any]], runs: list[dict[str, Any]] | None,
+                   errors: list[str], notes: list[str]) -> bool:
+    versions: dict[str, Any] = state["versions"]
     tracking_started = utc(history["tracking_started"])
 
     try:
-        listed = source.versions()
+        listed = source.versions(package)
     except (FetchError, ValueError, KeyError) as error:
+        if is_unpublished(state, error):
+            return True
         errors.append(f"versions API: {error}")
         try:
-            listed = source.versions_from_listing()
+            listed = source.versions_from_listing(package)
             if not listed:
                 raise ParseError("no tagged versions on the versions page")
         except (FetchError, ParseError) as fallback_error:
@@ -369,30 +441,12 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
     ordered = sorted(candidates, key=lambda version_id: (is_published_channel(candidates[version_id]), int(version_id)),
                      reverse=True)
     wanted_ids = ordered[: config.max_versions]
-    notes: list[str] = []
     skipped = len(ordered) - len(wanted_ids)
     if skipped:
         notes.append(
-            f"{skipped} older version{'s were' if skipped > 1 else ' was'} not read (--max-versions {config.max_versions}); "
+            f"{package}: {skipped} older version{'s were' if skipped > 1 else ' was'} not read (--max-versions {config.max_versions}); "
             f"{'their' if skipped > 1 else 'its'} last counts are kept"
         )
-
-    runs_checked = utc(history.get("runs_checked")) or utc(history["updated"]) or now
-    since = runs_checked - dt.timedelta(days=RERUN_DAYS + 1)
-    runs: list[dict[str, Any]] | None = []
-    for workflow in config.own_workflows:
-        try:
-            runs.extend(source.runs(workflow, since))
-        except (FetchError, ValueError, KeyError) as error:
-            errors.append(f"runs of {workflow}: {error}")
-            runs = None
-            break
-    if runs is not None:
-        known = {run["id"]: run for run in history.get("runs", [])}
-        known.update({run["id"]: run for run in runs})
-        history["runs"] = sorted(known.values(), key=lambda run: run["start"] or "")[-MAX_RUNS:]
-        history["runs_checked"] = iso(now)
-        runs = history["runs"]
 
     for version_id in wanted_ids:
         item = by_id.get(version_id)
@@ -410,8 +464,10 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
         if runs is None:
             continue
         try:
-            counts = parse_version_page(source.version_page(version_id), version.get("digest"))
+            counts = parse_version_page(source.version_page(package, version_id), version.get("digest"))
         except (FetchError, ParseError) as error:
+            if is_unpublished(state, error):
+                return True
             errors.append(f"version {version_id} ({', '.join(version.get('tags', [])) or 'untagged'}): {error}")
             versions.setdefault(version_id, version)
             continue
@@ -442,37 +498,58 @@ def update(history: dict[str, Any], source: Source, now: dt.datetime, config: ar
         versions[version_id] = version
 
     try:
-        total = parse_package_page(source.package_page())
-        previous = history.get("package_total")
+        total = parse_package_page(source.package_page(package))
+        previous = state.get("package_total")
         if previous and total < previous["value"]:
             errors.append(f"package total went down from {previous['value']} to {total}; kept {previous['value']}")
         else:
-            history["package_total"] = {"value": total, "at": iso(now)}
+            state["package_total"] = {"value": total, "at": iso(now)}
     except (FetchError, ParseError) as error:
+        if is_unpublished(state, error):
+            return True
         errors.append(f"package page: {error}")
-
-    history["updated"] = iso(now)
-    history["errors"] = errors
-    history["notes"] = notes
-    history["consecutive_failures"] = history.get("consecutive_failures", 0) + 1 if errors else 0
-    history["config"] = {
-        "window_hours": config.window_hours,
-        "run_lead_minutes": config.run_lead_minutes,
-        "run_slack_minutes": config.run_slack_minutes,
-        "own_workflows": config.own_workflows,
-    }
-    return errors
+    return False
 
 
 def summarize(history: dict[str, Any]) -> dict[str, Any]:
     rows = []
-    for version_id, version in history["versions"].items():
+    packages = {}
+    for package, state in history["packages"].items():
+        package_rows = package_summary(package, state)
+        rows += package_rows
+        packages[package] = {
+            "external": sum(row["external"] for row in package_rows),
+            "ours": sum(row["ours"] for row in package_rows),
+            "before_tracking": sum(row["before_tracking"] for row in package_rows),
+            "total": (state.get("package_total") or {}).get("value"),
+            "rows": package_rows,
+        }
+    releases = [row for row in rows if row["release"]]
+    stable = [row["release"] for row in releases if release_key(row["release"])[3]]
+    newest = max(stable or [row["release"] for row in releases], key=release_key, default=None)
+    totals = [package["total"] for package in packages.values() if package["total"] is not None]
+    return {
+        "rows": rows,
+        "packages": packages,
+        "external": sum(row["external"] for row in rows),
+        "ours": sum(row["ours"] for row in rows),
+        "before_tracking": sum(row["before_tracking"] for row in rows),
+        "release_external": sum(row["external"] for row in releases),
+        "newest_release": newest,
+        "package_total": sum(totals) if totals else None,
+    }
+
+
+def package_summary(package: str, state: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = []
+    for version_id, version in state["versions"].items():
         if not version.get("last"):
             continue
         tags = [tag for tag in version.get("tags", []) if is_tracked_tag(tag)]
         held = set(tags).union(*(entry["tags"] for entry in version.get("tag_history") or []))
         releases = sorted((tag for tag in held if release_key(tag)), key=release_key)
         rows.append({
+            "package": package,
             "id": version_id,
             "tags": tags,
             "release": releases[-1] if releases else None,
@@ -485,17 +562,7 @@ def summarize(history: dict[str, Any]) -> dict[str, Any]:
             "at": version["last"]["at"],
         })
     rows.sort(key=lambda row: (row["created"] or "", int(row["id"])), reverse=True)
-    releases = [row for row in rows if row["release"]]
-    stable = [row["release"] for row in releases if release_key(row["release"])[3]]
-    newest = max(stable or [row["release"] for row in releases], key=release_key, default=None)
-    return {
-        "rows": rows,
-        "external": sum(row["external"] for row in rows),
-        "ours": sum(row["ours"] for row in rows),
-        "before_tracking": sum(row["before_tracking"] for row in rows),
-        "release_external": sum(row["external"] for row in releases),
-        "newest_release": newest,
-    }
+    return rows
 
 
 def badge(label: str, message: str, color: str) -> dict[str, Any]:
@@ -532,9 +599,9 @@ def write_outputs(history: dict[str, Any], out: Path, config: argparse.Namespace
         path.write_text(json.dumps(content, indent=1 if path.name == "history.json" else None, sort_keys=True) + "\n")
     (stats / "index.html").write_text(render_html(history, summary, config))
     (out / "index.html").write_text(
-        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Image downloads</title>'
+        f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{PRODUCT} image downloads</title>'
         '<meta http-equiv="refresh" content="0; url=stats/"></head>'
-        '<body><a href="stats/">Image download stats</a></body></html>\n'
+        f'<body><a href="stats/">{PRODUCT} image download stats</a></body></html>\n'
     )
     return summary
 
@@ -543,9 +610,9 @@ def fmt(value: int | None) -> str:
     return "" if value is None else f"{value:,}"
 
 
-def render_rows(summary: dict[str, Any], config: argparse.Namespace) -> list[list[str]]:
+def render_rows(package_rows: list[dict[str, Any]]) -> list[list[str]]:
     rows = []
-    for row in summary["rows"]:
+    for row in package_rows:
         rows.append([
             ", ".join(row["tags"]) or f"(untagged, id {row['id']})",
             (row["created"] or "")[:10],
@@ -561,21 +628,35 @@ def render_rows(summary: dict[str, Any], config: argparse.Namespace) -> list[lis
 HEADERS = ["Tags", "Published", "Total", "Before tracking", "Ours", "External", "Last 7 days"]
 
 
+def image_name(config: argparse.Namespace, package: str) -> str:
+    return f"ghcr.io/{config.owner.lower()}/{package}"
+
+
 def render_markdown(history: dict[str, Any], summary: dict[str, Any], config: argparse.Namespace) -> str:
     since = history["tracking_started"][:16].replace("T", " ")
     lines = [
-        f"### Image downloads of {config.package}",
+        f"### {PRODUCT} image downloads",
         "",
         (
             f"External (estimate) since {since} UTC: **{summary['external']:,}**; ours: {summary['ours']:,}; "
-            f"before tracking: {summary['before_tracking']:,}; package all-time total: "
-            f"{fmt((history.get('package_total') or {}).get('value')) or 'unknown'}."
+            f"before tracking: {summary['before_tracking']:,}; all-time total of every package: "
+            f"{fmt(summary['package_total']) or 'unknown'}."
         ),
-        "",
-        "| " + " | ".join(HEADERS) + " |",
-        "|" + "|".join(["---"] + ["---"] + ["---:"] * 5) + "|",
     ]
-    lines += ["| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |" for row in render_rows(summary, config)]
+    for package, numbers in summary["packages"].items():
+        lines += [
+            "",
+            f"#### {image_name(config, package)}",
+            "",
+            (
+                f"External: {numbers['external']:,}; ours: {numbers['ours']:,}; before tracking: "
+                f"{numbers['before_tracking']:,}; package all-time total: {fmt(numbers['total']) or 'unknown'}."
+            ),
+            "",
+            "| " + " | ".join(HEADERS) + " |",
+            "|" + "|".join(["---"] + ["---"] + ["---:"] * 5) + "|",
+        ]
+        lines += ["| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |" for row in render_rows(numbers["rows"])]
     if history.get("errors"):
         lines += ["", "Problems in this run (previous values kept):", ""]
         lines += [f"- {error}" for error in history["errors"]]
@@ -589,15 +670,32 @@ def render_html(history: dict[str, Any], summary: dict[str, Any], config: argpar
     e = html.escape
     since = history["tracking_started"][:16].replace("T", " ")
     updated = (history.get("updated") or "")[:16].replace("T", " ")
-    package_total = (history.get("package_total") or {}).get("value")
+    package_total = summary["package_total"]
     repo_url = f"https://github.com/{config.repository}"
-    body_rows = "\n".join(
-        "<tr>" + "".join(
-            f'<td{" class=num" if index >= 2 else ""} data-label="{e(HEADERS[index])}">{e(cell)}</td>'
-            for index, cell in enumerate(row)
-        ) + "</tr>"
-        for row in render_rows(summary, config)
-    ) or f'<tr><td colspan="{len(HEADERS)}">No versions read yet.</td></tr>'
+    head = "".join(f'<th{" class=num" if index >= 2 else ""} scope="col">{e(header)}</th>' for index, header in enumerate(HEADERS))
+    sections = []
+    for package, numbers in summary["packages"].items():
+        body_rows = "\n".join(
+            "<tr>" + "".join(
+                f'<td{" class=num" if index >= 2 else ""} data-label="{e(HEADERS[index])}">{e(cell)}</td>'
+                for index, cell in enumerate(row)
+            ) + "</tr>"
+            for row in render_rows(numbers["rows"])
+        ) or f'<tr><td colspan="{len(HEADERS)}">No versions read yet.</td></tr>'
+        sections.append(
+            f'<h2><code>{e(image_name(config, package))}</code></h2>\n'
+            f'<p class="muted">External ~{numbers["external"]:,} · ours {numbers["ours"]:,} · '
+            f'before tracking {numbers["before_tracking"]:,} · all-time total {fmt(numbers["total"]) or "unknown"}</p>\n'
+            f'<div class="table">\n<table>\n<thead><tr>{head}</tr></thead>\n<tbody>\n{body_rows}\n</tbody>\n</table>\n</div>'
+        )
+    sections_html = "\n".join(sections)
+    several = len(summary["packages"]) > 1
+    sum_note = " The numbers below add up every name." if several else ""
+    names_note = (
+        "<li>The image is published under more than one name with the same content. Each name has its own counter, "
+        "and a pull counts only under the name it used, so the sums above count each pull once.</li>\n"
+    ) if several else ""
+    names = " and ".join(f"<code>{e(image_name(config, package))}</code>" for package in summary["packages"])
     problems = ""
     if history.get("errors"):
         items = "".join(f"<li>{e(error)}</li>" for error in history["errors"])
@@ -611,7 +709,7 @@ def render_html(history: dict[str, Any], summary: dict[str, Any], config: argpar
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Image downloads: {e(config.package)}</title>
+<title>{PRODUCT} image downloads</title>
 <style>
 :root {{ color-scheme: light dark; --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --accent: #0969da; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --accent: #4493f8; }} }}
@@ -649,21 +747,14 @@ ul {{ margin: 0 0 12px; padding-left: 24px; }}
 </head>
 <body>
 <main>
-<h1>Image downloads</h1>
-<p class="muted"><code>ghcr.io/{e(config.owner)}/{e(config.package)}</code>, the unofficial fork image of <a href="{e(repo_url)}">{e(config.repository)}</a>. Updated {e(updated)} UTC.</p>
+<h1>{PRODUCT} image downloads</h1>
+<p class="muted">{names}: the server image of {PRODUCT}, an unofficial fork of Immich built from <a href="{e(repo_url)}">{e(config.repository)}</a>.{sum_note} Updated {e(updated)} UTC.</p>
 <div class="cards">
 <div class="card"><div class="value">~{summary['external']:,}</div><div class="label">by other people since {e(since)} UTC (estimate)</div></div>
 <div class="card"><div class="value">{summary['ours']:,}</div><div class="label">by the fork's own workflows and checks since then</div></div>
 <div class="card"><div class="value">{fmt(package_total) or "unknown"}</div><div class="label">all-time total of every version, everyone included</div></div>
 </div>
-<div class="table">
-<table>
-<thead><tr>{"".join(f'<th{" class=num" if index >= 2 else ""} scope="col">{e(header)}</th>' for index, header in enumerate(HEADERS))}</tr></thead>
-<tbody>
-{body_rows}
-</tbody>
-</table>
-</div>
+{sections_html}
 {problems}
 <h2>How this is counted</h2>
 <ul>
@@ -672,8 +763,9 @@ ul {{ margin: 0 0 12px; padding-left: 24px; }}
 <li>A reading that overlaps a build is counted as ours, so external can be low; unlisted manual pulls by the owner make it high.</li>
 <li>Before tracking: the count at the first reading, not split.</li>
 <li>Last 7 days and the all-time total include everyone. The all-time total also counts the per-platform images and attestations.</li>
-</ul>
+{names_note}</ul>
 <p class="muted"><a href="history.json">history.json</a> · <a href="{e(repo_url)}">Repository</a> · <a href="{e(repo_url)}/releases">Releases</a></p>
+<p class="muted">{PRODUCT} is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team.</p>
 </main>
 </body>
 </html>
@@ -694,7 +786,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     env = os.environ.get
     parser = argparse.ArgumentParser(description="Download statistics for the fork's container image.")
     parser.add_argument("--owner", default=env("STATS_OWNER", "allamiro"))
-    parser.add_argument("--package", default=env("STATS_PACKAGE", "immich-server-allamiro"))
+    parser.add_argument("--package", dest="packages", action="append",
+                        help="container package to read; repeat for several (default: STATS_PACKAGES)")
     parser.add_argument("--repository", default=env("GITHUB_REPOSITORY", "allamiro/immich"))
     parser.add_argument("--previous", type=Path, help="history.json of the last run; missing file starts tracking")
     parser.add_argument("--out", type=Path, required=True)
@@ -713,6 +806,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--summary", type=Path, default=Path(env("GITHUB_STEP_SUMMARY")) if env("GITHUB_STEP_SUMMARY") else None)
     args = parser.parse_args(argv)
     args.own_workflows = [name.strip() for name in args.own_workflows.split(",") if name.strip()]
+    if not args.packages:
+        args.packages = [name.strip() for name in env("STATS_PACKAGES", PACKAGES).split(",") if name.strip()]
     return args
 
 
@@ -721,9 +816,10 @@ def run(config: argparse.Namespace, source: Source | None = None) -> int:
     try:
         own_pulls = load_own_pulls(config.own_pulls)
         if config.previous and config.previous.exists():
-            history = json.loads(config.previous.read_text())
-            if history.get("schema") != SCHEMA or history.get("package") != config.package:
-                raise ValueError("previous history is for another schema or package")
+            history = upgrade(json.loads(config.previous.read_text()))
+            dropped = sorted(set(history["packages"]) - set(config.packages))
+            if dropped:
+                raise ValueError(f"previous history has packages that are no longer read: {', '.join(dropped)}")
         else:
             history = empty_history(now, config)
     except (ValueError, KeyError, OSError) as error:
@@ -733,7 +829,7 @@ def run(config: argparse.Namespace, source: Source | None = None) -> int:
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         http = Http(f"{config.repository} download-stats (+https://github.com/{config.repository})", token,
                     config.delay, config.timeout, config.attempts)
-        source = Source(http, config.owner, config.package, config.repository, config.max_api_pages)
+        source = Source(http, config.owner, config.repository, config.max_api_pages)
     errors = update(history, source, now, config, own_pulls)
     summary = write_outputs(history, config.out, config)
     markdown = render_markdown(history, summary, config)
