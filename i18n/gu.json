@@ -88,5 +88,11 @@
     "image_preview_quality_description": "પ્રીવ્યૂ ગુણવત્તા ૧-૧૦૦ સુધી. ઉચ્ચ વધુ સારું છે, પરંતુ તે મોટી ફાઇલો ઉત્પન્ન કરે છે અને એપ્લિકેશન પ્રતિભાવ ઘટાડી શકે છે. ઓછું મૂલ્ય સેટ કરવાથી મશીન લર્નિંગ ગુણવત્તા પર અસર પડી શકે છે.",
     "image_preview_title": "પૂર્વાવલોકન સેટિંગ્સ",
     "image_progressive": "પ્રગતિશીલ"
-  }
+  },
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# એસેટ આલ્બમમાં ખસેડી શકાયો નથી} other {# એસેટ્સ આલ્બમમાં ખસેડી શકાયા નથી}}",
+  "assets_moved_to_album_count": "{count, plural, one {# એસેટ આલ્બમમાં ખસેડવામાં આવ્યો} other {# એસેટ્સ આલ્બમમાં ખસેડવામાં આવ્યા}}",
+  "errors": {
+    "error_moving_assets_to_album": "આલ્બમમાં એસેટ્સ ખસેડવામાં ભૂલ આવી"
+  },
+  "move_to_album": "આલ્બમમાં ખસેડો"
 }

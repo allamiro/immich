@@ -167,6 +167,8 @@
   "asset_uploaded": "Opgelaai",
   "asset_uploading": "Laai tans op…",
   "assets": "Items",
+  "assets_cannot_be_moved_to_album_count": "Kon nie {count, plural, one {# item} other {# items}} na die album skuif nie",
+  "assets_moved_to_album_count": "{count, plural, one {# item} other {# items}} na album geskuif",
   "back": "Terug",
   "backward": "Agteruit",
   "build": "Bou",
@@ -197,6 +199,10 @@
   "duplicates": "Duplikate",
   "duration": "Duur",
   "edit": "Wysig",
+  "errors": {
+    "error_moving_assets_to_album": "Fout tydens die skuif van items na die album"
+  },
+  "move_to_album": "Skuif na album",
   "search_by_description": "Soek op beskrywing",
   "search_by_description_example": "Stapdag in Sapa",
   "stacktrace": "Stapelnasporing",

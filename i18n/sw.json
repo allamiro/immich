@@ -1,1 +1,8 @@
-{}
+{
+  "assets_cannot_be_moved_to_album_count": "Imeshindikana kuhamisha {count, plural, one {kipengee #} other {vipengee #}} kwenye albamu",
+  "assets_moved_to_album_count": "{count, plural, one {Kipengee # kimehamishwa} other {Vipengee # vimehamishwa}} kwenye albamu",
+  "errors": {
+    "error_moving_assets_to_album": "Hitilafu wakati wa kuhamisha vipengee kwenye albamu"
+  },
+  "move_to_album": "Hamisha kwenye albamu"
+}
