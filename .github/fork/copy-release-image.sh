@@ -17,26 +17,31 @@ fail() {
 [[ "$SOURCE_IMAGE" != "$TARGET_IMAGE" ]] || fail "Source and target image are both ${SOURCE_IMAGE}."
 
 manifest_digest() {
-  local errors output
+  local errors output attempt=1 attempts=${RETRY_ATTEMPTS:-4} delay=${RETRY_DELAY:-2}
   errors=$(mktemp)
-  if output=$(docker buildx imagetools inspect "$1" --format '{{json .Manifest}}' 2> "$errors"); then
-    rm -f "$errors"
-    jq -r '.digest' <<< "$output"
-    return
-  fi
-  if grep -qi 'not found' "$errors"; then
-    rm -f "$errors"
-    return
-  fi
-  cat "$errors" >&2
+  until output=$(docker buildx imagetools inspect "$1" --format '{{json .Manifest}}' 2> "$errors"); do
+    if grep -qi 'not found' "$errors"; then
+      rm -f "$errors"
+      return
+    fi
+    cat "$errors" >&2
+    if [[ "$attempt" -ge "$attempts" ]]; then
+      rm -f "$errors"
+      return 1
+    fi
+    echo "Reading $1 failed (attempt ${attempt} of ${attempts}); retrying in ${delay}s." >&2
+    sleep "$delay"
+    attempt=$((attempt + 1))
+    delay=$((delay * 2))
+  done
   rm -f "$errors"
-  return 1
+  jq -r '.digest' <<< "$output"
 }
 
 digest=$(manifest_digest "${SOURCE_IMAGE}:${TAG}") || fail "Could not read ${SOURCE_IMAGE}:${TAG}."
 [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || fail "${SOURCE_IMAGE}:${TAG} does not exist."
 
-config=$(docker buildx imagetools inspect "${SOURCE_IMAGE}@${digest}" --format '{{json .Image}}') ||
+config=$(retry docker buildx imagetools inspect "${SOURCE_IMAGE}@${digest}" --format '{{json .Image}}') ||
   fail "Could not read the image config of ${SOURCE_IMAGE}@${digest}."
 revisions=$(jq -r 'if has("config") then [.] else [.[]] end | map(.config.Labels["org.opencontainers.image.revision"] // "none") | unique | join(" ")' <<< "$config")
 [[ "$revisions" == "$EXPECTED_COMMIT" ]] ||

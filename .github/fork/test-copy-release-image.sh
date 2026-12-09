@@ -28,6 +28,11 @@ case "$3" in
       echo "ERROR: unexpected status from HEAD request: 401 Unauthorized" >&2
       exit 1
     fi
+    if [[ "$ref" == *"${STUB_FLAKY:-<none>}"* ]] && [[ ! -e "$state/flaked-${ref//[^A-Za-z0-9]/_}" ]]; then
+      touch "$state/flaked-${ref//[^A-Za-z0-9]/_}"
+      echo "ERROR: failed to do request: Head: read: connection reset by peer" >&2
+      exit 1
+    fi
     if [[ "$ref" == *@* ]]; then
       digest=${ref#*@}
     else
@@ -79,7 +84,7 @@ check() {
   printf '%s' "$registry" > "$state/registry"
   printf '%s %s\n%s %s\n' "$release" "$commit" "$other" 0000000000000000000000000000000000000000 > "$state/revisions"
   : > "$state/calls"
-  output=$(env PATH="$work/bin:$PATH" STUB_STATE="$state" TAG=v3.4.2-fork.1 SOURCE_IMAGE="$old" TARGET_IMAGE="$new" \
+  output=$(env PATH="$work/bin:$PATH" STUB_STATE="$state" RETRY_DELAY=0 TAG=v3.4.2-fork.1 SOURCE_IMAGE="$old" TARGET_IMAGE="$new" \
     EXPECTED_COMMIT="$commit" "$@" bash "$script" 2> "$state/stderr") || status=$?
   local actual_registry
   actual_registry=$(sort "$state/registry")
@@ -149,6 +154,26 @@ ${new}:v3.4.2-fork.1 ${other}
 " 1 '' \
   "${legacy_release}
 ${new}:v3.4.2-fork.1 ${other}"
+
+check 'refuses to move a commit tag of the new name' \
+  "${legacy_release}
+${new}:6ff897a ${other}
+" 1 '' \
+  "${legacy_release}
+${new}:6ff897a ${other}"
+
+check 'retries a registry read that failed in transit' \
+  "${legacy_release}
+${old}:latest ${release}
+" 0 $'digest='"$release"$'\ntags=v3.4.2-fork.1 6ff897a latest' \
+  "${legacy_release}
+${old}:latest ${release}
+${new}:v3.4.2-fork.1 ${release}
+${new}:6ff897a ${release}
+${new}:latest ${release}" STUB_FLAKY=:
+
+check 'gives up on a registry read that keeps failing' "${legacy_release}
+" 1 '' "${legacy_release}" STUB_BROKEN="$new" RETRY_ATTEMPTS=2
 
 check 'refuses an image built from another commit' \
   "${old}:v3.4.2-fork.1 ${other}
