@@ -25,18 +25,13 @@ jobs:
   compile-ios:
     name: Compile iOS without code signing
     if: ${{ github.repository_owner != 'immich-app' }}
-    runs-on: macos-26
+    runs-on: xcode-27
     permissions:
       contents: read
     steps:
-      - name: Select the newest installed Xcode 27
+      - name: Select Xcode 27.1
         run: |
-          xcode_27=$(find /Applications -maxdepth 1 -name 'Xcode_27*.app' | sort -V | tail -n 1)
-          if [[ -n "$xcode_27" ]]; then
-            sudo xcode-select -s "${xcode_27}/Contents/Developer"
-          else
-            echo "::warning::Xcode 27 is not installed on this runner image, building with the default Xcode."
-          fi
+          sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
           xcodebuild -version
 
       - name: Checkout
