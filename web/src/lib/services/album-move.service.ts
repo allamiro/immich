@@ -1,10 +1,71 @@
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
-import AssetMoveToAlbumModal from '#lib/modals/AssetMoveToAlbumModal.svelte';
+import AlbumPickerModal from '#lib/modals/AlbumPickerModal.svelte';
+import AssetMoveDuplicatesModal from '#lib/modals/AssetMoveDuplicatesModal.svelte';
+import { getAssetIdsInAllAlbums, moveAssetsToAlbumMutation } from '#lib/queries/album-move.query.ts';
+import { executeMutation } from '#lib/queries/client.ts';
 import { isAlbumOwner } from '#lib/services/album.service.ts';
+import { handleError } from '#lib/utils/handle-error.ts';
 import type { AlbumResponseDto } from '@immich/sdk';
 import { modalManager, type ActionItem } from '@immich/ui';
 import { mdiTransferRight } from '@mdi/js';
 import type { MessageFormatter } from 'svelte-i18n';
+
+type MoveDuplicatesChoice = 'all' | 'skip';
+
+const findAssetsAlreadyInAlbum = async (
+  $t: MessageFormatter,
+  sourceAlbum: AlbumResponseDto,
+  targetAlbum: AlbumResponseDto,
+  assetIds: string[],
+) => {
+  try {
+    const inBothAlbums = await getAssetIdsInAllAlbums([sourceAlbum.id, targetAlbum.id]);
+    return assetIds.filter((id) => inBothAlbums.has(id));
+  } catch (error) {
+    handleError(error, $t('errors.error_moving_assets_to_album'));
+  }
+};
+
+export const moveAssetsToAlbum = async (
+  $t: MessageFormatter,
+  sourceAlbum: AlbumResponseDto,
+  assetIds: string[],
+): Promise<boolean> => {
+  const albums = (await modalManager.show(AlbumPickerModal, {
+    title: $t('move_to_album'),
+    excludedAlbumIds: [sourceAlbum.id],
+    multiple: false,
+  })) as AlbumResponseDto[] | undefined;
+  const targetAlbum = albums?.[0];
+  if (!targetAlbum) {
+    return false;
+  }
+
+  const duplicateIds = await findAssetsAlreadyInAlbum($t, sourceAlbum, targetAlbum, assetIds);
+  if (!duplicateIds) {
+    return false;
+  }
+
+  const choice =
+    duplicateIds.length === 0
+      ? 'all'
+      : ((await modalManager.show(AssetMoveDuplicatesModal, {
+          albumName: targetAlbum.albumName,
+          duplicateCount: duplicateIds.length,
+          totalCount: assetIds.length,
+        })) as MoveDuplicatesChoice | undefined);
+  if (!choice) {
+    return false;
+  }
+
+  const idsToMove = choice === 'skip' ? assetIds.filter((id) => !duplicateIds.includes(id)) : assetIds;
+  const alreadyInAlbumName = duplicateIds.length === assetIds.length ? targetAlbum.albumName : undefined;
+  const results = await executeMutation(
+    () => moveAssetsToAlbumMutation({ skippedCount: assetIds.length - idsToMove.length, alreadyInAlbumName }),
+    [{ id: sourceAlbum.id, albumMoveAssetsDto: { targetAlbumId: targetAlbum.id, assetIds: idsToMove } }],
+  );
+  return results?.some(({ success }) => success) ?? false;
+};
 
 export const getMoveToAlbumAction = ($t: MessageFormatter, album?: AlbumResponseDto): ActionItem => {
   const assetIds = assetMultiSelectManager.assets.map((asset) => asset.id);
@@ -15,7 +76,7 @@ export const getMoveToAlbumAction = ($t: MessageFormatter, album?: AlbumResponse
     icon: mdiTransferRight,
     $if: () => !!album && (ownsAlbum || assetMultiSelectManager.isAllUserOwned),
     onAction: async () => {
-      if (await modalManager.show(AssetMoveToAlbumModal, { assetIds, sourceAlbum: album! })) {
+      if (await moveAssetsToAlbum($t, album!, assetIds)) {
         assetMultiSelectManager.clear();
       }
     },
