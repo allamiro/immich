@@ -1,23 +1,19 @@
-import { authManager } from '#lib/managers/auth-manager.svelte.ts';
+import { getAlbumInfoQuery, getAllAlbumsQuery } from '#lib/queries/album.query.ts';
 import { queryClient } from '#lib/queries/client.ts';
-import { QueryKeys } from '#lib/queries/query-keys.ts';
 import { Route } from '#lib/route.ts';
-import { BulkIdErrorReason, getAlbumInfo, type AlbumResponseDto, type BulkIdResponseDto } from '@immich/sdk';
+import { BulkIdErrorReason, type BulkIdResponseDto } from '@immich/sdk';
 import { toastManager } from '@immich/ui';
 import type { MessageFormatter } from 'svelte-i18n';
 import { goto } from '$app/navigation';
 
 const getAlbumName = async (id: string) => {
-  const cached = queryClient.getQueryData<AlbumResponseDto[]>(QueryKeys.albums())?.find((album) => album.id === id);
+  const cached = queryClient.getQueryData(getAllAlbumsQuery().queryKey)?.find((album) => album.id === id);
   if (cached) {
     return cached.albumName;
   }
 
   try {
-    const { albumName } = await queryClient.ensureQueryData({
-      queryKey: QueryKeys.album({ id }),
-      queryFn: () => getAlbumInfo({ ...authManager.params, id }),
-    });
+    const { albumName } = await queryClient.ensureQueryData(getAlbumInfoQuery(id));
     return albumName;
   } catch {
     return null;
