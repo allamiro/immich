@@ -4,7 +4,7 @@ Allamiro Photos is an unofficial, personal fork of Immich ([immich-app/immich](h
 
 ## Name
 
-IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the pages of this repository use its own mark, not Immich's logo. It uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app inside the image is still upstream's interface and shows upstream's name and logo in some places, and the launcher icon of the fork's mobile builds is still derived from upstream's logo.
+IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the pages of this repository do not use Immich's logo; the fork's own logo is still being designed, and the front page shows a placeholder until then. It uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app inside the image is still upstream's interface and shows upstream's name and logo in some places, and the launcher icon of the fork's mobile builds is still derived from upstream's logo until the fork's own icon replaces it.
 
 The fork is published under the same license as upstream, the GNU Affero General Public License v3 (see [LICENSE](LICENSE)). All upstream copyright notices are unchanged. The source for every published image or app build is this repository, at the commit named in the image tag.
 
@@ -30,7 +30,9 @@ Upstream's strings are translated in upstream's Weblate project and reach the fo
 ghcr.io/allamiro/allamiro-photos-server
 ```
 
-The image used to be called `ghcr.io/allamiro/immich-server-allamiro`. Every build is published under both names with the same digest, tags and attestation until 9 June 2027. After that date the old name receives no updates: its tags stay where they are, so switch to the new name before then. The build stops publishing the old name by itself after that date.
+The image used to be called `ghcr.io/allamiro/immich-server-allamiro`. Until 9 June 2027 every build is published under both names with the same digest and tags, and the same run attests both. After that date the old name receives no updates: its tags stay where they are, so switch to the new name before then. The build stops publishing the old name by itself after that date.
+
+Releases made before the rename, starting with `v3.4.2-fork.1`, were copied to the new name without rebuilding, so they have the same digest under both names. Their image labels keep the old title, because changing a label would change the digest. A dispatch of Fork Build Image with the input `copy-release` set to a release tag makes such a copy: it copies the release tag, its commit tag and, if the old name's `latest` is that release, `latest`, never moves an existing tag to another image, and attests the copy.
 
 The image contains the server and the bundled web app. The machine-learning container is the unmodified upstream image.
 
