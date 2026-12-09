@@ -19,5 +19,11 @@
   "add_exclusion_pattern": "बहिष्करण ढाँचा थप्नुहोस्",
   "add_location": "स्थान थप्नुहोस्",
   "add_partner": "साझेदार थप्नुहोस्",
-  "add_step": "चरण थप्नुहोस्"
+  "add_step": "चरण थप्नुहोस्",
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# फोटो} other {# फोटोहरू}} एल्बममा सार्न सकिएन",
+  "assets_moved_to_album_count": "{count, plural, one {# फोटो एल्बममा सारियो} other {# फोटोहरू एल्बममा सारिए}}",
+  "errors": {
+    "error_moving_assets_to_album": "फोटोहरू एल्बममा सार्दा त्रुटि भयो"
+  },
+  "move_to_album": "एल्बममा सार्नुहोस्"
 }
