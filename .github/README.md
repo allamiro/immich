@@ -58,4 +58,9 @@ In `.env`, set `IMMICH_VERSION=vX.Y.Z`, the upstream release of that fork releas
 - Upstream: [README.md in this repository](../README.md), [immich-app/immich](https://github.com/immich-app/immich)
 - Problems with this fork: [issues here](https://github.com/allamiro/immich/issues), never upstream
 
+## Support
+
+- Support this fork's work: [Buy Me a Coffee](https://buymeacoffee.com/pcileky2q) takes a card and needs no account; [GitHub Sponsors](https://github.com/sponsors/allamiro) offers monthly tiers and needs a GitHub login. Both pay the fork's maintainer, not the Immich team, and do not buy an Immich supporter key.
+- Support Immich itself: [buy a supporter key from the Immich team](https://buy.immich.app/).
+
 Not affiliated with or endorsed by the Immich project or FUTO. Licensed under [AGPL-3.0](../LICENSE), like upstream, with no warranty.

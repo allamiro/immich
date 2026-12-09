@@ -114,6 +114,10 @@ Known overlaps with the official app when both are installed:
 - Universal links and passkeys for `my.immich.app` do not work with the fork's identifiers.
 - A free Apple Personal Team may refuse the Associated Domains capability; remove it from your local signing setup if Xcode rejects it.
 
+## Support
+
+To support this fork's work, use [Buy Me a Coffee](https://buymeacoffee.com/pcileky2q), which takes a card and needs no account, or [GitHub Sponsors](https://github.com/sponsors/allamiro), which offers monthly tiers and needs a GitHub login. Both pay the fork's maintainer, not the Immich team, and do not buy an Immich supporter key. To support Immich itself, [buy a supporter key from the Immich team](https://buy.immich.app/). The purchase buttons in the fork's web app are upstream's and also go to the Immich team.
+
 ## Reporting problems
 
 Open an issue in this repository: <https://github.com/allamiro/immich/issues>. Do not report problems with this fork to the upstream project.
