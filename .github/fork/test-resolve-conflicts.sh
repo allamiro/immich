@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Runs resolve-conflicts.sh against throwaway repositories in the middle of an upstream merge, with a
-# stub gh that answers the state of upstream pull requests from a file, and checks what each rule
-# resolves, what it refuses and what it leaves alone.
 
 set -euo pipefail
 

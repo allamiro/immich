@@ -1,43 +1,4 @@
 #!/usr/bin/env bash
-# Resolves the upstream merge conflicts that follow a fixed rule, for Fork Sync Upstream.
-#
-# resolve-conflicts.sh apply REPORT_FILE [--no-regenerate]
-#   Runs inside `git merge` of upstream (MERGE_HEAD) into the fork (HEAD). Every unmerged path gets
-#   the first rule that matches it. A rule resolves and stages the path only when all its conditions
-#   hold; otherwise the path stays unmerged for the next layer. One tab separated line per decision
-#   goes to REPORT_FILE:
-#     resolved <path> <rule> <detail>
-#     refused <path> <rule> <reason>
-#     regenerate <task>        open-api, sql, pnpm-lock or i18n-format, for the caller to run
-#     drop-row <number>        the carried pull request row removed from CARRIED_PRS_FILE
-#   Rules:
-#     generated  open-api/immich-openapi-specs.json and packages/sdk/src/fetch-client.ts (task
-#                open-api), server/src/queries/*.sql (task sql), pnpm-lock.yaml (task pnpm-lock):
-#                upstream's version, regenerated later. With --no-regenerate, only a lockfile whose
-#                inputs are identical to upstream's is taken. mise.lock, mise.dev.lock and
-#                mobile/ios/Podfile.lock: upstream's version only when their inputs are identical to
-#                upstream's, never regenerated.
-#     locale     i18n/<name>.json: three-way merge per key against the merge base, nested objects
-#                included. A key changed or deleted on one side only takes that side, a key added on
-#                one side only is kept, a key changed differently on both sides (or changed on one
-#                side and deleted on the other) refuses the file. Written sorted like
-#                `mise //:i18n:format-fix` (task i18n-format).
-#     carried    a path whose fork-side commits since the merge base all belong to pull requests
-#                listed in CARRIED_PRS_FILE that upstream merged into UPSTREAM_BRANCH, inside the
-#                merged upstream range, and that no merge commit changed by hand: upstream's version.
-#                The rows of those pull requests are removed from CARRIED_PRS_FILE.
-#
-# resolve-conflicts.sh markers OURS THEIRS PATH...
-#   Exits 1 and names every path that still holds a conflict marker line. A line of seven `=`
-#   counts only when the file has more of them than both sides have.
-#
-# resolve-conflicts.sh unpack ARCHIVE SHA256 COMMIT DIRECTORY
-#   Checks that ARCHIVE has the SHA256 digest, extracts it into DIRECTORY and fetches the commit from
-#   its wip.bundle into refs/sync/wip, refusing a bundle whose tip is not COMMIT.
-#
-# Environment: UPSTREAM_REPOSITORY (default immich-app/immich), UPSTREAM_BRANCH (default main),
-# CARRIED_PRS_FILE (default .github/fork/upstream-prs.md). The carried rule needs gh with a token.
-
 set -euo pipefail
 
 upstream_repository=${UPSTREAM_REPOSITORY:-immich-app/immich}
@@ -46,7 +7,13 @@ carried_file=${CARRIED_PRS_FILE:-.github/fork/upstream-prs.md}
 marker_line='^(<{7}|>{7}|\|{7})( |$)'
 
 usage() {
-  sed -n '2,37p' "$0" >&2
+  cat >&2 << 'USAGE'
+Usage:
+  resolve-conflicts.sh apply REPORT_FILE [--no-regenerate]
+  resolve-conflicts.sh markers OURS THEIRS PATH...
+  resolve-conflicts.sh unpack ARCHIVE SHA256 COMMIT DIRECTORY
+See "Upstream sync and conflict resolution" in FORK.md.
+USAGE
   exit 2
 }
 

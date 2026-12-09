@@ -2,9 +2,9 @@
 #
 #   1. sync          merges upstream into the default branch (mode merge) or into a sync branch with a
 #                    pull request (mode pr). A clean merge is published as before. A merge with conflicts
-#                    goes through the resolution layers below; what they cannot resolve is reported in one
-#                    issue labelled upstream-sync-conflict titled "Upstream sync conflict", and the job
-#                    turns red.
+#                    goes through the resolution layers described in FORK.md ("Upstream sync and conflict
+#                    resolution"); what they cannot resolve is reported in one issue labelled
+#                    upstream-sync-conflict titled "Upstream sync conflict", and the job turns red.
 #   2. gate          calls Fork Regression and Fork Mutation Test on the merged commit. Workflows are
 #                    called directly because pushes and pull requests made with GITHUB_TOKEN do not start
 #                    other workflows.
@@ -28,49 +28,6 @@
 #                    default branch is more than UPSTREAM_BEHIND_ALERT commits (default 50) behind upstream
 #                    and no conflict issue explains it, for example a rejected token or a pull request that
 #                    is never merged.
-#
-# Resolution layers for a conflicted merge of upstream main, in this order:
-#   a. rule                 .github/fork/resolve-conflicts.sh: generated files and lockfiles take upstream's
-#                           version and are regenerated afterwards, locale files under i18n/ get a three-way
-#                           merge per key (additions and deletions of either side kept), files changed on the
-#                           fork side only by carried upstream pull requests that upstream has merged take
-#                           upstream's version and lose their row in .github/fork/upstream-prs.md.
-#                           .github/workflows and .github/fork always keep the fork's version. A rule that
-#                           does not match a file exactly leaves it alone.
-#   b. recorded resolution  git rerere with the resolutions stored in .github/fork/rerere, which a
-#                           resolution commit extends with the assisted resolutions it contains, so they are
-#                           reviewed in its pull request and replayed by later syncs.
-#   c. assisted resolution  only when the secret ANTHROPIC_API_KEY is set, and at most once a day for the
-#                           same remaining files: job assist runs the action pinned there on the
-#                           conflicted tree, in a job of its own with read-only contents permission, no
-#                           other secret and only a read-only token, limited to reading and editing files and
-#                           told to resolve only the listed files against
-#                           .github/fork/move-to-album-contract.md. Upstream content is untrusted, so job
-#                           land checks its result in a fresh job before anything is pushed: no conflict
-#                           marker may remain, it may change only the files that were still conflicted,
-#                           nothing in .github/workflows or .github/fork may change, and the merge may
-#                           differ from both parents only in conflicted, automatically merged or generated
-#                           files. A result that fails a check is discarded and the conflict issue explains
-#                           why. Without the secret this layer is skipped and the conflict is reported as
-#                           before.
-#   Then job regenerate runs the regeneration the rules asked for (mise //:open-api, mise //:sql,
-#   pnpm install --lockfile-only, mise //:i18n:format-fix) in upstream's server container, and only
-#   those generated files may change. A merge that needed any resolution is never pushed to the default
-#   branch: job land commits it as "chore: merge upstream main at <sha>" on sync/resolved-<date>-<sha10>,
-#   the gate runs on it, and only when it is green does resolved-report open one pull request labelled
-#   upstream-sync-resolved. Every gate result is recorded as the commit status fork-sync/resolution-gate
-#   on the gated commit. A red gate keeps the branch, updates the conflict issue and ends the run red.
-#   While that branch or pull request waits, later runs merge new upstream commits on top of it (or
-#   rebuild it when the default branch moved), re-gate it whenever its head has no successful
-#   fork-sync/resolution-gate status (a red gate, a hand fix pushed to it), and otherwise only report
-#   that it waits for review; the conflict issue then gets at most one comment a day.
-#
-# Cost of the assisted layer: every run that reaches it is billed to the ANTHROPIC_API_KEY account. The model is the
-# repository variable SYNC_RESOLVER_MODEL (default claude-opus-5-5, USD 4 per million input tokens and
-# 20 per million output tokens); claude-sonnet-5-5 costs half that (USD 2 and 10) and resolves less
-# reliably. A session reading about ten conflicted files typically uses a few hundred thousand input
-# tokens, mostly cached, and tens of thousands of output tokens, roughly one to five US dollars;
-# SYNC_RESOLVER_MAX_TURNS (default 60) caps a run.
 #
 # Every problem that needs the owner ends the run red, so GitHub's failed-run notification reaches the
 # owner; the issues hold the details. A conflict issue's description is refreshed on every run, but a
