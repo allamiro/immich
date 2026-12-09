@@ -139,11 +139,6 @@ export class AlbumsAddAssetsResponseDto extends createZodDto({
   error: BulkIdErrorReasonSchema.optional(),
 }) {}
 
-export class AlbumMoveAssetsDto extends createZodDto({
-  targetAlbumId: z.uuidv4().describe('Target album ID'),
-  assetIds: z.array(z.uuidv4()).describe('Asset IDs'),
-}) {}
-
 export class UpdateAlbumDto extends createZodDto({
   albumName: z.string().optional().describe('Album name'),
   description: emptyStringToNull

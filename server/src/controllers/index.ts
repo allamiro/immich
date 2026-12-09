@@ -1,4 +1,5 @@
 import { ActivityController } from 'src/controllers/activity.controller.js';
+import { AlbumMoveController } from 'src/controllers/album-move.controller.js';
 import { AlbumController } from 'src/controllers/album.controller.js';
 import { ApiKeyController } from 'src/controllers/api-key.controller.js';
 import { AppController } from 'src/controllers/app.controller.js';
@@ -94,4 +95,5 @@ export const controllers = [
   VideoStreamController,
   ViewController,
   WorkflowController,
+  AlbumMoveController,
 ];
