@@ -1283,7 +1283,8 @@ jobs:
         web/src/lib/queries/album.query.ts
         web/src/lib/queries/album.query.spec.ts
         web/src/lib/services/asset.service.ts
-        web/src/lib/modals/AssetMoveToAlbumModal.svelte
+        web/src/lib/modals/AssetMoveDuplicatesModal.svelte
+        web/src/lib/queries/album-add-notice.ts
         web/src/lib/modals/AlbumPickerModal.svelte
         web/src/lib/components/asset-viewer/AlbumListItem.svelte
         web/src/routes/(user)/albums
