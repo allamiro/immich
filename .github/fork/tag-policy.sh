@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Image tag rules and small helpers shared by the fork build scripts. Source it; it defines
-# patterns and functions only.
+# Image tag rules and small helpers shared by the fork build scripts. Source it.
 #
 # FORK_TAG_PATTERN          the only release-like name this fork publishes: vX.Y.Z[-pre]-fork.N
 # looks_like_release NAME   true for names an upstream release or channel could carry, compared
@@ -25,6 +24,8 @@ PROMOTED_TAGS='latest edge main'
 FORK_PRODUCT='Allamiro Photos'
 # shellcheck disable=SC2034
 FORK_RETIRED_PRODUCT='Immich Allamiro'
+# shellcheck disable=SC2034
+FORK_PRE_RENAME_TITLE="${FORK_RETIRED_PRODUCT} (unofficial fork build)"
 # shellcheck disable=SC2034
 FORK_PACKAGE=allamiro-photos-server
 # shellcheck disable=SC2034

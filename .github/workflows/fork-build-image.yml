@@ -537,7 +537,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
-      group: ${{ github.workflow }}-copy-${{ inputs.copy-release }}
+      group: ${{ github.workflow }}-publish-${{ inputs.copy-release }}
       cancel-in-progress: false
     permissions:
       contents: read
@@ -596,6 +596,44 @@ jobs:
           TARGET_IMAGE: ${{ steps.names.outputs.target-image }}
           EXPECTED_COMMIT: ${{ steps.names.outputs.commit }}
         run: tools/.github/fork/copy-release-image.sh | tee -a "$GITHUB_OUTPUT"
+
+      - name: Verify the copy
+        env:
+          EXPECTED_REPOSITORY: ${{ github.repository }}
+          EXPECTED_COMMIT: ${{ steps.names.outputs.commit }}
+          EXPECTED_BUILD_IMAGE: ${{ inputs.copy-release }}
+          EXPECTED_SOURCE_REF: ${{ inputs.copy-release }}
+          EXPECTED_TAGS: ${{ steps.copy.outputs.tags }}
+          EXPECTED_PLATFORMS: ${{ env.PLATFORMS }}
+          ACCEPT_PRE_RENAME_TITLE: 'true'
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_TOKEN: ${{ github.token }}
+          SERVER_URL: ${{ github.server_url }}
+          IMAGE: ${{ steps.names.outputs.target-image }}
+          DIGEST: ${{ steps.copy.outputs.digest }}
+        run: |
+          source tools/.github/fork/tag-policy.sh
+          config=$(docker buildx imagetools inspect "${IMAGE}@${DIGEST}" --format '{{json .Image}}' |
+            jq -c 'if has("config") then . else [.[]][0] end | .config')
+          env_value() {
+            jq -r --arg key "$1" '.Env[] | select(startswith($key + "=")) | sub("^[^=]*="; "")' <<< "$config"
+          }
+          EXPECTED_RUN_ID=$(env_value IMMICH_BUILD)
+          build_image_url=$(env_value IMMICH_BUILD_IMAGE_URL)
+          EXPECTED_PACKAGE=${build_image_url##*/}
+          if [[ ! "$EXPECTED_RUN_ID" =~ ^[0-9]+$ ]] || [[ "$EXPECTED_PACKAGE" != "$FORK_PACKAGE" && "$EXPECTED_PACKAGE" != "$FORK_LEGACY_PACKAGE" ]]; then
+            echo "::error::${IMAGE}@${DIGEST} has build '${EXPECTED_RUN_ID}' and image page '${build_image_url}'."
+            exit 1
+          fi
+          EXPECTED_LABELS=$(printf '%s\n' \
+            "org.opencontainers.image.revision=${EXPECTED_COMMIT}" \
+            "org.opencontainers.image.version=${EXPECTED_SOURCE_REF}" \
+            "org.opencontainers.image.source=${SERVER_URL}/${EXPECTED_REPOSITORY}" \
+            "org.opencontainers.image.licenses=AGPL-3.0" \
+            "io.github.allamiro.fork.unofficial=true" \
+            "io.github.allamiro.fork.base=${EXPECTED_SOURCE_REF%-fork.*}")
+          export EXPECTED_RUN_ID EXPECTED_PACKAGE EXPECTED_LABELS
+          tools/.github/fork/verify-image.sh "$IMAGE" "$DIGEST"
 
       - name: Attest the copy under the new name
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8

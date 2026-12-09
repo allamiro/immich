@@ -121,12 +121,16 @@ for platform in $platforms; do
   done <<< "$EXPECTED_LABELS"
 
   title=$(jq -r '.config.Labels["org.opencontainers.image.title"] // ""' <<< "$config")
+  exempt_title=''
   if [[ "$title" == "${FORK_PRODUCT} "* ]]; then
     ok "${platform}: title '${title}' names ${FORK_PRODUCT}"
+  elif [[ "${ACCEPT_PRE_RENAME_TITLE:-false}" == true && "$title" == "$FORK_PRE_RENAME_TITLE" ]]; then
+    exempt_title=$title
+    ok "${platform}: title '${title}' is the unchanged title of a release built before the rename"
   else
     problem "${platform}: title '${title}' does not start with ${FORK_PRODUCT}"
   fi
-  retired_labels=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" '.config.Labels // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | "\(.key)=\(.value)"' <<< "$config")
+  retired_labels=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" --arg exempt "$exempt_title" '.config.Labels // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | select(.key != "org.opencontainers.image.title" or .value != $exempt) | "\(.key)=\(.value)"' <<< "$config")
   if [[ -z "$retired_labels" ]]; then
     ok "${platform}: no LABEL names ${FORK_RETIRED_PRODUCT}"
   else
@@ -183,7 +187,11 @@ while IFS= read -r pair; do
   fi
 done <<< "$EXPECTED_LABELS"
 
-retired_annotations=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" '.annotations // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | "\(.key)=\(.value)"' <<< "$manifest")
+exempt_annotation=''
+if [[ "${ACCEPT_PRE_RENAME_TITLE:-false}" == true ]]; then
+  exempt_annotation=$FORK_PRE_RENAME_TITLE
+fi
+retired_annotations=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" --arg exempt "$exempt_annotation" '.annotations // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | select(.key != "org.opencontainers.image.title" or .value != $exempt) | "\(.key)=\(.value)"' <<< "$manifest")
 if [[ -z "$retired_annotations" ]]; then
   ok "index: no annotation names ${FORK_RETIRED_PRODUCT}"
 else
