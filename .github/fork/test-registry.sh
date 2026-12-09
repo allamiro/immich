@@ -34,10 +34,10 @@ expect() {
   local retry
   retry=$(sed -nE 's/.*--retry ([0-9-]+) .*/\1/p' "$calls")
   if [[ "$status" == "$expected_status" && "$output" == "$expected_output" && "$retry" == "$expected_retry" \
-    && $(wc -l < "$calls") -eq 1 ]]; then
+    && $(wc -l < "$calls") -eq 1 ]] && grep -q -- ' -I ' "$calls" && grep -q -- ' --retry-all-errors ' "$calls"; then
     echo "ok   ${name}: status ${status}, '${output}', --retry ${retry}"
   else
-    echo "FAIL ${name}: status ${status}, '${output}', --retry '${retry}', $(wc -l < "$calls") curl call(s); expected status ${expected_status}, '${expected_output}', --retry ${expected_retry}"
+    echo "FAIL ${name}: status ${status}, '${output}', --retry '${retry}', $(wc -l < "$calls") curl call(s): $(cat "$calls"); expected status ${expected_status}, '${expected_output}', --retry ${expected_retry}, one HEAD call with --retry-all-errors"
     failures=$((failures + 1))
   fi
 }
