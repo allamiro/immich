@@ -1431,7 +1431,7 @@ jobs:
             echo "git status --short open-api/immich-openapi-specs.json packages/sdk/src"
             echo
             echo "# Server"
-            echo "mise //server:install && mise //:plugins && mise //packages/plugin-core:build"
+            echo "mise //server:install && mise //:plugins && mise //packages/plugin-core:build && mise //native:node:build"
             echo "mise //server:lint && mise //server:check"
             echo "mise //server:test --run src/services/album.service.spec.ts src/controllers/album.controller.spec.ts"
             echo "mise //server:test-medium --run test/medium/specs/services/album.service.spec.ts"
