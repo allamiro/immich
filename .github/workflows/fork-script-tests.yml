@@ -1,0 +1,43 @@
+name: Fork Script Tests
+
+on:
+  pull_request:
+    paths:
+      - '.github/fork/**'
+      - '.github/workflows/fork-script-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/fork/**'
+      - '.github/workflows/fork-script-tests.yml'
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Test the fork scripts
+    if: ${{ github.repository_owner != 'immich-app' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/fork
+
+      - name: Download stats
+        run: python3 -I .github/fork/test-download-stats.py -v
+
+      - name: Registry tag lookup
+        run: bash .github/fork/test-registry.sh
