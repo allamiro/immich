@@ -38,11 +38,11 @@ Every image names this repository as its source. The About dialog and `/api/serv
 
 A `vX.Y.Z-fork.N` build uses the same database schema as upstream release `vX.Y.Z`, because the fork adds no migration. An `edge` build follows upstream development, whose migrations only move forward. Use a separate test instance or back up your database before trying it.
 
-To use it, replace the server image in the upstream `docker-compose.yml` and leave everything else as it is:
+To use it, put a fork release tag on the server image in the upstream `docker-compose.yml`, and in `.env` set `IMMICH_VERSION` to the upstream release it is based on (`vX.Y.Z` for `vX.Y.Z-fork.N`), so that the machine-learning container runs the same version. Leave everything else as it is:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/immich-server-allamiro:latest
+  image: ghcr.io/allamiro/immich-server-allamiro:vX.Y.Z-fork.N
 ```
 
 ## Releases
@@ -93,7 +93,9 @@ Such a build keeps upstream's links in the About dialog. To point them at this r
 
 ## Mobile apps
 
-The mobile app of this fork is named Immich Allamiro and has its own identifiers, so it installs next to the official Immich app instead of replacing it:
+Mobile builds of fork releases (the `vX.Y.Z-fork.N` tags and the release branch `fork/v3.4`) are named Immich Allamiro and have their own identifiers, so they install next to the official Immich app instead of replacing it. Builds of `main` keep upstream's name and identifiers.
+
+Their identifiers:
 
 | Platform | Release | Debug |
 | --- | --- | --- |

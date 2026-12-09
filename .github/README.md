@@ -37,19 +37,19 @@ Select photos in an album and move them to another album in one step, in the web
 | Same as upstream | All other features. A `vX.Y.Z-fork.N` release has the database schema of upstream `vX.Y.Z`, and the official mobile apps work with it as with upstream `vX.Y.Z`. |
 | Move to album    | Added to the server, web app and mobile app.                                                                                                                     |
 | Version label    | The server shows `X.Y.Z-fork.N` in About.                                                                                                                        |
-| Mobile app       | Releases build Immich Allamiro, which installs next to the official app.                                                                                         |
+| Mobile app       | Builds of release tags and of `fork/v3.4` are named Immich Allamiro and install next to the official app. Builds of `main` keep upstream's app identity.         |
 | Builds           | This repository's workflows build the image, merge upstream and test Move to album after every merge.                                                            |
 
 ## Quick start
 
-Replace the server image in upstream's `docker-compose.yml` and keep everything else:
+Pick a fork release `vX.Y.Z-fork.N` from [Releases](https://github.com/allamiro/immich/releases) and put its tag on the server image in upstream's `docker-compose.yml`:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/immich-server-allamiro:latest
+  image: ghcr.io/allamiro/immich-server-allamiro:vX.Y.Z-fork.N
 ```
 
-Back up your database before you switch.
+In `.env`, set `IMMICH_VERSION=vX.Y.Z`, the upstream release of that fork release, so that the machine-learning container runs the same version. Keep everything else. Back up your database before you switch.
 
 ## Links
 
