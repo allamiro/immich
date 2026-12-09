@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Decides how a source ref is published as ghcr.io/<owner>/immich-server-allamiro and refuses refs
+# Decides how a source ref is published as ghcr.io/<owner>/allamiro-photos-server and refuses refs
 # that would publish a misleading image. Prints key=value lines for $GITHUB_OUTPUT.
 #
 # Environment:
@@ -51,14 +51,22 @@ FORK_DOC_IN_SOURCE=${FORK_DOC_IN_SOURCE:-false}
 WORKFLOW_COMMIT=${WORKFLOW_COMMIT:-$SOURCE_COMMIT}
 SERVER_URL=${SERVER_URL:-https://github.com}
 CREATED=${CREATED:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}
+TODAY=${TODAY:-$(date -u +%Y-%m-%d)}
 
 [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || fail "Source commit '${SOURCE_COMMIT}' is not a full SHA."
 [[ "$REPOSITORY" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]] || fail "Repository '${REPOSITORY}' is not owner/name."
 [[ "$SOURCE_REF" =~ ^[A-Za-z0-9._/@+-]+$ ]] || fail "Source ref '${SOURCE_REF}' contains characters this workflow does not publish."
+[[ "$TODAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "TODAY '${TODAY}' is not a YYYY-MM-DD date."
 
 owner=$(tr '[:upper:]' '[:lower:]' <<< "${REPOSITORY%%/*}")
-package=immich-server-allamiro
+package=allamiro-photos-server
 image="ghcr.io/${owner}/${package}"
+legacy_package=immich-server-allamiro
+legacy_until=2027-06-09
+legacy_image=''
+if [[ ! "$TODAY" > "$legacy_until" ]]; then
+  legacy_image="ghcr.io/${owner}/${legacy_package}"
+fi
 short_commit=${SOURCE_COMMIT::7}
 ref_tag=$(sanitize_tag "$SOURCE_REF")
 [[ -n "$ref_tag" ]] || fail "Source ref '${SOURCE_REF}' gives an empty image tag."
@@ -132,8 +140,8 @@ unique_tags=$(printf '%s\n' "${tags[@]}" | awk 'NF && !seen[$0]++' | paste -sd '
 unique_promote_tags=$(printf '%s\n' "${promote_tags[@]+"${promote_tags[@]}"}" | awk 'NF && !seen[$0]++' | paste -sd ' ' -)
 
 created="$CREATED"
-title='Immich Allamiro (unofficial fork build)'
-description="Unofficial fork build of upstream Immich ${description_base} with the changes of ${REPOSITORY}. Not affiliated with or endorsed by the Immich project or FUTO."
+title='Allamiro Photos (unofficial fork of Immich)'
+description="Allamiro Photos is an unofficial fork of Immich. This image is upstream Immich ${description_base} with the changes of ${REPOSITORY}. It is not affiliated with or endorsed by FUTO or the Immich team."
 source_url="${SERVER_URL}/${REPOSITORY}"
 
 docs_commit="$SOURCE_COMMIT"
@@ -148,6 +156,9 @@ delimiter=$(random_delimiter)
 cat << EOF
 image=${image}
 package=${package}
+legacy-image=${legacy_image}
+legacy-until=${legacy_until}
+images=${image}${legacy_image:+ ${legacy_image}}
 cache-image=${image}-build-cache
 cache-scope=${ref_tag}
 default-branch-cache-scope=$(sanitize_tag "$DEFAULT_BRANCH")

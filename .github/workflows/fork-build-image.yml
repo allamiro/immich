@@ -1,7 +1,7 @@
 name: Fork Build Image
 run-name: ${{ inputs.ref && format('Fork Build Image of {0}', inputs.ref) || '' }}
 
-# Builds ghcr.io/<owner>/immich-server-allamiro from this fork. Every image names this repository as
+# Builds ghcr.io/<owner>/allamiro-photos-server from this fork. Every image names this repository as
 # its source: the build metadata that server/Dockerfile bakes in is rewritten before the build, the
 # image carries the fork's OCI labels, provenance and SBOM, and a GitHub attestation ties the
 # published digest to this workflow. The helper scripts in .github/fork are taken from the
@@ -246,31 +246,33 @@ jobs:
 
       - name: Refuse to move a published release or commit tag
         env:
-          IMAGE: ${{ steps.source.outputs.image }}
+          IMAGES: ${{ steps.source.outputs.images }}
           TAGS: ${{ steps.source.outputs.tags }}
           RELEASE: ${{ steps.source.outputs.release }}
           SOURCE_REF: ${{ steps.source.outputs.source-ref }}
           SOURCE_COMMIT: ${{ steps.source.outputs.source-commit }}
         run: |
-          for tag in ${TAGS}; do
-            if [[ "$tag" != "${SOURCE_COMMIT::7}" ]] && [[ "$RELEASE" != true || "$tag" != "$SOURCE_REF" ]]; then
-              continue
-            fi
-            errors="${RUNNER_TEMP}/inspect-errors"
-            if ! config=$(docker buildx imagetools inspect "${IMAGE}:${tag}" --format '{{json .Image}}' 2> "$errors"); then
-              if grep -qi 'not found' "$errors"; then
-                echo "${IMAGE}:${tag} does not exist yet."
+          for image in ${IMAGES}; do
+            for tag in ${TAGS}; do
+              if [[ "$tag" != "${SOURCE_COMMIT::7}" ]] && [[ "$RELEASE" != true || "$tag" != "$SOURCE_REF" ]]; then
                 continue
               fi
-              cat "$errors"
-              exit 1
-            fi
-            revisions=$(jq -r 'if has("config") then [.] else [.[]] end | map(.config.Labels["org.opencontainers.image.revision"] // "none") | unique | join(" ")' <<< "$config")
-            if [[ "$revisions" != "$SOURCE_COMMIT" ]]; then
-              echo "::error::${IMAGE}:${tag} already exists with revision '${revisions}', not ${SOURCE_COMMIT}. Published release and commit tags are never moved; make a new fork release instead."
-              exit 1
-            fi
-            echo "${IMAGE}:${tag} exists for the same commit; it is rebuilt in place."
+              errors="${RUNNER_TEMP}/inspect-errors"
+              if ! config=$(docker buildx imagetools inspect "${image}:${tag}" --format '{{json .Image}}' 2> "$errors"); then
+                if grep -qi 'not found' "$errors"; then
+                  echo "${image}:${tag} does not exist yet."
+                  continue
+                fi
+                cat "$errors"
+                exit 1
+              fi
+              revisions=$(jq -r 'if has("config") then [.] else [.[]] end | map(.config.Labels["org.opencontainers.image.revision"] // "none") | unique | join(" ")' <<< "$config")
+              if [[ "$revisions" != "$SOURCE_COMMIT" ]]; then
+                echo "::error::${image}:${tag} already exists with revision '${revisions}', not ${SOURCE_COMMIT}. Published release and commit tags are never moved; make a new fork release instead."
+                exit 1
+              fi
+              echo "${image}:${tag} exists for the same commit; it is rebuilt in place."
+            done
           done
 
       - name: Create manifest list and push the release or branch tags
@@ -311,10 +313,41 @@ jobs:
           docker buildx imagetools inspect "${IMAGE}@${digest}"
           echo "digest=${digest}" | tee -a "$GITHUB_OUTPUT"
 
+      - name: Push the same manifest list under the old name
+        if: ${{ steps.source.outputs.legacy-image != '' }}
+        env:
+          IMAGE: ${{ steps.source.outputs.image }}
+          LEGACY_IMAGE: ${{ steps.source.outputs.legacy-image }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+          TAGS: ${{ steps.source.outputs.tags }}
+        run: |
+          arguments=()
+          for tag in ${TAGS}; do
+            arguments+=(--tag "${LEGACY_IMAGE}:${tag}")
+          done
+          docker buildx imagetools create "${arguments[@]}" "${IMAGE}@${DIGEST}"
+          for tag in ${TAGS}; do
+            actual=$(docker buildx imagetools inspect "${LEGACY_IMAGE}:${tag}" --format '{{json .Manifest}}' | jq -r .digest)
+            if [[ "$actual" != "$DIGEST" ]]; then
+              echo "::error::${LEGACY_IMAGE}:${tag} points at ${actual}, expected ${DIGEST}."
+              exit 1
+            fi
+            echo "${LEGACY_IMAGE}:${tag} -> ${DIGEST}"
+          done
+
       - name: Attest the manifest list
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
           subject-name: ${{ steps.source.outputs.image }}
+          subject-digest: ${{ steps.digest.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false
+
+      - name: Attest the manifest list under the old name
+        if: ${{ steps.source.outputs.legacy-image != '' }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
+        with:
+          subject-name: ${{ steps.source.outputs.legacy-image }}
           subject-digest: ${{ steps.digest.outputs.digest }}
           push-to-registry: true
           create-storage-record: false
@@ -333,9 +366,12 @@ jobs:
           REGISTRY_USER: ${{ github.actor }}
           REGISTRY_TOKEN: ${{ github.token }}
           SERVER_URL: ${{ github.server_url }}
-          IMAGE: ${{ steps.source.outputs.image }}
+          IMAGES: ${{ steps.source.outputs.images }}
           DIGEST: ${{ steps.digest.outputs.digest }}
-        run: tools/.github/fork/verify-image.sh "$IMAGE" "$DIGEST"
+        run: |
+          for image in ${IMAGES}; do
+            tools/.github/fork/verify-image.sh "$image" "$DIGEST"
+          done
 
       # The signed attestation names the commit the workflow ran on (github.sha). A build of another
       # ref started by workflow_dispatch records the built commit in the image's revision label and
@@ -345,41 +381,55 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           WORKFLOW_RUN_COMMIT: ${{ github.sha }}
-          IMAGE: ${{ steps.source.outputs.image }}
+          IMAGES: ${{ steps.source.outputs.images }}
           DIGEST: ${{ steps.digest.outputs.digest }}
         run: |
-          gh attestation verify "oci://${IMAGE}@${DIGEST}" -R "$REPOSITORY" \
-            --signer-workflow "${REPOSITORY}/.github/workflows/fork-build-image.yml" \
-            --source-digest "$WORKFLOW_RUN_COMMIT" --format json > "${RUNNER_TEMP}/attestation.json"
-          jq -r '.[].verificationResult.signature.certificate |
-            "Verified: signed by \(.buildSignerURI) for \(.sourceRepositoryURI) at \(.sourceRepositoryDigest) (\(.sourceRepositoryRef))"' \
-            "${RUNNER_TEMP}/attestation.json"
-          jq -r '.[].verificationResult.statement.subject[] | "Subject: \(.name)@sha256:\(.digest.sha256)"' "${RUNNER_TEMP}/attestation.json"
+          for image in ${IMAGES}; do
+            gh attestation verify "oci://${image}@${DIGEST}" -R "$REPOSITORY" \
+              --signer-workflow "${REPOSITORY}/.github/workflows/fork-build-image.yml" \
+              --source-digest "$WORKFLOW_RUN_COMMIT" --format json > "${RUNNER_TEMP}/attestation.json"
+            jq -r '.[].verificationResult.signature.certificate |
+              "Verified: signed by \(.buildSignerURI) for \(.sourceRepositoryURI) at \(.sourceRepositoryDigest) (\(.sourceRepositoryRef))"' \
+              "${RUNNER_TEMP}/attestation.json"
+            jq -r '.[].verificationResult.statement.subject[] | "Subject: \(.name)@sha256:\(.digest.sha256)"' "${RUNNER_TEMP}/attestation.json"
+            subject="${image#ghcr.io/}"
+            if ! jq -e --arg image "$image" --arg subject "$subject" --arg digest "${DIGEST#sha256:}" \
+              'any(.[].verificationResult.statement.subject[]; (.name == $image or .name == $subject) and .digest.sha256 == $digest)' \
+              "${RUNNER_TEMP}/attestation.json" > /dev/null; then
+              echo "::error::No verified attestation names ${image}@${DIGEST}."
+              exit 1
+            fi
+          done
 
       - name: Move latest, edge or main to the verified image
         if: ${{ steps.source.outputs.promote-tags != '' }}
         env:
-          IMAGE: ${{ steps.source.outputs.image }}
+          IMAGES: ${{ steps.source.outputs.images }}
           DIGEST: ${{ steps.digest.outputs.digest }}
           PROMOTE_TAGS: ${{ steps.source.outputs.promote-tags }}
         run: |
-          arguments=()
-          for tag in ${PROMOTE_TAGS}; do
-            arguments+=(--tag "${IMAGE}:${tag}")
-          done
-          docker buildx imagetools create "${arguments[@]}" "${IMAGE}@${DIGEST}"
-          for tag in ${PROMOTE_TAGS}; do
-            actual=$(docker buildx imagetools inspect "${IMAGE}:${tag}" --format '{{json .Manifest}}' | jq -r .digest)
-            if [[ "$actual" != "$DIGEST" ]]; then
-              echo "::error::${IMAGE}:${tag} points at ${actual}, expected ${DIGEST}."
-              exit 1
-            fi
-            echo "${IMAGE}:${tag} -> ${DIGEST}"
+          for image in ${IMAGES}; do
+            arguments=()
+            for tag in ${PROMOTE_TAGS}; do
+              arguments+=(--tag "${image}:${tag}")
+            done
+            docker buildx imagetools create "${arguments[@]}" "${image}@${DIGEST}"
+            for tag in ${PROMOTE_TAGS}; do
+              actual=$(docker buildx imagetools inspect "${image}:${tag}" --format '{{json .Manifest}}' | jq -r .digest)
+              if [[ "$actual" != "$DIGEST" ]]; then
+                echo "::error::${image}:${tag} points at ${actual}, expected ${DIGEST}."
+                exit 1
+              fi
+              echo "${image}:${tag} -> ${DIGEST}"
+            done
           done
 
       - name: Summarize
         env:
           IMAGE: ${{ steps.source.outputs.image }}
+          IMAGES: ${{ steps.source.outputs.images }}
+          LEGACY_IMAGE: ${{ steps.source.outputs.legacy-image }}
+          LEGACY_UNTIL: ${{ steps.source.outputs.legacy-until }}
           DIGEST: ${{ steps.digest.outputs.digest }}
           TAGS: ${{ steps.source.outputs.tags }} ${{ steps.source.outputs.promote-tags }}
           SOURCE_REF: ${{ steps.source.outputs.source-ref }}
@@ -390,14 +440,20 @@ jobs:
           {
             echo "### ${IMAGE}"
             echo
-            echo "Unofficial fork build of \`${SOURCE_REF}\` at \`${SOURCE_COMMIT}\`, base \`${BASE}\`."
+            echo "Allamiro Photos, unofficial fork build of \`${SOURCE_REF}\` at \`${SOURCE_COMMIT}\`, base \`${BASE}\`."
             echo
             echo "Digest: \`${DIGEST}\`"
             echo
-            for tag in ${TAGS}; do
-              echo "- \`${IMAGE}:${tag}\`"
+            for image in ${IMAGES}; do
+              for tag in ${TAGS}; do
+                echo "- \`${image}:${tag}\`"
+              done
             done
             echo
+            if [[ -n "$LEGACY_IMAGE" ]]; then
+              echo "\`${LEGACY_IMAGE}\` is the old name of the same image and receives updates until ${LEGACY_UNTIL}."
+              echo
+            fi
             echo "Verify: \`gh attestation verify oci://${IMAGE}@${DIGEST} -R ${REPOSITORY}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -439,6 +495,8 @@ jobs:
           PREVIOUS_TAG: ${{ steps.source.outputs.previous-tag }}
           REPOSITORY: ${{ github.repository }}
           IMAGE: ${{ steps.source.outputs.image }}
+          LEGACY_IMAGE: ${{ steps.source.outputs.legacy-image }}
+          LEGACY_UNTIL: ${{ steps.source.outputs.legacy-until }}
           DIGEST: ${{ steps.digest.outputs.digest }}
           DOCS_URL: ${{ steps.source.outputs.docs-url }}
           MIGRATION_CHANGES: ${{ steps.migrations.outputs.changes }}
@@ -456,7 +514,7 @@ jobs:
           PRERELEASE: ${{ steps.source.outputs.prerelease }}
           LATEST: ${{ steps.source.outputs.latest }}
         run: |
-          title="${TAG} (unofficial fork build)"
+          title="${TAG} (Allamiro Photos, unofficial fork build)"
           notes="${RUNNER_TEMP}/release-notes.md"
           if gh release view "$TAG" --repo "$REPOSITORY" > /dev/null 2>&1; then
             gh release edit "$TAG" --repo "$REPOSITORY" --title "$title" --notes-file "$notes" \

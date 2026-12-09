@@ -23,6 +23,8 @@ set -euo pipefail
 : "${TAG:?}" "${BASE:?}" "${UPSTREAM_BASE_COMMIT:?}" "${SOURCE_COMMIT:?}" "${REPOSITORY:?}"
 : "${IMAGE:?}" "${DIGEST:?}" "${PLATFORMS:?}" "${DOCS_URL:?}"
 PREVIOUS_TAG=${PREVIOUS_TAG:-}
+LEGACY_IMAGE=${LEGACY_IMAGE:-}
+LEGACY_UNTIL=${LEGACY_UNTIL:-}
 MIGRATION_CHANGES=${MIGRATION_CHANGES:-}
 UPSTREAM_REPOSITORY=${UPSTREAM_REPOSITORY:-immich-app/immich}
 SERVER_URL=${SERVER_URL:-https://github.com}
@@ -32,7 +34,7 @@ upstream_url="${SERVER_URL}/${UPSTREAM_REPOSITORY}"
 platform_list=$(sed -E 's/[[:space:]]+/, /g' <<< "$PLATFORMS")
 
 cat << EOF
-**Unofficial fork build.** This is a release of the personal fork [${REPOSITORY}](${repository_url}), not a release of Immich. It is not affiliated with, endorsed by or supported by the Immich project or FUTO.
+**Unofficial fork build.** This is a release of Allamiro Photos, the personal fork [${REPOSITORY}](${repository_url}), not a release of Immich. Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team, and they do not support it.
 
 ## Base
 
@@ -60,6 +62,13 @@ docker pull ${IMAGE}:${TAG}
 
 - Digest: \`${DIGEST}\`
 - Platforms: ${platform_list}
+EOF
+
+if [[ -n "$LEGACY_IMAGE" ]]; then
+  echo "- The same image is also published under its old name \`${LEGACY_IMAGE}:${TAG}\` until ${LEGACY_UNTIL:-further notice}. After that date the old name receives no updates; switch to \`${IMAGE}\`."
+fi
+
+cat << EOF
 - The image contains the server and the bundled web app. Use it in place of the server image in upstream's \`docker-compose.yml\` for ${BASE}; the machine-learning container stays upstream's image of ${BASE}.
 - Check that this repository's workflow built and signed it:
 
