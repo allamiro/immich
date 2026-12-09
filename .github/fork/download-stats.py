@@ -138,10 +138,11 @@ def is_tracked_tag(tag: str) -> bool:
 def humanize(value: int) -> str:
     if value < 1000:
         return str(value)
-    for divisor, suffix in ((1_000_000_000, "G"), (1_000_000, "M"), (1_000, "k")):
-        if value >= divisor:
-            scaled = value / divisor
-            text = f"{scaled:.1f}" if scaled < 10 else f"{scaled:.0f}"
+    units = ((1_000, "k"), (1_000_000, "M"), (1_000_000_000, "G"))
+    for divisor, suffix in units:
+        scaled = value / divisor
+        text = f"{scaled:.1f}" if scaled < 10 else f"{scaled:.0f}"
+        if float(text) < 1000 or suffix == units[-1][1]:
             return text.removesuffix(".0") + suffix
     return str(value)
 

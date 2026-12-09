@@ -143,6 +143,10 @@ class ParseTests(unittest.TestCase):
         self.assertEqual([stats.humanize(n) for n in (0, 999, 1000, 1250, 12500, 2_000_000)],
                          ["0", "999", "1k", "1.2k", "12k", "2M"])
 
+    def test_humanize_moves_to_the_next_unit_when_rounding_reaches_1000(self):
+        self.assertEqual([stats.humanize(n) for n in (999_499, 999_500, 999_999, 9_999_999, 999_999_999_999)],
+                         ["999k", "1M", "1M", "10M", "1000G"])
+
     def test_release_order(self):
         tags = ["v3.4.2-fork.1", "v3.4.10-fork.1", "v3.4.2-fork.2", "v3.5.0-rc.0-fork.1", "main"]
         releases = sorted((tag for tag in tags if stats.release_key(tag)), key=stats.release_key)
