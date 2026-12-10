@@ -16,7 +16,15 @@ const assetIds = ['asset-1', 'asset-2', 'asset-3'];
 const succeeded = (id: string): BulkIdResponseDto => ({ id, success: true });
 const searchResult = (ids: string[]) => ({
   json: {
-    assets: { count: ids.length, items: ids.map((id) => factory.asset({ id })), nextPage: null, nextCursor: null },
+    albums: { total: 0, count: 0, items: [], facets: [] },
+    assets: {
+      total: ids.length,
+      count: ids.length,
+      items: ids.map((id) => factory.asset({ id })),
+      facets: [],
+      nextPage: null,
+      nextCursor: null,
+    },
   },
 });
 

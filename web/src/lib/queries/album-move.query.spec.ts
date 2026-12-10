@@ -8,7 +8,7 @@ import { getAlbumInfoQuery } from '#lib/queries/album.query.ts';
 import { executeMutation, queryClient } from '#lib/queries/client.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
-import { BulkIdErrorReason, type BulkIdResponseDto } from '@immich/sdk';
+import { BulkIdErrorReason, type AssetResponseDto, type BulkIdResponseDto } from '@immich/sdk';
 import { toastManager } from '@immich/ui';
 import { init, register, waitLocale } from 'svelte-i18n';
 import { afterEach, beforeAll, beforeEach, describe, expect, vi, type MockInstance } from 'vitest';
@@ -303,6 +303,13 @@ describe('moveAssetsToAlbumMutation', () => {
   });
 });
 
+const searchResult = (items: AssetResponseDto[]) => ({
+  json: {
+    albums: { total: 0, count: 0, items: [], facets: [] },
+    assets: { total: items.length, count: items.length, items, facets: [], nextPage: null, nextCursor: null },
+  },
+});
+
 const inBothAlbums = (ids: string[]) => ({
   filter: { albumIds: { all: [sourceAlbumId, targetAlbumId] }, or: ids.map((id) => ({ id: { eq: id } })) },
   size: 1000,
@@ -312,7 +319,7 @@ describe('getAssetIdsAlreadyInAlbum', () => {
   test('asks only about the selected assets', async ({ api }) => {
     const asset = factory.asset({ id: 'asset-2' });
     api.on({
-      searchAssets: () => ({ json: { assets: { count: 1, items: [asset], nextPage: null, nextCursor: null } } }),
+      searchAssets: () => searchResult([asset]),
     });
 
     const ids = await getAssetIdsAlreadyInAlbum(sourceAlbumId, targetAlbumId, ['asset-1', 'asset-2']);
@@ -326,8 +333,7 @@ describe('getAssetIdsAlreadyInAlbum', () => {
     const selection = Array.from({ length: 2001 }, (_, index) => `asset-${index}`);
     api.on({
       searchAssets: ({ body }) => {
-        const items = [factory.asset({ id: body.filter?.or?.[0].id?.eq })];
-        return { json: { assets: { count: items.length, items, nextPage: null, nextCursor: null } } };
+        return searchResult([factory.asset({ id: body.filter?.or?.[0].id?.eq })]);
       },
     });
 

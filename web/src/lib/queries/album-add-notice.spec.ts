@@ -1,6 +1,5 @@
-import { addAssetsToAlbumsMutation } from '#lib/queries/album.query.ts';
+import { addAssetsToAlbumsMutation, getAlbumInfoQuery, getAllAlbumsQuery } from '#lib/queries/album.query.ts';
 import { executeMutation, queryClient } from '#lib/queries/client.ts';
-import { QueryKeys } from '#lib/queries/query-keys.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
 import { BulkIdErrorReason, type BulkIdResponseDto } from '@immich/sdk';
@@ -39,7 +38,7 @@ describe('adding assets that are already in the album', () => {
   });
 
   test('says the album already had every asset instead of reporting success', async ({ api, settle }) => {
-    queryClient.setQueryData(QueryKeys.albums(), [factory.album(), album]);
+    queryClient.setQueryData(getAllAlbumsQuery().queryKey, [factory.album(), album]);
     api.on({ addAssetsToAlbum: () => ({ json: [duplicate('asset-1'), duplicate('asset-2')] }) });
 
     await add(['asset-1', 'asset-2']);
@@ -83,7 +82,7 @@ describe('adding assets that are already in the album', () => {
   });
 
   test('uses the cached album when the album list is not cached', async ({ api, settle }) => {
-    queryClient.setQueryData(QueryKeys.album({ id: album.id }), album);
+    queryClient.setQueryData(getAlbumInfoQuery(album.id).queryKey, album);
     api.on({ addAssetsToAlbum: () => ({ json: [duplicate('asset-1')] }) });
 
     await add(['asset-1']);

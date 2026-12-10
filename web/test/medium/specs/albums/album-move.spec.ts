@@ -21,8 +21,20 @@ const setup = (data: MockData, alreadyInTarget: number) => {
 };
 
 const inBoth = (duplicates: AssetResponseDto[]) => ({
-  json: { assets: { count: duplicates.length, items: duplicates, nextPage: null, nextCursor: null } },
+  json: {
+    albums: { total: 0, count: 0, items: [], facets: [] },
+    assets: {
+      total: duplicates.length,
+      count: duplicates.length,
+      items: duplicates,
+      facets: [],
+      nextPage: null,
+      nextCursor: null,
+    },
+  },
 });
+
+const dialogButton = (page: Page, name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true });
 
 const moveToTrip = async (page: Page, assets: AssetResponseDto[]) => {
   for (const asset of assets) {
@@ -46,8 +58,8 @@ test('asks about the assets already in the target and moves only the others', as
   await moveToTrip(page, assets);
 
   await expect(app.dialog.getByText('move_to_album_duplicates_some_title', { exact: true })).toBeVisible();
-  await expect(app.dialogButton('cancel')).toBeVisible();
-  await expect(app.dialogButton('move_to_album_duplicates_move_all')).toBeVisible();
+  await expect(dialogButton(page, 'cancel')).toBeVisible();
+  await expect(dialogButton(page, 'move_to_album_duplicates_move_all')).toBeVisible();
   expect(api.searchAssets).toHaveBeenCalledWith({
     body: {
       filter: {
@@ -58,7 +70,7 @@ test('asks about the assets already in the target and moves only the others', as
     },
   });
 
-  await app.dialogButton('move_to_album_duplicates_skip').click();
+  await dialogButton(page, 'move_to_album_duplicates_skip').click();
 
   await expect(app.toast('assets_moved_to_album_skipped_count')).toBeVisible();
   expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
@@ -77,15 +89,15 @@ test('keeps both or removes from this album when every asset is already there', 
 
   await moveToTrip(page, assets);
   await expect(app.dialog.getByText('move_to_album_duplicates_all_title', { exact: true })).toBeVisible();
-  await expect(app.dialogButton('move_to_album_duplicates_move_all')).toHaveCount(0);
-  await app.dialogButton('move_to_album_duplicates_keep_both').click();
+  await expect(dialogButton(page, 'move_to_album_duplicates_move_all')).toHaveCount(0);
+  await dialogButton(page, 'move_to_album_duplicates_keep_both').click();
   await expect(app.dialog).toBeHidden();
   expect(api.moveAssetsToAlbum).not.toHaveBeenCalled();
 
   await page.getByLabel('menu', { exact: true }).click();
   await page.getByRole('menuitem', { name: 'move_to_album', exact: true }).click();
   await page.getByRole('dialog').getByText('Trip', { exact: true }).first().click();
-  await app.dialogButton('move_to_album_duplicates_remove').click();
+  await dialogButton(page, 'move_to_album_duplicates_remove').click();
 
   await expect(app.toast('assets_removed_already_in_album_count')).toBeVisible();
   expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
