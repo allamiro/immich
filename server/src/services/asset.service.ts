@@ -118,6 +118,10 @@ export class AssetService extends BaseService {
       throw new BadRequestException('Asset not found');
     }
 
+    if (rest.visibility === AssetVisibility.Locked) {
+      await this.albumRepository.removeAssetsFromAll([id]);
+    }
+
     if (Object.values(dto).some((value) => value !== undefined)) {
       const { isFavorite, visibility, livePhotoVideoId } = rest;
       const changesVisibility = visibility !== undefined || livePhotoVideoId !== undefined;
