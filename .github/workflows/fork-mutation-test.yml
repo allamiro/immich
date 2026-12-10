@@ -48,7 +48,7 @@ on:
       - '.github/workflows/fork-mutation-test.yml'
 
 concurrency:
-  group: fork-mutation-test-${{ contains(github.workflow_ref, '/.github/workflows/fork-mutation-test.yml@') && 'run' || format('gate-{0}-{1}', github.run_id, github.run_attempt) }}-${{ inputs.ref || github.head_ref || github.ref_name }}-${{ inputs.target || 'all' }}
+  group: fork-mutation-test-${{ contains(github.workflow_ref, '/.github/workflows/fork-mutation-test.yml@') && format('run-{0}', github.event.pull_request.head.repo.full_name || github.repository) || format('gate-{0}-{1}', github.run_id, github.run_attempt) }}-${{ inputs.ref || github.head_ref || github.ref_name }}-${{ inputs.target || 'all' }}
   cancel-in-progress: ${{ contains(github.workflow_ref, '/.github/workflows/fork-mutation-test.yml@') }}
 
 permissions: {}
