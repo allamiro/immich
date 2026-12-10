@@ -69,7 +69,7 @@ export class MediaRepository {
     // eslint-disable-next-line import-x/no-named-as-default-member
     sharp.concurrency(0);
     // eslint-disable-next-line import-x/no-named-as-default-member
-    sharp.cache({ files: 0 });
+    sharp.cache(false);
   }
 
   /**
