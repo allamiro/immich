@@ -16,9 +16,9 @@ export const brandAssets: Partial<Record<string, string>> = {
   'immich-logo-inline-dark.svg': 'lockup-dark.svg',
   'immich-logo-stacked-light.svg': 'stacked-light.svg',
   'immich-logo-stacked-dark.svg': 'stacked-dark.svg',
-  'immich-logo-futo-light.svg': 'stacked-light.svg',
-  'immich-logo-futo-dark.svg': 'stacked-dark.svg',
 };
+
+export const upstreamLogoFiles = ['immich-logo-futo-light.svg', 'immich-logo-futo-dark.svg'];
 
 const upstreamLogoAlt = 'alt="Immich logo"';
 
@@ -28,4 +28,16 @@ export const brandLogoComponent = (code: string) => {
   }
 
   return code.replaceAll(upstreamLogoAlt, () => `alt="${productLogoAlt}"`);
+};
+
+const supporterBadgeLogoImport = "import Logo from '../Logo/Logo.svelte';";
+
+export const keepUpstreamLogoInSupporterBadge = (code: string, upstreamLogoComponent: string) => {
+  if (!code.includes(supporterBadgeLogoImport)) {
+    throw new Error(
+      `${productName} branding: ${supporterBadgeLogoImport} not found in the @immich/ui SupporterBadge component`,
+    );
+  }
+
+  return code.replace(supporterBadgeLogoImport, () => `import Logo from ${JSON.stringify(upstreamLogoComponent)};`);
 };
