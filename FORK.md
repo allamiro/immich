@@ -50,6 +50,7 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | `upstream PR 33865` | `264db34ec` | Mobile: drop big originals from the image cache | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
 | `upstream PR 32622` | `025ba3cc8` | Server: a shared link created through the API without `allowUpload` no longer allows uploads. The web and mobile forms already sent the value, so only API clients that leave it out see a change | none | 10 December 2026 |
 | `upstream PR 33682` | `2b39051d6` | Server: the debug request log masks session keys, shared link keys, slugs, API keys and OAuth codes in query parameters, and the verbose body log masks more credential fields | none | 10 December 2026 |
+| `upstream PR 32820` | `b1414c7d4` | Server: the mobile sync stream reads every sync type from one database snapshot, so it no longer sends an asset's exif or album link without the asset or album when they change during a sync, which failed the app's sync with a foreign key error | [#36](https://github.com/allamiro/immich/issues/36) | 10 December 2026 |
 
 The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 
