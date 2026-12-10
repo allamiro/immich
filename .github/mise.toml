@@ -15,10 +15,12 @@ run = [
   "bash fork/test-registry.sh",
   "bash fork/test-release-notes.sh",
   "bash fork/test-copy-release-image.sh",
+  "bash fork/test-extract-sbom.sh",
   "bash fork/test-resolve-image-source.sh",
   "bash fork/test-tag-policy.sh",
   "bash fork/test-rebrand-dockerfile.sh",
   "bash fork/test-resolve.sh",
   "bash fork/test-sync-issue.sh",
   "bash fork/test-upstream-spec.sh",
+  "bash fork/test-verify-image.sh",
 ]

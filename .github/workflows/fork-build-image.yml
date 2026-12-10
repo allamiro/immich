@@ -3,10 +3,10 @@ run-name: ${{ (inputs.copy-release || inputs.ref) && format('Fork Build Image of
 
 # Builds ghcr.io/<owner>/allamiro-photos-server from this fork. Every image names this repository as
 # its source: the build metadata that server/Dockerfile bakes in is rewritten before the build, the
-# image carries the fork's OCI labels, provenance and SBOM, and a GitHub attestation ties the
-# published digest to this workflow. The helper scripts in .github/fork are taken from the
-# workflow's own commit, so any branch or tag can be built, including upstream-based release
-# branches that do not contain them.
+# image carries the fork's OCI labels, provenance and SBOM, and GitHub attestations of the provenance
+# and of each platform's SBOM and a keyless cosign signature tie the published digest to this
+# workflow. The helper scripts in .github/fork are taken from the workflow's own commit, so any
+# branch or tag can be built, including upstream-based release branches that do not contain them.
 #
 # Two runner acquisitions in sequence: the native amd64 and arm64 builds in parallel, then one
 # publish job. Each job runs .github/fork/resolve.sh, which derives tags, labels and the release
@@ -359,8 +359,70 @@ jobs:
           push-to-registry: true
           create-storage-record: false
 
-      - name: Verify metadata, labels, attestations and tags
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: v3.1.6
+
+      - name: Extract the SBOM of each platform
+        id: sbom
         env:
+          IMAGE: ${{ steps.source.outputs.image }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+          EXPECTED_PLATFORMS: ${{ env.PLATFORMS }}
+        run: tools/.github/fork/extract-sbom.sh "$IMAGE" "$DIGEST" "${RUNNER_TEMP}/sbom" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Attest the linux/amd64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-name: ${{ steps.source.outputs.image }}
+          subject-digest: ${{ steps.digest.outputs.digest }}
+          sbom-path: ${{ steps.sbom.outputs.linux-amd64 }}
+          push-to-registry: true
+          create-storage-record: false
+
+      - name: Attest the linux/arm64 SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-name: ${{ steps.source.outputs.image }}
+          subject-digest: ${{ steps.digest.outputs.digest }}
+          sbom-path: ${{ steps.sbom.outputs.linux-arm64 }}
+          push-to-registry: true
+          create-storage-record: false
+
+      - name: Attest the linux/amd64 SBOM under the old name
+        if: ${{ steps.source.outputs.legacy-image != '' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-name: ${{ steps.source.outputs.legacy-image }}
+          subject-digest: ${{ steps.digest.outputs.digest }}
+          sbom-path: ${{ steps.sbom.outputs.linux-amd64 }}
+          push-to-registry: true
+          create-storage-record: false
+
+      - name: Attest the linux/arm64 SBOM under the old name
+        if: ${{ steps.source.outputs.legacy-image != '' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-name: ${{ steps.source.outputs.legacy-image }}
+          subject-digest: ${{ steps.digest.outputs.digest }}
+          sbom-path: ${{ steps.sbom.outputs.linux-arm64 }}
+          push-to-registry: true
+          create-storage-record: false
+
+      - name: Sign the manifest list with cosign
+        env:
+          IMAGES: ${{ steps.source.outputs.images }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+        run: |
+          source tools/.github/fork/tag-policy.sh
+          for image in ${IMAGES}; do
+            retry cosign sign --yes "${image}@${DIGEST}"
+          done
+
+      - name: Verify metadata, labels, attestations, signatures and tags
+        env:
+          GH_TOKEN: ${{ github.token }}
           EXPECTED_REPOSITORY: ${{ github.repository }}
           EXPECTED_RUN_ID: ${{ github.run_id }}
           EXPECTED_COMMIT: ${{ steps.source.outputs.source-commit }}
@@ -600,8 +662,48 @@ jobs:
           EXPECTED_COMMIT: ${{ steps.names.outputs.commit }}
         run: tools/.github/fork/copy-release-image.sh | tee -a "$GITHUB_OUTPUT"
 
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: v3.1.6
+
+      - name: Extract the SBOM of each platform
+        id: sbom
+        env:
+          IMAGE: ${{ steps.names.outputs.target-image }}
+          DIGEST: ${{ steps.copy.outputs.digest }}
+          EXPECTED_PLATFORMS: ${{ env.PLATFORMS }}
+        run: tools/.github/fork/extract-sbom.sh "$IMAGE" "$DIGEST" "${RUNNER_TEMP}/sbom" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Attest the linux/amd64 SBOM under the new name
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-name: ${{ steps.names.outputs.target-image }}
+          subject-digest: ${{ steps.copy.outputs.digest }}
+          sbom-path: ${{ steps.sbom.outputs.linux-amd64 }}
+          push-to-registry: true
+          create-storage-record: false
+
+      - name: Attest the linux/arm64 SBOM under the new name
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-name: ${{ steps.names.outputs.target-image }}
+          subject-digest: ${{ steps.copy.outputs.digest }}
+          sbom-path: ${{ steps.sbom.outputs.linux-arm64 }}
+          push-to-registry: true
+          create-storage-record: false
+
+      - name: Sign the copy under the new name with cosign
+        env:
+          IMAGE: ${{ steps.names.outputs.target-image }}
+          DIGEST: ${{ steps.copy.outputs.digest }}
+        run: |
+          source tools/.github/fork/tag-policy.sh
+          retry cosign sign --yes "${IMAGE}@${DIGEST}"
+
       - name: Verify the copy
         env:
+          GH_TOKEN: ${{ github.token }}
           EXPECTED_REPOSITORY: ${{ github.repository }}
           EXPECTED_COMMIT: ${{ steps.names.outputs.commit }}
           EXPECTED_BUILD_IMAGE: ${{ inputs.copy-release }}

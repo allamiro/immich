@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks a published multi-arch image of this fork from the registry: every platform must carry the
-# fork's build metadata, labels, provenance and SBOM, the index the fork's annotations, and the tags
-# must follow the fork's tag policy.
+# fork's build metadata, labels, provenance and SBOM, the index the fork's annotations, a cosign
+# signature and an SBOM attestation per platform by this repository's fork-build-image.yml, and the
+# tags must follow the fork's tag policy. Needs docker, jq, curl, cosign and gh on PATH.
 #
 # Usage: verify-image.sh <image> <manifest-list-digest>
 #
@@ -33,18 +34,35 @@ fi
 
 image=$1
 digest=$2
+for tool in docker jq curl cosign gh; do
+  command -v "$tool" > /dev/null || {
+    echo "::error::$0 needs ${tool} on PATH" >&2
+    exit 1
+  }
+done
 : "${EXPECTED_REPOSITORY:?}" "${EXPECTED_RUN_ID:?}" "${EXPECTED_COMMIT:?}" "${EXPECTED_BUILD_IMAGE:?}"
 : "${EXPECTED_PACKAGE:?}" "${EXPECTED_LABELS:?}" "${EXPECTED_TAGS:?}" "${EXPECTED_SOURCE_REF:?}"
 platforms=${EXPECTED_PLATFORMS:-linux/amd64 linux/arm64}
 server_url=${SERVER_URL:-https://github.com}
 repository_url="${server_url}/${EXPECTED_REPOSITORY}"
+signer_workflow="${EXPECTED_REPOSITORY}/.github/workflows/fork-build-image.yml"
+oidc_issuer=https://token.actions.githubusercontent.com
 problems=0
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
 
 ok() { echo "ok   $*"; }
 problem() {
   echo "::error::${image}@${digest}: $*"
   problems=$((problems + 1))
 }
+regex_escape() {
+  sed -E 's/[][\\.^$*+?(){}|]/\\&/g' <<< "$1"
+}
+last_error() {
+  grep -v '^Attempt [0-9]* of [0-9]* failed' "$1" | awk 'NF' | tail -n 1
+}
+identity_regexp="^$(regex_escape "${server_url}/${signer_workflow}")@refs/(heads|tags)/.+\$"
 
 [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || {
   echo "::error::'${digest}' is not a sha256 digest" >&2
@@ -169,10 +187,23 @@ for platform in $platforms; do
       problem "${platform}: provenance builder '${builder}'"
     fi
   fi
-  if jq -e --arg platform "$platform" '.[$platform].SPDX // empty | length > 0' <<< "$sbom" > /dev/null; then
-    ok "${platform}: SBOM attestation present"
-  else
+  spdx=$(jq -c --arg platform "$platform" '.[$platform].SPDX // empty | select(type == "object" and length > 0)' <<< "$sbom")
+  if [[ -z "$spdx" ]]; then
     problem "${platform}: no SBOM attestation"
+    continue
+  fi
+  ok "${platform}: SBOM attestation present"
+  namespace=$(jq -r '.documentNamespace // ""' <<< "$spdx")
+  predicate_type="https://spdx.dev/Document/v$(jq -r '.spdxVersion // "" | ltrimstr("SPDX-")' <<< "$spdx")"
+  if ! attestations=$(retry gh attestation verify "oci://${reference}" -R "$EXPECTED_REPOSITORY" --signer-workflow "$signer_workflow" \
+    --predicate-type "$predicate_type" --limit 100 --format json 2> "${scratch}/gh-errors"); then
+    problem "${platform}: SBOM attestation ${predicate_type} by ${signer_workflow} could not be verified: $(last_error "${scratch}/gh-errors")"
+  elif jq -e --arg image "$image" --arg subject "${image#*/}" --arg digest "${digest#sha256:}" --arg namespace "$namespace" \
+    'any(.[].verificationResult.statement; .predicate.documentNamespace == $namespace and
+      any(.subject[]; (.name == $image or .name == $subject) and .digest.sha256 == $digest))' <<< "$attestations" > /dev/null; then
+    ok "${platform}: SBOM attestation ${predicate_type} by ${signer_workflow} names ${reference}"
+  else
+    problem "${platform}: no SBOM attestation ${predicate_type} by ${signer_workflow} of ${reference} contains ${namespace}"
   fi
 done
 
@@ -202,6 +233,14 @@ if [[ -z "$retired_annotations" ]]; then
   ok "index: no annotation names ${FORK_RETIRED_PRODUCT}"
 else
   problem "index: annotation names ${FORK_RETIRED_PRODUCT}: ${retired_annotations}"
+fi
+
+if signatures=$(retry cosign verify --certificate-identity-regexp "$identity_regexp" --certificate-oidc-issuer "$oidc_issuer" \
+  "$reference" 2> "${scratch}/cosign-errors"); then
+  signed_by=$(jq -r 'first(.[]?.optional.Subject // empty)' <<< "$signatures" 2> /dev/null || true)
+  ok "cosign signature of ${reference} by ${signed_by:-an identity matching ${identity_regexp}}"
+else
+  problem "no cosign signature by ${server_url}/${signer_workflow}@refs/(heads|tags)/ from ${oidc_issuer}: $(last_error "${scratch}/cosign-errors")"
 fi
 
 repository_path=${image#*/}
@@ -240,8 +279,7 @@ for tag in $PROMOTED_TAGS; do
   fi
 done
 
-headers=$(mktemp)
-trap 'rm -f "$headers"' EXIT
+headers="${scratch}/headers"
 all_tags=''
 next="/v2/${repository_path}/tags/list?n=1000"
 pages=0
