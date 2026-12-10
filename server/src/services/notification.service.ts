@@ -329,7 +329,7 @@ export class NotificationService extends BaseService {
     });
     const { messageId } = await this.emailRepository.sendEmail({
       to: user.email,
-      subject: 'Test email from Immich',
+      subject: 'Test email from Allamiro Photos',
       html,
       text,
       from: dto.from,
@@ -363,7 +363,7 @@ export class NotificationService extends BaseService {
       name: JobName.SendMail,
       data: {
         to: user.email,
-        subject: 'Welcome to Immich',
+        subject: 'Welcome to Allamiro Photos',
         html,
         text,
       },

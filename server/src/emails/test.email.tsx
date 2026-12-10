@@ -9,7 +9,7 @@ export const TestEmail = ({ baseUrl, displayName }: TestEmailProps) => (
       Hey <strong>{displayName}</strong>!
     </Text>
 
-    <Text>This is a test email from your Immich Instance!</Text>
+    <Text>This is a test email from your Allamiro Photos instance!</Text>
 
     <Row>
       <Link href={baseUrl}>{baseUrl}</Link>
