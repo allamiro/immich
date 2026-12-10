@@ -22,4 +22,5 @@ run = [
   "bash fork/test-sync-issue.sh",
   "bash fork/test-upstream-spec.sh",
   "bash fork/test-quick-start.sh",
+  "bash fork/test-i18n-brand.sh",
 ]
