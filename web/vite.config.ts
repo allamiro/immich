@@ -1,3 +1,4 @@
+import { forkI18nBrand } from '#lib/fork/i18n-brand/vite-plugin.ts';
 import adapter from '@sveltejs/adapter-static';
 import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -141,6 +142,7 @@ export default defineConfig({
     proxy,
   },
   plugins: [
+    forkI18nBrand(),
     enhancedImages(),
     tailwindcss(),
     sveltekit({
