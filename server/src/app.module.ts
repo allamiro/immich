@@ -16,6 +16,7 @@ import { commandsAndQuestions } from 'src/commands/index.js';
 import { IWorker } from 'src/constants.js';
 import { controllers } from 'src/controllers/index.js';
 import { ImmichEnvironment, ImmichWorker } from 'src/enum.js';
+import { ForkCliModule } from 'src/fork/fork-cli.module.js';
 import { ForkModule } from 'src/fork/fork.module.js';
 import { MaintenanceAuthGuard } from 'src/maintenance/maintenance-auth.guard.js';
 import { MaintenanceHealthRepository } from 'src/maintenance/maintenance-health.repository.js';
@@ -230,7 +231,7 @@ export class MaintenanceModule {
 export class MicroservicesModule extends BaseModule {}
 
 @Module({
-  imports: [...bullImports, ...commonImports],
+  imports: [...bullImports, ...commonImports, ForkCliModule],
   providers: [...common, ...commandsAndQuestions, SchedulerRegistry],
 })
 export class ImmichAdminModule implements OnModuleDestroy {

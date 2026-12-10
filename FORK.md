@@ -22,6 +22,12 @@ Everything else is upstream code. The fork merges upstream regularly, and confli
 
 When some of the selected assets are already in the target album, the apps ask first: move all of them (the ones already there only leave this album), skip those, or cancel. When all of them are already there, the choice is to remove them from this album or keep them in both. The message after the move says what happened to each group. In the web app, adding assets to an album they are already in says so instead of reporting success, as the mobile app already did.
 
+## Security features
+
+The fork adds optional security features to the server. They are configured only with environment variables (`ALLAMIRO_AUDIT_*` and `ALLAMIRO_SECURITY_*`), are off by default, and add no database migration. They are described, with every variable, in [docs/docs/administration/allamiro-security.md](docs/docs/administration/allamiro-security.md).
+
+- **Audit trail.** One JSON line per security-relevant action (logins, API keys, sessions, user and role changes, settings, shared links, album sharing, Move to album, deletes, downloads and more), written to standard output or a file and optionally forwarded by syslog (UDP, TCP or TLS) or a signed webhook. Every event is part of a SHA-256 hash chain that `allamiro-audit-verify` checks inside the container. Variables: `ALLAMIRO_AUDIT_ENABLED`, `ALLAMIRO_AUDIT_STDOUT`, `ALLAMIRO_AUDIT_FILE`, `ALLAMIRO_AUDIT_QUEUE_SIZE`, `ALLAMIRO_AUDIT_MAX_TARGETS`, `ALLAMIRO_AUDIT_API_KEY_SUCCESS_WINDOW_SECONDS`, `ALLAMIRO_AUDIT_SYSLOG_HOST`, `ALLAMIRO_AUDIT_SYSLOG_PORT`, `ALLAMIRO_AUDIT_SYSLOG_PROTOCOL`, `ALLAMIRO_AUDIT_SYSLOG_FACILITY`, `ALLAMIRO_AUDIT_SYSLOG_APP_NAME`, `ALLAMIRO_AUDIT_SYSLOG_HOSTNAME`, `ALLAMIRO_AUDIT_SYSLOG_TLS_CA_FILE`, `ALLAMIRO_AUDIT_SYSLOG_TLS_CERT_FILE`, `ALLAMIRO_AUDIT_SYSLOG_TLS_KEY_FILE`, `ALLAMIRO_AUDIT_SYSLOG_TLS_SERVERNAME`, `ALLAMIRO_AUDIT_WEBHOOK_URL`, `ALLAMIRO_AUDIT_WEBHOOK_SECRET`, `ALLAMIRO_AUDIT_WEBHOOK_TIMEOUT_MS`, `ALLAMIRO_AUDIT_WEBHOOK_MAX_RETRIES` and `ALLAMIRO_AUDIT_WEBHOOK_BATCH_SIZE`.
+
 ## Feature tests
 
 Fork Sync Upstream calls two workflows after every merge of upstream, and both must be green before a release is tagged or a build starts. They also run on pull requests that touch the feature.

@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+
+SERVER_HOME="$(readlink -f "$(dirname "$0")/..")"
+exec node --no-warnings "${SERVER_HOME}/dist/fork/audit/verify-audit-log.js" "$@"
