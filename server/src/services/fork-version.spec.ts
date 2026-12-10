@@ -129,13 +129,13 @@ describe('fork version 3.4.1-fork.1', () => {
       ({ sut, mocks } = newTestService(ServerService));
     });
 
-    it('should show the fork label and link to the upstream release', async () => {
+    it('should show the fork label and link to the fork release', async () => {
       mocks.serverInfo.getBuildVersions.mockResolvedValue({ nodejs: 'v24.0.0' } as never);
 
       await expect(sut.getAboutInfo()).resolves.toEqual(
         expect.objectContaining({
           version: 'v3.4.1-fork.1',
-          versionUrl: 'https://github.com/immich-app/immich/releases/tag/v3.4.1',
+          versionUrl: 'https://github.com/allamiro/immich/releases/tag/v3.4.1-fork.1',
         }),
       );
     });

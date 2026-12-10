@@ -1,7 +1,27 @@
+import { SemVer } from 'semver';
 import { SystemMetadataKey } from 'src/enum.js';
 import { ServerService } from 'src/services/server.service.js';
 import { mockEnvData } from 'test/repositories/config.repository.mock.js';
 import { ServiceMocks, newTestService } from 'test/utils.js';
+
+const getAboutInfoOf = async (version: string) => {
+  vi.resetModules();
+  vi.doMock('src/constants.js', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('src/constants.js')>()),
+    serverVersion: new SemVer(version),
+  }));
+  const { ServerService: VersionedServerService } = await import('src/services/server.service.js');
+  const { sut, mocks } = newTestService(VersionedServerService);
+  mocks.serverInfo.getBuildVersions.mockResolvedValue({
+    nodejs: 'v24.0.0',
+    ffmpeg: '7.1.1',
+    libvips: '8.17.2',
+    exiftool: '13.30',
+    imagemagick: '7.1.2',
+  });
+  mocks.systemMetadata.get.mockResolvedValue(null);
+  return sut.getAboutInfo();
+};
 
 describe(ServerService.name, () => {
   let sut: ServerService;
@@ -13,6 +33,35 @@ describe(ServerService.name, () => {
 
   it('should work', () => {
     expect(sut).toBeDefined();
+  });
+
+  describe('getAboutInfo', () => {
+    afterEach(() => {
+      vi.doUnmock('src/constants.js');
+      vi.resetModules();
+    });
+
+    it.each([
+      ['3.4.2-fork.1', 'https://github.com/allamiro/immich/releases/tag/v3.4.2-fork.1'],
+      ['3.4.2-fork.12', 'https://github.com/allamiro/immich/releases/tag/v3.4.2-fork.12'],
+      ['3.5.0-rc.1-fork.2', 'https://github.com/allamiro/immich/releases/tag/v3.5.0-rc.1-fork.2'],
+    ])('should link fork version %s to its fork release', async (version, versionUrl) => {
+      await expect(getAboutInfoOf(version)).resolves.toEqual(
+        expect.objectContaining({ version: `v${version}`, versionUrl }),
+      );
+    });
+
+    it.each(['3.4.2', '4.0.0-rc.0', '3.4.0-rc.0.fork.2', '3.4.1-forked.1'])(
+      'should link version %s without a fork release tag to the fork releases',
+      async (version) => {
+        await expect(getAboutInfoOf(version)).resolves.toEqual(
+          expect.objectContaining({
+            version: `v${version}`,
+            versionUrl: 'https://github.com/allamiro/immich/releases',
+          }),
+        );
+      },
+    );
   });
 
   describe('getStorage', () => {
