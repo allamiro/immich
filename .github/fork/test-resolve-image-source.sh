@@ -10,7 +10,7 @@ failures=0
 
 run() {
   env -i PATH="$PATH" SOURCE_COMMIT="$commit" DEFAULT_BRANCH=main REPOSITORY=allamiro/immich \
-    FORK_DOC_IN_SOURCE=true "$@" "$script"
+    FORK_DOC_IN_SOURCE=true TODAY=2026-12-09 "$@" "$script"
 }
 
 field() {
@@ -74,15 +74,25 @@ existing=$'v3.4.0-fork.1\nv3.4.0-fork.2\nv3.4.1-fork.1\nv3.5.0-rc.1-fork.1\nv3.4
 accept 'default branch' SOURCE_REF=main UPSTREAM_MAIN_BASE="$upstream" -- \
   release=false latest=false tags='0123456' promote-tags='main edge' version=main build-image=main \
   base="upstream-main@${upstream}" \
-  'description=Unofficial fork build of upstream Immich main at e5d6eb7be with the changes of allamiro/immich. Not affiliated with or endorsed by the Immich project or FUTO.' \
-  docs-url="https://github.com/allamiro/immich/blob/${commit}/FORK.md" image=ghcr.io/allamiro/immich-server-allamiro \
-  'title=Immich Allamiro (unofficial fork build)' source-url=https://github.com/allamiro/immich \
-  'org.opencontainers.image.title=Immich Allamiro (unofficial fork build)' \
+  'description=Allamiro Photos is an unofficial fork of Immich. This image is upstream Immich main at e5d6eb7be with the changes of allamiro/immich. It is not affiliated with or endorsed by FUTO or the Immich team.' \
+  docs-url="https://github.com/allamiro/immich/blob/${commit}/FORK.md" image=ghcr.io/allamiro/allamiro-photos-server \
+  package=allamiro-photos-server legacy-image=ghcr.io/allamiro/immich-server-allamiro legacy-until=2027-06-09 \
+  'images=ghcr.io/allamiro/allamiro-photos-server ghcr.io/allamiro/immich-server-allamiro' \
+  cache-image=ghcr.io/allamiro/allamiro-photos-server-build-cache \
+  'title=Allamiro Photos (unofficial fork of Immich)' source-url=https://github.com/allamiro/immich \
+  'org.opencontainers.image.title=Allamiro Photos (unofficial fork of Immich)' \
   org.opencontainers.image.source=https://github.com/allamiro/immich \
-  org.opencontainers.image.url=https://github.com/allamiro/immich/pkgs/container/immich-server-allamiro \
+  org.opencontainers.image.url=https://github.com/allamiro/immich/pkgs/container/allamiro-photos-server \
   org.opencontainers.image.revision="$commit" org.opencontainers.image.version=main \
   org.opencontainers.image.licenses=AGPL-3.0 io.github.allamiro.fork.base="upstream-main@${upstream}" \
   io.github.allamiro.fork.unofficial=true
+accept 'old name published on its last day' SOURCE_REF=main TODAY=2027-06-09 -- \
+  legacy-image=ghcr.io/allamiro/immich-server-allamiro \
+  'images=ghcr.io/allamiro/allamiro-photos-server ghcr.io/allamiro/immich-server-allamiro'
+accept 'old name no longer published after its last day' SOURCE_REF=main TODAY=2027-06-10 -- \
+  legacy-image='' images=ghcr.io/allamiro/allamiro-photos-server image=ghcr.io/allamiro/allamiro-photos-server
+accept 'old name published for a release before its last day' SOURCE_REF=v3.4.1-fork.1 IS_TAG=true PACKAGE_VERSION=3.4.1-fork.1 TODAY=2026-12-09 -- \
+  release=true legacy-image=ghcr.io/allamiro/immich-server-allamiro
 accept 'default branch without merge base' SOURCE_REF=main -- base=upstream-main tags='0123456' promote-tags='main edge'
 accept 'validation branch' SOURCE_REF=fork/identity UPSTREAM_MAIN_BASE="$upstream" -- \
   release=false tags='fork-identity 0123456' promote-tags='' version=fork-identity cache-scope=fork-identity
@@ -93,8 +103,8 @@ accept 'commit given as a full SHA' SOURCE_REF=8c979c452a5b6f0b3a1c2d4e5f6071829
 accept 'branch with release in the middle' SOURCE_REF=feat/release-notes -- tags='feat-release-notes 0123456'
 accept 'first stable fork release' SOURCE_REF=v3.4.1-fork.1 IS_TAG=true PACKAGE_VERSION=3.4.1-fork.1 -- \
   release=true prerelease=false latest=true tags='v3.4.1-fork.1 0123456' promote-tags=latest version=v3.4.1-fork.1 base=v3.4.1 \
-  previous-tag='' 'description=Unofficial fork build of upstream Immich release v3.4.1 with the changes of allamiro/immich. Not affiliated with or endorsed by the Immich project or FUTO.' \
-  'org.opencontainers.image.description=Unofficial fork build of upstream Immich release v3.4.1 with the changes of allamiro/immich. Not affiliated with or endorsed by the Immich project or FUTO.' \
+  previous-tag='' 'description=Allamiro Photos is an unofficial fork of Immich. This image is upstream Immich release v3.4.1 with the changes of allamiro/immich. It is not affiliated with or endorsed by FUTO or the Immich team.' \
+  'org.opencontainers.image.description=Allamiro Photos is an unofficial fork of Immich. This image is upstream Immich release v3.4.1 with the changes of allamiro/immich. It is not affiliated with or endorsed by FUTO or the Immich team.' \
   org.opencontainers.image.version=v3.4.1-fork.1 io.github.allamiro.fork.base=v3.4.1 \
   org.opencontainers.image.documentation="https://github.com/allamiro/immich/blob/${commit}/FORK.md"
 accept 'second build of the same release' SOURCE_REF=v3.4.1-fork.2 IS_TAG=true PACKAGE_VERSION=3.4.1-fork.2 FORK_TAGS="$existing" -- \
@@ -138,6 +148,7 @@ refuse 'branch 3.4' SOURCE_REF=3.4
 refuse 'branch v2-hotfix' SOURCE_REF=v2-hotfix
 refuse 'tag V3.4.1-fork.1 in upper case' SOURCE_REF=V3.4.1-fork.1 IS_TAG=true PACKAGE_VERSION=3.4.1-fork.1
 refuse 'ref with a space' SOURCE_REF='a b'
+refuse 'TODAY not a date' SOURCE_REF=main TODAY=tomorrow
 
 created=$(field org.opencontainers.image.created "$(run SOURCE_REF=main)")
 if [[ "$created" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]]; then
