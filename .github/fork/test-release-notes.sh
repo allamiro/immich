@@ -116,7 +116,7 @@ check_notes() {
     fi
   else
     local listed expected_list
-    listed=$(sed -nE 's/^- `(.*)`$/\1/p' <<< "$database")
+    listed=$(sed -nE "s/^- \`(.*)\`\$/\\1/p" <<< "$database")
     expected_list=$(grep . <<< "$migrations")
     if [[ "$listed" == "$expected_list" ]] && grep -qF 'This build changes database migrations compared with upstream v3.4.1:' <<< "$database" \
       && ! grep -q 'same database schema' <<< "$database"; then
