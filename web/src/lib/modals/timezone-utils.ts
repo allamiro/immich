@@ -1,4 +1,4 @@
-import { DateTime, Duration } from 'luxon';
+import { DateTime, FixedOffsetZone } from 'luxon';
 
 export type ZoneOption = {
   /**
@@ -135,17 +135,16 @@ export function getPreferredTimeZone(
   return previousSelection ?? fromInitialTimeZone ?? sameAsUserTimeZone ?? firstWithSameOffset ?? utcFallback;
 }
 
+const isQuarterHourOffset = (offsetMinutes: number) => offsetMinutes % 15 === 0;
+
 export function toDatetime(selectedDate: string, selectedZone: ZoneOption) {
-  const dtComponents = DateTime.fromISO(selectedDate, { zone: 'utc' });
+  const dateTime = DateTime.fromISO(selectedDate, { zone: selectedZone.value });
+  if (isQuarterHourOffset(dateTime.offset)) {
+    return dateTime;
+  }
 
-  // Determine the modern, DST-aware offset for the selected IANA zone
   const { offsetMinutes } = getModernOffsetForZoneAndDate(selectedZone.value, selectedDate);
-
-  // Construct the final ISO string with a fixed-offset zone.
-  const fixedOffsetZone = `UTC${offsetMinutes >= 0 ? '+' : ''}${Duration.fromObject({ minutes: offsetMinutes }).toFormat('hh:mm')}`;
-
-  // Create a DateTime object in this fixed-offset zone, preserving the local time.
-  return DateTime.fromObject(dtComponents.toObject(), { zone: fixedOffsetZone });
+  return dateTime.setZone(FixedOffsetZone.instance(offsetMinutes), { keepLocalTime: true });
 }
 
 export function toIsoDate(selectedDate: string, selectedZone: ZoneOption) {
