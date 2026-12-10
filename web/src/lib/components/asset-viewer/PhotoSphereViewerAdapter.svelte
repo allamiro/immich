@@ -5,6 +5,7 @@
   import { ocrManager, type OcrBoundingBox } from '#lib/stores/ocr.svelte.ts';
   import { alwaysLoadOriginalFile } from '#lib/stores/preferences.store.ts';
   import { calculateBoundingBoxMatrix, getOcrBoundingBoxes, type Point } from '#lib/utils/ocr-utils.ts';
+  import { getPartialPanoramaCenter } from '#lib/utils/panorama.ts';
   import {
     EquirectangularAdapter,
     Viewer,
@@ -222,13 +223,10 @@
     }
 
     const centerOnCroppedArea = () => {
-      const { panoData } = viewer.state.textureData;
-      const isPartial = panoData.croppedWidth < panoData.fullWidth || panoData.croppedHeight < panoData.fullHeight;
-      const hasInitialView = panoData.initialHeading !== undefined && panoData.initialPitch !== undefined;
-      if (!isPartial || hasInitialView) {
-        return;
+      const center = getPartialPanoramaCenter(viewer.state.textureData.panoData);
+      if (center) {
+        viewer.rotate(center);
       }
-      viewer.rotate({ textureX: panoData.croppedWidth / 2, textureY: panoData.croppedHeight / 2 });
     };
 
     const onReadyHandler = () => {
