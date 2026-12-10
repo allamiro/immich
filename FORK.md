@@ -27,8 +27,18 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 
 | Upstream PR | Upstream commit | Fix | Fork issue | Backported |
 | --- | --- | --- | --- | --- |
+| `upstream PR 33588` | `aad08d76c` | Web: workflow number fields without a precision, such as the geolocation filter's coordinates and distance, accept decimals | [#63](https://github.com/allamiro/immich/issues/63) | 10 December 2026 |
+| `upstream PR 31407` | `4363d029d` | Server: transcoding keeps the source timestamps of variable-frame-rate video, so transcoded HDR videos no longer stutter | [#30](https://github.com/allamiro/immich/issues/30) | 10 December 2026 |
+| `upstream PR 33481` | `08fe0470f` | Mobile: preload only the preview of big neighbouring photos | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33513` | `645d2b8fd` | Mobile: skip loading the original when the local preview is already full size | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33584` | `b4ae842fc` | Mobile: dispose image frames in the photo view | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33775` | `1d0ff3e8d` | Mobile: decode big originals one at a time on iOS | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33830` | `0bdedb2af` | Mobile: wait for the frame before the next big decode | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33865` | `264db34ec` | Mobile: drop big originals from the image cache | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
 | `upstream PR 32622` | `025ba3cc8` | Server: a shared link created through the API without `allowUpload` no longer allows uploads. The web and mobile forms already sent the value, so only API clients that leave it out see a change | none | 10 December 2026 |
 | `upstream PR 33682` | `2b39051d6` | Server: the debug request log masks session keys, shared link keys, slugs, API keys and OAuth codes in query parameters, and the verbose body log masks more credential fields | none | 10 December 2026 |
+
+The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 
 ## Container image
 
