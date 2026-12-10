@@ -24,6 +24,7 @@ const setup = () => {
     real: [AccessRepository, AlbumRepository, AssetRepository, UserRepository],
     mock: [EventRepository, JobRepository, LoggingRepository, ResourceRepository, WebsocketRepository],
   });
+  service.ctx.getMock(EventRepository).emit.mockResolvedValue();
   service.ctx.getMock(JobRepository).queue.mockResolvedValue();
   service.ctx.getMock(WebsocketRepository).clientSend.mockReturnValue();
   return service;
@@ -66,6 +67,11 @@ describe(AssetService.name, () => {
       );
       await expect(access.asset.checkAlbumAccess(sharedWith.id, new Set([asset.id]))).resolves.toEqual(new Set());
       await expect(access.asset.checkSharedLinkAccess(sharedLinkId, new Set([asset.id]))).resolves.toEqual(new Set());
+      expect(ctx.getMock(EventRepository).emit).toHaveBeenCalledWith('AlbumUpdate', {
+        id: album.id,
+        userIds: expect.arrayContaining([auth.user.id, sharedWith.id]),
+        recipientIds: [],
+      });
     });
 
     it('keeps an archived asset in its albums', async () => {

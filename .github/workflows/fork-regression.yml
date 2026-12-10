@@ -22,6 +22,7 @@ on:
       - 'server/src/services/album-move.service*.ts'
       - 'server/src/services/asset.service.ts'
       - 'server/src/services/asset-lock.service.spec.ts'
+      - 'server/src/utils/asset-lock.util.ts'
       - 'server/src/services/index.ts'
       - 'server/src/repositories/album.repository.ts'
       - 'server/src/dtos/album.dto.ts'
@@ -69,7 +70,7 @@ env:
   MOVE_DTO: AlbumMoveAssetsDto
   MOVE_ROUTE: /albums/{id}/assets/move
   SERVER_UNIT_MOVE_TESTS: 14
-  SERVER_UNIT_LOCK_TESTS: 6
+  SERVER_UNIT_LOCK_TESTS: 7
   SERVER_CONTROLLER_MOVE_TESTS: 2
   SERVER_MEDIUM_MOVE_TESTS: 8
   SERVER_MEDIUM_LOCK_TESTS: 3
