@@ -178,6 +178,12 @@ class ParseTests(unittest.TestCase):
         releases = sorted((tag for tag in tags if stats.release_key(tag)), key=stats.release_key)
         self.assertEqual(releases, ["v3.4.2-fork.1", "v3.4.2-fork.2", "v3.4.10-fork.1", "v3.5.0-rc.0-fork.1"])
 
+    def test_numeric_prerelease_parts_sort_as_numbers(self):
+        tags = ["v3.5.0-rc.10-fork.1", "v3.5.0-rc.2-fork.1", "v3.5.0-beta.11-fork.1", "v3.5.0-fork.1", "v3.5.0-rc.2-fork.2"]
+        self.assertEqual(sorted(tags, key=stats.release_key),
+                         ["v3.5.0-beta.11-fork.1", "v3.5.0-rc.2-fork.1", "v3.5.0-rc.2-fork.2", "v3.5.0-rc.10-fork.1",
+                          "v3.5.0-fork.1"])
+
 
 class HistoryTests(unittest.TestCase):
     def setUp(self):

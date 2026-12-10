@@ -105,7 +105,11 @@ def release_key(tag: str) -> tuple | None:
     if not match:
         return None
     major, minor, patch, pre, fork = match.groups()
-    return (int(major), int(minor), int(patch), 0 if pre else 1, pre or "", int(fork))
+    return (int(major), int(minor), int(patch), 0 if pre else 1, prerelease_key(pre), int(fork))
+
+
+def prerelease_key(pre: str | None) -> tuple:
+    return tuple((0, int(part), "") if part.isdigit() else (1, 0, part) for part in (pre or "").split(".") if part)
 
 
 def is_tracked_tag(tag: str) -> bool:
@@ -594,7 +598,7 @@ def write_outputs(history: dict[str, Any], out: Path, config: argparse.Namespace
     newest = summary["newest_release"]
     upstream = None
     if newest:
-        major, minor, patch, _, pre, _ = release_key(newest)
+        major, minor, patch, pre, _ = RELEASE_TAG.match(newest).groups()
         upstream = f"v{major}.{minor}.{patch}" + (f"-{pre}" if pre else "")
     files = {
         badges / "downloads.json": count_badge("image downloads (users)", summary["external"]),
