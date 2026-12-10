@@ -92,19 +92,36 @@ expect_rewrite "two-digit build number" v3.4.2-fork.10 v3.4.2
 fresh
 "$script" v3.5.0-fork.1 "$readme" "$fork" > /dev/null
 expect_unchanged "second run with the same tag" "already points at v3.5.0-fork.1" v3.5.0-fork.1 "$readme" "$fork"
-expect_unchanged "older release" "keeps v3.5.0-fork.1, which is newer than v3.4.2-fork.3" v3.4.2-fork.3 "$readme" "$fork"
+expect_unchanged "older release" "points at v3.5.0-fork.1. That is newer than v3.4.2-fork.3." v3.4.2-fork.3 "$readme" "$fork"
 
 fresh
 "$script" v3.4.2-fork.10 "$readme" "$fork" > /dev/null
-expect_unchanged "build 9 after build 10" "keeps v3.4.2-fork.10, which is newer than v3.4.2-fork.9" v3.4.2-fork.9 "$readme" "$fork"
+expect_unchanged "build 9 after build 10" "points at v3.4.2-fork.10. That is newer than v3.4.2-fork.9." v3.4.2-fork.9 "$readme" "$fork"
+
+fresh
+"$script" v3.4.2-fork.5 "$fork" > /dev/null
+cp "$fork" "${work}/fork-at-5"
+expect_unchanged "one file newer than the release" "FORK.md points at v3.4.2-fork.5. That is newer than v3.4.2-fork.3." v3.4.2-fork.3 "$readme" "$fork"
+if diff -q "${fixtures}/README.md" "$readme" > /dev/null && diff -q "${work}/fork-at-5" "$fork" > /dev/null; then
+  pass "one file newer than the release leaves the other file at its own release"
+else
+  flunk "one file newer than the release leaves the other file at its own release"
+fi
+
+fresh
+"$script" v3.4.2-fork.5 "$readme" "$fork" > /dev/null
+sed -i.bak 's/^IMMICH_VERSION=v3\.4\.2$/IMMICH_VERSION=v3.4.1/' "$fork"
+rm -f "${fork}.bak"
+expect_refusal "a newer release with a wrong IMMICH_VERSION" "points at v3.4.2-fork.5 with IMMICH_VERSION=v3.4.1, expected v3.4.2" v3.4.2-fork.3 "$readme" "$fork"
 
 fresh
 expect_unchanged "fixtures already current" "already points at v3.4.2-fork.1" v3.4.2-fork.1 "$readme" "$fork"
 
 fresh
-sed -i.bak 's/^IMMICH_VERSION=v3\.4\.2$/IMMICH_VERSION=v3.4.1/' "$readme"
+sed -i.bak 's/^IMMICH_VERSION=v3\.4\.2$/IMMICH_VERSION=v3.4.1/' "$readme" "$fork"
+rm -f "${readme}.bak" "${fork}.bak"
 "$script" v3.4.2-fork.1 "$readme" "$fork" > /dev/null
-if diff -q "${fixtures}/README.md" "$readme" > /dev/null; then
+if diff -q "${fixtures}/README.md" "$readme" > /dev/null && diff -q "${fixtures}/FORK.md" "$fork" > /dev/null; then
   pass "a wrong IMMICH_VERSION is set back to the base of the current release"
 else
   flunk "a wrong IMMICH_VERSION is set back to the base of the current release"
@@ -139,29 +156,51 @@ fresh
 echo "$fence" >> "$fork"
 expect_refusal "unclosed fenced block" "fenced block that is not closed" v3.4.2-fork.2 "$readme" "$fork"
 
-readme_source="${here}/../README.md"
-fork_source="${here}/../../FORK.md"
-if [[ -f "$readme_source" && -f "$fork_source" ]]; then
+check_repository_files() {
+  local readme_source=$1 fork_source=$2 current base file
+  if [[ ! -f "$readme_source" || ! -f "$fork_source" ]]; then
+    flunk "repository files: ${readme_source} or ${fork_source} does not exist"
+    return
+  fi
   mkdir "${work}/repository"
   cp "$readme_source" "${work}/repository/README.md"
   cp "$fork_source" "${work}/repository/FORK.md"
   current=$(sed -n 's|^  image: ghcr\.io/allamiro/allamiro-photos-server:\(v[0-9.]*-fork\.[0-9]*\)$|\1|p' "$readme_source" | head -n 1)
+  base=${current%-fork.*}
   if [[ -z "$current" ]]; then
-    flunk "repository files: .github/README.md has no image line to read the current release from"
-  elif ! output=$("$script" "$current" "${work}/repository/README.md" "${work}/repository/FORK.md" 2>&1) ||
-    ! cmp -s "$readme_source" "${work}/repository/README.md" || ! cmp -s "$fork_source" "${work}/repository/FORK.md"; then
-    flunk "repository files: README.md and FORK.md do not both point at ${current} with its base: ${output}"
-  elif ! output=$("$script" v999.0.0-fork.1 "${work}/repository/README.md" "${work}/repository/FORK.md" 2>&1); then
-    flunk "repository files: refused: ${output}"
-  elif [[ $(diff "$readme_source" "${work}/repository/README.md" | grep -c '^>') != 2 ||
-    $(diff "$fork_source" "${work}/repository/FORK.md" | grep -c '^>') != 2 ]]; then
-    flunk "repository files: the rewrite did not change exactly two lines in each file"
-  else
-    pass "repository files: both point at ${current}, and a new release rewrites two lines in each"
+    flunk "repository files: ${readme_source} has no image line to read the current release from"
+    return
   fi
-else
-  echo "skip repository files: this checkout has no .github/README.md"
-fi
+  if ! output=$("$script" "$current" "${work}/repository/README.md" "${work}/repository/FORK.md" 2>&1) ||
+    ! cmp -s "$readme_source" "${work}/repository/README.md" || ! cmp -s "$fork_source" "${work}/repository/FORK.md"; then
+    flunk "repository files: README.md and FORK.md do not both point at ${current} with IMMICH_VERSION=${base}: ${output}"
+    return
+  fi
+  if ! output=$("$script" v999.0.0-fork.1 "${work}/repository/README.md" "${work}/repository/FORK.md" 2>&1); then
+    flunk "repository files: refused: $(shorten "$output")"
+    return
+  fi
+  for file in README.md FORK.md; do
+    local source=$readme_source
+    [[ "$file" == README.md ]] || source=$fork_source
+    if ! diff -u <(sed -e "s|^\(  image: ghcr\.io/allamiro/allamiro-photos-server:\)${current//./\\.}\$|\1v999.0.0-fork.1|" \
+      -e "s|^IMMICH_VERSION=${base//./\\.}\$|IMMICH_VERSION=v999.0.0|" "$source") "${work}/repository/${file}" > "${work}/diff" ||
+      [[ $(diff "$source" "${work}/repository/${file}" | grep -c '^>') != 2 ]]; then
+      flunk "repository files: ${file} differs from the expected rewrite of its image and IMMICH_VERSION lines: $(cat "${work}/diff")"
+      return
+    fi
+  done
+  pass "repository files: both point at ${current}, and a new release rewrites only their image and IMMICH_VERSION lines"
+}
+
+case $# in
+  0) echo "repository files: none given, only the fixtures are tested" ;;
+  2) check_repository_files "$1" "$2" ;;
+  *)
+    echo "Usage: $(basename "$0") [README.md FORK.md]" >&2
+    exit 64
+    ;;
+esac
 
 if [[ "$failures" -gt 0 ]]; then
   echo "${failures} quick start test(s) failed"
