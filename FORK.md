@@ -17,8 +17,18 @@ Changes begin on 14 November 2026.
 - **Move to album.** Select assets in an album and move them to another existing or new album in one step. The server adds the assets to the target album and removes them from the source album in a single database transaction, so a failed request moves nothing. The endpoint is `PUT /albums/{id}/assets/move`. It is available in the web app and the mobile app. The feature adds no database migration.
 - **Fork automation** in `.github/workflows/fork-*.yml`: image builds, a scheduled merge of upstream, and regression and mutation tests that check Move to album after every merge.
 - **Carried upstream pull requests** that are approved but not yet merged upstream are listed in [.github/fork/upstream-prs.md](.github/fork/upstream-prs.md). Each is dropped once upstream merges it.
+- **Backported upstream fixes** on this stable line: fixes already merged on upstream `main` but not on upstream `release/v3.4`, listed below.
 
 Everything else is upstream code. The fork merges upstream regularly, and conflicts are tracked as issues in this repository.
+
+## Backported upstream fixes
+
+This line follows upstream's `release/v3.4`. The fixes below are merged on upstream `main` but not on `release/v3.4`, so they were cherry-picked onto this line with their original authors (`git cherry-pick -x`, so each commit names the upstream commit it came from). Remove a row once this line's upstream base contains the fix, for example after a later upstream v3.4.x release or when the line moves to the next upstream minor release; the fix then comes in with the regular merge.
+
+| Upstream PR | Upstream commit | Fix | Fork issue | Backported |
+| --- | --- | --- | --- | --- |
+| `upstream PR 32622` | `025ba3cc8` | Server: a shared link created through the API without `allowUpload` no longer allows uploads. The web and mobile forms already sent the value, so only API clients that leave it out see a change | none | 10 December 2026 |
+| `upstream PR 33682` | `2b39051d6` | Server: the debug request log masks session keys, shared link keys, slugs, API keys and OAuth codes in query parameters, and the verbose body log masks more credential fields | none | 10 December 2026 |
 
 ## Container image
 
