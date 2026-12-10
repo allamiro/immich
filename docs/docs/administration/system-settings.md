@@ -168,7 +168,7 @@ Override the default notifications text with notification templates. More inform
 
 ### External Domain URL
 
-Overrides the base URL used in shared links and email notifications. Include the protocol (e.g. `https://`) and don't add a trailing slash. Only the protocol, host and port are used; any path is ignored.
+Overrides the base URL used in shared links and email notifications. Include the protocol (e.g. `https://`) and don't add a trailing slash. The protocol, host and port are used, and a username and password if both are given, so leave credentials out unless they should appear in every link; any path is ignored.
 
 ### Welcome Message
 
