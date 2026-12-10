@@ -249,7 +249,6 @@ jobs:
               --jq '[.[] | select(.state == "CLOSED") | .number][0] // empty')
             if [[ -n "$closed" ]]; then
               echo "${name} belongs to pull request #${closed}, which was closed without merging."
-              echo "$name" >> "$rejected_file"
               continue
             fi
             when=$(git log -1 --format=%ct "$sha")
@@ -259,6 +258,14 @@ jobs:
               head=$sha
             fi
           done < <(git ls-remote --heads origin 'refs/heads/sync/resolved-*')
+
+          while read -r number; do
+            [[ "$number" =~ ^[0-9]+$ ]] || continue
+            if git fetch --no-tags --quiet origin "+refs/pull/${number}/head:refs/remotes/origin/rejected-${number}"; then
+              echo "${number} $(git rev-parse "refs/remotes/origin/rejected-${number}")" >> "$rejected_file"
+            fi
+          done < <(gh pr list --repo "$REPOSITORY" --state closed --base "$DEFAULT_BRANCH" --label "$RESOLVED_LABEL" \
+            --limit 100 --json number,mergedAt --jq '.[] | select(.mergedAt == null) | .number')
 
           pull_request=''
           gate_status=''
@@ -509,9 +516,12 @@ jobs:
           : > "$rules_report"
           : > "$table"
           stop_reason=''
-          if grep -q -x -F "$resolution_branch" "$REJECTED_FILE"; then
-            stop_reason="The automatic resolution on \`${resolution_branch}\` was closed without merging, so it is not resolved automatically again."
-          fi
+          while read -r rejected_number rejected_head; do
+            if git merge-base --is-ancestor "$UPSTREAM_SHA" "$rejected_head" && git merge-base --is-ancestor "$FORK_SHA" "$rejected_head"; then
+              stop_reason="Pull request #${rejected_number} with the automatic resolution of this merge was closed without merging, and neither \`${DEFAULT_BRANCH}\` nor upstream moved since, so it is not resolved automatically again."
+              break
+            fi
+          done < "$REJECTED_FILE"
 
           remaining="$conflicted_files"
           if [[ -n "$conflicted_files" && -z "$stop_reason" ]]; then
