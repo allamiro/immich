@@ -59,12 +59,20 @@ Every image names this repository as its source. The About dialog and `/api/serv
 
 A `vX.Y.Z-fork.N` build uses the same database schema as upstream release `vX.Y.Z`, because the fork adds no migration. An `edge` build follows upstream development, whose migrations only move forward. Use a separate test instance or back up your database before trying it.
 
-To use it, put a fork release tag on the server image in the upstream `docker-compose.yml`, and in `.env` set `IMMICH_VERSION` to the upstream release it is based on (`vX.Y.Z` for `vX.Y.Z-fork.N`), so that the machine-learning container runs the same version. Leave everything else as it is:
+## Quick start
+
+Put the newest stable fork release on the server image in upstream's `docker-compose.yml`, and set `IMMICH_VERSION` in `.env` to the upstream release it is built on, so that the machine-learning container runs the same version. Leave everything else as it is:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:vX.Y.Z-fork.N
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.1
 ```
+
+```dotenv
+IMMICH_VERSION=v3.4.2
+```
+
+`latest` follows the newest stable release as well; with it, change `IMMICH_VERSION` when the release notes name a new upstream base.
 
 ## Releases
 
