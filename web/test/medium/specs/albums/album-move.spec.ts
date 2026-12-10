@@ -10,21 +10,22 @@ const setup = (data: MockData, alreadyInTarget: number) => {
     factory.asset({ fileCreatedAt: '2026-06-20T12:00:00.000Z' }),
     factory.asset({ fileCreatedAt: '2026-06-10T12:00:00.000Z' }),
   ];
-  data.addAssets(assets);
+  const notSelected = factory.asset({ fileCreatedAt: '2026-06-01T12:00:00.000Z' });
+  data.addAssets([...assets, notSelected]);
   const source = factory.album({ albumName: 'Holiday' });
   const target = factory.album({ albumName: 'Trip' });
   data
     .addAlbums([source, target])
-    .addToAlbum(source.id, assets)
+    .addToAlbum(source.id, [...assets, notSelected])
     .addToAlbum(target.id, assets.slice(0, alreadyInTarget));
-  return { assets, source, target, duplicates: assets.slice(0, alreadyInTarget) };
+  return { assets, notSelected, source, target, duplicates: assets.slice(0, alreadyInTarget) };
 };
 
 const inBoth = (duplicates: AssetResponseDto[]) => ({
   json: { assets: { count: duplicates.length, items: duplicates, nextPage: null, nextCursor: null } },
 });
 
-const moveToTrip = async (page: Page, assets: AssetResponseDto[]) => {
+const selectAndOpenMove = async (page: Page, assets: AssetResponseDto[]) => {
   for (const asset of assets) {
     const thumbnail = page.locator(`[data-thumbnail-focus-container][data-asset="${asset.id}"]`);
     await thumbnail.hover();
@@ -32,6 +33,10 @@ const moveToTrip = async (page: Page, assets: AssetResponseDto[]) => {
   }
   await page.getByLabel('menu', { exact: true }).click();
   await page.getByRole('menuitem', { name: 'move_to_album', exact: true }).click();
+};
+
+const moveToTrip = async (page: Page, assets: AssetResponseDto[]) => {
+  await selectAndOpenMove(page, assets);
   await page.getByRole('dialog').getByText('Trip', { exact: true }).first().click();
 };
 
@@ -132,4 +137,61 @@ test('says the album already had the asset instead of reporting success', async 
   await expect(app.toast('assets_already_in_album_nothing_changed_count')).toBeVisible();
   await expect(app.toast('assets_were_part_of_album_count')).toHaveCount(0);
   expect(api.addAssetsToAlbum).toHaveBeenCalledWith({ params: { id: target.id }, body: { ids: [assets[0].id] } });
+});
+
+test('asks again before moving every asset of the album', async ({ page, data, api, app }) => {
+  const { assets, notSelected, source, target } = setup(data, 0);
+  const everyAsset = [...assets, notSelected];
+  api.on({
+    searchAssets: () => inBoth([]),
+    moveAssetsToAlbum: ({ body }) => ({ json: body.assetIds.map((id) => ({ id, success: true })) }),
+  });
+  await page.goto(Route.viewAlbum({ id: source.id }));
+
+  await selectAndOpenMove(page, everyAsset);
+
+  await expect(app.dialog.getByText('move_to_album_whole_album_title', { exact: true })).toBeVisible();
+  await expect(app.dialog.getByText('move_to_album_whole_album_description', { exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog').getByText('Trip', { exact: true })).toHaveCount(0);
+  await app.dialogButton('cancel').click();
+  await expect(app.dialog).toBeHidden();
+  expect(api.searchAssets).not.toHaveBeenCalled();
+  expect(api.moveAssetsToAlbum).not.toHaveBeenCalled();
+
+  await page.getByLabel('menu', { exact: true }).click();
+  await page.getByRole('menuitem', { name: 'move_to_album', exact: true }).click();
+  await app.dialogButton('move_to_album_whole_album_confirm').click();
+  await page.getByRole('dialog').getByText('Trip', { exact: true }).first().click();
+
+  await expect(app.toast('assets_moved_to_album_count')).toBeVisible();
+  expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+    params: { id: source.id },
+    body: { targetAlbumId: target.id, assetIds: everyAsset.map(({ id }) => id) },
+  });
+});
+
+test('shift-click between two assets taken at the same time selects only those two', async ({ page, data, app }) => {
+  const sameTime = '2026-06-20T12:00:00.000Z';
+  const [first, second] = [factory.asset({ fileCreatedAt: sameTime }), factory.asset({ fileCreatedAt: sameTime })];
+  const older = [
+    factory.asset({ fileCreatedAt: '2026-06-10T12:00:00.000Z' }),
+    factory.asset({ fileCreatedAt: '2026-05-01T12:00:00.000Z' }),
+  ];
+  data.addAssets([first, second, ...older]);
+  const source = factory.album({ albumName: 'Holiday' });
+  data.addAlbums(source).addToAlbum(source.id, [first, second, ...older]);
+  await page.goto(Route.viewAlbum({ id: source.id }));
+
+  await app.timeline.select(second);
+  await page.keyboard.down('Shift');
+  await app.timeline.thumbnail(first).hover();
+  await expect(app.timeline.selectionCandidates).toHaveCount(2);
+  await app.timeline.select(first);
+  await page.keyboard.up('Shift');
+  await page.mouse.move(0, 0);
+
+  await expect(app.timeline.selected).toHaveCount(2);
+  for (const asset of older) {
+    await expect(app.timeline.thumbnail(asset)).not.toHaveAttribute('data-selected');
+  }
 });
