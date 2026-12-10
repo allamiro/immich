@@ -187,9 +187,15 @@ while IFS= read -r pair; do
   fi
 done <<< "$EXPECTED_LABELS"
 
+index_title=$(jq -r '.annotations["org.opencontainers.image.title"] // ""' <<< "$manifest")
 exempt_annotation=''
-if [[ "${ACCEPT_PRE_RENAME_TITLE:-false}" == true ]]; then
-  exempt_annotation=$FORK_PRE_RENAME_TITLE
+if [[ "$index_title" == "${FORK_PRODUCT} "* ]]; then
+  ok "index: title '${index_title}' names ${FORK_PRODUCT}"
+elif [[ "${ACCEPT_PRE_RENAME_TITLE:-false}" == true && "$index_title" == "$FORK_PRE_RENAME_TITLE" ]]; then
+  exempt_annotation=$index_title
+  ok "index: title '${index_title}' is the unchanged title of a release built before the rename"
+else
+  problem "index: title '${index_title}' does not start with ${FORK_PRODUCT}"
 fi
 retired_annotations=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" --arg exempt "$exempt_annotation" '.annotations // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | select(.key != "org.opencontainers.image.title" or .value != $exempt) | "\(.key)=\(.value)"' <<< "$manifest")
 if [[ -z "$retired_annotations" ]]; then
