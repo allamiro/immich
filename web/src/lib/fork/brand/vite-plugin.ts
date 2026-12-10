@@ -1,7 +1,7 @@
+import { brandAssets, brandLogoComponent } from '#lib/fork/brand/brand.ts';
 import type { Plugin } from 'vite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brandAssets, brandLogoComponent } from '#lib/fork/brand/brand.ts';
 
 const uiAsset = /[/\\]@immich[/\\]ui[/\\]dist[/\\]assets[/\\]([^/\\?]+)(\?.*)?$/;
 const uiLogoComponent = /[/\\]@immich[/\\]ui[/\\]dist[/\\]components[/\\]Logo[/\\]Logo\.svelte$/;
