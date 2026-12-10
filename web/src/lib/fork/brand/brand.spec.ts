@@ -3,7 +3,7 @@ import lockupLight from '#lib/fork/brand/assets/lockup-light.svg';
 import mark from '#lib/fork/brand/assets/mark.svg';
 import stackedDark from '#lib/fork/brand/assets/stacked-dark.svg';
 import stackedLight from '#lib/fork/brand/assets/stacked-light.svg';
-import { brandAssets, brandLogoComponent, productLogoAlt } from '#lib/fork/brand/brand.ts';
+import { brandAssets, brandLogoComponent, documentTitle, productLogoAlt } from '#lib/fork/brand/brand.ts';
 import {
   immichFutoDark,
   immichFutoLight,
@@ -52,6 +52,15 @@ describe('Allamiro Photos branding', () => {
     const branded = brandLogoComponent(upstreamLogoComponent);
     expect(branded).toContain(`alt="${productLogoAlt}"`);
     expect(branded).not.toContain('Immich logo');
+  });
+
+  it.each([
+    [undefined, 'Web - Allamiro Photos'],
+    ['', 'Web - Allamiro Photos'],
+    ['Photos', 'Photos - Allamiro Photos'],
+    ['Allamiro Photos', 'Allamiro Photos'],
+  ])('titles the page %j as %s', (title, expected) => {
+    expect(documentTitle(title)).toBe(expected);
   });
 
   it('fails loudly when the Logo component changes its alt text', () => {
