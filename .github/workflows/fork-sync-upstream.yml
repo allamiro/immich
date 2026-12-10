@@ -447,7 +447,7 @@ jobs:
               echo "Upstream commits:"
               echo
               echo '```text'
-              git log --oneline -5 "${merge_base}..${UPSTREAM_SHA}" -- "$file"
+              git log --oneline -5 "${merge_base}..${UPSTREAM_SHA}" -- "$file" | sed -E 's/(^|[^A-Za-z])#([0-9]+)/\1upstream PR \2/g'
               echo '```'
             done <<< "$conflicted_files"
             echo
@@ -611,7 +611,7 @@ jobs:
             awk -F '\t' '$1 == "regenerate" { print $2 }' "$rules_report"
             tr ' ' '\n' <<< "$carried_regenerate"
           } | awk 'NF && !seen[$0]++' > "${package}/regenerate.txt"
-          awk -F '\t' '$1 == "drop-row" { print $2 }' "$rules_report" > "${package}/dropped-rows.txt"
+          awk -F '\t' '$1 == "drop-row"' "$rules_report" > "${package}/dropped-rows.txt"
           tar -C "$package" -cf "${RUNNER_TEMP}/resolution.tar" .
           {
             echo "result=${result}"
@@ -1351,9 +1351,7 @@ jobs:
                 while IFS=$'\t' read -r file layer detail; do
                   [[ -n "$file" ]] && echo "- ${file}: ${layer} (${detail})"
                 done < "$table"
-                if grep -q '^drop-row' "$rules_report"; then
-                  echo "Carried pull request rows dropped: $(awk -F '\t' '$1 == "drop-row" { printf "#%s ", $2 }' "$rules_report" | sed 's/ $//')"
-                fi
+                "$RESOLVE_HELPER" dropped "$rules_report"
               } > "$message"
               git -c rerere.enabled=false commit --quiet --no-verify -F "$message"
               drift=$({ git diff --name-only HEAD~1 -- "${protected_directories[@]}"; git status --porcelain -- "${protected_directories[@]}"; } | grep -v -x -F "$CARRIED_PRS_FILE" || true)
@@ -2625,9 +2623,7 @@ jobs:
                 echo "Regenerated: ${REGENERATE}"
               fi
             fi
-            if [[ -s "${package}/dropped-rows.txt" ]]; then
-              echo "Carried pull request rows dropped: $(sed 's/^/#/' "${package}/dropped-rows.txt" | tr '\n' ' ' | sed 's/ $//')"
-            fi
+            "$RESOLVE_HELPER" dropped "${package}/dropped-rows.txt"
             if ((recorded > 0)); then
               echo "Recorded resolutions added to ${RERERE_STORE}: ${recorded}"
             fi

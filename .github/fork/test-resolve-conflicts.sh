@@ -292,11 +292,11 @@ git switch --quiet -c pr-open "$base"
 put web/c.ts $'c from pr 2\n'
 pr2=$(commit 'pr 2')
 git switch --quiet -c fork "$base"
-git merge --quiet --no-ff pr-merged -m 'merge: upstream PR #1'
-git merge --quiet --no-ff pr-open -m 'merge: upstream PR #2'
+git merge --quiet --no-ff pr-merged -m 'merge: upstream PR 33190'
+git merge --quiet --no-ff pr-open -m 'merge: upstream PR 33191'
 put web/b.ts $'b from pr 1\nfork edit\n'
 commit 'fork edits b' > /dev/null
-put .github/fork/upstream-prs.md "$(printf '| PR | Title | Head SHA merged | Merged into fork |\n| --- | --- | --- | --- |\n| [#1](https://github.com/immich-app/immich/pull/1) | one | \x60%s\x60 | 2026-11-14 |\n| [#2](https://github.com/immich-app/immich/pull/2) | two | \x60%s\x60 | 2026-11-14 |\n' "$pr1" "$pr2")"
+put .github/fork/upstream-prs.md "$(printf '| PR | Title | Head SHA merged | Merged into fork |\n| --- | --- | --- | --- |\n| [#33190](https://github.com/immich-app/immich/pull/33190) | one | \x60%s\x60 | 2026-11-14 |\n| [#33191](https://github.com/immich-app/immich/pull/33191) | two | \x60%s\x60 | 2026-11-14 |\n' "$pr1" "$pr2")"
 commit 'carry' > /dev/null
 git switch --quiet upstream
 put web/a.ts $'a squashed upstream\n'
@@ -305,34 +305,37 @@ put web/c.ts $'c upstream\n'
 put web/d.ts $'d squashed upstream\n'
 squash=$(commit 'upstream squash of pr 1')
 
-echo "1 MERGED main ${squash}" > "$STUB_PRS"
-echo "2 OPEN main -" >> "$STUB_PRS"
+echo "33190 MERGED main ${squash}" > "$STUB_PRS"
+echo "33191 OPEN main -" >> "$STUB_PRS"
 start_merge
 run_rules
 expect 'file only from a merged carried pr takes upstream' 'resolved carried yes' "$(decision web/a.ts) $(staged_is_theirs web/a.ts)"
 expect 'file also changed by a fork commit is refused' 'refused carried' "$(decision web/b.ts)"
 expect 'file from an open carried pr is refused' 'refused carried' "$(decision web/c.ts)"
-expect 'the refusal says the pr is open' 'pull request #2 is OPEN into main upstream' "$(reason web/c.ts)"
-expect 'row of the merged pr is dropped' 'drop-row 1' "$(awk -F '\t' '$1 == "drop-row" { print $1 " " $2 }' "$report")"
-expect 'table keeps only the open pr' '#2' "$(git show :0:.github/fork/upstream-prs.md | sed -n -E 's/^\| \[(#[0-9]+)\].*/\1/p' | tr '\n' ' ' | sed 's/ $//')"
+expect 'the refusal says the pr is open' 'upstream PR 33191 is OPEN into main upstream' "$(reason web/c.ts)"
+expect 'the resolution names the merged pr' "upstream's version, upstream PR 33190 merged upstream" "$(reason web/a.ts)"
+expect 'row of the merged pr is dropped' 'drop-row 33190' "$(awk -F '\t' '$1 == "drop-row" { print $1 " " $2 }' "$report")"
+expect 'the dropped rows line names the upstream pr' 'Carried pull request rows dropped: upstream PR 33190' "$("$helper" dropped "$report")"
+expect 'no upstream number is written as #N in the report or the dropped rows line' '' "$({ cut -f 4- "$report"; "$helper" dropped "$report"; } | grep -E '(^|[^A-Za-z])#[0-9]{3,}' || true)"
+expect 'table keeps only the open pr' '#33191' "$(git show :0:.github/fork/upstream-prs.md | sed -n -E 's/^\| \[(#[0-9]+)\].*/\1/p' | tr '\n' ' ' | sed 's/ $//')"
 git merge --abort
 
-echo "1 MERGED main 0000000000000000000000000000000000000001" > "$STUB_PRS"
-echo "2 OPEN main -" >> "$STUB_PRS"
+echo "33190 MERGED main 0000000000000000000000000000000000000001" > "$STUB_PRS"
+echo "33191 OPEN main -" >> "$STUB_PRS"
 start_merge
 run_rules
 expect 'a merge commit outside the merged range is refused' 'refused carried' "$(decision web/a.ts)"
 expect 'nothing is dropped then' '' "$(awk -F '\t' '$1 == "drop-row"' "$report")"
 git merge --abort
 
-echo "1 MERGED main ${squash}" > "$STUB_PRS"
-echo "2 OPEN main -" >> "$STUB_PRS"
+echo "33190 MERGED main ${squash}" > "$STUB_PRS"
+echo "33191 OPEN main -" >> "$STUB_PRS"
 git switch --quiet fork
 git switch --quiet -c evil "$base"
 git merge --quiet --no-ff --no-commit pr-merged > /dev/null 2>&1 || true
 printf 'd from pr 1\nhand edit in the merge\n' > web/d.ts
 git add web/d.ts
-git commit --quiet -m 'merge: upstream PR #1 again with a hand edit'
+git commit --quiet -m 'merge: upstream PR 33190 again with a hand edit'
 git switch --quiet fork
 git merge --quiet --no-ff evil -m 'merge evil' > /dev/null 2>&1 || { git checkout --quiet --theirs web/d.ts; git add web/d.ts; git commit --quiet -m 'merge evil'; }
 start_merge
@@ -345,6 +348,21 @@ start_merge
 run_rules
 expect 'an unreadable pr state is refused' 'refused carried' "$(decision web/a.ts)"
 git merge --abort
+
+echo '# upstream pull requests in generated text'
+printf 'drop-row\t33190\ndrop-row\t33191\nresolved\tweb/a.ts\tcarried\tx\n' > "${work}/dropped.tsv"
+expect 'several dropped rows are listed as upstream PR N' 'Carried pull request rows dropped: upstream PR 33190, upstream PR 33191' "$("$helper" dropped "${work}/dropped.tsv")"
+: > "${work}/none.tsv"
+expect 'no dropped rows print nothing' '' "$("$helper" dropped "${work}/none.tsv")"
+fork_root="$(cd "$(dirname "$helper")/../.." && pwd)"
+fork_pull_request_variables='PULL_REQUEST|RESOLUTION_PULL_REQUEST|OFFER_PULL_REQUEST|pull_request|open_pull_request|closed_pull_request|closed|rejected_number'
+generators=("${fork_root}"/.github/workflows/fork-*.yml)
+for file in "${fork_root}"/.github/fork/*.sh "${fork_root}"/.github/fork/*.py; do
+  [[ "$(basename "$file")" == test-* ]] || generators+=("$file")
+done
+expect 'generated text writes # only before fork pull request numbers' '' "$(grep -n -o -E '#\$\{?[A-Za-z_]+|#%[sd]|s/\^/#/' "${generators[@]}" | grep -v -E "#\\$\\{?(${fork_pull_request_variables})$" | grep -v -E '/resolve-conflicts\.sh:[0-9]+:#\$\{number$' || true)"
+carried_table_parser="\"^\\| \\[#\${number}\\]\\("
+expect 'the only upstream number after # left is the carried table parser' '1' "$(grep -c -F "$carried_table_parser" "${fork_root}/.github/fork/resolve-conflicts.sh")"
 
 echo '# conflict markers'
 new_repo markers

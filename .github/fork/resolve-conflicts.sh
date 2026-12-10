@@ -12,6 +12,7 @@ Usage:
   resolve-conflicts.sh apply REPORT_FILE [--no-regenerate]
   resolve-conflicts.sh markers OURS THEIRS PATH...
   resolve-conflicts.sh unpack ARCHIVE SHA256 COMMIT DIRECTORY
+  resolve-conflicts.sh dropped REPORT_FILE
 See "Upstream sync and conflict resolution" in FORK.md.
 USAGE
   exit 2
@@ -207,7 +208,7 @@ rule_carried() {
     fi
     status=$(awk -v n="$number" '$1 == n { $1 = ""; sub(/^ /, ""); print; exit }' "${work}/carried.status")
     if [[ "$status" != merged ]]; then
-      blocked=${blocked:-"pull request #${number} is ${status}"}
+      blocked=${blocked:-"upstream PR ${number} is ${status}"}
     fi
     [[ " ${numbers} " == *" ${number} "* ]] || numbers="${numbers:+${numbers} }${number}"
   done < <(git rev-list --no-merges HEAD --not "${merge_bases[@]}" -- "$path")
@@ -220,7 +221,7 @@ rule_carried() {
     report refused "$path" carried "merge commit ${merge::10} changed it by hand"
   else
     take_theirs "$path"
-    report resolved "$path" carried "upstream's version, pull request #${numbers// /, #} merged upstream"
+    report resolved "$path" carried "upstream's version, upstream PR ${numbers// /, upstream PR } merged upstream"
     for number in $numbers; do
       [[ " ${dropped} " == *" ${number} "* ]] || dropped="${dropped:+${dropped} }${number}"
     done
@@ -300,6 +301,12 @@ unpack() {
   fi
 }
 
+describe_dropped() {
+  local numbers
+  numbers=$(awk -F '\t' '$1 == "drop-row" && $2 ~ /^[0-9]+$/ { printf "%supstream PR %s", separator, $2; separator = ", " }' "$1")
+  [[ -z "$numbers" ]] || echo "Carried pull request rows dropped: ${numbers}"
+}
+
 case "${1:-}" in
   unpack)
     [[ $# -eq 5 ]] || usage
@@ -319,6 +326,10 @@ case "${1:-}" in
     [[ $# -ge 3 ]] || usage
     shift
     markers "$@"
+    ;;
+  dropped)
+    [[ $# -eq 2 ]] || usage
+    describe_dropped "$2"
     ;;
   *) usage ;;
 esac
