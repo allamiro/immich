@@ -1,5 +1,14 @@
 {
   "brand": "Allamiro Photos",
+  "keepUpstreamKeys": [
+    "admin.backups",
+    "admin.backups_attempts",
+    "admin.backups_hide_reminder",
+    "admin.backups_hide_reminder_description",
+    "admin.backups_settings",
+    "admin.backups_snapshots",
+    "maintenance_restore_source_futo_backups"
+  ],
   "keys": [
     "advanced_settings_proxy_headers_subtitle",
     "asset_offline_description",
