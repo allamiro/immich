@@ -178,6 +178,12 @@ class ParseTests(unittest.TestCase):
         releases = sorted((tag for tag in tags if stats.release_key(tag)), key=stats.release_key)
         self.assertEqual(releases, ["v3.4.2-fork.1", "v3.4.2-fork.2", "v3.4.10-fork.1", "v3.5.0-rc.0-fork.1"])
 
+    def test_numeric_prerelease_parts_sort_as_numbers(self):
+        tags = ["v3.5.0-rc.10-fork.1", "v3.5.0-rc.2-fork.1", "v3.5.0-beta.11-fork.1", "v3.5.0-fork.1", "v3.5.0-rc.2-fork.2"]
+        self.assertEqual(sorted(tags, key=stats.release_key),
+                         ["v3.5.0-beta.11-fork.1", "v3.5.0-rc.2-fork.1", "v3.5.0-rc.2-fork.2", "v3.5.0-rc.10-fork.1",
+                          "v3.5.0-fork.1"])
+
 
 class HistoryTests(unittest.TestCase):
     def setUp(self):
@@ -269,6 +275,22 @@ class HistoryTests(unittest.TestCase):
         self.source.pages["90"] = version_page(25, 10, 6, OLD_DIGEST)
         _, history, _ = self.run(self.source, "2026-12-01T09:00:00Z")
         self.assertEqual((package_state(history)["versions"]["90"]["ours"], package_state(history)["versions"]["90"]["external"]), (3, 2))
+
+    def test_a_tag_added_by_a_run_and_seen_at_the_next_reading_counts_as_ours(self):
+        digest = "sha256:" + "5" * 64
+        self.source.versions_result.append(api_version("95", "2026-11-20T00:00:00Z", ["aaa1111"], digest))
+        self.source.pages["95"] = version_page(10, 10, 2, digest)
+        self.run(self.source, "2026-12-01T00:00:00Z")
+        self.source.runs_result["fork-build-image.yml"] = [{
+            "id": 8, "workflow": "fork-build-image.yml", "start": "2026-12-01T02:00:00Z",
+            "end": "2026-12-01T02:20:00Z", "head_sha": "bbb2222cccc", "head_branch": "fix-x", "url": "",
+        }]
+        self.source.versions_result[-1]["tags"] = ["aaa1111", "fix-x"]
+        self.source.pages["95"] = version_page(13, 13, 5, digest)
+        _, history, _ = self.run(self.source, "2026-12-01T03:00:00Z")
+        version = package_state(history)["versions"]["95"]
+        self.assertEqual((version["ours"], version["external"]), (3, 0))
+        self.assertEqual(version["intervals"][-1]["reason"], "run 8")
 
     def test_run_of_an_unrelated_commit_is_not_ours(self):
         self.source.versions_result[0]["tags"] = ["v1.2.3-fork.1", "abc1234"]

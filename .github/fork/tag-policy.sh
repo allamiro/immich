@@ -60,6 +60,16 @@ is_foreign_tag() {
   fi
 }
 
+title_kind() {
+  if [[ "$1" == "${FORK_PRODUCT} "* ]]; then
+    echo current
+  elif [[ "${2:-false}" == true && "$1" == "$FORK_PRE_RENAME_TITLE" ]]; then
+    echo pre-rename
+  else
+    echo foreign
+  fi
+}
+
 random_delimiter() {
   printf 'FORK_EOF_%s' "$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
 }
