@@ -310,12 +310,13 @@ jobs:
           IMAGE: ${{ steps.source.outputs.image }}
           SOURCE_COMMIT: ${{ steps.source.outputs.source-commit }}
         run: |
-          digest=$(docker buildx imagetools inspect "${IMAGE}:${SOURCE_COMMIT::7}" --format '{{json .Manifest}}' | jq -r .digest)
+          source tools/.github/fork/tag-policy.sh
+          digest=$(retry docker buildx imagetools inspect "${IMAGE}:${SOURCE_COMMIT::7}" --format '{{json .Manifest}}' | jq -r .digest)
           if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
             echo "::error::Could not read the digest of ${IMAGE}:${SOURCE_COMMIT::7}."
             exit 1
           fi
-          docker buildx imagetools inspect "${IMAGE}@${digest}"
+          retry docker buildx imagetools inspect "${IMAGE}@${digest}"
           echo "digest=${digest}" | tee -a "$GITHUB_OUTPUT"
 
       - name: Push the same manifest list under the old name
