@@ -76,6 +76,7 @@ env:
   WEB_MOVE_DIALOG_TESTS: 5
   WEB_ADD_DUPLICATE_TESTS: 9
   WEB_MEDIUM_MOVE_TESTS: 4
+  WEB_I18N_BRAND_TESTS: 39
   MOBILE_MOVE_TESTS: 39
   E2E_MOVE_TESTS: 71
 
@@ -309,14 +310,15 @@ jobs:
           pnpm exec eslint --max-warnings 0 "${files[@]}"
           exit "$missing"
 
-      - name: Run the move unit specs
+      - name: Run the move and i18n brand unit specs
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           mise run //web:test --run src/lib/queries/album-move.query.spec.ts src/lib/services/album-move.service.spec.ts \
             src/lib/modals/AssetMoveDuplicatesModal.spec.ts src/lib/queries/album-add-notice.spec.ts \
+            src/lib/fork/i18n-brand/i18n-brand.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/web-unit.json"
 
-      - name: Check the move tests ran
+      - name: Check the move and i18n brand tests ran
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           status=0
@@ -327,6 +329,8 @@ jobs:
           .github/fork/assert-vitest-tests.sh "$report" AssetMoveDuplicatesModal "$WEB_MOVE_DIALOG_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'adding assets that are already in the album' \
             "$WEB_ADD_DUPLICATE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" 'i18n brand overlay' "$WEB_I18N_BRAND_TESTS" \
+            'brands the en messages it loads' || status=1
           exit "$status"
 
       - name: Build the web app and install Chromium
