@@ -399,6 +399,9 @@ jobs:
 
           if [[ -z "$resolution_branch" ]]; then
             resolution_branch="sync/resolved-${SYNC_DATE}-${UPSTREAM_SHA::10}"
+            if git ls-remote --exit-code --heads origin "refs/heads/${resolution_branch}" > /dev/null; then
+              resolution_branch="sync/resolved-${SYNC_DATE}-$(printf '%s %s\n' "$FORK_SHA" "$UPSTREAM_SHA" | sha256sum | cut -c 1-10)"
+            fi
             resolution_mode=new
           fi
           oldest_upstream_commit=$(git rev-list --reverse "${FORK_SHA}..${UPSTREAM_SHA}" | sed -n 1p)
