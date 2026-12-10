@@ -56,6 +56,18 @@ describe('toIsoDate', () => {
       '2024-07-01T00:00:00.000+02:00',
     );
   });
+
+  it('applies the offset the zone had on that date', () => {
+    const date = '1990-03-15T15:58:00.000';
+    const vincennes = getTimezones(date).find((zone) => zone.value === 'America/Indiana/Vincennes')!;
+    expect(toIsoDate(date, vincennes)).toBe('1990-03-15T15:58:00.000-05:00');
+  });
+
+  it('applies the current offset when the zone used local mean time on that date', () => {
+    const date = '1850-01-15T11:22:00.000';
+    const rome = getTimezones(date).find((zone) => zone.value === 'Europe/Rome')!;
+    expect(toIsoDate(date, rome)).toBe('1850-01-15T11:22:00.000+01:00');
+  });
 });
 
 describe('calcNewDate', () => {
