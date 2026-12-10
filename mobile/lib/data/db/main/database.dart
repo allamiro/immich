@@ -375,6 +375,8 @@ class Drift extends $Drift {
                 await _healV33DateTimes(this);
               },
               from34To35: (m, v35) async {
+                await _castToColumnTypes(this, v35.remoteAssetEntity.actualTableName);
+                await _castToColumnTypes(this, v35.localAssetEntity.actualTableName);
                 await m.addColumn(v35.remoteAssetEntity, v35.remoteAssetEntity.groupDate);
                 await m.addColumn(v35.localAssetEntity, v35.localAssetEntity.groupDate);
                 await m.createIndex(v35.idxRemoteAssetGroup);
@@ -452,6 +454,18 @@ Future<void> _healV33DateTimes(GeneratedDatabase db) async {
     final outOfRange = columns.map((c) => '${low(c)} OR ${high(c)}');
     await db.customStatement('UPDATE $table SET ${assignments.join(', ')} WHERE ${outOfRange.join(' OR ')}');
   }
+}
+
+Future<void> _castToColumnTypes(GeneratedDatabase db, String table) async {
+  final columns = await db
+      .customSelect("SELECT name, type FROM pragma_table_info('$table') WHERE type IN ('TEXT', 'INTEGER')")
+      .map((row) => (name: '"${row.read<String>('name')}"', type: row.read<String>('type')))
+      .get();
+  String mismatch(({String name, String type}) c) => "typeof(${c.name}) NOT IN ('null', '${c.type.toLowerCase()}')";
+  final assignments = columns.map(
+    (c) => '${c.name} = CASE WHEN ${mismatch(c)} THEN CAST(${c.name} AS ${c.type}) ELSE ${c.name} END',
+  );
+  await db.customStatement('UPDATE $table SET ${assignments.join(', ')} WHERE ${columns.map(mismatch).join(' OR ')}');
 }
 
 // ignore: invalid_use_of_internal_member
