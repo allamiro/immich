@@ -20,4 +20,5 @@ run = [
   "bash fork/test-rebrand-dockerfile.sh",
   "bash fork/test-resolve.sh",
   "bash fork/test-sync-issue.sh",
+  "bash fork/test-upstream-spec.sh",
 ]
