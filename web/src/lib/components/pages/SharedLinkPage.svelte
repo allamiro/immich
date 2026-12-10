@@ -3,6 +3,7 @@
   import IndividualSharedViewer from '#lib/components/share-page/IndividualSharedViewer.svelte';
   import ControlAppBar from '#lib/components/shared-components/ControlAppBar.svelte';
   import ThemeButton from '#lib/components/shared-components/ThemeButton.svelte';
+  import { productName } from '#lib/fork/brand/brand.ts';
   import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { createMutation } from '#lib/queries/client.ts';
@@ -45,7 +46,7 @@
     sharedLink = link;
     setSharedLink(link);
     passwordRequired = false;
-    title = (link.album ? link.album.albumName : $t('public_share')) + ' - Immich';
+    title = (link.album ? link.album.albumName : $t('public_share')) + ` - ${productName}`;
     await tick();
     await navigate(
       { targetRoute: 'current', assetId: null, assetGridRouteSearchParams: assetViewerManager.gridScrollTarget },
