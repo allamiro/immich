@@ -1,10 +1,12 @@
 import {
   addAssetsToAlbum,
   AlbumUserRole,
+  AssetVisibility,
   getAlbumInfo,
   getAllAlbums,
   LoginResponseDto,
   Permission,
+  searchAssets,
   SharedLinkType,
 } from '@immich/sdk';
 import { createUserDto } from 'src/fixtures.js';
@@ -16,6 +18,19 @@ import { beforeAll, describe, expect, it } from 'vitest';
 const getAlbumIdsForAsset = async (accessToken: string, assetId: string) => {
   const albums = await getAllAlbums({ assetId }, { headers: asBearerAuth(accessToken) });
   return new Set(albums.map(({ id }) => id));
+};
+
+const findInBothAlbums = async (accessToken: string, sourceId: string, targetId: string, assetIds: string[]) => {
+  const { assets } = await searchAssets(
+    {
+      metadataSearchDto: {
+        filter: { albumIds: { all: [sourceId, targetId] }, or: assetIds.map((id) => ({ id: { eq: id } })) },
+        size: 1000,
+      },
+    },
+    { headers: asBearerAuth(accessToken) },
+  );
+  return new Set(assets.items.map(({ id }) => id));
 };
 
 describe('/albums', () => {
@@ -491,6 +506,61 @@ describe('/albums', () => {
           expect(status).toBe(400);
         }
       });
+    });
+  });
+
+  describe('POST /search/metadata as the move duplicates lookup', () => {
+    it('should return only the selected assets that are in both albums', async () => {
+      const [inBoth, archivedInBoth, onlyInSource, notSelected] = await Promise.all([
+        utils.createAsset(user1.accessToken),
+        utils.createAsset(user1.accessToken, { visibility: AssetVisibility.Archive }),
+        utils.createAsset(user1.accessToken),
+        utils.createAsset(user1.accessToken),
+      ]);
+      const [source, target] = await Promise.all([
+        utils.createAlbum(user1.accessToken, {
+          albumName: 'source',
+          assetIds: [inBoth.id, archivedInBoth.id, onlyInSource.id, notSelected.id],
+        }),
+        utils.createAlbum(user1.accessToken, {
+          albumName: 'target',
+          assetIds: [inBoth.id, archivedInBoth.id, notSelected.id],
+        }),
+      ]);
+
+      const found = await findInBothAlbums(user1.accessToken, source.id, target.id, [
+        inBoth.id,
+        archivedInBoth.id,
+        onlyInSource.id,
+      ]);
+
+      expect(found).toEqual(new Set([inBoth.id, archivedInBoth.id]));
+    });
+
+    it('should accept a selection of 1000 assets in one request', async () => {
+      const asset = await utils.createAsset(user1.accessToken);
+      const [source, target] = await Promise.all([
+        utils.createAlbum(user1.accessToken, { albumName: 'source', assetIds: [asset.id] }),
+        utils.createAlbum(user1.accessToken, { albumName: 'target', assetIds: [asset.id] }),
+      ]);
+      const selection = [asset.id, ...Array.from({ length: 999 }, () => crypto.randomUUID())];
+
+      expect(await findInBothAlbums(user1.accessToken, source.id, target.id, selection)).toEqual(new Set([asset.id]));
+    });
+
+    it('should not reveal the assets of an album the user cannot read', async () => {
+      const asset = await utils.createAsset(user2.accessToken);
+      const [source, target] = await Promise.all([
+        utils.createAlbum(user2.accessToken, { albumName: 'source', assetIds: [asset.id] }),
+        utils.createAlbum(user1.accessToken, { albumName: 'target' }),
+      ]);
+
+      const { status } = await request(app)
+        .post('/search/metadata')
+        .set('Authorization', `Bearer ${user1.accessToken}`)
+        .send({ filter: { albumIds: { all: [source.id, target.id] }, or: [{ id: { eq: asset.id } }] }, size: 1000 });
+
+      expect(status).toBe(400);
     });
   });
 });

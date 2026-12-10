@@ -1,5 +1,9 @@
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
-import { moveAssetsToAlbumMutation } from '#lib/queries/album-move.query.ts';
+import {
+  getAssetIdsAlreadyInAlbum,
+  moveAssetsToAlbumMutation,
+  type MoveNotice,
+} from '#lib/queries/album-move.query.ts';
 import { getAlbumInfoQuery } from '#lib/queries/album.query.ts';
 import { executeMutation, queryClient } from '#lib/queries/client.ts';
 import { factory } from '#test/unit/factories.ts';
@@ -16,8 +20,11 @@ const otherAlbumId = 'other';
 const succeeded = (id: string): BulkIdResponseDto => ({ id, success: true });
 const failed = (id: string, error: BulkIdErrorReason): BulkIdResponseDto => ({ id, success: false, error });
 
-const move = (assetIds: string[]) =>
-  executeMutation(moveAssetsToAlbumMutation, [{ id: sourceAlbumId, albumMoveAssetsDto: { targetAlbumId, assetIds } }]);
+const move = (assetIds: string[], notice?: MoveNotice) =>
+  executeMutation(
+    () => moveAssetsToAlbumMutation(notice),
+    [{ id: sourceAlbumId, albumMoveAssetsDto: { targetAlbumId, assetIds } }],
+  );
 
 describe('moveAssetsToAlbumMutation', () => {
   let primary: MockInstance<typeof toastManager.primary>;
@@ -169,5 +176,174 @@ describe('moveAssetsToAlbumMutation', () => {
     expect(isStale(sourceAlbumId)).toBe(true);
     expect(isStale(targetAlbumId)).toBe(true);
     expect(isStale(otherAlbumId)).toBe(false);
+  });
+
+  test('names the skipped assets after moving only the others', async ({ api, settle }) => {
+    api.on({ moveAssetsToAlbum: () => ({ json: [succeeded('asset-1')] }) });
+
+    await move(['asset-1'], { skippedCount: 2 });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: sourceAlbumId },
+      body: { targetAlbumId, assetIds: ['asset-1'] },
+    });
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      {
+        description: 'Moved 1 asset to the album. Skipped 2 that were already there.',
+        button: { label: 'View Album', onclick: expect.any(Function) },
+      },
+      { timeout: 5000 },
+    );
+    expect(warning).not.toHaveBeenCalled();
+  });
+
+  test('uses the singular for one skipped asset', async ({ api, settle }) => {
+    api.on({ moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), succeeded('asset-2')] }) });
+
+    await move(['asset-1', 'asset-2'], { skippedCount: 1 });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ description: 'Moved 2 assets to the album. Skipped 1 that was already there.' }),
+      { timeout: 5000 },
+    );
+  });
+
+  test('reports a removal when every asset was already in the target', async ({ api, settle }) => {
+    api.on({ moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), succeeded('asset-2')] }) });
+
+    await move(['asset-1', 'asset-2'], { alreadyInAlbum: { ids: ['asset-1', 'asset-2'], name: 'Trip' } });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      {
+        description: 'Removed 2 assets from this album. They are still in Trip.',
+        button: { label: 'View Album', onclick: expect.any(Function) },
+      },
+      { timeout: 5000 },
+    );
+    expect(emit).toHaveBeenCalledExactlyOnceWith('AlbumRemoveAssets', {
+      assetIds: ['asset-1', 'asset-2'],
+      albumIds: [sourceAlbumId],
+    });
+  });
+
+  test('reports the removal of one asset and the ones that failed', async ({ api, settle }) => {
+    api.on({
+      moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), failed('asset-2', BulkIdErrorReason.NotFound)] }),
+    });
+
+    await move(['asset-1', 'asset-2'], { alreadyInAlbum: { ids: ['asset-1', 'asset-2'], name: 'Trip' } });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ description: 'Removed 1 asset from this album. It is still in Trip.' }),
+      { timeout: 5000 },
+    );
+    expect(warning).toHaveBeenCalledExactlyOnceWith('Could not move 1 asset to the album');
+  });
+
+  test('names the assets that only left this album when some were already in the target', async ({ api, settle }) => {
+    api.on({
+      moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), succeeded('asset-2'), succeeded('asset-3')] }),
+    });
+
+    await move(['asset-1', 'asset-2', 'asset-3'], { alreadyInAlbum: { ids: ['asset-3'], name: 'Trip' } });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      {
+        title: 'Moved 2 assets to the album',
+        description: 'Removed 1 asset from this album. It is still in Trip.',
+        button: { label: 'View Album', onclick: expect.any(Function) },
+      },
+      { timeout: 5000 },
+    );
+    expect(warning).not.toHaveBeenCalled();
+  });
+
+  test('keeps the skipped assets in the success toast when some others failed', async ({ api, settle }) => {
+    api.on({
+      moveAssetsToAlbum: () => ({ json: [succeeded('asset-1'), failed('asset-2', BulkIdErrorReason.NotFound)] }),
+    });
+
+    await move(['asset-1', 'asset-2'], { skippedCount: 1, alreadyInAlbum: { ids: ['asset-3'], name: 'Trip' } });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ description: 'Moved 1 asset to the album. Skipped 1 that was already there.' }),
+      { timeout: 5000 },
+    );
+    expect(warning).toHaveBeenCalledExactlyOnceWith('Could not move 1 asset to the album');
+  });
+
+  test('names the skipped assets when none of the others could be moved', async ({ api, settle }) => {
+    api.on({
+      moveAssetsToAlbum: () => ({
+        json: [failed('asset-1', BulkIdErrorReason.NotFound), failed('asset-2', BulkIdErrorReason.NoPermission)],
+      }),
+    });
+
+    await move(['asset-1', 'asset-2'], { skippedCount: 1, alreadyInAlbum: { ids: ['asset-3'], name: 'Trip' } });
+    await settle();
+
+    expect(api.moveAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).not.toHaveBeenCalled();
+    expect(warning).toHaveBeenCalledExactlyOnceWith({
+      title: 'Could not move 2 assets to the album',
+      description: 'Skipped 1 asset that was already there.',
+    });
+    expect(emit).not.toHaveBeenCalled();
+  });
+});
+
+const inBothAlbums = (ids: string[]) => ({
+  filter: { albumIds: { all: [sourceAlbumId, targetAlbumId] }, or: ids.map((id) => ({ id: { eq: id } })) },
+  size: 1000,
+});
+
+describe('getAssetIdsAlreadyInAlbum', () => {
+  test('asks only about the selected assets', async ({ api }) => {
+    const asset = factory.asset({ id: 'asset-2' });
+    api.on({
+      searchAssets: () => ({ json: { assets: { count: 1, items: [asset], nextPage: null, nextCursor: null } } }),
+    });
+
+    const ids = await getAssetIdsAlreadyInAlbum(sourceAlbumId, targetAlbumId, ['asset-1', 'asset-2']);
+
+    expect(ids).toEqual(new Set(['asset-2']));
+    expect(api.searchAssets.calls).toHaveLength(1);
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: inBothAlbums(['asset-1', 'asset-2']) });
+  });
+
+  test('splits a large selection into requests of at most 1000 assets', async ({ api }) => {
+    const selection = Array.from({ length: 2001 }, (_, index) => `asset-${index}`);
+    api.on({
+      searchAssets: ({ body }) => {
+        const items = [factory.asset({ id: body.filter?.or?.[0].id?.eq })];
+        return { json: { assets: { count: items.length, items, nextPage: null, nextCursor: null } } };
+      },
+    });
+
+    const ids = await getAssetIdsAlreadyInAlbum(sourceAlbumId, targetAlbumId, selection);
+
+    expect(ids).toEqual(new Set(['asset-0', 'asset-1000', 'asset-2000']));
+    expect(api.searchAssets.calls).toHaveLength(3);
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: inBothAlbums(selection.slice(0, 1000)) });
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: inBothAlbums(selection.slice(1000, 2000)) });
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: inBothAlbums(selection.slice(2000)) });
+  });
+
+  test('sends no request for an empty selection', async ({ api }) => {
+    const ids = await getAssetIdsAlreadyInAlbum(sourceAlbumId, targetAlbumId, []);
+
+    expect(ids.size).toBe(0);
+    expect(api.searchAssets.calls).toHaveLength(0);
   });
 });
