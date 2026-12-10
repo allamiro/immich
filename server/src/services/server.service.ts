@@ -26,6 +26,7 @@ import {
   isOcrEnabled,
   isSmartSearchEnabled,
 } from 'src/utils/misc.js';
+import { forkReleaseUrl } from 'src/utils/version.js';
 
 @Injectable()
 export class ServerService extends BaseService {
@@ -49,7 +50,7 @@ export class ServerService extends BaseService {
 
     return {
       version,
-      versionUrl: `https://github.com/immich-app/immich/releases/tag/${version}`,
+      versionUrl: forkReleaseUrl(serverVersion),
       licensed: !!licensed,
       ...buildMetadata,
       ...buildVersions,
