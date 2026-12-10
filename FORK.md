@@ -17,8 +17,26 @@ Changes begin on 14 November 2026.
 - **Move to album.** Select assets in an album and move them to another existing or new album in one step. The server adds the assets to the target album and removes them from the source album in a single database transaction, so a failed request moves nothing. The endpoint is `PUT /albums/{id}/assets/move`. It is available in the web app and the mobile app. The feature adds no database migration.
 - **Fork automation** in `.github/workflows/fork-*.yml`: image builds, a scheduled merge of upstream, and regression and mutation tests that check Move to album after every merge.
 - **Carried upstream pull requests** that are approved but not yet merged upstream are listed in [.github/fork/upstream-prs.md](.github/fork/upstream-prs.md). Each is dropped once upstream merges it.
+- **Backported upstream fixes** on this stable line: fixes already merged on upstream `main` but not on upstream `release/v3.4`, listed below.
 
 Everything else is upstream code. The fork merges upstream regularly, and conflicts are tracked as issues in this repository.
+
+## Backported upstream fixes
+
+This line follows upstream's `release/v3.4`. The fixes below are merged on upstream `main` but not on `release/v3.4`, so they were cherry-picked onto this line with their original authors (`git cherry-pick -x`, so each commit names the upstream commit it came from). Remove a row once this line's upstream base contains the fix, for example after a later upstream v3.4.x release or when the line moves to the next upstream minor release; the fix then comes in with the regular merge.
+
+| Upstream PR | Upstream commit | Fix | Fork issue | Backported |
+| --- | --- | --- | --- | --- |
+| `upstream PR 33588` | `aad08d76c` | Web: workflow number fields without a precision, such as the geolocation filter's coordinates and distance, accept decimals | [#63](https://github.com/allamiro/immich/issues/63) | 10 December 2026 |
+| `upstream PR 31407` | `4363d029d` | Server: transcoding keeps the source timestamps of variable-frame-rate video, so transcoded HDR videos no longer stutter | [#30](https://github.com/allamiro/immich/issues/30) | 10 December 2026 |
+| `upstream PR 33481` | `08fe0470f` | Mobile: preload only the preview of big neighbouring photos | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33513` | `645d2b8fd` | Mobile: skip loading the original when the local preview is already full size | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33584` | `b4ae842fc` | Mobile: dispose image frames in the photo view | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33775` | `1d0ff3e8d` | Mobile: decode big originals one at a time on iOS | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33830` | `0bdedb2af` | Mobile: wait for the frame before the next big decode | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33865` | `264db34ec` | Mobile: drop big originals from the image cache | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+
+The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 
 ## Container image
 
