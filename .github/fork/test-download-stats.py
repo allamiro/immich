@@ -213,6 +213,10 @@ class HistoryTests(unittest.TestCase):
         self.assertIn('<td data-label="Tags">abc1234, latest, v1.2.3-fork.1</td>', page)
         self.assertIn("prefers-color-scheme: dark", page)
         self.assertNotIn("<script", page)
+        self.assertIn('<link rel="icon" type="image/svg+xml" href="logo.svg">', page)
+        self.assertIn('<h1><img src="logo.svg" alt="" width="32" height="32">Allamiro Photos image downloads</h1>', page)
+        self.assertEqual((out / "stats" / "logo.svg").read_bytes(), (HERE / "logo.svg").read_bytes())
+        self.assertIn('href="stats/logo.svg"', (out / "index.html").read_text())
 
     def test_later_growth_is_external(self):
         self.run(self.source, "2026-12-01T00:00:00Z")
