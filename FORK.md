@@ -29,6 +29,9 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | --- | --- | --- | --- | --- |
 | `upstream PR 32622` | `025ba3cc8` | Server: a shared link created through the API without `allowUpload` no longer allows uploads. The web and mobile forms already sent the value, so only API clients that leave it out see a change | none | 10 December 2026 |
 | `upstream PR 33682` | `2b39051d6` | Server: the debug request log masks session keys, shared link keys, slugs, API keys and OAuth codes in query parameters, and the verbose body log masks more credential fields | none | 10 December 2026 |
+| `upstream PR 33288` | `eb77712bd` | Server: a state-changing request or websocket handshake that is authenticated only by the session cookie is refused with 403 when it comes from another origin | none | 10 December 2026 |
+
+With `upstream PR 33288`, a reverse proxy must forward the original `Host` header including the port, for example `proxy_set_header Host $http_host;` in nginx instead of `$host`. On plain HTTP, browsers send no `Sec-Fetch-Site`, so the server compares `Origin` with `Host`; a proxy that drops the port from `Host` makes every browser write, such as a move, an upload or a settings change, and the websocket fail with 403. Requests that use an API key or a bearer token are not affected, and neither are clients that send no `Origin` or `Sec-Fetch-Site` header, such as the mobile app.
 
 ## Container image
 
