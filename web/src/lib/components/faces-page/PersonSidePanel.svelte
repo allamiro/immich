@@ -230,8 +230,16 @@
               role="button"
               tabindex={index}
               class="absolute inset-s-0 top-0 size-22.5 cursor-default"
-              onfocus={() => assetViewerManager.setHighlightedFaces([peopleWithFaces[index]])}
-              onpointerenter={() => assetViewerManager.setHighlightedFaces([peopleWithFaces[index]])}
+              onfocus={() => {
+                if (!showSelectedFaces) {
+                  assetViewerManager.setHighlightedFaces([peopleWithFaces[index]]);
+                }
+              }}
+              onpointerenter={() => {
+                if (!showSelectedFaces) {
+                  assetViewerManager.setHighlightedFaces([peopleWithFaces[index]]);
+                }
+              }}
               onpointerleave={() => {
                 if (!showSelectedFaces) {
                   assetViewerManager.clearHighlightedFaces();
