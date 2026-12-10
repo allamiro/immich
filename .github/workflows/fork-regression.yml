@@ -364,8 +364,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
           LINE: ${{ github.base_ref || inputs.ref || github.ref_name }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
         run: |
-          base=$(HEAD_SHA=$(git rev-parse HEAD) ../.github/fork/upstream-spec.sh)
+          resolver="${RUNNER_TEMP}/upstream-spec.sh"
+          gh api -H 'Accept: application/vnd.github.raw' "repos/${REPOSITORY}/contents/.github/fork/upstream-spec.sh?ref=${WORKFLOW_SHA}" > "$resolver"
+          base=$(HEAD_SHA=$(git rev-parse HEAD) bash "$resolver")
           echo "$base"
           spec_url=$(sed -n 's/^spec-url=//p' <<< "$base")
           curl --fail --silent --show-error --location --retry 3 "$spec_url" --output "$OPENAPI_BASE_SPEC"

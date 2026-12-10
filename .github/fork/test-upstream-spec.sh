@@ -20,8 +20,16 @@ cat > "$work/bin/gh" << 'STUB'
 set -euo pipefail
 [[ "$1" == api ]] || exit 2
 shift
-[[ "$1" != --paginate ]] || shift
+paginate=false
+if [[ "$1" == --paginate ]]; then
+  paginate=true
+  shift
+fi
 path=$1
+if [[ "$path" == */git/matching-refs/* && "$paginate" != true ]]; then
+  echo "stub gh: ${path} listed without --paginate" >&2
+  exit 1
+fi
 case "$path" in
   repos/immich-app/immich/commits/main) echo "$MAIN_SHA" ;;
   repos/immich-app/immich/branches/release/v3.4)
