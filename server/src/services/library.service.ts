@@ -116,19 +116,6 @@ export class LibraryService extends BaseService {
         data: { libraryId: library.id, paths: [path] },
       });
 
-    const queueSync = (assetId: string) =>
-      this.jobRepository.queue({
-        name: JobName.LibrarySyncAssets,
-        data: {
-          libraryId: library.id,
-          importPaths: library.importPaths,
-          exclusionPatterns: library.exclusionPatterns,
-          assetIds: [assetId],
-          progressCounter: 1,
-          totalAssets: 1,
-        },
-      });
-
     const creationHandler = async (path: string) => {
       if (!matcher(path)) {
         this.logger.verbose(`Ignoring file add event for ${path} in library ${library.id}`);
@@ -147,7 +134,7 @@ export class LibraryService extends BaseService {
 
       this.logger.debug(`File change event received for ${path} in library ${library.id}`);
       const asset = await this.assetRepository.getByLibraryIdAndOriginalPath(library.id, path);
-      await (asset ? queueSync(asset.id) : queueImport(path));
+      await (asset ? this.queuePostSyncJobs([asset.id]) : queueImport(path));
     };
 
     const deletionHandler = async (path: string) => {
