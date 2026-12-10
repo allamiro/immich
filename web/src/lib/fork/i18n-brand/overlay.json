@@ -116,8 +116,20 @@
     },
     "da": {
       "backup_controller_page_background_battery_info_message": {
-        "upstream": "Slå batterioptimeringer fra, hvis de begrænser Immichs aktivitet i baggrunden. Det gør sikkerhedskopieringen mere pålidelig.\n\nFremgangsmåden afhænger af din enhed. Du kan finde vejledning hos producenten.",
-        "value": "Slå batterioptimeringer fra, hvis de begrænser Allamiro Photos' aktivitet i baggrunden. Det gør sikkerhedskopieringen mere pålidelig.\n\nFremgangsmåden afhænger af din enhed. Du kan finde vejledning hos producenten."
+        "upstream": "For den bedste oplevelse med sikkerhedskopiering i baggrunden, bør du slå batterioptimering, der begrænder baggrundsaktivitet, fra.\n\nSiden dette er afhængigt af enheden, bør du undersøge denne information leveret af din enheds producent.",
+        "value": "For den bedste oplevelse med sikkerhedskopiering i baggrunden, bør du slå batterioptimering, der begrænder baggrundsaktivitet, fra.\n\nSiden dette er afhængigt af enheden, bør du undersøge denne information leveret af din enheds producent."
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "Disse elementer slettes permanent fra din enhed, men vil stadig være tilgængelige på serveren",
+        "value": "Disse elementer slettes permanent fra din enhed, men vil stadig være tilgængelige på serveren"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "Nogle af elementerne har ingen backup på serveren og vil blive slettet permanent fra din enhed",
+        "value": "Nogle af elementerne har ingen backup på serveren og vil blive slettet permanent fra din enhed"
+      },
+      "manage_media_access_subtitle": {
+        "upstream": "Tillad Immich appen at administrere og flytte mediefiler.",
+        "value": "Tillad Allamiro Photos-appen at administrere og flytte mediefiler."
       }
     },
     "el": {
@@ -335,14 +347,6 @@
         "upstream": "Fotók megnyitása az Immich-ben",
         "value": "Fotók megnyitása az Allamiro Photos-ban"
       },
-      "passkeys_on_server": {
-        "upstream": "Immich-szerveren regisztrált azonosítókulcsok",
-        "value": "Allamiro Photos-szerveren regisztrált azonosítókulcsok"
-      },
-      "passkeys_on_server_description": {
-        "upstream": "Megjegyzés: az azonosítókulcs eltávolítása az Immich-szerverről nem távolítja el azt az eszközödről",
-        "value": "Megjegyzés: az azonosítókulcs eltávolítása az Allamiro Photos-szerverről nem távolítja el azt az eszközödről"
-      },
       "recently_added_description": {
         "upstream": "Az Immich-re való feltöltés időpontja szerint rendezve böngészheted a fájljaid",
         "value": "Az Allamiro Photos-ra való feltöltés időpontja szerint rendezve böngészheted a fájljaid"
@@ -362,12 +366,6 @@
       "welcome_to_immich": {
         "upstream": "Üdvözlünk az Immichben",
         "value": "Üdvözlünk az Allamiro Photos-ban"
-      }
-    },
-    "it": {
-      "passkeys_on_server": {
-        "upstream": "Passkey registrata col server immich",
-        "value": "Passkey registrata col server Allamiro Photos"
       }
     },
     "ja": {
@@ -506,6 +504,10 @@
       "delete_dialog_alert_local_non_backed_up": {
         "upstream": "일부 항목이 서버에 백업되지 않았으며, 기기에서 영구적으로 삭제됩니다.",
         "value": "일부 항목이 서버에 백업되지 않았으며, 기기에서 영구적으로 삭제됩니다."
+      },
+      "welcome_to_immich": {
+        "upstream": "환영합니다",
+        "value": "환영합니다"
       }
     },
     "ml": {
