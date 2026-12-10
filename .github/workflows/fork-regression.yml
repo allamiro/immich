@@ -13,7 +13,7 @@
 #   Web              SDK build, svelte-check and tsc, eslint on the feature files, the album-move query spec
 #   Mobile           pinned Flutter from mobile/mise.toml, codegen including translations, the Dart analyzer,
 #                    the move tests and the OpenAPI patch coverage test, which compares the fork's spec with
-#                    the spec on upstream main so that only the fork's own API additions are checked
+#                    upstream's spec of the branch's own line (main, or release/vX.Y for fork/vX.Y) so that only the fork's own API additions are checked
 #   End to end       the album and album-move API specs against the docker compose stack from e2e/
 #
 # Every test step also checks that the move tests still exist and ran, so deleting or skipping them fails
