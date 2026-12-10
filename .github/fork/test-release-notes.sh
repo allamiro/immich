@@ -91,12 +91,12 @@ check_notes() {
     flunk "${name}: does not pull the new image name"
   fi
 
-  local legacy_line="- The same image is also published under its old name \`ghcr.io/allamiro/immich-server-allamiro:v3.4.1-fork.2\` until 2027-06-09. After that date the old name receives no updates; switch to \`ghcr.io/allamiro/allamiro-photos-server\`."
-  local argument legacy_image='' migrations=''
+  local argument legacy_image='' legacy_until='' migrations=''
   for argument in "$@"; do
     case "$argument" in
       LEGACY_IMAGE=*) legacy_image=${argument#LEGACY_IMAGE=} ;;
       MIGRATION_CHANGES=*) migrations=${argument#MIGRATION_CHANGES=} ;;
+      LEGACY_UNTIL=*) legacy_until=${argument#LEGACY_UNTIL=} ;;
     esac
   done
 
@@ -115,18 +115,18 @@ check_notes() {
       flunk "${name}: does not say the migrations could not be checked"
     fi
   else
-    local file listed=0
-    while IFS= read -r file; do
-      grep -qxF -- "- \`${file}\`" <<< "$database" && listed=$((listed + 1))
-    done <<< "$migrations"
-    if [[ "$listed" -eq $(grep -c . <<< "$migrations") ]] && grep -qF 'This build changes database migrations compared with upstream v3.4.1:' <<< "$database" \
+    local listed expected_list
+    listed=$(sed -nE 's/^- `(.*)`$/\1/p' <<< "$database")
+    expected_list=$(grep . <<< "$migrations")
+    if [[ "$listed" == "$expected_list" ]] && grep -qF 'This build changes database migrations compared with upstream v3.4.1:' <<< "$database" \
       && ! grep -q 'same database schema' <<< "$database"; then
-      pass "${name}: lists the ${listed} changed migrations"
+      pass "${name}: lists exactly the changed migrations"
     else
-      flunk "${name}: lists ${listed} of the changed migrations"
+      flunk "${name}: lists '${listed//$'\n'/ }', expected '${expected_list//$'\n'/ }'"
     fi
   fi
 
+  local legacy_line="- The same image is also published under its old name \`${legacy_image}:v3.4.1-fork.2\` until ${legacy_until}. After that date the old name receives no updates; switch to \`ghcr.io/allamiro/allamiro-photos-server\`."
   local legacy_count expected_count=0
   [[ -z "$legacy_image" ]] || expected_count=1
   legacy_count=$(grep -cxF -- "$legacy_line" <<< "$notes" || true)
