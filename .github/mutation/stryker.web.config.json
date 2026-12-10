@@ -1,0 +1,34 @@
+{
+  "checkers": ["typescript"],
+  "coverageAnalysis": "perTest",
+  "htmlReporter": {
+    "fileName": "reports/mutation/mutation.html"
+  },
+  "inPlace": true,
+  "incremental": true,
+  "incrementalFile": "reports/stryker-incremental.json",
+  "jsonReporter": {
+    "fileName": "reports/mutation/mutation.json"
+  },
+  "mutate": [
+    "src/lib/queries/album-move.query.ts",
+    "src/lib/services/album-move.service.ts",
+    "src/lib/queries/album-add-notice.ts"
+  ],
+  "reporters": ["clear-text", "html", "json"],
+  "testFiles": [
+    "src/lib/queries/album-move.query.spec.ts",
+    "src/lib/services/album-move.service.spec.ts",
+    "src/lib/queries/album-add-notice.spec.ts"
+  ],
+  "testRunner": "vitest",
+  "thresholds": {
+    "break": 60,
+    "high": 85,
+    "low": 70
+  },
+  "tsconfigFile": "tsconfig.json",
+  "vitest": {
+    "configFile": "vite.config.ts"
+  }
+}
