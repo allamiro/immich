@@ -91,11 +91,53 @@ The workflow Fork Download Stats (`.github/workflows/fork-download-stats.yml`) p
 
 ## Verifying an image
 
-The build signs a provenance attestation for every published image. To check that an image was built by this repository's workflow:
+Every image the build publishes, under both names, carries three proofs that this repository's workflow `fork-build-image.yml` made it:
+
+- a provenance attestation, signed through GitHub's attestation service;
+- an SBOM attestation for each platform, also signed through GitHub's attestation service. The SBOM is the SPDX document BuildKit generated while building that platform, so it is the same document the image itself carries;
+- a keyless cosign signature of the manifest list digest, made with the workflow's GitHub OIDC identity and recorded in Sigstore's public transparency log. No signing key exists that could leak.
+
+Images published before the SBOM attestations and cosign signatures were added in December 2026 carry only the provenance attestation. A copy that `copy-release` makes from now on is attested and signed when it is copied, like a build.
+
+To check the provenance:
 
 ```bash
-gh attestation verify oci://ghcr.io/allamiro/allamiro-photos-server:<tag> -R allamiro/immich
+gh attestation verify oci://ghcr.io/allamiro/allamiro-photos-server:<tag> -R allamiro/immich \
+  --signer-workflow allamiro/immich/.github/workflows/fork-build-image.yml
 ```
+
+To check the SBOM attestations:
+
+```bash
+gh attestation verify oci://ghcr.io/allamiro/allamiro-photos-server:<tag> -R allamiro/immich \
+  --signer-workflow allamiro/immich/.github/workflows/fork-build-image.yml \
+  --predicate-type https://spdx.dev/Document/v2.3
+```
+
+To check the cosign signature, verify the manifest list digest that the tag points at, with cosign 3 or newer:
+
+```bash
+digest=$(docker buildx imagetools inspect ghcr.io/allamiro/allamiro-photos-server:<tag> --format '{{json .Manifest}}' | jq -r .digest)
+cosign verify "ghcr.io/allamiro/allamiro-photos-server@${digest}" \
+  --certificate-identity-regexp '^https://github\.com/allamiro/immich/\.github/workflows/fork-build-image\.yml@refs/(heads|tags)/.+$' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+The identity names the workflow file and the branch or tag it ran on: a release build runs on its `vX.Y.Z-fork.N` tag, a build of `main` and a `copy-release` dispatch on a branch. For the old name, use `ghcr.io/allamiro/immich-server-allamiro` in these commands.
+
+To download the SBOM of one platform and see that it is the attested one:
+
+```bash
+docker buildx imagetools inspect ghcr.io/allamiro/allamiro-photos-server:<tag> \
+  --format '{{ json (index .SBOM "linux/amd64").SPDX }}' > allamiro-photos-server.linux-amd64.spdx.json
+jq -r .documentNamespace allamiro-photos-server.linux-amd64.spdx.json
+gh attestation verify oci://ghcr.io/allamiro/allamiro-photos-server:<tag> -R allamiro/immich \
+  --signer-workflow allamiro/immich/.github/workflows/fork-build-image.yml \
+  --predicate-type https://spdx.dev/Document/v2.3 --format json \
+  --jq '.[].verificationResult.statement.predicate.documentNamespace'
+```
+
+The first `jq` prints the document's namespace, which must be one of the namespaces the verified attestations print. Use `linux/arm64` for the other platform. The build runs these checks itself with `.github/fork/verify-image.sh` before it moves `latest`, `edge` or `main`.
 
 To read its labels and build metadata:
 
