@@ -89,10 +89,23 @@
     "image_preview_title": "પૂર્વાવલોકન સેટિંગ્સ",
     "image_progressive": "પ્રગતિશીલ"
   },
+  "assets_added_to_album_skipped_count": "આલ્બમમાં {added, plural, one {# એસેટ ઉમેરવામાં આવ્યો} other {# એસેટ્સ ઉમેરવામાં આવ્યા}}. {skipped, plural, one {# પહેલેથી જ ત્યાં હતો} other {# પહેલેથી જ ત્યાં હતા}}.",
+  "assets_already_in_album_nothing_changed_count": "{count, plural, one {એસેટ પહેલેથી જ ત્યાં હતો} other {બધા # એસેટ્સ પહેલેથી જ ત્યાં હતા}}, તેથી કંઈ બદલાયું નથી.",
   "assets_cannot_be_moved_to_album_count": "{count, plural, one {# એસેટ આલ્બમમાં ખસેડી શકાયો નથી} other {# એસેટ્સ આલ્બમમાં ખસેડી શકાયા નથી}}",
   "assets_moved_to_album_count": "{count, plural, one {# એસેટ આલ્બમમાં ખસેડવામાં આવ્યો} other {# એસેટ્સ આલ્બમમાં ખસેડવામાં આવ્યા}}",
+  "assets_moved_to_album_skipped_count": "{moved, plural, one {# એસેટ આલ્બમમાં ખસેડવામાં આવ્યો} other {# એસેટ્સ આલ્બમમાં ખસેડવામાં આવ્યા}}. પહેલેથી જ ત્યાં {skipped, plural, one {હતો તે # એસેટ છોડી દેવામાં આવ્યો} other {હતા તે # એસેટ્સ છોડી દેવામાં આવ્યા}}.",
+  "assets_removed_already_in_album_count": "આ આલ્બમમાંથી {count, plural, one {# એસેટ દૂર કરવામાં આવ્યો} other {# એસેટ્સ દૂર કરવામાં આવ્યા}}. તે હજુ પણ {album} માં છે.",
+  "assets_skipped_already_in_album_count": "પહેલેથી જ ત્યાં {count, plural, one {હતો તે # એસેટ છોડી દેવામાં આવ્યો} other {હતા તે # એસેટ્સ છોડી દેવામાં આવ્યા}}.",
   "errors": {
     "error_moving_assets_to_album": "આલ્બમમાં એસેટ્સ ખસેડવામાં ભૂલ આવી"
   },
-  "move_to_album": "આલ્બમમાં ખસેડો"
+  "move_to_album": "આલ્બમમાં ખસેડો",
+  "move_to_album_duplicates_all_description": "{count, plural, one {તેને આ આલ્બમમાંથી દૂર કરો, અથવા બંને આલ્બમમાં રાખો.} other {તેમને આ આલ્બમમાંથી દૂર કરો, અથવા બંને આલ્બમમાં રાખો.}}",
+  "move_to_album_duplicates_all_title": "{count, plural, one {આ એસેટ પહેલેથી જ {album} માં છે} other {બધા # એસેટ્સ પહેલેથી જ {album} માં છે}}",
+  "move_to_album_duplicates_keep_both": "બંનેમાં રાખો",
+  "move_to_album_duplicates_move_all": "બધા ખસેડો",
+  "move_to_album_duplicates_remove": "દૂર કરો",
+  "move_to_album_duplicates_skip": "{count, plural, one {આને છોડી દો} other {આ બધાને છોડી દો}}",
+  "move_to_album_duplicates_some_description": "{count, plural, one {“બધા ખસેડો” તેને આ આલ્બમમાંથી પણ દૂર કરે છે. “આને છોડી દો” તેને બંને આલ્બમમાં રહેવા દે છે.} other {“બધા ખસેડો” તેમને આ આલ્બમમાંથી પણ દૂર કરે છે. “આ બધાને છોડી દો” તેમને બંને આલ્બમમાં રહેવા દે છે.}}",
+  "move_to_album_duplicates_some_title": "{count, plural, one {# એસેટ પહેલેથી જ {album} માં છે} other {# એસેટ્સ પહેલેથી જ {album} માં છે}}"
 }

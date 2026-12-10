@@ -23,6 +23,19 @@ void main() {
   });
 
   group('RemoteAlbumService', () {
+    group('getAssetIdsInAlbum', () {
+      test('asks the local album for the given assets', () async {
+        when(
+          () => mocks.remoteAlbum.getAssetIdsInAlbum('target-album', ['asset-1', 'asset-2']),
+        ).thenAnswer((_) async => {'asset-2'});
+
+        final ids = await sut.getAssetIdsInAlbum(albumId: 'target-album', assetIds: ['asset-1', 'asset-2']);
+
+        expect(ids, {'asset-2'});
+        verifyNever(() => mocks.albumApi.moveAssets(any(), any(), any()));
+      });
+    });
+
     group('moveAssets', () {
       const sourceAlbumId = 'source-album';
       const targetAlbumId = 'target-album';
