@@ -50,7 +50,7 @@ class CleanupService {
     );
   }
 
-  Future<CleanupResult> deleteBackedUpLocalAssets(List<LocalAsset> assets) async {
+  Future<CleanupResult> deleteBackedUpLocalAssets(List<BaseAsset> assets) async {
     if (assets.isEmpty) {
       return const CleanupResult(deletedCount: 0, unconfirmedCount: 0);
     }
@@ -65,7 +65,7 @@ class CleanupService {
     return CleanupResult(deletedCount: deletedCount, unconfirmedCount: unconfirmedCount);
   }
 
-  Future<List<String>> _idsConfirmedOnServer(List<LocalAsset> assets) async {
+  Future<List<String>> _idsConfirmedOnServer(List<BaseAsset> assets) async {
     final checksums = assets.map((asset) => asset.checksum).nonNulls.toSet().toList();
     final checksumsOnServer = <String>{};
 
@@ -80,7 +80,7 @@ class CleanupService {
 
     return [
       for (final asset in assets)
-        if (asset.checksum != null && checksumsOnServer.contains(asset.checksum)) asset.id,
+        if (asset.localId case final localId? when checksumsOnServer.contains(asset.checksum)) localId,
     ];
   }
 
