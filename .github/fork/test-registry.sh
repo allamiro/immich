@@ -27,6 +27,7 @@ expect() {
   local name=$1 scenario=$2 attempts=$3 expected_status=$4 expected_output=$5 expected_retry=$6 output status=0
   : > "$calls"
   output=$(
+    unset RETRY_ATTEMPTS RETRY_DELAY
     export CURL_SCENARIO=$scenario
     [[ -z "$attempts" ]] || export RETRY_ATTEMPTS=$attempts
     registry_tag_digest registry.example owner/image token latest
@@ -34,10 +35,11 @@ expect() {
   local retry
   retry=$(sed -nE 's/.*--retry ([0-9-]+) .*/\1/p' "$calls")
   if [[ "$status" == "$expected_status" && "$output" == "$expected_output" && "$retry" == "$expected_retry" \
-    && $(wc -l < "$calls") -eq 1 ]] && grep -q -- ' -I ' "$calls" && grep -q -- ' --retry-all-errors ' "$calls"; then
+    && $(wc -l < "$calls") -eq 1 ]] && grep -q -- ' -I ' "$calls" && grep -q -- ' --retry-all-errors ' "$calls" \
+    && ! grep -qE -- '(^| )(--fail|--fail-with-body|-[A-Za-z]*f[A-Za-z]*)( |$)' "$calls"; then
     echo "ok   ${name}: status ${status}, '${output}', --retry ${retry}"
   else
-    echo "FAIL ${name}: status ${status}, '${output}', --retry '${retry}', $(wc -l < "$calls") curl call(s): $(cat "$calls"); expected status ${expected_status}, '${expected_output}', --retry ${expected_retry}, one HEAD call with --retry-all-errors"
+    echo "FAIL ${name}: status ${status}, '${output}', --retry '${retry}', $(wc -l < "$calls") curl call(s): $(cat "$calls"); expected status ${expected_status}, '${expected_output}', --retry ${expected_retry}, one HEAD call with --retry-all-errors and without --fail"
     failures=$((failures + 1))
   fi
 }
