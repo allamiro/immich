@@ -1,24 +1,3 @@
-# Regression tests for the fork's "Move to album" feature (PUT /albums/:id/assets/move).
-#
-# An upstream merge can break the feature without a merge conflict, for example when upstream renames
-# something the feature calls. Fork Sync Upstream therefore calls this workflow after every merge and
-# only tags a release or starts builds when it and Fork Mutation Test are green.
-#
-# Jobs, each reported on its own:
-#   OpenAPI clients  regenerates the spec, the TypeScript SDK and the Dart client with `mise //:open-api`,
-#                    fails when the committed spec or SDK differ and when the move operation or its DTO is gone
-#   Server           lint, type check, the album and album-move unit specs and the album and album-move medium
-#                    specs, which run against a real Postgres that the medium suite starts itself through
-#                    testcontainers
-#   Web              SDK build, svelte-check and tsc, eslint on the feature files, the album-move query spec
-#   Mobile           pinned Flutter from mobile/mise.toml, codegen including translations, the Dart analyzer,
-#                    the move tests and the OpenAPI patch coverage test, which compares the fork's spec with
-#                    the spec on upstream main so that only the fork's own API additions are checked
-#   End to end       the album and album-move API specs against the docker compose stack from e2e/
-#
-# Every test step also checks that the move tests still exist and ran, so deleting or skipping them fails
-# the job instead of passing with fewer tests. The expected counts are the env values below.
-
 name: Fork Regression
 
 on:
@@ -51,12 +30,15 @@ on:
       - 'web/src/lib/queries/album.query*.ts'
       - 'web/src/lib/queries/album-move.query*.ts'
       - 'web/src/lib/services/asset.service.ts'
-      - 'web/src/lib/services/album-move.service.ts'
-      - 'web/src/lib/modals/AssetMoveToAlbumModal.svelte'
+      - 'web/src/lib/services/album-move.service*.ts'
+      - 'web/src/lib/queries/album-add-notice*.ts'
+      - 'web/src/lib/modals/AssetMoveDuplicatesModal*'
+      - 'web/test/medium/specs/albums/album-move.spec.ts'
       - 'web/src/lib/modals/AlbumPickerModal.svelte'
       - 'web/src/lib/components/asset-viewer/AlbumListItem.svelte'
       - 'web/src/routes/(user)/albums/**'
       - 'mobile/lib/**/*album*'
+      - 'mobile/lib/presentation/widgets/album/move_duplicates_dialog.widget.dart'
       - 'mobile/test/**/*album*'
       - 'e2e/src/specs/server/api/album.e2e-spec.ts'
       - 'e2e/src/specs/server/api/album-move.e2e-spec.ts'
@@ -86,8 +68,13 @@ env:
   SERVER_CONTROLLER_MOVE_TESTS: 2
   SERVER_MEDIUM_MOVE_TESTS: 7
   SERVER_MEDIUM_ROLLBACK_TEST: untouched when removing from the source album fails
-  WEB_MOVE_TESTS: 7
-  MOBILE_MOVE_TESTS: 28
+  WEB_MOVE_TESTS: 14
+  WEB_MOVE_LOOKUP_TESTS: 3
+  WEB_MOVE_FLOW_TESTS: 12
+  WEB_MOVE_DIALOG_TESTS: 5
+  WEB_ADD_DUPLICATE_TESTS: 9
+  WEB_MEDIUM_MOVE_TESTS: 4
+  MOBILE_MOVE_TESTS: 38
   E2E_MOVE_TESTS: 71
 
 jobs:
@@ -111,9 +98,29 @@ jobs:
         with:
           github_token: ${{ github.token }}
 
+      - name: Locate the OpenAPI generator jar
+        id: generator-jar
+        run: |
+          package=$(find "$(mise where npm:@openapitools/openapi-generator-cli)" -path '*/@openapitools/openapi-generator-cli/package.json' -print -quit)
+          echo "directory=$(dirname "$package")/versions" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the OpenAPI generator jar
+        id: generator-jar-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: fork-openapi-generator-${{ github.job }}-${{ hashFiles('open-api/openapitools.json', 'mise.toml') }}
+
       - name: Regenerate the spec and the clients
         id: generate
         run: mise run //:open-api
+
+      - name: Save the OpenAPI generator jar
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' && steps.generator-jar-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: ${{ steps.generator-jar-cache.outputs.cache-primary-key }}
 
       - name: Check the committed spec and SDK are up to date
         if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
@@ -247,7 +254,12 @@ jobs:
         src/lib/queries/album-move.query.spec.ts
         src/lib/services/asset.service.ts
         src/lib/services/album-move.service.ts
-        src/lib/modals/AssetMoveToAlbumModal.svelte
+        src/lib/services/album-move.service.spec.ts
+        src/lib/queries/album-add-notice.ts
+        src/lib/queries/album-add-notice.spec.ts
+        src/lib/modals/AssetMoveDuplicatesModal.svelte
+        src/lib/modals/AssetMoveDuplicatesModal.spec.ts
+        test/medium/specs/albums/album-move.spec.ts
         src/lib/modals/AlbumPickerModal.svelte
         src/lib/components/asset-viewer/AlbumListItem.svelte
         src/routes/(user)/albums/[albumId=id]/[[photos=photos]]/[[assetId=id]]/+page.svelte
@@ -291,15 +303,49 @@ jobs:
           pnpm exec eslint --max-warnings 0 "${files[@]}"
           exit "$missing"
 
-      - name: Run the album-move query spec
+      - name: Run the move unit specs
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
-          mise run //web:test --run src/lib/queries/album-move.query.spec.ts \
+          mise run //web:test --run src/lib/queries/album-move.query.spec.ts src/lib/services/album-move.service.spec.ts \
+            src/lib/modals/AssetMoveDuplicatesModal.spec.ts src/lib/queries/album-add-notice.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/web-unit.json"
 
       - name: Check the move tests ran
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/web-unit.json" moveAssetsToAlbumMutation "$WEB_MOVE_TESTS"
+        run: |
+          status=0
+          report="${RUNNER_TEMP}/web-unit.json"
+          .github/fork/assert-vitest-tests.sh "$report" moveAssetsToAlbumMutation "$WEB_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" getAssetIdsAlreadyInAlbum "$WEB_MOVE_LOOKUP_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" moveAssetsToAlbum "$WEB_MOVE_FLOW_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" AssetMoveDuplicatesModal "$WEB_MOVE_DIALOG_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" 'adding assets that are already in the album' \
+            "$WEB_ADD_DUPLICATE_TESTS" || status=1
+          exit "$status"
+
+      - name: Build the web app and install Chromium
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          mise run //web:playwright-install
+          mise run //web:build
+
+      - name: Run the move Playwright spec
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        working-directory: web
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/web-medium.json
+        run: |
+          status=0
+          pnpm exec playwright test test/medium/specs/albums/album-move.spec.ts --reporter=list,json || status=1
+          read -r passed failed skipped < <(jq -r '.stats | [.expected, .unexpected + .flaky, .skipped] | @tsv' \
+            "$PLAYWRIGHT_JSON_OUTPUT_NAME")
+          echo "Move Playwright tests: ${passed} passed, ${failed} failed or flaky, ${skipped} skipped."
+          if ((failed > 0 || skipped > 0 || passed < WEB_MEDIUM_MOVE_TESTS)); then
+            echo "::error::Expected at least ${WEB_MEDIUM_MOVE_TESTS} passing move Playwright tests and none failed, flaky or skipped."
+            status=1
+          fi
+          exit "$status"
 
   mobile:
     name: Mobile
@@ -334,6 +380,19 @@ jobs:
           github_token: ${{ github.token }}
           working_directory: ./mobile
 
+      - name: Locate the OpenAPI generator jar
+        id: generator-jar
+        run: |
+          package=$(find "$(mise where npm:@openapitools/openapi-generator-cli)" -path '*/@openapitools/openapi-generator-cli/package.json' -print -quit)
+          echo "directory=$(dirname "$package")/versions" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the OpenAPI generator jar
+        id: generator-jar-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: fork-openapi-generator-${{ github.job }}-${{ hashFiles('open-api/openapitools.json', 'mise.toml') }}
+
       - name: Install dependencies
         id: install
         run: |
@@ -343,6 +402,13 @@ jobs:
       - name: Generate code and translations
         id: codegen
         run: mise run //mobile:codegen
+
+      - name: Save the OpenAPI generator jar
+        if: ${{ !cancelled() && steps.codegen.outcome == 'success' && steps.generator-jar-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: ${{ steps.generator-jar-cache.outputs.cache-primary-key }}
 
       - name: Analyze
         run: mise run //mobile:analyze:dart

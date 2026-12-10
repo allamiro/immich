@@ -197,6 +197,18 @@
           ],
           "id": "return-requested",
           "operator": "replace-return"
+        },
+        {
+          "description": "asks the local album about no assets",
+          "edits": [
+            {
+              "find": "return _repository.getAssetIdsInAlbum(albumId, assetIds);",
+              "replace": "return _repository.getAssetIdsInAlbum(albumId, const []);"
+            }
+          ],
+          "id": "duplicates-lookup-no-assets",
+          "operator": "empty-collection",
+          "scope": "Future<Set<String>> getAssetIdsInAlbum("
         }
       ],
       "name": "service",
@@ -388,6 +400,66 @@
           ],
           "id": "thumbnail-last-asset",
           "operator": "off-by-one"
+        },
+        {
+          "description": "returns assets that are in any album",
+          "edits": [
+            {
+              "find": "_db.remoteAlbumAssetEntity.albumId.equals(albumId) &",
+              "replace": ""
+            }
+          ],
+          "id": "duplicates-any-album",
+          "operator": "remove-condition",
+          "scope": "Future<Set<String>> getAssetIdsInAlbum("
+        },
+        {
+          "description": "returns album assets that were not asked about",
+          "edits": [
+            {
+              "find": "& _db.remoteAlbumAssetEntity.assetId.isIn(slice)",
+              "replace": ""
+            }
+          ],
+          "id": "duplicates-any-asset",
+          "operator": "remove-condition",
+          "scope": "Future<Set<String>> getAssetIdsInAlbum("
+        },
+        {
+          "description": "returns no asset",
+          "edits": [
+            {
+              "find": "found.addAll(rows.map((row) => row.read(_db.remoteAlbumAssetEntity.assetId)!));",
+              "replace": ""
+            }
+          ],
+          "id": "duplicates-none",
+          "operator": "empty-collection",
+          "scope": "Future<Set<String>> getAssetIdsInAlbum("
+        },
+        {
+          "description": "looks only at the first slice of a large selection",
+          "edits": [
+            {
+              "find": "for (final slice in assetIds.toSet().slices(kDriftMaxChunk)) {",
+              "replace": "for (final slice in assetIds.toSet().slices(kDriftMaxChunk).take(1)) {"
+            }
+          ],
+          "id": "duplicates-first-slice-only",
+          "operator": "drop-iteration",
+          "scope": "Future<Set<String>> getAssetIdsInAlbum("
+        },
+        {
+          "description": "binds the whole selection in one query",
+          "edits": [
+            {
+              "find": "slices(kDriftMaxChunk)",
+              "replace": "slices(1 << 20)"
+            }
+          ],
+          "id": "duplicates-unchunked",
+          "operator": "change-constant",
+          "scope": "Future<Set<String>> getAssetIdsInAlbum("
         }
       ],
       "name": "local-repository",
@@ -502,8 +574,8 @@
           "description": "shows nothing when the request fails",
           "edits": [
             {
-              "find": "toastService.error(translations.errors.error_moving_assets_to_album);",
-              "replace": ""
+              "find": "assetIds: idsToMove, ); } catch (_) { toastService.error(translations.errors.error_moving_assets_to_album);",
+              "replace": "assetIds: idsToMove, ); } catch (_) {"
             }
           ],
           "id": "drop-error-toast",
@@ -513,8 +585,8 @@
           "description": "adds the moved count to the requested count",
           "edits": [
             {
-              "find": "assetIds.length - movedIds.length;",
-              "replace": "assetIds.length + movedIds.length;"
+              "find": "idsToMove.length - movedIds.length;",
+              "replace": "idsToMove.length + movedIds.length;"
             }
           ],
           "id": "not-moved-count-plus",
@@ -524,8 +596,8 @@
           "description": "reports one more asset as not moved",
           "edits": [
             {
-              "find": "assetIds.length - movedIds.length;",
-              "replace": "assetIds.length - movedIds.length + 1;"
+              "find": "idsToMove.length - movedIds.length;",
+              "replace": "idsToMove.length - movedIds.length + 1;"
             }
           ],
           "id": "not-moved-count-one-more",
@@ -535,8 +607,8 @@
           "description": "reports one less asset as not moved",
           "edits": [
             {
-              "find": "assetIds.length - movedIds.length;",
-              "replace": "assetIds.length - movedIds.length - 1;"
+              "find": "idsToMove.length - movedIds.length;",
+              "replace": "idsToMove.length - movedIds.length - 1;"
             }
           ],
           "id": "not-moved-count-one-less",
@@ -546,8 +618,8 @@
           "description": "shows the requested count instead of the count the server moved",
           "edits": [
             {
-              "find": "assets_moved_to_album_count(count: movedIds.length)",
-              "replace": "assets_moved_to_album_count(count: assetIds.length)"
+              "find": "_ => translations.assets_moved_to_album_count(count: addedCount),",
+              "replace": "_ => translations.assets_moved_to_album_count(count: assetIds.length),"
             }
           ],
           "id": "moved-count-requested",
@@ -568,8 +640,8 @@
           "description": "clears the selection and shows a success toast after nothing was moved",
           "edits": [
             {
-              "find": "toastService.error(notMovedMessage); return;",
-              "replace": "toastService.error(notMovedMessage);"
+              "find": ": notMovedMessage, ); return;",
+              "replace": ": notMovedMessage, );"
             }
           ],
           "id": "nothing-moved-falls-through",
@@ -689,10 +761,348 @@
           "id": "ownership-ignored",
           "operator": "remove-condition",
           "scope": "final _stateProvider = Provider.family.autoDispose<List<String>?, _MoveScope>("
+        },
+        {
+          "description": "shows no error when the duplicates check fails",
+          "edits": [
+            {
+              "find": "assetIds: assetIds); } catch (_) { toastService.error(translations.errors.error_moving_assets_to_album);",
+              "replace": "assetIds: assetIds); } catch (_) {"
+            }
+          ],
+          "id": "duplicates-check-error-silent",
+          "operator": "remove-statement"
+        },
+        {
+          "description": "looks for duplicates in the source album instead of the target",
+          "edits": [
+            {
+              "find": "getAssetIdsInAlbum(albumId: targetAlbum.id,",
+              "replace": "getAssetIdsInAlbum(albumId: albumId,"
+            }
+          ],
+          "id": "duplicates-check-in-source",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "moves without asking when assets are already in the target",
+          "edits": [
+            {
+              "find": "if (duplicateIds.isNotEmpty) {",
+              "replace": "if (duplicateIds.isEmpty) {"
+            }
+          ],
+          "id": "duplicates-never-asked",
+          "operator": "negate-condition"
+        },
+        {
+          "description": "moves when the question is cancelled",
+          "edits": [
+            {
+              "find": "if (choice == null || !context.mounted) {",
+              "replace": "if (!context.mounted) {"
+            }
+          ],
+          "id": "cancel-still-moves",
+          "operator": "remove-statement"
+        },
+        {
+          "description": "treats move all as skip and skip as move all",
+          "edits": [
+            {
+              "find": "if (choice == MoveDuplicatesChoice.skip) {",
+              "replace": "if (choice == MoveDuplicatesChoice.all) {"
+            }
+          ],
+          "id": "skip-ignored",
+          "operator": "swap-operand"
+        },
+        {
+          "description": "sends only the duplicates when they are skipped",
+          "edits": [
+            {
+              "find": "!duplicateIds.contains(id)",
+              "replace": "duplicateIds.contains(id)"
+            }
+          ],
+          "id": "skip-keeps-only-duplicates",
+          "operator": "negate-condition"
+        },
+        {
+          "description": "tells the dialog that every asset is a duplicate",
+          "edits": [
+            {
+              "find": "duplicateCount: duplicateIds.length,",
+              "replace": "duplicateCount: assetIds.length,"
+            }
+          ],
+          "id": "dialog-duplicate-count-total",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "tells the dialog that only the duplicates were selected",
+          "edits": [
+            {
+              "find": "totalCount: assetIds.length,",
+              "replace": "totalCount: duplicateIds.length,"
+            }
+          ],
+          "id": "dialog-total-count-duplicates",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "counts the skipped assets as not moved",
+          "edits": [
+            {
+              "find": "idsToMove.length - movedIds.length;",
+              "replace": "assetIds.length - movedIds.length;"
+            }
+          ],
+          "id": "not-moved-counts-skipped",
+          "operator": "swap-operand"
+        },
+        {
+          "description": "reports no skipped assets",
+          "edits": [
+            {
+              "find": "final skippedCount = assetIds.length - idsToMove.length;",
+              "replace": "final skippedCount = 0;"
+            }
+          ],
+          "id": "skipped-count-zero",
+          "operator": "constant"
+        },
+        {
+          "description": "computes the skipped count the wrong way round",
+          "edits": [
+            {
+              "find": "final skippedCount = assetIds.length - idsToMove.length;",
+              "replace": "final skippedCount = idsToMove.length - assetIds.length;"
+            }
+          ],
+          "id": "skipped-count-reversed",
+          "operator": "swap-operand"
+        },
+        {
+          "description": "counts every moved asset as removed from this album",
+          "edits": [
+            {
+              "find": "count: removedCount,",
+              "replace": "count: movedIds.length,"
+            }
+          ],
+          "id": "removed-count-requested",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "names the wrong album in the removal message",
+          "edits": [
+            {
+              "find": "album: targetAlbum.name,",
+              "replace": "album: albumId,"
+            }
+          ],
+          "id": "removed-message-album-source",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "reports the selected count as moved after a skip",
+          "edits": [
+            {
+              "find": "assets_moved_to_album_skipped_count(moved: addedCount,",
+              "replace": "assets_moved_to_album_skipped_count(moved: assetIds.length,"
+            }
+          ],
+          "id": "skipped-moved-count-requested",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "moves after the dialog although the action is gone",
+          "edits": [
+            {
+              "find": "if (choice == null || !context.mounted) {",
+              "replace": "if (choice == null) {"
+            }
+          ],
+          "id": "mounted-ignored",
+          "operator": "drop-condition"
+        },
+        {
+          "description": "leaves the skipped assets out when nothing else moved",
+          "edits": [
+            {
+              "find": "skippedCount > 0 ?",
+              "replace": "skippedCount < 0 ?"
+            }
+          ],
+          "id": "skipped-error-dropped",
+          "operator": "flip-condition"
+        },
+        {
+          "description": "names zero skipped assets when nothing moved",
+          "edits": [
+            {
+              "find": "skippedCount > 0 ?",
+              "replace": "skippedCount >= 0 ?"
+            }
+          ],
+          "id": "skipped-error-boundary",
+          "operator": "change-boundary"
+        },
+        {
+          "description": "counts every selected asset as skipped",
+          "edits": [
+            {
+              "find": "assets_skipped_already_in_album_count(count: skippedCount)",
+              "replace": "assets_skipped_already_in_album_count(count: assetIds.length)"
+            }
+          ],
+          "id": "skipped-error-count-requested",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "never counts an asset that was already in the target",
+          "edits": [
+            {
+              "find": "final removedCount = movedIds.where(duplicateIds.contains).length;",
+              "replace": "final removedCount = 0;"
+            }
+          ],
+          "id": "removed-count-zero",
+          "operator": "change-constant"
+        },
+        {
+          "description": "counts every duplicate as removed even when it failed",
+          "edits": [
+            {
+              "find": "movedIds.where(duplicateIds.contains).length",
+              "replace": "duplicateIds.length"
+            }
+          ],
+          "id": "removed-count-all-duplicates",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "counts the assets that only left this album as moved",
+          "edits": [
+            {
+              "find": "final addedCount = movedIds.length - removedCount;",
+              "replace": "final addedCount = movedIds.length;"
+            }
+          ],
+          "id": "added-count-includes-removed",
+          "operator": "drop-operand"
+        },
+        {
+          "description": "says moved 0 when every moved asset was already there",
+          "edits": [
+            {
+              "find": "(0, _, _) => removedMessage,",
+              "replace": ""
+            }
+          ],
+          "id": "only-removed-branch-dropped",
+          "operator": "drop-branch"
+        },
+        {
+          "description": "hides the assets that only left this album",
+          "edits": [
+            {
+              "find": "(_, > 0, _) => '${translations.assets_moved_to_album_count(count: addedCount)}\\n$removedMessage',",
+              "replace": ""
+            }
+          ],
+          "id": "overlap-branch-dropped",
+          "operator": "drop-branch"
+        },
+        {
+          "description": "names only the newly moved assets after Move all",
+          "edits": [
+            {
+              "find": "'${translations.assets_moved_to_album_count(count: addedCount)}\\n$removedMessage'",
+              "replace": "translations.assets_moved_to_album_count(count: addedCount)"
+            }
+          ],
+          "id": "overlap-without-removed",
+          "operator": "drop-operand"
+        },
+        {
+          "description": "hides the skipped assets after Skip",
+          "edits": [
+            {
+              "find": "(_, _, > 0) => translations.assets_moved_to_album_skipped_count(moved: addedCount, skipped: skippedCount),",
+              "replace": ""
+            }
+          ],
+          "id": "skip-branch-dropped",
+          "operator": "drop-branch"
         }
       ],
       "name": "action",
       "scope": "Future<void> _move(",
+      "tests": ["test/unit/presentation/actions/move_to_album_action_test.dart"]
+    },
+    {
+      "file": "lib/presentation/widgets/album/move_duplicates_dialog.widget.dart",
+      "mutants": [
+        {
+          "description": "asks the all-duplicates question when only some are there",
+          "edits": [
+            {
+              "find": "final allDuplicates = duplicateCount == totalCount;",
+              "replace": "final allDuplicates = duplicateCount != totalCount;"
+            }
+          ],
+          "id": "all-check-flipped",
+          "operator": "flip-condition"
+        },
+        {
+          "description": "Skip sends every asset",
+          "edits": [
+            {
+              "find": "onPressed: () => close(MoveDuplicatesChoice.skip),",
+              "replace": "onPressed: () => close(MoveDuplicatesChoice.all),"
+            }
+          ],
+          "id": "skip-moves-all",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "Move all leaves the duplicates out",
+          "edits": [
+            {
+              "find": "onPressed: () => close(MoveDuplicatesChoice.all), child: Text(translations.move_to_album_duplicates_move_all",
+              "replace": "onPressed: () => close(MoveDuplicatesChoice.skip), child: Text(translations.move_to_album_duplicates_move_all"
+            }
+          ],
+          "id": "move-all-skips",
+          "operator": "swap-argument"
+        },
+        {
+          "description": "Remove closes without a choice",
+          "edits": [
+            {
+              "find": "onPressed: () => close(MoveDuplicatesChoice.all), child: Text(translations.move_to_album_duplicates_remove",
+              "replace": "onPressed: () => close(), child: Text(translations.move_to_album_duplicates_remove"
+            }
+          ],
+          "id": "remove-cancels",
+          "operator": "drop-argument"
+        },
+        {
+          "description": "Keep both removes the assets from this album",
+          "edits": [
+            {
+              "find": "TextButton(onPressed: close, child: Text(translations.move_to_album_duplicates_keep_both))",
+              "replace": "TextButton(onPressed: () => close(MoveDuplicatesChoice.all), child: Text(translations.move_to_album_duplicates_keep_both))"
+            }
+          ],
+          "id": "keep-both-removes",
+          "operator": "swap-argument"
+        }
+      ],
+      "name": "dialog",
+      "scope": "Widget build(",
       "tests": ["test/unit/presentation/actions/move_to_album_action_test.dart"]
     }
   ],
