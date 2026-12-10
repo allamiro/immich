@@ -1,7 +1,7 @@
 <script lang="ts">
   import { getPagesProvider, getSettingsProvider } from '#lib/commands.ts';
   import OnEvents from '#lib/components/OnEvents.svelte';
-  import { productName } from '#lib/fork/brand/brand.ts';
+  import { documentTitle } from '#lib/fork/brand/brand.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { eventManager } from '#lib/managers/event-manager.svelte.ts';
   import ServerRestartingModal from '#lib/modals/ServerRestartingModal.svelte';
@@ -213,7 +213,7 @@
 <VersionAnnouncement />
 
 <svelte:head>
-  <title>{page.data.meta?.title || 'Web'} - {productName}</title>
+  <title>{documentTitle(page.data.meta?.title)}</title>
   <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
   <meta name="theme-color" content="white" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="black" media="(prefers-color-scheme: dark)" />
