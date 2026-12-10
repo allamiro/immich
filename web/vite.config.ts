@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { stripVTControlCharacters } from 'node:util';
-import { forkBrand } from './src/lib/fork/brand/vite-plugin.ts';
+import { forkBrand } from '#lib/fork/brand/vite-plugin.ts';
 
 const buildDir = 'build';
 const inlineTags = ['script', 'style'];
