@@ -14,6 +14,10 @@ cat > "${work}/bin/gh" << 'STUB'
 #!/usr/bin/env bash
 set -euo pipefail
 state="$STUB_STATE"
+if [[ -n "${STUB_FAIL:-}" && "$1 $2" == "$STUB_FAIL" ]]; then
+  echo "stub gh: $1 $2 failed" >&2
+  exit 1
+fi
 flag() {
   local name=$1
   shift
@@ -107,6 +111,27 @@ if "$helper" open conflict 'Sync conflict' "${work}/body.md" not-a-key > /dev/nu
 else
   expect 'invalid key is refused' refused refused
 fi
+
+marker_key() {
+  jq -r --arg title "$1" '[.[] | select(.title == $title)][0].body' "$STUB_STATE" | sed -nE 's/.*sync-state: key=([0-9a-f]{64}).*/\1/p'
+}
+
+key_c=$(printf c | shasum -a 256 | cut -d ' ' -f 1)
+if STUB_FAIL='issue comment' STUB_NOW=100000 "$helper" open conflict 'Sync conflict' "${work}/body.md" "$key_c" > /dev/null 2>&1; then
+  expect 'a failed comment fails the run' failed succeeded
+else
+  expect 'a failed comment fails the run' failed failed
+fi
+expect 'a failed comment keeps the old marker' "$key_b" "$(marker_key 'Sync conflict')"
+expect 'the next run comments on the change' changed "$(open_issue 100100 'Sync conflict' "$key_c")"
+expect 'the change comment is there' 3 "$(comments 'Sync conflict')"
+
+if close_output=$(STUB_FAIL='issue list' "$helper" close conflict 'Sync conflict' 'Resolved.' 2>&1); then
+  expect 'close fails when the issues cannot be listed' failed "succeeded: ${close_output//$'\n'/ }"
+else
+  expect 'close fails when the issues cannot be listed' failed failed
+fi
+expect 'the issue stays open' open "$(jq -r '.[0].state' "$STUB_STATE")"
 
 if ((failures > 0)); then
   echo "${failures} check(s) failed"

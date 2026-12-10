@@ -89,26 +89,27 @@ open_issue() {
   commented_at=$previous_comment
   [[ "$action" == updated ]] || commented_at=$now
 
-  marked=$(with_marker "$body_file" "$key" "$commented_at")
-  gh issue edit "$number" --repo "$REPOSITORY" --body-file "$marked" > /dev/null
   case "$action" in
     changed) gh issue comment "$number" --repo "$REPOSITORY" --body "${CHANGED_COMMENT:-The problem changed. The description is updated.}" > /dev/null ;;
     reminded) gh issue comment "$number" --repo "$REPOSITORY" --body "${REMINDER_COMMENT:-The problem is still there.}" > /dev/null ;;
     *) echo "Issue ${number} describes the same problem and was commented on less than ${comment_interval} seconds ago; only the description was updated." ;;
   esac
+  marked=$(with_marker "$body_file" "$key" "$commented_at")
+  gh issue edit "$number" --repo "$REPOSITORY" --body-file "$marked" > /dev/null
   output issue-number "$number"
   output issue-url "$url"
   output issue-action "$action"
 }
 
 close_issues() {
-  local label=$1 title=$2 comment=$3 number url closed=none
+  local label=$1 title=$2 comment=$3 number url closed=none found
+  found=$(open_issues "$label" "$title")
   while read -r number url; do
     [[ -n "$number" ]] || continue
     gh issue close "$number" --repo "$REPOSITORY" --comment "$comment" > /dev/null
     echo "Closed ${url}"
     closed=closed
-  done < <(open_issues "$label" "$title")
+  done <<< "$found"
   output issue-action "$closed"
 }
 

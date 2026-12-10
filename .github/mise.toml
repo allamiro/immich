@@ -19,4 +19,8 @@ run = [
   "bash fork/test-resolve-image-source.sh",
   "bash fork/test-sync-issue.sh",
   "bash fork/test-tag-policy.sh",
+  "bash fork/test-rebrand-dockerfile.sh",
+  "bash fork/test-resolve.sh",
+  "bash fork/test-sync-issue.sh",
+  "bash fork/test-upstream-spec.sh",
 ]

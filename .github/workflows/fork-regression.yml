@@ -63,7 +63,6 @@ env:
   MOVE_OPERATION_ID: moveAssetsToAlbum
   MOVE_DTO: AlbumMoveAssetsDto
   MOVE_ROUTE: /albums/{id}/assets/move
-  UPSTREAM_SPEC_URL: https://raw.githubusercontent.com/immich-app/immich/main/open-api/immich-openapi-specs.json
   SERVER_UNIT_MOVE_TESTS: 12
   SERVER_CONTROLLER_MOVE_TESTS: 2
   SERVER_MEDIUM_MOVE_TESTS: 7
@@ -451,8 +450,17 @@ jobs:
         env:
           OPENAPI_BASE_SPEC: ${{ runner.temp }}/base-spec.json
           OPENAPI_REVISION_SPEC: ../open-api/immich-openapi-specs.json
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          LINE: ${{ github.base_ref || inputs.ref || github.ref_name }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
         run: |
-          curl --fail --silent --show-error --location --retry 3 "$UPSTREAM_SPEC_URL" --output "$OPENAPI_BASE_SPEC"
+          resolver="${RUNNER_TEMP}/upstream-spec.sh"
+          gh api -H 'Accept: application/vnd.github.raw' "repos/${REPOSITORY}/contents/.github/fork/upstream-spec.sh?ref=${WORKFLOW_SHA}" > "$resolver"
+          base=$(HEAD_SHA=$(git rev-parse HEAD) bash "$resolver")
+          echo "$base"
+          spec_url=$(sed -n 's/^spec-url=//p' <<< "$base")
+          curl --fail --silent --show-error --location --retry 3 "$spec_url" --output "$OPENAPI_BASE_SPEC"
           flutter test --no-pub test/openapi_patches_coverage.dart 2>&1 | tee "${RUNNER_TEMP}/patch-coverage.log"
           if grep --quiet 'All tests skipped' "${RUNNER_TEMP}/patch-coverage.log"; then
             echo "::error::The patch coverage test was skipped, the spec paths were not picked up."

@@ -35,6 +35,25 @@ for name in v3.4.1-fork.1 v3.5.0-rc.1-fork.2 latest edge main fork-identity e815
   expect "is_foreign_tag ${name}" false is_foreign_tag "$name"
 done
 
+check_title() {
+  local name=$1 expected=$2 actual
+  actual=$(title_kind "${@:3}")
+  if [[ "$actual" == "$expected" ]]; then
+    echo "ok   title_kind ${name}: ${actual}"
+  else
+    echo "FAIL title_kind ${name}: ${actual}, expected ${expected}"
+    failures=$((failures + 1))
+  fi
+}
+check_title 'new title' current 'Allamiro Photos (unofficial fork of Immich)'
+check_title 'new title with the exemption' current 'Allamiro Photos (unofficial fork of Immich)' true
+check_title 'pre-rename title without the exemption' foreign 'Immich Allamiro (unofficial fork build)'
+check_title 'pre-rename title with the exemption' pre-rename 'Immich Allamiro (unofficial fork build)' true
+check_title 'other title with the exemption' foreign 'Immich Allamiro' true
+check_title 'product name without the rest' foreign 'Allamiro Photos'
+check_title 'empty title' foreign '' true
+check_title 'upstream title' foreign 'base-images' true
+
 first=$(random_delimiter)
 second=$(random_delimiter)
 if [[ "$first" =~ ^FORK_EOF_[0-9a-f]{24}$ && "$first" != "$second" ]]; then
