@@ -7,6 +7,7 @@ import 'package:mocktail/mocktail.dart';
 import '../infrastructure/repository.mock.dart';
 import '../repository.mocks.dart';
 import '../unit/factories/local_asset_factory.dart';
+import '../unit/factories/remote_asset_factory.dart';
 
 LocalAsset _localAsset(String id, String? checksum) => LocalAssetFactory.create(id: id).copyWith(checksum: checksum);
 
@@ -132,6 +133,28 @@ void main() {
       expect(result.unconfirmedCount, 1);
       verify(() => assetChecksumApiRepository.getStoredChecksums(['checksum-a'])).called(1);
       verify(() => assetMediaRepository.deleteAll(['a'])).called(1);
+    });
+
+    test('removes the device copy of a merged remote asset by its local id', () async {
+      final merged = RemoteAssetFactory.create(id: 'remote', localId: 'local');
+      when(() => assetChecksumApiRepository.getStoredChecksums(any())).thenAnswer((_) async => {merged.checksum!});
+
+      final result = await sut.deleteBackedUpLocalAssets([merged]);
+
+      expect(result.deletedCount, 1);
+      expect(result.unconfirmedCount, 0);
+      verify(() => assetMediaRepository.deleteAll(['local'])).called(1);
+    });
+
+    test('keeps a remote asset that has no device copy', () async {
+      final remoteOnly = RemoteAssetFactory.create(id: 'remote');
+      when(() => assetChecksumApiRepository.getStoredChecksums(any())).thenAnswer((_) async => {remoteOnly.checksum!});
+
+      final result = await sut.deleteBackedUpLocalAssets([remoteOnly]);
+
+      expect(result.deletedCount, 0);
+      expect(result.unconfirmedCount, 1);
+      verifyNever(() => assetMediaRepository.deleteAll(any()));
     });
 
     test('asks the server in batches of 1000 and keeps the assets of a failed batch', () async {
