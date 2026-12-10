@@ -6,12 +6,18 @@ on:
       - '.github/fork/**'
       - '.github/mise.toml'
       - '.github/workflows/fork-script-tests.yml'
+      - 'i18n/**'
+      - 'web/package.json'
+      - 'web/src/lib/fork/i18n-brand/**'
   push:
     branches: [main]
     paths:
       - '.github/fork/**'
       - '.github/mise.toml'
       - '.github/workflows/fork-script-tests.yml'
+      - 'i18n/**'
+      - 'web/package.json'
+      - 'web/src/lib/fork/i18n-brand/**'
 
 permissions: {}
 
@@ -40,7 +46,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: .github
+          sparse-checkout: |
+            .github
+            i18n
+            web/src/lib/fork/i18n-brand
 
       - name: Set up mise
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
@@ -49,6 +58,9 @@ jobs:
           github_token: ${{ github.token }}
           install: false
           cache: false
+
+      - name: Install Node.js
+        run: mise install node
 
       - name: Run the fork script tests
         run: mise run //.github:fork-test
