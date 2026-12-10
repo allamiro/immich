@@ -78,6 +78,8 @@ IMMICH_VERSION=v3.4.2
 
 Each `vX.Y.Z-fork.N` tag has a GitHub release in this repository: <https://github.com/allamiro/immich/releases>. Its notes are written by the build from facts: the upstream release it is based on, the fork commit and its changes, the image digest and platforms. Upstream's release notes describe upstream's changes only. Android APKs are attached to the same release only when they are signed with this repository's release keystore.
 
+When a stable release becomes `latest`, the job "Point the quick start at the release" of Fork Build Image checks out the default branch, runs `.github/fork/quick-start.sh` with the release tag, and commits the new values of the Quick start blocks in `.github/README.md` and this file as github-actions[bot], with the message `docs(fork): point the quick start at vX.Y.Z-fork.N`. The script changes only the image line and the `IMMICH_VERSION` line inside the fenced blocks under the heading Quick start, refuses a file that has not exactly one of each there, and never moves them back to an older release. The job pushes nothing when the values are already current, and refuses to push a change to any other file.
+
 ## Download statistics
 
 The workflow Fork Download Stats (`.github/workflows/fork-download-stats.yml`) publishes how often the image was downloaded, on GitHub Pages: <https://allamiro.github.io/immich/stats/> with its data in `stats/history.json`, and shields.io endpoint badges in `badges/` (`downloads.json`, `releases-downloads.json`, `latest-release.json`, `upstream-base.json`).

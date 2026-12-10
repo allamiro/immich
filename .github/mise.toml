@@ -21,4 +21,5 @@ run = [
   "bash fork/test-resolve.sh",
   "bash fork/test-sync-issue.sh",
   "bash fork/test-upstream-spec.sh",
+  "bash fork/test-quick-start.sh",
 ]
