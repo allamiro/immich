@@ -1490,6 +1490,28 @@ describe(MediaService.name, () => {
       );
     });
 
+    it('should decode the original raw file for edits when the embedded preview is smaller than the original', async () => {
+      const asset = AssetFactory.from({ originalFileName: 'photo.dng' })
+        .exif({ exifImageWidth: 4032, exifImageHeight: 3024, orientation: '6' })
+        .edit({ action: AssetEditAction.Crop, parameters: { x: 0, y: 823, width: 3024, height: 2230 } })
+        .build();
+
+      mocks.systemMetadata.get.mockResolvedValue({ image: { extractEmbedded: true } });
+      mocks.media.extract.mockResolvedValue({ buffer: extractedBuffer, format: RawExtractedFormat.Jpeg });
+      mocks.media.getImageMetadata.mockResolvedValue({ width: 2016, height: 1512, isTransparent: false });
+      mocks.assetJob.getForGenerateThumbnailJob.mockResolvedValue(getForGenerateThumbnail(asset));
+
+      await sut.handleAssetEditThumbnailGeneration({ id: asset.id });
+
+      expect(mocks.media.decodeImage).toHaveBeenCalledOnce();
+      expect(mocks.media.decodeImage).toHaveBeenCalledWith(asset.originalPath, {
+        colorspace: Colorspace.Srgb,
+        orientation: undefined,
+        processInvalidImages: false,
+        size: undefined,
+      });
+    });
+
     it('should apply edits when generating thumbnails', async () => {
       const asset = AssetFactory.from()
         .exif()
