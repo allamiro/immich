@@ -313,6 +313,7 @@ jobs:
           sync_branch="sync/upstream-${SYNC_DATE}"
           resolution_branch=''
           resolution_mode=''
+          carried_regenerate=''
           if [[ -n "$PENDING_BRANCH" ]]; then
             resolution_branch="$PENDING_BRANCH"
             if git merge-base --is-ancestor "$UPSTREAM_SHA" "$PENDING_HEAD" && git merge-base --is-ancestor "$FORK_SHA" "$PENDING_HEAD"; then
@@ -331,6 +332,7 @@ jobs:
             fi
             if git merge-base --is-ancestor "$FORK_SHA" "$PENDING_HEAD"; then
               resolution_mode=on-top
+              carried_regenerate=$(sed -n -E 's/^Not regenerated \(.*\): ([a-z0-9 -]+)$/\1/p' <<< "$(git log -1 --format=%B "$PENDING_HEAD")" | tail -n 1)
               git switch --quiet --detach "$PENDING_HEAD"
             else
               resolution_mode=restart
@@ -605,7 +607,10 @@ jobs:
           printf '%s\n' "$remaining" | grep . > "${package}/remaining.txt" || true
           cp "$table" "${package}/resolution.tsv"
           cp "$issue_body" "${package}/conflict-issue.md"
-          awk -F '\t' '$1 == "regenerate" { print $2 }' "$rules_report" > "${package}/regenerate.txt"
+          {
+            awk -F '\t' '$1 == "regenerate" { print $2 }' "$rules_report"
+            tr ' ' '\n' <<< "$carried_regenerate"
+          } | awk 'NF && !seen[$0]++' > "${package}/regenerate.txt"
           awk -F '\t' '$1 == "drop-row" { print $2 }' "$rules_report" > "${package}/dropped-rows.txt"
           tar -C "$package" -cf "${RUNNER_TEMP}/resolution.tar" .
           {
