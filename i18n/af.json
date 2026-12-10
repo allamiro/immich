@@ -171,7 +171,7 @@
   "assets_added_to_album_skipped_count": "{added, plural, one {# item} other {# items}} tot die album toegevoeg. {skipped, plural, one {# was} other {# was}} reeds daar.",
   "assets_already_in_album_nothing_changed_count": "{count, plural, one {Die item was} other {Al # items was}} reeds daar, dus het niks verander nie.",
   "assets_cannot_be_moved_to_album_count": "Kon nie {count, plural, one {# item} other {# items}} na die album skuif nie",
-  "assets_moved_to_album_count": "{count, plural, one {# item} other {# items}} na album geskuif",
+  "assets_moved_to_album_count": "{count, plural, one {# item} other {# items}} na die album geskuif",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {# item} other {# items}} na die album geskuif. {skipped} {skipped, plural, one {item} other {items}} wat reeds daar was, is oorgeslaan.",
   "assets_removed_already_in_album_count": "{count, plural, one {# item} other {# items}} uit hierdie album verwyder. {count, plural, one {Dit is} other {Hulle is}} steeds in {album}.",
   "assets_skipped_already_in_album_count": "{count, plural, one {# item} other {# items}} wat reeds daar was, is oorgeslaan.",

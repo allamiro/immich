@@ -565,7 +565,7 @@
   "assets_cannot_be_added_to_albums": "{count, plural, one {Asset} other {Assets}} எந்தச் செருகேட்டிலும் சேர்க்க முடியாது",
   "assets_cannot_be_moved_to_album_count": "{count, plural, one {# சொத்தை} other {# சொத்துக்களை}} ஆல்பத்திற்கு நகர்த்த முடியவில்லை",
   "assets_count": "{count, plural, one {# சொத்து} other {# சொத்துக்கள்}}",
-  "assets_moved_to_album_count": "ஆல்பத்திற்கு {count, plural, one {# சொத்து} other {# சொத்துக்கள்}} நகர்த்தப்பட்டது",
+  "assets_moved_to_album_count": "ஆல்பத்திற்கு {count, plural, one {# சொத்து நகர்த்தப்பட்டது} other {# சொத்துக்கள் நகர்த்தப்பட்டன}}",
   "assets_moved_to_album_skipped_count": "ஆல்பத்திற்கு {moved, plural, one {# சொத்து நகர்த்தப்பட்டது} other {# சொத்துக்கள் நகர்த்தப்பட்டன}}. ஏற்கனவே அங்கு {skipped, plural, one {இருந்த # சொத்து தவிர்க்கப்பட்டது} other {இருந்த # சொத்துக்கள் தவிர்க்கப்பட்டன}}.",
   "assets_moved_to_trash_count": "குப்பைக்கு {count, plural, one {# சொத்து} other {# சொத்துக்கள்}} நகர்த்தப்பட்டது",
   "assets_permanently_deleted_count": "{count, plural, one {# சொத்து} other {# சொத்துக்கள்}} நிரந்தரமாக நீக்கப்பட்டது",

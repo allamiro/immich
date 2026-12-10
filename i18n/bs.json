@@ -4,7 +4,7 @@
   "assets_cannot_be_moved_to_album_count": "Nije moguće premjestiti {count, plural, one {# stavku} few {# stavke} other {# stavki}} u album",
   "assets_moved_to_album_count": "{count, plural, one {Premještena # stavka} few {Premještene # stavke} other {Premješteno # stavki}} u album",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {Premještena je # stavka} few {Premještene su # stavke} other {Premješteno je # stavki}} u album. {skipped, plural, one {Preskočena je {skipped} stavka koja je već bila tamo} few {Preskočene su {skipped} stavke koje su već bile tamo} other {Preskočeno je {skipped} stavki koje su već bile tamo}}.",
-  "assets_removed_already_in_album_count": "{count, plural, one {Uklonjena je # stavka} few {Uklonjene su # stavke} other {Uklonjeno je # stavki}} iz ovog albuma. {count, plural, one {I dalje je} other {I dalje su}} u albumu {album}.",
+  "assets_removed_already_in_album_count": "{count, plural, one {Uklonjena je # stavka} few {Uklonjene su # stavke} other {Uklonjeno je # stavki}} iz ovog albuma. {count, plural, =1 {I dalje je} other {I dalje su}} u albumu {album}.",
   "assets_skipped_already_in_album_count": "{count, plural, one {Preskočena je # stavka koja je već bila tamo.} few {Preskočene su # stavke koje su već bile tamo.} other {Preskočeno je # stavki koje su već bile tamo.}}",
   "errors": {
     "error_moving_assets_to_album": "Greška pri premještanju stavki u album"

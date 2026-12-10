@@ -1019,7 +1019,7 @@
     "error_deleting_shared_user": "Feil med å slette delt bruker",
     "error_downloading": "Feil med å laste ned {filename}",
     "error_hiding_buy_button": "Feil med å skjule kjøp knapp",
-    "error_moving_assets_to_album": "Feil med å flytte bilder til album",
+    "error_moving_assets_to_album": "Feil med å flytte elementer til album",
     "error_removing_assets_from_album": "Feil med å fjerne bilder fra album, sjekk konsoll for mer detaljer",
     "error_selecting_all_assets": "Feil med å velge alle bilder",
     "exclusion_pattern_already_exists": "Dette eksklusjonsmønsteret eksisterer allerede.",
