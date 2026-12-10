@@ -1,0 +1,177 @@
+name: allamiro-photos
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: always
+  logging:
+    driver: json-file
+    options:
+      max-size: ${LOG_MAX_SIZE:-10m}
+      max-file: ${LOG_MAX_FILE:-5}
+
+services:
+  prepare-volumes:
+    <<: *hardening
+    image: ghcr.io/allamiro/allamiro-photos-server:${ALLAMIRO_VERSION:?set ALLAMIRO_VERSION in .env}
+    user: '0:0'
+    cap_add:
+      - CHOWN
+    network_mode: none
+    restart: 'no'
+    environment:
+      APP_OWNER: ${APP_UID:-1000}:${APP_GID:-1000}
+    command:
+      - |
+        set -euo pipefail
+        own() { if [ "$$(stat -c %u:%g "$$1")" != "$$2" ]; then chown "$$2" "$$1" && echo "owner of $$1 set to $$2"; fi; }
+        own /data "$$APP_OWNER"
+        own /cache "$$APP_OWNER"
+        own /pgdata 999:999
+        own /valkey 999:999
+    volumes:
+      - ${UPLOAD_LOCATION:?set UPLOAD_LOCATION in .env}:/data
+      - ${DB_DATA_LOCATION:?set DB_DATA_LOCATION in .env}:/pgdata
+      - model-cache:/cache
+      - redis-data:/valkey
+    healthcheck:
+      disable: true
+    mem_limit: 64m
+    cpus: 0.5
+    pids_limit: 32
+
+  immich-server:
+    <<: *hardening
+    image: ghcr.io/allamiro/allamiro-photos-server:${ALLAMIRO_VERSION:?set ALLAMIRO_VERSION in .env}
+    user: ${APP_UID:-1000}:${APP_GID:-1000}
+    env_file:
+      - .env
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - ${UPLOAD_LOCATION:?set UPLOAD_LOCATION in .env}:/data
+      - /etc/localtime:/etc/localtime:ro
+    tmpfs:
+      - /tmp:mode=1777,size=${TMPFS_SERVER_SIZE:-1g}
+    ports:
+      - ${PUBLISH_ADDRESS:-127.0.0.1}:${PUBLISH_PORT:-2283}:2283
+    networks:
+      - public
+      - backend
+      - ml
+    depends_on:
+      prepare-volumes:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'immich-healthcheck']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5m
+    mem_limit: ${LIMIT_SERVER_MEMORY:-4g}
+    cpus: ${LIMIT_SERVER_CPUS:-2}
+    pids_limit: ${LIMIT_SERVER_PIDS:-2048}
+
+  immich-machine-learning:
+    <<: *hardening
+    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:?set IMMICH_VERSION in .env}
+    user: ${APP_UID:-1000}:${APP_GID:-1000}
+    env_file:
+      - .env
+    volumes:
+      - model-cache:/cache
+    tmpfs:
+      - /tmp:mode=1777,size=${TMPFS_ML_SIZE:-256m}
+    networks:
+      - ml
+    depends_on:
+      prepare-volumes:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'python3', 'healthcheck.py']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 2m
+    mem_limit: ${LIMIT_ML_MEMORY:-4g}
+    cpus: ${LIMIT_ML_CPUS:-2}
+    pids_limit: ${LIMIT_ML_PIDS:-512}
+
+  redis:
+    <<: *hardening
+    image: docker.io/valkey/valkey:9@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
+    user: '999:999'
+    volumes:
+      - redis-data:/data
+    networks:
+      - backend
+    depends_on:
+      prepare-volumes:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD-SHELL', 'valkey-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    mem_limit: ${LIMIT_REDIS_MEMORY:-512m}
+    cpus: ${LIMIT_REDIS_CPUS:-1}
+    pids_limit: ${LIMIT_REDIS_PIDS:-128}
+
+  database:
+    <<: *hardening
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    user: '999:999'
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_DB: ${DB_DATABASE_NAME:-immich}
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+      DB_STORAGE_TYPE: ${DB_STORAGE_TYPE:-SSD}
+    secrets:
+      - db_password
+    volumes:
+      - ${DB_DATA_LOCATION:?set DB_DATA_LOCATION in .env}:/var/lib/postgresql/data
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+      - /var/run/postgresql:uid=999,gid=999,mode=0775,size=16m
+      - /etc/postgresql:uid=999,gid=999,mode=0755,size=1m
+    shm_size: 128mb
+    networks:
+      - backend
+    depends_on:
+      prepare-volumes:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', '/usr/local/bin/healthcheck.sh']
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 2m
+    mem_limit: ${LIMIT_DATABASE_MEMORY:-2g}
+    cpus: ${LIMIT_DATABASE_CPUS:-2}
+    pids_limit: ${LIMIT_DATABASE_PIDS:-512}
+
+networks:
+  public:
+  backend:
+    internal: true
+  ml:
+    internal: true
+
+volumes:
+  model-cache:
+  redis-data:
+
+secrets:
+  db_password:
+    file: ${DB_PASSWORD_SECRET:-./secrets/db_password}
