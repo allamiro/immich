@@ -10,9 +10,13 @@ import { page, userEvent } from 'vitest/browser';
 
 const openFacePicker = async (data: MockData, settle: () => Promise<unknown>) => {
   const alice = factory.person({ name: 'Alice' });
+  const bob = factory.person({ name: 'Bob' });
   const asset = factory.asset();
   const face = factory.face({ person: alice });
-  data.addAssets(asset).addPeople(alice).addFaces(asset.id, face);
+  data
+    .addAssets(asset)
+    .addPeople([alice, bob])
+    .addFaces(asset.id, [face, factory.face({ person: bob })]);
 
   await renderWithTooltips(PersonSidePanel, {
     assetId: asset.id,
@@ -21,7 +25,7 @@ const openFacePicker = async (data: MockData, settle: () => Promise<unknown>) =>
     onRefresh: () => {},
   });
   await settle();
-  await page.getByRole('button', { name: 'select_new_face' }).click();
+  await page.getByRole('button', { name: 'select_new_face' }).first().click();
   await settle();
 
   return face;
@@ -42,4 +46,14 @@ test('clears the highlighted face when the face picker is closed with Escape', a
   await settle();
 
   expect(assetViewerManager.highlightedFaces).toEqual([]);
+});
+
+test('keeps the edited face highlighted when another face card gets focus', async ({ data, settle }) => {
+  assetViewerManager.clearHighlightedFaces();
+  const face = await openFacePicker(data, settle);
+
+  document.querySelector<HTMLElement>('[role="button"][tabindex="1"]')!.focus();
+  await settle();
+
+  expect(assetViewerManager.highlightedFaces.map(({ id }) => id)).toEqual([face.id]);
 });
