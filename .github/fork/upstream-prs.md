@@ -2,10 +2,11 @@
 
 These pull requests from `immich-app/immich` are approved upstream but not yet merged there. Each one is merged into this fork as a real merge commit of the pull request head (`refs/pull/<number>/head`), so the original commits and authors are kept. When upstream later merges the same change, git sees identical content and the scheduled upstream merge stays clean.
 
-| PR                                                        | Title                                                            | Head SHA merged                            | Merged into fork |
-| --------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------ | ---------------- |
-| [#33190](https://github.com/immich-app/immich/pull/33190) | fix(web): remove accidental raw json tooltip on large file cards | `a517f064c39ac4f4f4fc2fb88ab7ccb4c8358c08` | 2026-11-14       |
-| [#33142](https://github.com/immich-app/immich/pull/33142) | chore: update flutter timezone dep                               | `71f7acac62def08206be9b05995af04b36638eab` | 2026-11-14       |
+| PR                                                        | Title                                                             | Head SHA merged                            | Merged into fork |
+| --------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------ | ---------------- |
+| [#33190](https://github.com/immich-app/immich/pull/33190) | fix(web): remove accidental raw json tooltip on large file cards  | `a517f064c39ac4f4f4fc2fb88ab7ccb4c8358c08` | 2026-11-14       |
+| [#33142](https://github.com/immich-app/immich/pull/33142) | chore: update flutter timezone dep                                | `71f7acac62def08206be9b05995af04b36638eab` | 2026-11-14       |
+| `upstream PR 30757`                                       | fix(server): hide database password from backup process arguments | `7064c27a4c65940cc97e14e88b60658ded602b01` | 2026-12-10       |
 
 ## Adding a pull request
 
