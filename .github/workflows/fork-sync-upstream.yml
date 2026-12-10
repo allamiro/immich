@@ -739,15 +739,25 @@ jobs:
       FEATURE_PATHS: |
         server/src/controllers/album.controller.ts
         server/src/controllers/album.controller.spec.ts
+        server/src/controllers/album-move.controller.ts
+        server/src/controllers/album-move.controller.spec.ts
+        server/src/controllers/index.ts
         server/src/services/album.service.ts
         server/src/services/album.service.spec.ts
+        server/src/services/album-move.service.ts
+        server/src/services/album-move.service.spec.ts
+        server/src/services/index.ts
         server/src/repositories/album.repository.ts
         server/src/dtos/album.dto.ts
+        server/src/dtos/album-move.dto.ts
         server/src/queries/album.repository.sql
         server/test/medium/specs/services/album.service.spec.ts
+        server/test/medium/specs/services/album-move.service.spec.ts
         web/src/lib/queries/album.query.ts
-        web/src/lib/queries/album.query.spec.ts
+        web/src/lib/queries/album-move.query.ts
+        web/src/lib/queries/album-move.query.spec.ts
         web/src/lib/services/asset.service.ts
+        web/src/lib/services/album-move.service.ts
         web/src/lib/modals/AssetMoveDuplicatesModal.svelte
         web/src/lib/modals/AssetMoveDuplicatesModal.spec.ts
         web/src/lib/queries/album-add-notice.ts
@@ -762,6 +772,7 @@ jobs:
         :(glob)mobile/test/**/*album*
         mobile/test/api.mocks.dart
         e2e/src/specs/server/api/album.e2e-spec.ts
+        e2e/src/specs/server/api/album-move.e2e-spec.ts
         open-api/immich-openapi-specs.json
         packages/sdk/src/fetch-client.ts
         i18n/en.json
@@ -904,13 +915,13 @@ jobs:
             echo "# Server"
             echo "mise //server:install && mise //:plugins && mise //packages/plugin-core:build"
             echo "mise //server:lint && mise //server:check"
-            echo "mise //server:test --run src/services/album.service.spec.ts src/controllers/album.controller.spec.ts"
-            echo "mise //server:test-medium --run test/medium/specs/services/album.service.spec.ts"
+            echo "mise //server:test --run src/services/album-move.service.spec.ts src/controllers/album-move.controller.spec.ts"
+            echo "mise //server:test-medium --run test/medium/specs/services/album-move.service.spec.ts"
             echo
             echo "# Web"
             echo "mise //:sdk:install && mise //:sdk:build && mise //web:install"
             echo "mise //web:check"
-            echo "mise //web:test --run src/lib/queries/album.query.spec.ts"
+            echo "mise //web:test --run src/lib/queries/album-move.query.spec.ts src/lib/services/album-move.service.spec.ts src/lib/modals/AssetMoveDuplicatesModal.spec.ts src/lib/queries/album-add-notice.spec.ts"
             echo
             echo "# Mobile"
             echo "(cd mobile && mise install)"
@@ -922,7 +933,7 @@ jobs:
             echo "git submodule update --init --depth 1 e2e/test-assets"
             echo "mise //e2e:ci-setup"
             echo "(cd e2e && docker compose up --detach --build --wait)"
-            echo "(cd e2e && VITEST_DISABLE_DOCKER_SETUP=true mise exec -- pnpm exec vitest --run src/specs/server/api/album.e2e-spec.ts)"
+            echo "(cd e2e && VITEST_DISABLE_DOCKER_SETUP=true mise exec -- pnpm exec vitest --run src/specs/server/api/album-move.e2e-spec.ts)"
             echo "(cd e2e && docker compose down --volumes)"
             echo
             echo "# Mobile mutants"
