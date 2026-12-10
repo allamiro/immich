@@ -60,7 +60,7 @@ IMMICH_VERSION=v3.4.2
 Both are needed because only the server comes from this fork: the machine-learning container is upstream's image, and it must run the same upstream version.
 
 - To always follow the newest fork release, use `:latest` instead, and change `IMMICH_VERSION` when the release notes name a new upstream base.
-- `:edge` is for testing only and may change your database so that a release can no longer open it.
+- `:edge` is for testing on a separate test server only. It follows upstream development, does not match the `IMMICH_VERSION` above, and may change the database so that a release can no longer open it.
 - The old image name `ghcr.io/allamiro/immich-server-allamiro` gets the same images until 9 June 2027 only. Switch to the name above.
 
 [All releases](https://github.com/allamiro/immich/releases)
