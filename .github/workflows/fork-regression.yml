@@ -58,7 +58,7 @@ on:
       - '.github/workflows/fork-regression.yml'
 
 concurrency:
-  group: fork-regression-${{ contains(github.workflow_ref, '/.github/workflows/fork-regression.yml@') && 'run' || format('gate-{0}-{1}', github.run_id, github.run_attempt) }}-${{ inputs.ref || github.head_ref || github.ref_name }}
+  group: fork-regression-${{ contains(github.workflow_ref, '/.github/workflows/fork-regression.yml@') && format('run-{0}', github.event.pull_request.head.repo.full_name || github.repository) || format('gate-{0}-{1}', github.run_id, github.run_attempt) }}-${{ inputs.ref || github.head_ref || github.ref_name }}
   cancel-in-progress: ${{ contains(github.workflow_ref, '/.github/workflows/fork-regression.yml@') }}
 
 permissions: {}
