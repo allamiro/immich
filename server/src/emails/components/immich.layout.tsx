@@ -51,7 +51,7 @@ export const ImmichLayout = ({ children, preview }: ImmichLayoutProps) => (
             <Section className="flex justify-center mb-12">
               <Img
                 src="https://raw.githubusercontent.com/allamiro/immich/main/.github/fork/brand/email-logo.png"
-                className="h-12 antialiased rounded-none w-full"
+                className="mx-auto h-12 w-auto antialiased rounded-none"
                 alt="Allamiro Photos"
               />
             </Section>
