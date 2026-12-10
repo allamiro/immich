@@ -15,13 +15,13 @@ void main() {
 
   late MockLocalAssetRepository localAssetRepository;
   late MockAssetMediaRepository assetMediaRepository;
-  late MockAssetApiRepository assetApiRepository;
+  late MockAssetChecksumApiRepository assetChecksumApiRepository;
 
   setUp(() {
     localAssetRepository = MockLocalAssetRepository();
     assetMediaRepository = MockAssetMediaRepository();
-    assetApiRepository = MockAssetApiRepository();
-    sut = CleanupService(localAssetRepository, assetMediaRepository, assetApiRepository);
+    assetChecksumApiRepository = MockAssetChecksumApiRepository();
+    sut = CleanupService(localAssetRepository, assetMediaRepository, assetChecksumApiRepository);
 
     when(() => assetMediaRepository.deleteAll(any())).thenAnswer((invocation) async {
       return (invocation.positionalArguments.first as List<String>).toList();
@@ -86,21 +86,21 @@ void main() {
     test('removes only the assets whose checksum the server still holds', () async {
       final onServer = _localAsset('on-server', 'checksum-on-server');
       final deletedOnServer = _localAsset('deleted-on-server', 'checksum-deleted-on-server');
-      when(() => assetApiRepository.getChecksumsStoredOnServer(any())).thenAnswer((_) async => {'checksum-on-server'});
+      when(() => assetChecksumApiRepository.getStoredChecksums(any())).thenAnswer((_) async => {'checksum-on-server'});
 
       final result = await sut.deleteBackedUpLocalAssets([onServer, deletedOnServer]);
 
       expect(result.deletedCount, 1);
-      expect(result.keptCount, 1);
+      expect(result.unconfirmedCount, 1);
       verify(
-        () => assetApiRepository.getChecksumsStoredOnServer(['checksum-on-server', 'checksum-deleted-on-server']),
+        () => assetChecksumApiRepository.getStoredChecksums(['checksum-on-server', 'checksum-deleted-on-server']),
       ).called(1);
       verify(() => assetMediaRepository.deleteAll(['on-server'])).called(1);
       verify(() => localAssetRepository.deleteAssets(['on-server'])).called(1);
     });
 
     test('keeps every asset when the server confirms none of them', () async {
-      when(() => assetApiRepository.getChecksumsStoredOnServer(any())).thenAnswer((_) async => {});
+      when(() => assetChecksumApiRepository.getStoredChecksums(any())).thenAnswer((_) async => {});
 
       final result = await sut.deleteBackedUpLocalAssets([
         _localAsset('a', 'checksum-a'),
@@ -108,36 +108,36 @@ void main() {
       ]);
 
       expect(result.deletedCount, 0);
-      expect(result.keptCount, 2);
+      expect(result.unconfirmedCount, 2);
       verifyNever(() => assetMediaRepository.deleteAll(any()));
       verifyNever(() => localAssetRepository.deleteAssets(any()));
     });
 
     test('keeps every asset when the server cannot be reached', () async {
-      when(() => assetApiRepository.getChecksumsStoredOnServer(any())).thenThrow(Exception('offline'));
+      when(() => assetChecksumApiRepository.getStoredChecksums(any())).thenThrow(Exception('offline'));
 
       final result = await sut.deleteBackedUpLocalAssets([_localAsset('a', 'checksum-a')]);
 
       expect(result.deletedCount, 0);
-      expect(result.keptCount, 1);
+      expect(result.unconfirmedCount, 1);
       verifyNever(() => assetMediaRepository.deleteAll(any()));
     });
 
     test('keeps an asset without a checksum', () async {
-      when(() => assetApiRepository.getChecksumsStoredOnServer(any())).thenAnswer((_) async => {'checksum-a'});
+      when(() => assetChecksumApiRepository.getStoredChecksums(any())).thenAnswer((_) async => {'checksum-a'});
 
       final result = await sut.deleteBackedUpLocalAssets([_localAsset('a', 'checksum-a'), _localAsset('b', null)]);
 
       expect(result.deletedCount, 1);
-      expect(result.keptCount, 1);
-      verify(() => assetApiRepository.getChecksumsStoredOnServer(['checksum-a'])).called(1);
+      expect(result.unconfirmedCount, 1);
+      verify(() => assetChecksumApiRepository.getStoredChecksums(['checksum-a'])).called(1);
       verify(() => assetMediaRepository.deleteAll(['a'])).called(1);
     });
 
     test('asks the server in batches of 1000 and keeps the assets of a failed batch', () async {
       final assets = List.generate(2500, (i) => _localAsset('asset-$i', 'checksum-$i'));
       final requested = <List<String>>[];
-      when(() => assetApiRepository.getChecksumsStoredOnServer(any())).thenAnswer((invocation) async {
+      when(() => assetChecksumApiRepository.getStoredChecksums(any())).thenAnswer((invocation) async {
         final checksums = (invocation.positionalArguments.first as List<String>).toList();
         requested.add(checksums);
         if (requested.length == 2) {
@@ -150,7 +150,7 @@ void main() {
 
       expect(requested.map((batch) => batch.length), [1000, 1000, 500]);
       expect(result.deletedCount, 1500);
-      expect(result.keptCount, 1000);
+      expect(result.unconfirmedCount, 1000);
       final deleted = verify(() => assetMediaRepository.deleteAll(captureAny())).captured.single as List<String>;
       expect(deleted, [...List.generate(1000, (i) => 'asset-$i'), ...List.generate(500, (i) => 'asset-${2000 + i}')]);
     });
@@ -159,8 +159,8 @@ void main() {
       final result = await sut.deleteBackedUpLocalAssets([]);
 
       expect(result.deletedCount, 0);
-      expect(result.keptCount, 0);
-      verifyNever(() => assetApiRepository.getChecksumsStoredOnServer(any()));
+      expect(result.unconfirmedCount, 0);
+      verifyNever(() => assetChecksumApiRepository.getStoredChecksums(any()));
       verifyNever(() => assetMediaRepository.deleteAll(any()));
     });
   });

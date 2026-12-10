@@ -141,7 +141,7 @@ class CleanupNotifier extends StateNotifier<CleanupState> {
 
   Future<CleanupResult> deleteAssets() async {
     if (state.assetsToDelete.isEmpty) {
-      return const CleanupResult(deletedCount: 0, keptCount: 0);
+      return const CleanupResult(deletedCount: 0, unconfirmedCount: 0);
     }
 
     state = state.copyWith(isDeleting: true);

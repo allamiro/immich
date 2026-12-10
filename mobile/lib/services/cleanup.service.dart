@@ -1,10 +1,10 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/constants/enums.dart';
+import 'package:immich_mobile/data/server/asset_checksum.dart';
 import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
 import 'package:immich_mobile/extensions/platform_extensions.dart';
 import 'package:immich_mobile/infrastructure/repositories/local_asset.repository.dart';
 import 'package:immich_mobile/providers/infrastructure/db.provider.dart';
-import 'package:immich_mobile/repositories/asset_api.repository.dart';
 import 'package:immich_mobile/repositories/asset_media.repository.dart';
 import 'package:logging/logging.dart';
 
@@ -12,15 +12,15 @@ final cleanupServiceProvider = Provider<CleanupService>((ref) {
   return CleanupService(
     ref.watch(driftProvider).localAssetRepository,
     ref.watch(assetMediaRepositoryProvider),
-    ref.watch(assetApiRepositoryProvider),
+    ref.watch(assetChecksumApiRepositoryProvider),
   );
 });
 
 class CleanupResult {
   final int deletedCount;
-  final int keptCount;
+  final int unconfirmedCount;
 
-  const CleanupResult({required this.deletedCount, required this.keptCount});
+  const CleanupResult({required this.deletedCount, required this.unconfirmedCount});
 }
 
 class CleanupService {
@@ -30,9 +30,9 @@ class CleanupService {
 
   final LocalAssetRepository _localAssetRepository;
   final AssetMediaRepository _assetMediaRepository;
-  final AssetApiRepository _assetApiRepository;
+  final AssetChecksumApiRepository _assetChecksumApiRepository;
 
-  const CleanupService(this._localAssetRepository, this._assetMediaRepository, this._assetApiRepository);
+  const CleanupService(this._localAssetRepository, this._assetMediaRepository, this._assetChecksumApiRepository);
 
   Future<RemovalCandidatesResult> getRemovalCandidates(
     String userId,
@@ -52,17 +52,17 @@ class CleanupService {
 
   Future<CleanupResult> deleteBackedUpLocalAssets(List<LocalAsset> assets) async {
     if (assets.isEmpty) {
-      return const CleanupResult(deletedCount: 0, keptCount: 0);
+      return const CleanupResult(deletedCount: 0, unconfirmedCount: 0);
     }
 
     final confirmedIds = await _idsConfirmedOnServer(assets);
     final deletedCount = await deleteLocalAssets(confirmedIds);
-    final keptCount = assets.length - confirmedIds.length;
-    if (keptCount > 0) {
-      _logger.warning('Kept $keptCount local assets because the server did not confirm a copy');
+    final unconfirmedCount = assets.length - confirmedIds.length;
+    if (unconfirmedCount > 0) {
+      _logger.warning('Kept $unconfirmedCount local assets because the server did not confirm a copy');
     }
 
-    return CleanupResult(deletedCount: deletedCount, keptCount: keptCount);
+    return CleanupResult(deletedCount: deletedCount, unconfirmedCount: unconfirmedCount);
   }
 
   Future<List<String>> _idsConfirmedOnServer(List<LocalAsset> assets) async {
@@ -72,7 +72,7 @@ class CleanupService {
     for (int index = 0; index < checksums.length; index += _serverCheckBatchSize) {
       final end = index + _serverCheckBatchSize < checksums.length ? index + _serverCheckBatchSize : checksums.length;
       try {
-        checksumsOnServer.addAll(await _assetApiRepository.getChecksumsStoredOnServer(checksums.sublist(index, end)));
+        checksumsOnServer.addAll(await _assetChecksumApiRepository.getStoredChecksums(checksums.sublist(index, end)));
       } catch (error, stackTrace) {
         _logger.warning('Could not confirm server copies before removing local assets', error, stackTrace);
       }
