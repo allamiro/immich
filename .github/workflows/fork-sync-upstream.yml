@@ -320,6 +320,8 @@ jobs:
                 echo "resolution-branch=${PENDING_BRANCH}"
                 if [[ -n "$PENDING_PULL_REQUEST" && "$PENDING_GATE_STATUS" == success ]]; then
                   echo "result=waiting"
+                elif grep -q -E '^Not regenerated \(' <<< "$(git log -1 --format=%B "$PENDING_HEAD")"; then
+                  echo "result=awaits-regeneration"
                 else
                   echo "result=regate"
                   echo "resolved-gate-ref=${PENDING_HEAD}"
@@ -1005,7 +1007,7 @@ jobs:
           alarm=false
           resolution_in_progress=false
           case "$MERGE_RESULT" in
-            conflict | resolved | needs-assist | regate | waiting) resolution_in_progress=true ;;
+            conflict | resolved | needs-assist | regate | waiting | awaits-regeneration) resolution_in_progress=true ;;
           esac
           if ((behind > threshold)) && [[ "$resolution_in_progress" == false && -z "$conflict_issue_url" ]]; then
             alarm=true
@@ -1055,6 +1057,8 @@ jobs:
             state='resolution branch is gated again'
           elif [[ "$MERGE_RESULT" == waiting ]]; then
             state='resolved merge waits for review'
+          elif [[ "$MERGE_RESULT" == awaits-regeneration ]]; then
+            state='resolution branch waits for its generated files to be regenerated'
           elif [[ "$MERGE_OUTCOME" == failure ]]; then
             state='merge failed'
           elif [[ "$PUBLISH_OUTCOME" == failure ]]; then
