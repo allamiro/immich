@@ -588,7 +588,7 @@
   "choose": "Pilih",
   "choose_matching_people_to_merge": "Pilih orang yang sepadan untuk digabungkan",
   "city": "Bandar",
-  "cleanup_confirm_description": "Allamiro Photos menemui{count} aset (dicipta sebelum {date}) yang selamat disimpan didalam pelayan. Buang salinan daripada peranti ini?",
+  "cleanup_confirm_description": "Allamiro Photos menemui {count} aset (dicipta sebelum {date}) yang selamat disimpan didalam pelayan. Buang salinan daripada peranti ini?",
   "cleanup_confirm_prompt_title": "Buang daripada peranti ini?",
   "cleanup_preview_title": "Aset untuk dibuang ({count})",
   "cleanup_trash_hint": "Untuk dapatkan semula ruang kosong anda, buka app galeri sedia ada dan kosongkan tong sampah.",
