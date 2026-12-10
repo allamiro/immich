@@ -9,6 +9,7 @@ permissions: {}
 
 jobs:
   should_run:
+    if: ${{ github.repository == 'immich-app/immich' }}
     runs-on: ubuntu-latest
     outputs:
       should_run: ${{ steps.should_run.outputs.run }}
