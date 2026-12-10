@@ -4,6 +4,7 @@ export type BrandOverlay = {
   brand: string;
   token: string;
   keys: string[];
+  keepUpstreamKeys: string[];
   suffixSeparators: Record<string, string[]>;
   overrides: Record<string, Record<string, BrandOverride>>;
 };
@@ -70,6 +71,14 @@ export const brandLocale = (locale: string, messages: Messages, overlay: BrandOv
   const branded: Messages = { ...messages };
   const errors: string[] = [];
   const overrides = overlay.overrides[locale] ?? {};
+
+  if (locale === baseLocale) {
+    for (const key of overlay.keys) {
+      if (overlay.keepUpstreamKeys.includes(key)) {
+        errors.push(`${key}: is listed in keepUpstreamKeys, so it must keep upstream's text. Remove it from keys.`);
+      }
+    }
+  }
 
   for (const key of Object.keys(overrides)) {
     if (!overlay.keys.includes(key)) {

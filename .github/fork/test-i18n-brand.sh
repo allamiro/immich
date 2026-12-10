@@ -13,7 +13,8 @@ overlay() {
 {
   "brand": "Allamiro Photos",
   "token": "Immich",
-  "keys": ["welcome_to_immich", "upload_to_immich"],
+  "keys": ["welcome_to_immich", "upload_to_immich"${2:-}],
+  "keepUpstreamKeys": ["admin.backups_hide_reminder_description", "maintenance_restore_source_futo_backups"],
   "suffixSeparators": { "de": ["-"] },
   "overrides": {
     "cs": { "welcome_to_immich": { "upstream": "${1:-Vítejte v Immichi}", "value": "Vítejte v Allamiro Photos" } }
@@ -91,7 +92,32 @@ rm "$work/i18n/cs.json"
 check 'overrides of a deleted locale fail' 1 'cs: has overrides but cs.json no longer exists' \
   check "$work/i18n" "$work/overlay.json"
 
+locales
+overlay 'Vítejte v Immichi' ', "maintenance_restore_source_futo_backups"'
+check 'a FUTO Backups key in the overlay fails' 1 'maintenance_restore_source_futo_backups: is listed in keepUpstreamKeys' \
+  check "$work/i18n" "$work/overlay.json"
+
 check 'the repository overlay fits the repository translations' 0 'name Allamiro Photos' check "${root}/i18n"
+
+plugin() {
+  local name=$1 expected=$2 id=$3 code=$4 result
+  result=$(cd "${root}/web" && node --input-type=module -e '
+    const { forkI18nBrand } = await import("#lib/fork/i18n-brand/vite-plugin.ts");
+    const result = forkI18nBrand().transform(process.argv[2], process.argv[1]);
+    console.log(result === null ? "ignored" : JSON.parse(result.code).welcome_to_immich);
+  ' "$id" "$code" 2>&1)
+  if [[ "$result" == "$expected" ]]; then
+    echo "ok   ${name}"
+  else
+    echo "FAIL ${name}: '${result}', expected '${expected}'"
+    failures=$((failures + 1))
+  fi
+}
+
+futo="${root}/web/node_modules/@futo-org/backups-orchestrator-ui/dist/locales"
+plugin 'the web build brands a locale file' 'Welcome to Allamiro Photos' "${root}/i18n/en.json" "$(cat "${root}/i18n/en.json")"
+plugin 'the web build leaves the FUTO Backups messages alone' ignored "${futo}/en.js" 'export const messages = "Immich";'
+plugin 'the web build leaves JSON outside i18n alone' ignored "${futo}/en.json" '{"welcome_to_immich": "Immich"}'
 
 if [[ "$failures" -gt 0 ]]; then
   echo "${failures} case(s) failed"

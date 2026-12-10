@@ -4,6 +4,7 @@ const overlay = (overrides: BrandOverlay['overrides'] = {}): BrandOverlay => ({
   brand: 'Allamiro Photos',
   token: 'Immich',
   keys: ['welcome_to_immich', 'immich_logo'],
+  keepUpstreamKeys: ['admin.backups_hide_reminder_description'],
   suffixSeparators: { de: ['-'], et: ["'"] },
   overrides,
 });
@@ -182,6 +183,16 @@ describe('i18n brand overlay', () => {
       expect(errors).toEqual([expect.stringContaining('cs/welcome_to_immich')]);
     });
 
+    it('fails when a key that must keep upstream text is added to the overlay', () => {
+      const { errors } = brandLocale(
+        'en',
+        { welcome_to_immich: 'Welcome to Immich', immich_logo: 'Immich Logo', backups: 'Backups of Immich' },
+        { ...overlay(), keys: ['welcome_to_immich', 'immich_logo', 'backups'], keepUpstreamKeys: ['backups'] },
+      );
+
+      expect(errors).toEqual([expect.stringContaining('backups: is listed in keepUpstreamKeys')]);
+    });
+
     it('fails for an override of a key that is not in the overlay', () => {
       const { errors } = brandLocale(
         'cs',
@@ -209,6 +220,8 @@ describe('i18n brand overlay', () => {
 
       expect(messages.buy).toBe('Purchase Immich');
       expect(messages.official_immich_resources).toBe('Official Immich Resources');
+      expect(messages.admin.backups_hide_reminder_description).toContain('outside of Immich');
+      expect(messages.maintenance_restore_source_futo_backups).toBe('FUTO Backups');
     });
   });
 });
