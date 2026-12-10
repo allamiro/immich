@@ -334,6 +334,19 @@ void main() {
     verify(() => backgroundSync.syncLocal(full: true)).called(1);
   });
 
+  test('local sync skipped while inactive runs when the same resume continues', () async {
+    websocket.throwOnConnect = false;
+    await startResume();
+    lifeCycle.handleAppInactivity();
+    await untilCalled(() => backgroundSync.cancelResumeSyncs());
+    final resume = lifeCycle.handleAppResume();
+    await releaseResume();
+    await resume;
+
+    verify(() => backgroundSync.syncLocal(full: false)).called(1);
+    verify(() => backgroundSync.syncRemote()).called(1);
+  });
+
   test('first resume is skipped on a normal launch', () async {
     await lifeCycle.handleAppResume();
 

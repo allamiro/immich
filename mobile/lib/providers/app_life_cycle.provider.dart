@@ -86,6 +86,13 @@ class AppLifeCycleNotifier extends StateNotifier<AppLifeCycleEnum> {
 
     final backgroundManager = _ref.read(backgroundSyncProvider);
     bool full = false;
+    bool localSyncStarted = false;
+
+    Future<void> runLocalSync() => _safeRun(() {
+      localSyncStarted = true;
+      full = CurrentPlatform.isAndroid || _fullSyncPending;
+      return backgroundManager.syncLocal(full: full);
+    }, "syncLocal");
 
     // Drop any sync that froze mid-flight while the app was suspended so resume
     // starts fresh instead of awaiting the stale task (#28082). cancelResumeSyncs
@@ -93,10 +100,7 @@ class AppLifeCycleNotifier extends StateNotifier<AppLifeCycleEnum> {
     final localSync = delay.then((_) {
       unawaited(backgroundManager.cancelResumeSyncs());
 
-      return _safeRun(() {
-        full = CurrentPlatform.isAndroid || _fullSyncPending;
-        return backgroundManager.syncLocal(full: full);
-      }, "syncLocal");
+      return runLocalSync();
     });
 
     final isAuthenticated = _ref.read(authProvider).isAuthenticated;
@@ -115,6 +119,7 @@ class AppLifeCycleNotifier extends StateNotifier<AppLifeCycleEnum> {
       _wasPaused = true;
       return;
     }
+    final localSyncDone = localSyncStarted ? localSync : runLocalSync();
     if (full) {
       _fullSyncPending = false;
     }
@@ -125,7 +130,7 @@ class AppLifeCycleNotifier extends StateNotifier<AppLifeCycleEnum> {
     try {
       bool syncSuccess = false;
       await Future.wait([
-        localSync,
+        localSyncDone,
         _safeRun(() async {
           syncSuccess = await backgroundManager.syncRemote();
         }, "syncRemote"),
