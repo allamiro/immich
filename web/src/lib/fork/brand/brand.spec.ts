@@ -63,14 +63,17 @@ describe('Allamiro Photos branding', () => {
     expect(served).toBe(upstream);
   });
 
-  it('names the fork in the Logo component alt text', () => {
-    const branded = brandLogoComponent(uiComponents[logoComponentPath]);
-    expect(branded).toContain(`alt="${productLogoAlt}"`);
-    expect(branded).not.toContain('Immich logo');
+  it('names the fork in the Logo component unless it renders for upstream', () => {
+    const branded = brandLogoComponent(uiComponents[logoComponentPath], '/fork/upstream-brand.ts');
+    expect(branded).toContain('import { isUpstreamBrand, upstreamLogo } from "/fork/upstream-brand.ts";');
+    expect(branded).toContain(`alt={upstreamBrand ? "Immich logo" : "${productLogoAlt}"}`);
+    expect(branded).toContain('upstreamBrand ? upstreamLogo(variant, themeManager.value)');
   });
 
-  it('fails loudly when the Logo component changes its alt text', () => {
-    expect(() => brandLogoComponent('<img alt="Logo" />')).toThrow('Immich logo');
+  it('fails loudly when the Logo component changes', () => {
+    expect(() => brandLogoComponent('<img alt="Logo" />', '/fork/upstream-brand.ts')).toThrow(
+      'not found in the @immich/ui Logo component',
+    );
   });
 
   it("gives the @immich/ui supporter badge Immich's own logo", () => {
