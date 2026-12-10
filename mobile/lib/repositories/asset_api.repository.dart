@@ -72,24 +72,6 @@ class AssetApiRepository extends ApiRepository {
     return response.tags.orElse(null)?.map((tag) => Tag(id: tag.id, value: tag.value)).toList() ?? const [];
   }
 
-  Future<Set<String>> getChecksumsStoredOnServer(List<String> checksums) async {
-    final response = await checkNull(
-      _api.checkBulkUpload(
-        AssetBulkUploadCheckDto(
-          assets: [for (final checksum in checksums) AssetBulkUploadCheckItem(id: checksum, checksum: checksum)],
-        ),
-      ),
-    );
-
-    return {
-      for (final result in response.results)
-        if (result.action == AssetUploadAction.reject &&
-            result.reason.orElse(null) == AssetRejectReason.duplicate &&
-            result.isTrashed.orElse(null) == false)
-          result.id,
-    };
-  }
-
   Future<String> getChecksum(String id) async {
     return (await checkNull(_api.getAssetInfo(id))).checksum;
   }

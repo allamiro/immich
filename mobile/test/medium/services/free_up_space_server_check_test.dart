@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:immich_mobile/data/server/asset_checksum.dart';
 import 'package:immich_mobile/infrastructure/repositories/local_asset.repository.dart';
 import 'package:immich_mobile/infrastructure/repositories/settings.repository.dart';
 import 'package:immich_mobile/infrastructure/repositories/sync_stream.repository.dart';
 import 'package:immich_mobile/providers/cleanup.provider.dart';
-import 'package:immich_mobile/repositories/asset_api.repository.dart';
 import 'package:immich_mobile/services/cleanup.service.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:openapi/api.dart';
@@ -112,7 +112,7 @@ void main() {
     final cleanupService = CleanupService(
       LocalAssetRepository(ctx.db),
       assetMediaRepository,
-      AssetApiRepository(AssetsApi(apiClient), StacksApi(apiClient), TrashApi(apiClient)),
+      AssetChecksumApiRepository(AssetsApi(apiClient)),
     );
 
     sut = CleanupNotifier(cleanupService, userId, SettingsRepository.instance);
@@ -145,7 +145,7 @@ void main() {
     verifyNever(() => assetMediaRepository.deleteAll(any()));
     expect(await localOriginalExists(), isTrue);
     expect(result.deletedCount, 0);
-    expect(result.keptCount, 1);
+    expect(result.unconfirmedCount, 1);
   });
 
   test('keeps the local original when the server has the asset in its trash', () async {
@@ -157,7 +157,7 @@ void main() {
 
     verifyNever(() => assetMediaRepository.deleteAll(any()));
     expect(await localOriginalExists(), isTrue);
-    expect(result.keptCount, 1);
+    expect(result.unconfirmedCount, 1);
   });
 
   test('removes the local original when the server confirms its copy', () async {
@@ -170,6 +170,6 @@ void main() {
     verify(() => assetMediaRepository.deleteAll([localId])).called(1);
     expect(await localOriginalExists(), isFalse);
     expect(result.deletedCount, 1);
-    expect(result.keptCount, 0);
+    expect(result.unconfirmedCount, 0);
   });
 }

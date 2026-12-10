@@ -162,7 +162,8 @@ class _FreeUpSpaceSettingsState extends ConsumerState<FreeUpSpaceSettings> {
 
       await showDialog<void>(
         context: context,
-        builder: (ctx) => _DeleteSuccessDialog(deletedCount: result.deletedCount, keptCount: result.keptCount),
+        builder: (ctx) =>
+            _DeleteSuccessDialog(deletedCount: result.deletedCount, unconfirmedCount: result.unconfirmedCount),
       );
 
       if (mounted) {
@@ -171,10 +172,10 @@ class _FreeUpSpaceSettingsState extends ConsumerState<FreeUpSpaceSettings> {
       return;
     }
 
-    if (mounted && result.keptCount > 0) {
+    if (mounted && result.unconfirmedCount > 0) {
       await showDialog<void>(
         context: context,
-        builder: (ctx) => _NothingRemovedDialog(keptCount: result.keptCount),
+        builder: (ctx) => _NothingRemovedDialog(unconfirmedCount: result.unconfirmedCount),
       );
     }
 
@@ -720,9 +721,9 @@ class _DeleteConfirmationDialog extends StatelessWidget {
 
 class _DeleteSuccessDialog extends StatelessWidget {
   final int deletedCount;
-  final int keptCount;
+  final int unconfirmedCount;
 
-  const _DeleteSuccessDialog({required this.deletedCount, required this.keptCount});
+  const _DeleteSuccessDialog({required this.deletedCount, required this.unconfirmedCount});
 
   @override
   Widget build(BuildContext context) {
@@ -737,10 +738,10 @@ class _DeleteSuccessDialog extends StatelessWidget {
             style: context.textTheme.labelLarge?.copyWith(fontSize: 16),
             textAlign: TextAlign.center,
           ),
-          if (keptCount > 0) ...[
+          if (unconfirmedCount > 0) ...[
             const SizedBox(height: 16),
             Text(
-              context.t.cleanup_kept_unconfirmed_assets(count: keptCount),
+              context.t.cleanup_kept_unconfirmed_assets(count: unconfirmedCount),
               style: context.textTheme.labelLarge?.copyWith(fontSize: 16),
               textAlign: TextAlign.center,
             ),
@@ -759,9 +760,9 @@ class _DeleteSuccessDialog extends StatelessWidget {
 }
 
 class _NothingRemovedDialog extends StatelessWidget {
-  final int keptCount;
+  final int unconfirmedCount;
 
-  const _NothingRemovedDialog({required this.keptCount});
+  const _NothingRemovedDialog({required this.unconfirmedCount});
 
   @override
   Widget build(BuildContext context) {
@@ -769,7 +770,7 @@ class _NothingRemovedDialog extends StatelessWidget {
       icon: Icon(Icons.info_outline, color: context.colorScheme.primary, size: 48),
       title: Text(context.t.cleanup_nothing_removed),
       content: Text(
-        context.t.cleanup_kept_unconfirmed_assets(count: keptCount),
+        context.t.cleanup_kept_unconfirmed_assets(count: unconfirmedCount),
         style: context.textTheme.labelLarge?.copyWith(fontSize: 16),
         textAlign: TextAlign.center,
       ),
