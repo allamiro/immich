@@ -178,6 +178,7 @@
     onShortcut: () => {
       if (showSelectedFaces) {
         showSelectedFaces = false;
+        assetViewerManager.clearHighlightedFaces();
       } else {
         onClose();
       }
