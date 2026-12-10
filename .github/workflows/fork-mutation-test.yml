@@ -1,8 +1,8 @@
 # Mutation tests for the fork's "Move to album" feature. Fork Sync Upstream calls this workflow together
 # with Fork Regression after every merge; both must be green before a release is tagged or a build starts.
 #
-#   web     Stryker on moveAssetsToAlbumMutation and notifyMoveToAlbum in web/src/lib/queries/album.query.ts
-#   server  Stryker on moveAssets in server/src/services/album.service.ts
+#   web     Stryker on moveAssetsToAlbumMutation and notifyMoveToAlbum in web/src/lib/queries/album-move.query.ts
+#   server  Stryker on moveAssets in server/src/services/album-move.service.ts
 #   mobile  Dart has no maintained mutation testing tool that parses the language. The pub.dev package
 #           mutation_test does regular expression replacements on line ranges: it counts mutants that no
 #           longer compile as detected and its line ranges move whenever upstream edits a file. The mobile
@@ -52,10 +52,10 @@ on:
         type: string
   pull_request:
     paths:
-      - 'web/src/lib/queries/album.query.ts'
-      - 'web/src/lib/queries/album.query.spec.ts'
-      - 'server/src/services/album.service.ts'
-      - 'server/src/services/album.service.spec.ts'
+      - 'web/src/lib/queries/album-move.query.ts'
+      - 'web/src/lib/queries/album-move.query.spec.ts'
+      - 'server/src/services/album-move.service.ts'
+      - 'server/src/services/album-move.service.spec.ts'
       - 'mobile/lib/**/*album*'
       - 'mobile/test/**/*album*'
       - '.github/mutation/**'
