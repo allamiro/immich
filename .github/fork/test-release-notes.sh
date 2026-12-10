@@ -91,9 +91,44 @@ check_notes() {
     flunk "${name}: does not pull the new image name"
   fi
 
-  local legacy_line="- The same image is also published under its old name \`ghcr.io/allamiro/immich-server-allamiro:v3.4.1-fork.2\` until 2027-06-09. After that date the old name receives no updates; switch to \`ghcr.io/allamiro/allamiro-photos-server\`."
+  local argument legacy_image='' legacy_until='' migrations=''
+  for argument in "$@"; do
+    case "$argument" in
+      LEGACY_IMAGE=*) legacy_image=${argument#LEGACY_IMAGE=} ;;
+      MIGRATION_CHANGES=*) migrations=${argument#MIGRATION_CHANGES=} ;;
+      LEGACY_UNTIL=*) legacy_until=${argument#LEGACY_UNTIL=} ;;
+    esac
+  done
+
+  local database
+  database=$(sed -n '/^## Database$/,/^## /p' <<< "$notes")
+  if [[ -z "$migrations" ]]; then
+    if grep -qF 'uses the same database schema as upstream v3.4.1, because the fork adds no database migration' <<< "$database"; then
+      pass "${name}: says the schema is upstream's"
+    else
+      flunk "${name}: does not say the schema is upstream's"
+    fi
+  elif [[ "$migrations" == unknown ]]; then
+    if grep -qF 'compared with upstream v3.4.1 could not be checked' <<< "$database" && ! grep -q 'same database schema' <<< "$database"; then
+      pass "${name}: says the migrations could not be checked"
+    else
+      flunk "${name}: does not say the migrations could not be checked"
+    fi
+  else
+    local listed expected_list
+    listed=$(sed -nE "s/^- \`(.*)\`\$/\\1/p" <<< "$database")
+    expected_list=$(grep . <<< "$migrations")
+    if [[ "$listed" == "$expected_list" ]] && grep -qF 'This build changes database migrations compared with upstream v3.4.1:' <<< "$database" \
+      && ! grep -q 'same database schema' <<< "$database"; then
+      pass "${name}: lists exactly the changed migrations"
+    else
+      flunk "${name}: lists '${listed//$'\n'/ }', expected '${expected_list//$'\n'/ }'"
+    fi
+  fi
+
+  local legacy_line="- The same image is also published under its old name \`${legacy_image}:v3.4.1-fork.2\` until ${legacy_until}. After that date the old name receives no updates; switch to \`ghcr.io/allamiro/allamiro-photos-server\`."
   local legacy_count expected_count=0
-  [[ -z "${LEGACY:-}" ]] || expected_count=1
+  [[ -z "$legacy_image" ]] || expected_count=1
   legacy_count=$(grep -cxF -- "$legacy_line" <<< "$notes" || true)
   if [[ "$legacy_count" -eq "$expected_count" ]] && { [[ "$expected_count" -eq 1 ]] || [[ "$notes" != *immich-server-allamiro* ]]; }; then
     pass "${name}: old image name line count ${legacy_count}"
@@ -103,7 +138,7 @@ check_notes() {
 }
 
 check_notes 'first release, no migrations' PREVIOUS_TAG= MIGRATION_CHANGES=
-LEGACY=1 check_notes 'release while the old name is published' PREVIOUS_TAG=v3.4.1-fork.1 MIGRATION_CHANGES= \
+check_notes 'release while the old name is published' PREVIOUS_TAG=v3.4.1-fork.1 MIGRATION_CHANGES= \
   LEGACY_IMAGE=ghcr.io/allamiro/immich-server-allamiro LEGACY_UNTIL=2027-06-09
 check_notes 'later release, migrations unknown' PREVIOUS_TAG=v3.4.1-fork.1 MIGRATION_CHANGES=unknown
 check_notes 'changed migrations' PREVIOUS_TAG=v3.4.1-fork.1 \

@@ -20,6 +20,7 @@ from typing import Any
 SCHEMA = 2
 PACKAGES = "allamiro-photos-server,immich-server-allamiro"
 PRODUCT = "Allamiro Photos"
+LOGO = Path(__file__).with_name("logo.svg")
 CHANNEL_TAGS = ("latest", "main", "edge")
 BUILD_WORKFLOW = "fork-build-image.yml"
 RELEASE_TAG = re.compile(r"^v(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.]+?))?-fork\.(\d+)$")
@@ -105,7 +106,11 @@ def release_key(tag: str) -> tuple | None:
     if not match:
         return None
     major, minor, patch, pre, fork = match.groups()
-    return (int(major), int(minor), int(patch), 0 if pre else 1, pre or "", int(fork))
+    return (int(major), int(minor), int(patch), 0 if pre else 1, prerelease_key(pre), int(fork))
+
+
+def prerelease_key(pre: str | None) -> tuple:
+    return tuple((0, int(part), "") if part.isdigit() else (1, 0, part) for part in (pre or "").split(".") if part)
 
 
 def is_tracked_tag(tag: str) -> bool:
@@ -594,7 +599,7 @@ def write_outputs(history: dict[str, Any], out: Path, config: argparse.Namespace
     newest = summary["newest_release"]
     upstream = None
     if newest:
-        major, minor, patch, _, pre, _ = release_key(newest)
+        major, minor, patch, pre, _ = RELEASE_TAG.match(newest).groups()
         upstream = f"v{major}.{minor}.{patch}" + (f"-{pre}" if pre else "")
     files = {
         badges / "downloads.json": count_badge("image downloads (users)", summary["external"]),
@@ -605,9 +610,11 @@ def write_outputs(history: dict[str, Any], out: Path, config: argparse.Namespace
     }
     for path, content in files.items():
         path.write_text(json.dumps(content, indent=1 if path.name == "history.json" else None, sort_keys=True) + "\n")
+    (stats / "logo.svg").write_bytes(LOGO.read_bytes())
     (stats / "index.html").write_text(render_html(history, summary, config))
     (out / "index.html").write_text(
         f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{PRODUCT} image downloads</title>'
+        '<link rel="icon" type="image/svg+xml" href="stats/logo.svg">'
         '<meta http-equiv="refresh" content="0; url=stats/"></head>'
         f'<body><a href="stats/">{PRODUCT} image download stats</a></body></html>\n'
     )
@@ -718,13 +725,15 @@ def render_html(history: dict[str, Any], summary: dict[str, Any], config: argpar
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{PRODUCT} image downloads</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <style>
 :root {{ color-scheme: light dark; --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --card: #f6f8fa; --accent: #0969da; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --card: #151b23; --accent: #4493f8; }} }}
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
 main {{ max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }}
-h1 {{ font-size: 24px; line-height: 1.25; margin: 0 0 4px; }}
+h1 {{ display: flex; align-items: flex-start; gap: 8px; font-size: 24px; line-height: 1.25; margin: 0 0 4px; }}
+h1 img {{ flex: none; margin-block: calc((1lh - 32px) / 2); }}
 h2 {{ font-size: 18px; margin: 32px 0 8px; }}
 p {{ margin: 0 0 12px; }}
 a {{ color: var(--accent); }}
@@ -755,7 +764,7 @@ ul {{ margin: 0 0 12px; padding-left: 24px; }}
 </head>
 <body>
 <main>
-<h1>{PRODUCT} image downloads</h1>
+<h1><img src="logo.svg" alt="" width="32" height="32">{PRODUCT} image downloads</h1>
 <p class="muted">{names}: the server image of {PRODUCT}, an unofficial fork of Immich built from <a href="{e(repo_url)}">{e(config.repository)}</a>.{sum_note} Updated {e(updated)} UTC.</p>
 <div class="cards">
 <div class="card"><div class="value">~{summary['external']:,}</div><div class="label">by other people since {e(since)} UTC (estimate)</div></div>
