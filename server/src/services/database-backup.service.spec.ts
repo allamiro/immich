@@ -645,6 +645,38 @@ describe(DatabaseBackupService.name, () => {
       });
     });
 
+    describe('using URL with credentials and an empty host', () => {
+      beforeEach(() => {
+        const dbUrl = 'postgresql://mypg:my%2Fpwd@/myimmich?host=/var/run/postgresql';
+        const configMock = {
+          getEnv: () => ({ database: { config: { connectionType: 'url', url: dbUrl }, skipMigrations: false } }),
+          getWorker: () => ImmichWorker.Api,
+          isDev: () => false,
+        } as unknown as any;
+
+        sut = new DatabaseBackupService(
+          mocks.logger as never,
+          mocks.storage as never,
+          configMock as never,
+          mocks.systemMetadata as never,
+          mocks.process,
+          mocks.database as never,
+          mocks.user as never,
+          mocks.cron as never,
+          mocks.job as never,
+          void 0 as never,
+        );
+      });
+
+      it('should remove the password from the socket URL', async () => {
+        await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchObject({
+          args: ['postgresql://mypg@/myimmich?host=%2Fvar%2Frun%2Fpostgresql', '--clean', '--if-exists'],
+          databasePassword: 'my/pwd',
+          databaseUsername: 'mypg',
+        });
+      });
+    });
+
     describe('using bad URL', () => {
       beforeEach(() => {
         const dbUrl = 'post://gresql://mypg:myp@wd@myhos:t:1234/myimmich?sslmode=require&uselibpqcompat=true';

@@ -137,8 +137,9 @@ export class DatabaseBackupService {
       }
 
       let url = databaseConfig.url;
-      if (URL.canParse(databaseConfig.url)) {
-        const parsedUrl = new URL(databaseConfig.url);
+      const parsableUrl = toParsableDatabaseUrl(databaseConfig.url);
+      if (parsableUrl) {
+        const parsedUrl = new URL(parsableUrl);
         // remove known bad parameters
         parsedUrl.searchParams.delete('uselibpqcompat');
 
@@ -150,7 +151,7 @@ export class DatabaseBackupService {
         parsedUrl.password = '';
         parsedUrl.searchParams.delete('password');
 
-        url = parsedUrl.href;
+        url = parsedUrl.href.replace(EMPTY_HOST_PLACEHOLDER, '');
       }
 
       // assume typical values if we can't parse URL or not present
@@ -493,6 +494,20 @@ function decodeUrlComponent(value: string) {
   } catch {
     return value;
   }
+}
+
+const EMPTY_HOST_PLACEHOLDER = 'immich-empty-host';
+
+function toParsableDatabaseUrl(url: string) {
+  if (URL.canParse(url)) {
+    return url;
+  }
+
+  const urlWithPlaceholderHost = url.replace(
+    /^(postgres(?:ql)?:\/\/[^/]*@)\//,
+    (_match, authority: string) => `${authority}${EMPTY_HOST_PLACEHOLDER}/`,
+  );
+  return URL.canParse(urlWithPlaceholderHost) ? urlWithPlaceholderHost : undefined;
 }
 
 const SQL_DROP_CONNECTIONS = `
