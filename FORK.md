@@ -16,6 +16,7 @@ Changes begin on 14 November 2026.
 
 - **Move to album.** Select assets in an album and move them to another existing or new album in one step. The server adds the assets to the target album and removes them from the source album in a single database transaction, so a failed request moves nothing. The endpoint is `PUT /albums/{id}/assets/move`. It is available in the web app and the mobile app. The feature adds no database migration.
 - **Fork automation** in `.github/workflows/fork-*.yml`: image builds, a scheduled merge of upstream, and regression and mutation tests that check Move to album after every merge.
+- **Hardened Docker Compose example** in `docker/hardened/`: the server and machine-learning images with non-root users, read-only root filesystems, no capabilities, `no-new-privileges`, internal networks without internet access for Postgres, Valkey and machine learning, resource limits, log rotation and the database password as a Compose secret. Its README explains each setting, `docker/hardened/smoke-test.sh` checks them on a running stack, and [docs/docs/administration/allamiro-security.md](docs/docs/administration/allamiro-security.md) has a summary.
 - **Carried upstream pull requests** that are approved but not yet merged upstream are listed in [.github/fork/upstream-prs.md](.github/fork/upstream-prs.md). Each is dropped once upstream merges it.
 
 Everything else is upstream code. The fork merges upstream regularly, and conflicts are tracked as issues in this repository.
