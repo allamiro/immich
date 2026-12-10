@@ -155,14 +155,14 @@ class _FreeUpSpaceSettingsState extends ConsumerState<FreeUpSpaceSettings> {
       return;
     }
 
-    final deletedCount = await ref.read(cleanupProvider.notifier).deleteAssets();
+    final result = await ref.read(cleanupProvider.notifier).deleteAssets();
 
-    if (mounted && deletedCount > 0) {
+    if (mounted && result.deletedCount > 0) {
       ref.read(hapticFeedbackProvider.notifier).heavyImpact();
 
       await showDialog<void>(
         context: context,
-        builder: (ctx) => _DeleteSuccessDialog(deletedCount: deletedCount),
+        builder: (ctx) => _DeleteSuccessDialog(deletedCount: result.deletedCount, keptCount: result.keptCount),
       );
 
       if (mounted) {
@@ -171,7 +171,16 @@ class _FreeUpSpaceSettingsState extends ConsumerState<FreeUpSpaceSettings> {
       return;
     }
 
-    setState(() => _currentStep = CleanupStep.selectDate);
+    if (mounted && result.keptCount > 0) {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => _NothingRemovedDialog(keptCount: result.keptCount),
+      );
+    }
+
+    if (mounted) {
+      setState(() => _currentStep = CleanupStep.selectDate);
+    }
   }
 
   void _showAssetsPreview(List<LocalAsset> assets) {
@@ -711,8 +720,9 @@ class _DeleteConfirmationDialog extends StatelessWidget {
 
 class _DeleteSuccessDialog extends StatelessWidget {
   final int deletedCount;
+  final int keptCount;
 
-  const _DeleteSuccessDialog({required this.deletedCount});
+  const _DeleteSuccessDialog({required this.deletedCount, required this.keptCount});
 
   @override
   Widget build(BuildContext context) {
@@ -727,6 +737,14 @@ class _DeleteSuccessDialog extends StatelessWidget {
             style: context.textTheme.labelLarge?.copyWith(fontSize: 16),
             textAlign: TextAlign.center,
           ),
+          if (keptCount > 0) ...[
+            const SizedBox(height: 16),
+            Text(
+              context.t.cleanup_kept_unconfirmed_assets(count: keptCount),
+              style: context.textTheme.labelLarge?.copyWith(fontSize: 16),
+              textAlign: TextAlign.center,
+            ),
+          ],
           const SizedBox(height: 16),
           Text(
             context.t.cleanup_trash_hint,
@@ -734,6 +752,26 @@ class _DeleteSuccessDialog extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ],
+      ),
+      actions: [ElevatedButton(onPressed: () => ContextHelper(context).pop(), child: Text(context.t.done))],
+    );
+  }
+}
+
+class _NothingRemovedDialog extends StatelessWidget {
+  final int keptCount;
+
+  const _NothingRemovedDialog({required this.keptCount});
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      icon: Icon(Icons.info_outline, color: context.colorScheme.primary, size: 48),
+      title: Text(context.t.cleanup_nothing_removed),
+      content: Text(
+        context.t.cleanup_kept_unconfirmed_assets(count: keptCount),
+        style: context.textTheme.labelLarge?.copyWith(fontSize: 16),
+        textAlign: TextAlign.center,
       ),
       actions: [ElevatedButton(onPressed: () => ContextHelper(context).pop(), child: Text(context.t.done))],
     );
