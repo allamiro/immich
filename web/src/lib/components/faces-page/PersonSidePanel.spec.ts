@@ -6,7 +6,7 @@ import { test } from '#test/unit/fixtures.ts';
 import { renderWithTooltips } from '#test/unit/helpers.ts';
 import { AssetTypeEnum } from '@immich/sdk';
 import { expect } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { page } from 'vitest/browser';
 
 const openFacePicker = async (data: MockData, settle: () => Promise<unknown>) => {
   const alice = factory.person({ name: 'Alice' });
@@ -42,7 +42,7 @@ test('clears the highlighted face when the face picker is closed with Escape', a
   assetViewerManager.clearHighlightedFaces();
   await openFacePicker(data, settle);
 
-  await userEvent.keyboard('{Escape}');
+  dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
   await settle();
 
   expect(assetViewerManager.highlightedFaces).toEqual([]);
