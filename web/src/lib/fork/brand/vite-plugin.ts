@@ -1,44 +1,42 @@
-import { brandAssets, brandLogoComponent, keepUpstreamLogoInSupporterBadge } from '#lib/fork/brand/brand.ts';
+import { resolveBrandId, transformBrandCode, type BrandFiles } from '#lib/fork/brand/brand.ts';
 import type { Plugin } from 'vite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const uiAsset = /[/\\]@immich[/\\]ui[/\\]dist[/\\]assets[/\\]([^/\\?]+)(\?.*)?$/;
-const uiLogoComponent = /[/\\]@immich[/\\]ui[/\\]dist[/\\]components[/\\]Logo[/\\]Logo\.svelte$/;
-const uiSupporterBadge = /[/\\]@immich[/\\]ui[/\\]dist[/\\]components[/\\]SupporterBadge[/\\]SupporterBadge\.svelte$/;
-const dependency = /[/\\]node_modules[/\\]/;
-const upstreamLogoComponent = fileURLToPath(new URL('UpstreamLogo.svelte', import.meta.url));
+const brandFile = (file: string) => fileURLToPath(new URL(file, import.meta.url));
 
-const toBrandAsset = (id: string) => {
-  const match = uiAsset.exec(id);
-  const replacement = match ? brandAssets[match[1]] : undefined;
-  if (!match || !replacement) {
-    return null;
-  }
-
-  return fileURLToPath(new URL(`assets/${replacement}`, import.meta.url)) + (match[2] ?? '');
+const files: BrandFiles = {
+  brandAsset: (file) => brandFile(`assets/${file}`),
+  upstreamLogoComponent: brandFile('UpstreamLogo.svelte'),
+  upstreamBrandModule: brandFile('upstream-brand.ts'),
+  futoUiShim: brandFile('futo-ui.ts'),
 };
 
 export const forkBrand = (): Plugin => ({
   name: 'fork:brand',
   enforce: 'pre',
+  config: () => ({
+    optimizeDeps: {
+      exclude: ['@immich/ui'],
+      include: ['@immich/ui > svelte-highlight'],
+    },
+  }),
   resolveId(source, importer) {
-    if (!importer || !dependency.test(importer) || !source.includes('immich-logo')) {
+    if (!importer) {
       return null;
     }
 
     const [file] = importer.split('?', 1);
-    return toBrandAsset(path.isAbsolute(source) ? source : path.resolve(path.dirname(file), source));
+    const target = source.startsWith('.') ? path.resolve(path.dirname(file), source) : source;
+    return resolveBrandId(target, file, files);
   },
   transform(code, id) {
-    if (uiLogoComponent.test(id)) {
-      return { code: brandLogoComponent(code), map: null };
+    const [file, query] = id.split('?', 2);
+    if (query && !/^v=\w+$/.test(query)) {
+      return null;
     }
 
-    if (uiSupporterBadge.test(id)) {
-      return { code: keepUpstreamLogoInSupporterBadge(code, upstreamLogoComponent), map: null };
-    }
-
-    return null;
+    const branded = transformBrandCode(code, file, files);
+    return branded === null ? null : { code: branded, map: null };
   },
 });
