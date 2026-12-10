@@ -686,19 +686,11 @@ describe(LibraryService.name, () => {
 
         await sut.watchAll();
 
-        expect(mocks.job.queue).toHaveBeenCalledWith({
-          name: JobName.LibrarySyncAssets,
-          data: {
-            libraryId: library.id,
-            importPaths: library.importPaths,
-            exclusionPatterns: library.exclusionPatterns,
-            assetIds: [asset.id],
-            progressCounter: 1,
-            totalAssets: 1,
-          },
-        });
+        expect(mocks.job.queueAll).toHaveBeenCalledExactlyOnceWith([
+          { name: JobName.SidecarCheck, data: { id: asset.id, source: 'upload' } },
+        ]);
         expect(mocks.asset.getByLibraryIdAndOriginalPath).toHaveBeenCalledWith(library.id, '/foo/photo.jpg');
-        expect(mocks.job.queue).not.toHaveBeenCalledWith(expect.objectContaining({ name: JobName.LibrarySyncFiles }));
+        expect(mocks.job.queue).not.toHaveBeenCalled();
       });
 
       it('should import a changed file that is not yet an asset', async () => {
