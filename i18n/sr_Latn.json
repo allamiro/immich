@@ -638,7 +638,7 @@
   "backup_background_service_in_progress_notification": "Pravljenje rezervnih kopija zapisa…",
   "backup_controller_page_albums": "Napravi rezervnu kopiju albuma",
   "backup_controller_page_background_battery_info_link": "Pokaži mi kako",
-  "backup_controller_page_background_battery_info_message": "Za najpouzdanije pravljenje rezervnih kopija, ugasite bilo koju opciju u optimizacijama koje bi sprečavale Allamiro Photos sa pravilnim radom.\n\nOvaj postupak varira od uređaja do uređaja, proverite potrebne korake za Vaš uređaj.",
+  "backup_controller_page_background_battery_info_message": "Za najpouzdanije pravljenje rezervnih kopija, ugasite bilo koju opciju u optimizacijama koje bi sprečavale Allamiro Photos da pravilno radi.\n\nOvaj postupak varira od uređaja do uređaja, proverite potrebne korake za Vaš uređaj.",
   "backup_controller_page_background_battery_info_ok": "OK",
   "backup_controller_page_background_battery_info_title": "Optimizacija Baterije",
   "backup_controller_page_background_delay": "Vreme između pravljejna rezervnih kopija zapisa: {duration}",
