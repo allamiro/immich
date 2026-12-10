@@ -122,14 +122,14 @@ for platform in $platforms; do
 
   title=$(jq -r '.config.Labels["org.opencontainers.image.title"] // ""' <<< "$config")
   exempt_title=''
-  if [[ "$title" == "${FORK_PRODUCT} "* ]]; then
-    ok "${platform}: title '${title}' names ${FORK_PRODUCT}"
-  elif [[ "${ACCEPT_PRE_RENAME_TITLE:-false}" == true && "$title" == "$FORK_PRE_RENAME_TITLE" ]]; then
-    exempt_title=$title
-    ok "${platform}: title '${title}' is the unchanged title of a release built before the rename"
-  else
-    problem "${platform}: title '${title}' does not start with ${FORK_PRODUCT}"
-  fi
+  case "$(title_kind "$title" "${ACCEPT_PRE_RENAME_TITLE:-false}")" in
+    current) ok "${platform}: title '${title}' names ${FORK_PRODUCT}" ;;
+    pre-rename)
+      exempt_title=$title
+      ok "${platform}: title '${title}' is the unchanged title of a release built before the rename"
+      ;;
+    *) problem "${platform}: title '${title}' does not start with ${FORK_PRODUCT}" ;;
+  esac
   retired_labels=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" --arg exempt "$exempt_title" '.config.Labels // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | select(.key != "org.opencontainers.image.title" or .value != $exempt) | "\(.key)=\(.value)"' <<< "$config")
   if [[ -z "$retired_labels" ]]; then
     ok "${platform}: no LABEL names ${FORK_RETIRED_PRODUCT}"
@@ -189,14 +189,14 @@ done <<< "$EXPECTED_LABELS"
 
 index_title=$(jq -r '.annotations["org.opencontainers.image.title"] // ""' <<< "$manifest")
 exempt_annotation=''
-if [[ "$index_title" == "${FORK_PRODUCT} "* ]]; then
-  ok "index: title '${index_title}' names ${FORK_PRODUCT}"
-elif [[ "${ACCEPT_PRE_RENAME_TITLE:-false}" == true && "$index_title" == "$FORK_PRE_RENAME_TITLE" ]]; then
-  exempt_annotation=$index_title
-  ok "index: title '${index_title}' is the unchanged title of a release built before the rename"
-else
-  problem "index: title '${index_title}' does not start with ${FORK_PRODUCT}"
-fi
+case "$(title_kind "$index_title" "${ACCEPT_PRE_RENAME_TITLE:-false}")" in
+  current) ok "index: title '${index_title}' names ${FORK_PRODUCT}" ;;
+  pre-rename)
+    exempt_annotation=$index_title
+    ok "index: title '${index_title}' is the unchanged title of a release built before the rename"
+    ;;
+  *) problem "index: title '${index_title}' does not start with ${FORK_PRODUCT}" ;;
+esac
 retired_annotations=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" --arg exempt "$exempt_annotation" '.annotations // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | select(.key != "org.opencontainers.image.title" or .value != $exempt) | "\(.key)=\(.value)"' <<< "$manifest")
 if [[ -z "$retired_annotations" ]]; then
   ok "index: no annotation names ${FORK_RETIRED_PRODUCT}"
