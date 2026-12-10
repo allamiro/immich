@@ -1944,7 +1944,9 @@ jobs:
             echo "# Web"
             echo "mise //:sdk:install && mise //:sdk:build && mise //web:install"
             echo "mise //web:check"
-            echo "mise //web:test --run src/lib/queries/album-move.query.spec.ts"
+            echo "mise //web:test --run src/lib/queries/album-move.query.spec.ts src/lib/services/album-move.service.spec.ts src/lib/modals/AssetMoveDuplicatesModal.spec.ts src/lib/queries/album-add-notice.spec.ts"
+            echo "mise //web:playwright-install && mise //web:build"
+            echo "(cd web && mise exec -- pnpm exec playwright test test/medium/specs/albums/album-move.spec.ts)"
             echo
             echo "# Mobile"
             echo "(cd mobile && mise install)"
