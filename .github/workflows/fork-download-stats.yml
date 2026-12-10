@@ -79,6 +79,7 @@ jobs:
           STATS_RUN_SLACK_MINUTES: ${{ vars.STATS_RUN_SLACK_MINUTES || '10' }}
           STATS_OWN_WORKFLOWS: ${{ vars.STATS_OWN_WORKFLOWS || 'fork-build-image.yml' }}
           STATS_FAILURE_THRESHOLD: ${{ vars.STATS_FAILURE_THRESHOLD || '2' }}
+          STATS_PACKAGES: ${{ vars.STATS_PACKAGES || 'allamiro-photos-server,immich-server-allamiro' }}
         run: |
           set +e
           python3 -I .github/fork/download-stats.py \
