@@ -10,7 +10,7 @@ run-name: ${{ (inputs.copy-release || inputs.ref) && format('Fork Build Image of
 #
 # Two runner acquisitions in sequence: the native amd64 and arm64 builds in parallel, then one
 # publish job. Each job runs .github/fork/resolve.sh, which derives tags, labels and the release
-# rules from the ref alone, so no job outputs are passed and a gate fails before anything is pushed.
+# rules from the ref alone, so the build jobs need no outputs and a gate fails before anything is pushed.
 # The publish job pushes only the release or branch tag and the commit tag, checks the published
 # image, and moves latest, edge or main only after every check passed. A newer run for the same ref
 # cancels older builds but never a publish job that has started.
