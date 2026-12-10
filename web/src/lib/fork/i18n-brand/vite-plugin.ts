@@ -1,15 +1,20 @@
 import { brandLocale, type BrandOverlay } from '#lib/fork/i18n-brand/i18n-brand.ts';
 import type { Plugin } from 'vite';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const overlayFile = fileURLToPath(new URL('overlay.json', import.meta.url));
-const i18nDir = fileURLToPath(new URL('../../../../../i18n', import.meta.url));
+const i18nDir = realpathSync(fileURLToPath(new URL('../../../../../i18n', import.meta.url)));
+
+const isLocaleFile = (file: string) =>
+  path.extname(file) === '.json' &&
+  path.basename(path.dirname(file)) === path.basename(i18nDir) &&
+  realpathSync(path.dirname(file)) === i18nDir;
 
 const toLocale = (id: string) => {
   const [file, query] = id.split('?', 2);
-  if (query || path.dirname(file) !== i18nDir || path.extname(file) !== '.json') {
+  if (query || !isLocaleFile(file)) {
     return;
   }
 
