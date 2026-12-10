@@ -13,7 +13,7 @@ trap 'rm -rf "$work"' EXIT
 repository=allamiro/immich
 run_id=123456789
 commit=0123456789abcdef0123456789abcdef01234567
-package=immich-server-allamiro
+package=allamiro-photos-server
 failures=0
 
 pass() { echo "ok   $*"; }

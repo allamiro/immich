@@ -23,6 +23,8 @@ set -euo pipefail
 
 # shellcheck source=SCRIPTDIR/tag-policy.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/tag-policy.sh"
+# shellcheck source=SCRIPTDIR/registry.sh
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/registry.sh"
 
 if [[ $# -ne 2 ]]; then
   echo "usage: $0 <image> <manifest-list-digest>" >&2
@@ -118,6 +120,23 @@ for platform in $platforms; do
     fi
   done <<< "$EXPECTED_LABELS"
 
+  title=$(jq -r '.config.Labels["org.opencontainers.image.title"] // ""' <<< "$config")
+  exempt_title=''
+  case "$(title_kind "$title" "${ACCEPT_PRE_RENAME_TITLE:-false}")" in
+    current) ok "${platform}: title '${title}' names ${FORK_PRODUCT}" ;;
+    pre-rename)
+      exempt_title=$title
+      ok "${platform}: title '${title}' is the unchanged title of a release built before the rename"
+      ;;
+    *) problem "${platform}: title '${title}' does not start with ${FORK_PRODUCT}" ;;
+  esac
+  retired_labels=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" --arg exempt "$exempt_title" '.config.Labels // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | select(.key != "org.opencontainers.image.title" or .value != $exempt) | "\(.key)=\(.value)"' <<< "$config")
+  if [[ -z "$retired_labels" ]]; then
+    ok "${platform}: no LABEL names ${FORK_RETIRED_PRODUCT}"
+  else
+    problem "${platform}: LABEL names ${FORK_RETIRED_PRODUCT}: ${retired_labels}"
+  fi
+
   upstream_labels=$(jq -r '.config.Labels // {} | to_entries[] | select(.value | test("immich-app"; "i")) | "\(.key)=\(.value)"' <<< "$config")
   if [[ -z "$upstream_labels" ]]; then
     ok "${platform}: no LABEL names immich-app"
@@ -168,39 +187,22 @@ while IFS= read -r pair; do
   fi
 done <<< "$EXPECTED_LABELS"
 
-tag_digest() {
-  local output errors
-  errors=$(mktemp)
-  if output=$(retry docker buildx imagetools inspect "${image}:$1" --format '{{json .Manifest}}' 2> "$errors"); then
-    jq -r '.digest // empty' <<< "$output"
-  elif grep -qi 'not found' "$errors"; then
-    echo ''
-  else
-    echo "error: $(tail -n 1 "$errors")"
-  fi
-  rm -f "$errors"
-}
-
-for tag in $EXPECTED_TAGS; do
-  actual=$(RETRY_ATTEMPTS=3 tag_digest "$tag")
-  if [[ "$actual" == "$digest" ]]; then
-    ok "tag ${tag} -> ${digest}"
-  else
-    problem "tag ${tag} points at '${actual}'"
-  fi
-done
-
-for tag in $PROMOTED_TAGS; do
-  if grep -qxF "$tag" <<< "$(tr ' ' '\n' <<< "$EXPECTED_TAGS")"; then
-    continue
-  fi
-  actual=$(RETRY_ATTEMPTS=1 tag_digest "$tag")
-  if [[ "$actual" == "$digest" ]]; then
-    problem "${tag} points at this build, which should not move it"
-  else
-    ok "${tag} not moved to this build (${actual:-absent})"
-  fi
-done
+index_title=$(jq -r '.annotations["org.opencontainers.image.title"] // ""' <<< "$manifest")
+exempt_annotation=''
+case "$(title_kind "$index_title" "${ACCEPT_PRE_RENAME_TITLE:-false}")" in
+  current) ok "index: title '${index_title}' names ${FORK_PRODUCT}" ;;
+  pre-rename)
+    exempt_annotation=$index_title
+    ok "index: title '${index_title}' is the unchanged title of a release built before the rename"
+    ;;
+  *) problem "index: title '${index_title}' does not start with ${FORK_PRODUCT}" ;;
+esac
+retired_annotations=$(jq -r --arg name "$FORK_RETIRED_PRODUCT" --arg exempt "$exempt_annotation" '.annotations // {} | to_entries[] | select(.value | ascii_downcase | contains($name | ascii_downcase)) | select(.key != "org.opencontainers.image.title" or .value != $exempt) | "\(.key)=\(.value)"' <<< "$manifest")
+if [[ -z "$retired_annotations" ]]; then
+  ok "index: no annotation names ${FORK_RETIRED_PRODUCT}"
+else
+  problem "index: annotation names ${FORK_RETIRED_PRODUCT}: ${retired_annotations}"
+fi
 
 repository_path=${image#*/}
 registry=${image%%/*}
@@ -210,6 +212,34 @@ if [[ -n "${REGISTRY_TOKEN:-}" ]]; then
 else
   token=$(retry curl -fsS "https://${registry}/token?scope=${scope}" | jq -r .token)
 fi
+
+tag_digest() {
+  RETRY_ATTEMPTS=3 registry_tag_digest "$registry" "$repository_path" "$token" "$1"
+}
+
+for tag in $EXPECTED_TAGS; do
+  if ! actual=$(tag_digest "$tag"); then
+    problem "tag ${tag} could not be read: ${actual}"
+  elif [[ "$actual" == "$digest" ]]; then
+    ok "tag ${tag} -> ${digest}"
+  else
+    problem "tag ${tag} points at '${actual:-nothing}'"
+  fi
+done
+
+for tag in $PROMOTED_TAGS; do
+  if grep -qxF "$tag" <<< "$(tr ' ' '\n' <<< "$EXPECTED_TAGS")"; then
+    continue
+  fi
+  if ! actual=$(tag_digest "$tag"); then
+    problem "${tag} could not be read, so it is unknown whether this build moved it: ${actual}"
+  elif [[ "$actual" == "$digest" ]]; then
+    problem "${tag} points at this build, which should not move it"
+  else
+    ok "${tag} not moved to this build (${actual:-absent})"
+  fi
+done
+
 headers=$(mktemp)
 trap 'rm -f "$headers"' EXIT
 all_tags=''
