@@ -1,3 +1,4 @@
+import { NotFoundException } from '@nestjs/common';
 import { SystemMetadataKey } from 'src/enum.js';
 import { Resource } from 'src/resource-paths.js';
 import { ServerService } from 'src/services/server.service.js';
@@ -130,6 +131,12 @@ describe(ServerService.name, () => {
   describe('ping', () => {
     it('should respond with pong', () => {
       expect(sut.ping()).toEqual({ res: 'pong' });
+    });
+  });
+
+  describe('getApkLinks', () => {
+    it('should not link to APKs because the fork publishes none', () => {
+      expect(() => sut.getApkLinks()).toThrow(NotFoundException);
     });
   });
 
