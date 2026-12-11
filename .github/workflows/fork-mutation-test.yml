@@ -74,7 +74,7 @@ jobs:
         id: select
         env:
           REQUESTED_TARGET: ${{ inputs.target || 'all' }}
-          WEB_TARGET: '{"target":"web","directory":"web","functions":"moveAssetsToAlbumMutation notifyMoveToAlbum getMovedToast getAssetIdsAlreadyInAlbum src/lib/services/album-move.service.ts:findAssetsAlreadyInAlbum src/lib/services/album-move.service.ts:moveAssetsToAlbum src/lib/queries/album-add-notice.ts:getAlbumName src/lib/queries/album-add-notice.ts:notifyAddedDuplicates","setup-tasks":"//:sdk:install //:sdk:build //web:install //web:playwright-install"}'
+          WEB_TARGET: '{"target":"web","directory":"web","functions":"moveAssetsToAlbumMutation notifyMoveToAlbum getMovedToast getAssetIdsAlreadyInAlbum src/lib/services/album-move.service.ts:confirmMoveSelection src/lib/services/album-move.service.ts:findAssetsAlreadyInAlbum src/lib/services/album-move.service.ts:moveAssetsToAlbum src/lib/queries/album-add-notice.ts:getAlbumName src/lib/queries/album-add-notice.ts:notifyAddedDuplicates","setup-tasks":"//:sdk:install //:sdk:build //web:install //web:playwright-install"}'
           SERVER_TARGET: '{"target":"server","directory":"server","functions":"moveAssets","setup-tasks":"//server:install //:plugins //native:node:build"}'
         run: |
           mobile=false

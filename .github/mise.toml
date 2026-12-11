@@ -14,6 +14,7 @@ run = [
   "python3 -I fork/test-download-stats.py",
   "bash fork/test-registry.sh",
   "bash fork/test-release-notes.sh",
+  "bash fork/test-migration-changes.sh",
   "bash fork/test-copy-release-image.sh",
   "bash fork/test-resolve-image-source.sh",
   "bash fork/test-tag-policy.sh",
@@ -21,4 +22,6 @@ run = [
   "bash fork/test-resolve.sh",
   "bash fork/test-sync-issue.sh",
   "bash fork/test-upstream-spec.sh",
+  "bash fork/test-i18n-brand.sh",
+  "bash fork/test-quick-start.sh README.md ../FORK.md",
 ]

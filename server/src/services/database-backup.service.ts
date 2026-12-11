@@ -141,15 +141,22 @@ export class DatabaseBackupService {
       }
 
       let url = databaseConfig.url;
-      if (URL.canParse(databaseConfig.url)) {
-        const parsedUrl = new URL(databaseConfig.url);
+      const parsableUrl = toParsableDatabaseUrl(databaseConfig.url);
+      if (parsableUrl) {
+        const parsedUrl = new URL(parsableUrl);
+        const queryPassword = getLastQueryValue(parsedUrl.search, 'password');
         // remove known bad parameters
-        parsedUrl.searchParams.delete('uselibpqcompat');
+        parsedUrl.search = withoutQueryParameter(parsedUrl.search, 'uselibpqcompat');
 
         databaseUsername = parsedUrl.username || parsedUrl.searchParams.get('user');
-        databasePassword = parsedUrl.password;
+        databasePassword = queryPassword ?? decodeUrlComponent(parsedUrl.password);
 
-        url = parsedUrl.href;
+        // the password is handed over via `PGPASSWORD`, so that it is not visible
+        // in the arguments of the spawned process
+        parsedUrl.password = '';
+        parsedUrl.search = withoutQueryParameter(parsedUrl.search, 'password');
+
+        url = parsableUrl === databaseConfig.url ? parsedUrl.href : removeEmptyHostPlaceholder(parsedUrl.href);
       }
 
       // assume typical values if we can't parse URL or not present
@@ -491,6 +498,59 @@ export class DatabaseBackupService {
 
     this.logger.log(`Database Restore Success`);
   }
+}
+
+// `URL` exposes the userinfo section percent-encoded, while `PGPASSWORD` expects the raw value
+function decodeUrlComponent(value: string) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+function getLastQueryValue(search: string, key: string) {
+  let value: string | undefined;
+  for (const parameter of search.slice(1).split('&')) {
+    const separator = parameter.indexOf('=');
+    if (separator !== -1 && decodeUrlComponent(parameter.slice(0, separator)) === key) {
+      value = decodeUrlComponent(parameter.slice(separator + 1));
+    }
+  }
+  return value;
+}
+
+function withoutQueryParameter(search: string, key: string) {
+  const parameters = search
+    .slice(1)
+    .split('&')
+    .filter((parameter) => {
+      const separator = parameter.indexOf('=');
+      const name = separator === -1 ? parameter : parameter.slice(0, separator);
+      return parameter !== '' && decodeUrlComponent(name) !== key;
+    });
+  return parameters.length > 0 ? `?${parameters.join('&')}` : '';
+}
+
+const EMPTY_HOST_PLACEHOLDER = 'immich-empty-host';
+
+function toParsableDatabaseUrl(url: string) {
+  if (URL.canParse(url)) {
+    return url;
+  }
+
+  const urlWithPlaceholderHost = url.replace(
+    /^(postgres(?:ql)?:\/\/[^/]*@)\//,
+    (_match, authority: string) => `${authority}${EMPTY_HOST_PLACEHOLDER}/`,
+  );
+  return URL.canParse(urlWithPlaceholderHost) ? urlWithPlaceholderHost : undefined;
+}
+
+function removeEmptyHostPlaceholder(url: string) {
+  return url.replace(
+    new RegExp(`^(postgres(?:ql)?://(?:[^/]*@)?)${EMPTY_HOST_PLACEHOLDER}/`),
+    (_match, authority: string) => `${authority}/`,
+  );
 }
 
 const SQL_DROP_CONNECTIONS = `

@@ -1,3 +1,4 @@
+import 'package:immich_mobile/data/server/asset_checksum.dart';
 import 'package:immich_mobile/data/server/tag.dart';
 import 'package:immich_mobile/infrastructure/repositories/remote_exif.repository.dart';
 import 'package:immich_mobile/repositories/asset_api.repository.dart';
@@ -9,6 +10,8 @@ import 'package:immich_mobile/repositories/permission.repository.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockAssetApiRepository extends Mock implements AssetApiRepository {}
+
+class MockAssetChecksumApiRepository extends Mock implements AssetChecksumApiRepository {}
 
 class MockAssetMediaRepository extends Mock implements AssetMediaRepository {}
 

@@ -4,7 +4,7 @@ Allamiro Photos is an unofficial, personal fork of Immich ([immich-app/immich](h
 
 ## Name
 
-IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the fork's own pages (the front page `.github/README.md`, this file, the release notes and the download statistics page) do not use Immich's logo. The fork has its own logo, a fan of three photo prints, shown on the front page and the download statistics page. Upstream's `README.md` in the repository root is upstream's file and keeps Immich's logo. The fork uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app inside the image is still upstream's interface and shows upstream's name and logo in some places. The mobile apps built from `main` and from the stable line `fork/v3.4` are named Allamiro Photos and use the fork's logo as their launcher and notification icon. Fork releases up to v3.4.2-fork.1 still have a launcher icon derived from upstream's logo.
+IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the fork's own pages (the front page `.github/README.md`, this file, the release notes and the download statistics page) do not use Immich's logo. The fork has its own logo, a fan of three photo prints, shown on the front page and the download statistics page. Upstream's `README.md` in the repository root is upstream's file and keeps Immich's logo. The fork uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app, the emails the server sends and the screens and widgets of the mobile app show the fork's logo, and page titles, emails, widgets and the interface texts in every language name the fork. FUTO Backups' own texts stay as upstream ships them, and Immich's purchase and supporter screens keep Immich's logo because they sell FUTO's product. The mobile apps built from `main` are named Allamiro Photos on the home screen and use the fork's logo as their launcher and notification icon. Fork releases up to v3.4.2-fork.1 have a launcher icon derived from upstream's logo; `FORK.md` on `fork/v3.4` describes the icon of the stable line's current builds.
 
 The fork is published under the same license as upstream, the GNU Affero General Public License v3 (see [LICENSE](LICENSE)). All upstream copyright notices are unchanged. The source for every published image or app build is this repository, at the commit named in the image tag.
 
@@ -33,6 +33,15 @@ Fork Sync Upstream calls two workflows after every merge of upstream, and both m
 
 Upstream's strings are translated in upstream's Weblate project and reach the fork through its regular merge of upstream. Strings that exist only in this fork, such as the Move to album labels and messages, are not part of that Weblate project, so they are added to `i18n/en.json` and translated directly in this repository's other locale files: currently 75 of them, while the remaining locales show the English text. This is the fork's only exception to the rule in `AGENTS.md` that only `i18n/en.json` is edited by hand. These translations have not been reviewed by native speakers; if one reads wrong, please open an issue in this repository with the language, the string and a better wording.
 
+The strings in which the app names itself in everyday screens, such as "Welcome to Immich", the delete and empty-trash warnings and the mobile permission texts, say Allamiro Photos in every language. The fork does not edit upstream's values in `i18n/*.json` for this, because Weblate changes them all the time and every edit would conflict with the next merge of upstream. Instead the build derives the fork's wording from upstream's current text:
+
+- `web/src/lib/fork/i18n-brand/overlay.json` lists the keys to rename (`keys`). For each of them, in every locale, the build takes upstream's current value and replaces the word Immich with Allamiro Photos where it stands on its own. When upstream rewords a string, the fork's wording follows on the next build.
+- Where that replacement would be wrong or is not possible, the overlay holds the fork's full value for that locale and key (`overrides`), together with the upstream value it was written for. This is the case when the name is inflected ("v Immichi", "Immich'in", "Immichiin"), written in lower case, transliterated ("ইমিচ", "இம்மிச்") or glued to a word, and when a translation does not name the product at all; such a translation is stored unchanged. `suffixSeparators` lists the locales that attach a hyphen or apostrophe suffix to any name unchanged, so that "Immich-Server" becomes "Allamiro Photos-Server" there without an override.
+- The web build applies the overlay with a Vite plugin (`web/src/lib/fork/i18n-brand/vite-plugin.ts`, registered in `web/vite.config.ts`), so the image build and `mise //web:dev` use it. The mobile translation codegen (`mise //mobile:translation`, part of `mise //mobile:codegen`) writes branded copies of the locale files to `mobile/.dart_tool/i18n-brand` and generates the Dart translations from them. The server does not use these strings.
+- `node web/src/lib/fork/i18n-brand/cli.ts check i18n` checks the overlay against upstream's files. It fails when a key of the overlay is no longer in `i18n/en.json` (upstream deleted or renamed it), when upstream changed a value that has an override, when a value can neither be derived nor has an override, when an override does not name Allamiro Photos or still names Immich, and when a locale with overrides was deleted. It runs in `mise //.github:fork-test` and in Fork Regression, which gates every merge of upstream; the web build and the mobile codegen fail for the same reasons, so stale wording is never shipped. To fix a failure, update the override's `upstream` and `value`, remove an override that is no longer needed, or replace a renamed key in `keys`.
+
+FUTO Backups stays exactly as upstream ships it. Its own screens, such as the Backups page, the "Set up Backups" button and the "Not backed up" notice, take their texts from the `@futo-org/backups-orchestrator-ui` package, which the overlay never touches, and the keys of `i18n/*.json` that only FUTO Backups uses are listed in `keepUpstreamKeys`; the check fails if one of them is added to `keys`. Strings about the upstream project keep the name Immich too: the purchase and supporter texts, FUTO, "Official Immich Resources", My Immich, the support texts, the version announcement, "What's new", the administration texts that describe the server software, and links to upstream's documentation. To rename another string, add its key to `keys` and run the check; it lists the locales that need an override.
+
 ## Container image
 
 ```
@@ -59,16 +68,26 @@ Every image names this repository as its source. The About dialog and `/api/serv
 
 A `vX.Y.Z-fork.N` build uses the same database schema as upstream release `vX.Y.Z`, because the fork adds no migration. An `edge` build follows upstream development, whose migrations only move forward. Use a separate test instance or back up your database before trying it.
 
-To use it, put a fork release tag on the server image in the upstream `docker-compose.yml`, and in `.env` set `IMMICH_VERSION` to the upstream release it is based on (`vX.Y.Z` for `vX.Y.Z-fork.N`), so that the machine-learning container runs the same version. Leave everything else as it is:
+## Quick start
+
+Put the newest stable fork release on the server image in upstream's `docker-compose.yml`, and set `IMMICH_VERSION` in `.env` to the upstream release it is built on, so that the machine-learning container runs the same version. Leave everything else as it is:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:vX.Y.Z-fork.N
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.2
 ```
+
+```dotenv
+IMMICH_VERSION=v3.4.2
+```
+
+`latest` follows the newest stable release as well; with it, change `IMMICH_VERSION` when the release notes name a new upstream base.
 
 ## Releases
 
 Each `vX.Y.Z-fork.N` tag has a GitHub release in this repository: <https://github.com/allamiro/immich/releases>. Its notes are written by the build from facts: the upstream release it is based on, the fork commit and its changes, the image digest and platforms. Upstream's release notes describe upstream's changes only. Android APKs are attached to the same release only when they are signed with this repository's release keystore.
+
+When a stable release becomes `latest`, the job "Point the quick start at the release" of Fork Build Image checks out the default branch, runs `.github/fork/quick-start.sh` with the release tag, and commits the new values of the Quick start blocks in `.github/README.md` and this file as github-actions[bot], with the message `docs(fork): point the quick start at vX.Y.Z-fork.N`. The script changes only the image line and the `IMMICH_VERSION` line inside the fenced blocks under the heading Quick start, refuses a file that has not exactly one of each there, and changes neither file when one of them already names a newer release. The job pushes nothing when the values are already current, and refuses to push a change to any other file.
 
 ## Download statistics
 

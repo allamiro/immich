@@ -43,6 +43,17 @@ const forSidecarJob = (
   };
 };
 
+const moved = (asset: ReturnType<typeof getForMetadataExtraction>) => ({
+  ...asset,
+  originalPath: '/library/IMG_123.jpg',
+  files: asset.files.map((file) => ({ ...file, path: '/library/IMG_123.jpg.xmp' })),
+});
+
+const mockMove = (mocks: ServiceMocks, asset: ReturnType<typeof getForMetadataExtraction>) => {
+  mocks.assetJob.getForMetadataExtraction.mockResolvedValueOnce(asset).mockResolvedValue(moved(asset));
+  mocks.assetJob.getForSidecarCheckJob.mockResolvedValueOnce(moved(asset)).mockResolvedValue(moved(asset));
+};
+
 const makeFaceTags = (
   face: Partial<{ Name: string }> = {},
   orientation?: ImmichTags['Orientation'],
@@ -89,6 +100,7 @@ describe(MetadataService.name, () => {
     ({ sut, mocks } = newTestService(MetadataService));
 
     mockReadTags();
+    mocks.assetJob.getForSidecarCheckJob.mockResolvedValue(void 0);
 
     mocks.config.getWorker.mockReturnValue(ImmichWorker.Microservices);
 
@@ -213,6 +225,68 @@ describe(MetadataService.name, () => {
           localDateTime: sidecarDate,
         }),
       );
+    });
+
+    describe('when the storage template moves the files during extraction', () => {
+      it('should read the sidecar again from its new path', async () => {
+        const asset = getForMetadataExtraction(AssetFactory.from().file({ type: AssetFileType.Sidecar }).build());
+        mockMove(mocks, asset);
+        mocks.metadata.readTags.mockReset();
+        mocks.metadata.readTags.mockImplementation((path) =>
+          Promise.resolve(path === '/library/IMG_123.jpg.xmp' ? { TagsList: ['tag-a'] } : {}),
+        );
+
+        await sut.handleMetadataExtraction({ id: asset.id });
+
+        expect(mocks.metadata.readTags).toHaveBeenCalledWith('/library/IMG_123.jpg.xmp');
+        expect(mocks.asset.upsertExif).toHaveBeenCalledTimes(1);
+        expect(mocks.asset.upsertExif).toHaveBeenCalledWith(
+          expect.objectContaining({ exif: expect.objectContaining({ tags: ['tag-a'] }) }),
+        );
+      });
+
+      it('should read the original again when it was already gone', async () => {
+        const asset = getForMetadataExtraction(AssetFactory.create());
+        mockMove(mocks, asset);
+        mocks.metadata.readTags.mockReset();
+        mocks.metadata.readTags.mockResolvedValue({});
+        mocks.storage.stat.mockRejectedValueOnce(Object.assign(new Error('missing'), { code: 'ENOENT' }));
+        mocks.storage.stat.mockResolvedValue({ size: 123_456, mtime: new Date(), mtimeMs: 0, birthtimeMs: 0 } as Stats);
+
+        await sut.handleMetadataExtraction({ id: asset.id });
+
+        expect(mocks.storage.stat).toHaveBeenLastCalledWith('/library/IMG_123.jpg');
+        expect(mocks.asset.upsertExif).toHaveBeenCalledTimes(1);
+      });
+
+      it('should still fail when the original is missing and did not move', async () => {
+        const asset = getForMetadataExtraction(AssetFactory.create());
+        mocks.assetJob.getForMetadataExtraction.mockResolvedValue(asset);
+        mocks.assetJob.getForSidecarCheckJob.mockResolvedValue(asset);
+        mocks.storage.stat.mockRejectedValue(new Error('missing'));
+
+        await expect(sut.handleMetadataExtraction({ id: asset.id })).rejects.toThrow('missing');
+
+        expect(mocks.asset.upsertExif).not.toHaveBeenCalled();
+      });
+
+      it('should stop reading again after three attempts', async () => {
+        const asset = getForMetadataExtraction(AssetFactory.create());
+        let moves = 0;
+        mocks.assetJob.getForMetadataExtraction.mockImplementation(() =>
+          Promise.resolve({ ...asset, originalPath: `/library/${moves}.jpg` }),
+        );
+        mocks.assetJob.getForSidecarCheckJob.mockImplementation(() =>
+          Promise.resolve({ ...asset, originalPath: `/library/${++moves}.jpg` }),
+        );
+        mocks.metadata.readTags.mockReset();
+        mocks.metadata.readTags.mockResolvedValue({});
+
+        await sut.handleMetadataExtraction({ id: asset.id });
+
+        expect(mocks.storage.stat).toHaveBeenCalledTimes(3);
+        expect(mocks.asset.upsertExif).toHaveBeenCalledTimes(1);
+      });
     });
 
     it('should take the file modification date when missing exif and earlier than creation date', async () => {
@@ -1971,7 +2045,9 @@ describe(MetadataService.name, () => {
       await sut.handleQueueSidecar({ force: true });
 
       expect(mocks.assetJob.streamForSidecar).toHaveBeenCalledWith(true);
-      expect(mocks.job.queueAll).toHaveBeenCalledWith([{ name: JobName.SidecarCheck, data: { id: asset.id } }]);
+      expect(mocks.job.queueAll).toHaveBeenCalledWith([
+        { name: JobName.SidecarCheck, data: { id: asset.id, force: true } },
+      ]);
     });
 
     it('should queue assets without sidecar files', async () => {
@@ -1981,7 +2057,9 @@ describe(MetadataService.name, () => {
       await sut.handleQueueSidecar({ force: false });
 
       expect(mocks.assetJob.streamForSidecar).toHaveBeenCalledWith(false);
-      expect(mocks.job.queueAll).toHaveBeenCalledWith([{ name: JobName.SidecarCheck, data: { id: asset.id } }]);
+      expect(mocks.job.queueAll).toHaveBeenCalledWith([
+        { name: JobName.SidecarCheck, data: { id: asset.id, force: false } },
+      ]);
     });
   });
 
@@ -2244,13 +2322,13 @@ describe(MetadataService.name, () => {
         GPSLatitude: gps,
         GPSLongitude: gps,
       });
-      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, [
-        'description',
-        'latitude',
-        'longitude',
-        'dateTimeOriginal',
-        'timeZone',
-      ]);
+      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, {
+        description,
+        latitude: gps,
+        longitude: gps,
+        dateTimeOriginal: new Date(date).toISOString(),
+        timeZone: asset.exifInfo.timeZone,
+      });
     });
 
     it('should write rating', async () => {
@@ -2261,7 +2339,7 @@ describe(MetadataService.name, () => {
       mocks.assetJob.getForSidecarWriteJob.mockResolvedValue(getForSidecarWrite(asset));
       await expect(sut.handleSidecarWrite({ id: asset.id })).resolves.toBe(JobStatus.Success);
       expect(mocks.metadata.writeTags).toHaveBeenCalledWith(asset.files[0].path, { Rating: 4 });
-      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, ['rating']);
+      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, { rating: 4 });
     });
 
     it('should write null rating as 0', async () => {
@@ -2272,7 +2350,7 @@ describe(MetadataService.name, () => {
       mocks.assetJob.getForSidecarWriteJob.mockResolvedValue(getForSidecarWrite(asset));
       await expect(sut.handleSidecarWrite({ id: asset.id })).resolves.toBe(JobStatus.Success);
       expect(mocks.metadata.writeTags).toHaveBeenCalledWith(asset.files[0].path, { Rating: 0 });
-      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, ['rating']);
+      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, { rating: null });
     });
   });
 
