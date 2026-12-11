@@ -4,6 +4,7 @@
   import { ocrManager } from '#lib/stores/ocr.svelte.ts';
   import { alwaysLoadOriginalFile } from '#lib/stores/preferences.store.ts';
   import { calculateBoundingBoxMatrix, getOcrBoundingBoxes, type Point } from '#lib/utils/ocr-utils.ts';
+  import { getPartialPanoramaCenter } from '#lib/utils/panorama.ts';
   import type { AssetOcrResponseDto } from '@immich/sdk';
   import { shortcuts } from '@immich/ui';
   import {
@@ -230,7 +231,18 @@
       viewer.addEventListener(events.ZoomUpdatedEvent.type, zoomHandler, { passive: true });
     }
 
-    const onReadyHandler = () => updateOcrBoxes(ocrManager.showOverlay, false);
+    const centerOnCroppedArea = () => {
+      const center = getPartialPanoramaCenter(viewer.state.textureData.panoData);
+      if (center) {
+        viewer.rotate(center);
+      }
+    };
+
+    const onReadyHandler = () => {
+      centerOnCroppedArea();
+      updateOcrBoxes(ocrManager.showOverlay, false);
+    };
+
     const updateHandler = () => updateOcrBoxes(ocrManager.showOverlay, true);
     viewer.addEventListener(events.ReadyEvent.type, onReadyHandler);
     viewer.addEventListener(events.PositionUpdatedEvent.type, updateHandler);
