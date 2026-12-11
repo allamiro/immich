@@ -86,7 +86,7 @@ test('moves the selection into the album and out of Photos', async ({ page, data
     body: { assetIds: selected.map(({ id }) => id) },
   });
 
-  await page.getByRole('button', { name: 'move_to_album_view_album', exact: true }).click();
+  await page.getByRole('button', { name: 'view_album', exact: true }).click();
   await expect(page).toHaveURL(Route.viewAlbum({ id: album.id }));
   await expect(app.timeline.thumbnail(selected[0])).toBeVisible();
   await expect(app.timeline.thumbnail(selected[1])).toBeVisible();
