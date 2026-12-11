@@ -33,6 +33,9 @@ const buckets: Record<string, ServerAsset[]> = {
     { id: 'taken-abroad', fileCreatedAt: '2024-06-15T08:00:00.000Z', localOffsetHours: 2 },
     { id: 'same-time-later', fileCreatedAt: '2024-06-10T12:00:00.000Z', localOffsetHours: 0 },
     { id: 'same-time-earlier', fileCreatedAt: '2024-06-10T11:00:00.000Z', localOffsetHours: 1 },
+    { id: 'burst-first', fileCreatedAt: '2024-06-05T10:00:00.000Z', localOffsetHours: 0 },
+    { id: 'burst-middle', fileCreatedAt: '2024-06-05T10:00:00.000Z', localOffsetHours: 0 },
+    { id: 'burst-last', fileCreatedAt: '2024-06-05T10:00:00.000Z', localOffsetHours: 0 },
   ],
   '2024-05-01T00:00:00.000Z': [{ id: 'older', fileCreatedAt: '2024-05-01T12:00:00.000Z', localOffsetHours: 0 }],
   '2024-01-01T00:00:00.000Z': [{ id: 'oldest', fileCreatedAt: '2024-01-01T12:00:00.000Z', localOffsetHours: 0 }],
@@ -91,6 +94,17 @@ describe('TimelineManager range selection', () => {
 
     await expect(rangeIds(timelineManager, 'same-time-earlier', 'same-time-later')).resolves.toEqual(
       between('same-time-later', 'same-time-earlier'),
+    );
+  });
+
+  test('selects only the neighbours of the middle of three assets taken at the same time', async ({ api }) => {
+    const timelineManager = await newTimeline(api);
+
+    await expect(rangeIds(timelineManager, 'burst-middle', 'burst-first')).resolves.toEqual(
+      between('burst-first', 'burst-middle'),
+    );
+    await expect(rangeIds(timelineManager, 'burst-middle', 'burst-last')).resolves.toEqual(
+      between('burst-middle', 'burst-last'),
     );
   });
 
