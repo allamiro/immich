@@ -91,6 +91,21 @@ void main() {
       expect(albums.first.assetCount, 2);
     });
 
+    test('excludes the hidden motion part of a live photo from assetCount', () async {
+      final user = await ctx.newUser();
+      final album = await ctx.newRemoteAlbum(ownerId: user.id);
+      final motion = await ctx.newRemoteAsset(ownerId: user.id, type: .video, visibility: .hidden);
+      final still = await ctx.newRemoteAsset(ownerId: user.id, livePhotoVideoId: motion.id);
+      final archived = await ctx.newRemoteAsset(ownerId: user.id, visibility: .archive);
+      for (final asset in [still, motion, archived]) {
+        await ctx.newRemoteAlbumAsset(albumId: album.id, assetId: asset.id);
+      }
+
+      expect((await sut.getAll()).single.assetCount, 2);
+      expect((await sut.get(album.id))?.assetCount, 2);
+      expect((await sut.getAlbumsContainingAsset(still.id)).single.assetCount, 2);
+    });
+
     test('returns album without assets', () async {
       final user = await ctx.newUser();
       final album = await ctx.newRemoteAlbum(ownerId: user.id);
