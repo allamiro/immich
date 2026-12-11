@@ -4,12 +4,15 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - 'mobile/**'
+      - 'mobile/ios/**'
+      - 'mobile/pubspec.*'
+      - 'mobile/packages/**'
+      - 'mobile/pigeon/**'
       - 'native/**'
       - '.github/workflows/fork-check-ios.yml'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions: {}

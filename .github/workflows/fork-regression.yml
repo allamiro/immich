@@ -45,12 +45,13 @@ on:
       - 'open-api/immich-openapi-specs.json'
       - 'packages/sdk/src/fetch-client.ts'
       - 'i18n/en.json'
-      - '.github/fork/**'
+      - '.github/fork/assert-vitest-tests.sh'
+      - '.github/fork/upstream-spec.sh'
       - '.github/workflows/fork-regression.yml'
 
 concurrency:
-  group: fork-regression-${{ inputs.ref || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: fork-regression-${{ contains(github.workflow_ref, '/.github/workflows/fork-regression.yml@') && format('run-{0}', github.event.pull_request.head.repo.full_name || github.repository) || format('gate-{0}-{1}', github.run_id, github.run_attempt) }}-${{ inputs.ref || github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ contains(github.workflow_ref, '/.github/workflows/fork-regression.yml@') }}
 
 permissions: {}
 
@@ -78,7 +79,7 @@ env:
 jobs:
   openapi:
     name: OpenAPI clients
-    if: ${{ github.repository_owner != 'immich-app' }}
+    if: ${{ github.repository_owner != 'immich-app' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
