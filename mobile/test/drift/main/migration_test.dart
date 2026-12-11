@@ -51,7 +51,7 @@ void main() {
               as String;
       final untypedSql = strictSql
           .replaceAllMapped(
-            RegExp(r'"(\w+)" (TEXT|INTEGER)'),
+            RegExp(r'"(\w+)" (TEXT|INTEGER|REAL)'),
             (match) => '"${match[1]}" BLOB',
           )
           .replaceAll(', STRICT', '');
@@ -147,6 +147,33 @@ void main() {
             .map((row) => row.data)
             .getSingle();
         expect(row, {'updated_at': '1752000000', 'duration_ms': 1500});
+        await db.close();
+      },
+    );
+
+    test(
+      'local asset coordinates stored as text or blob are cast to REAL before the column is added',
+      () async {
+        final schema = await verifier.schemaAt(34);
+        final raw = schema.rawDatabase;
+        insertIgnoringColumnTypes(raw, 'local_asset_entity', '''
+          INSERT INTO local_asset_entity (id, name, type, created_at, updated_at, latitude, longitude)
+          VALUES ('damaged', 'damaged.jpg', 1, '2026-07-24T10:00:00.000Z', '2026-07-24T10:00:00.000Z', '51.5', x'2D302E3132')
+        ''');
+        expect(
+          raw.select('PRAGMA quick_check(local_asset_entity)').first.values,
+          isNot(['ok']),
+        );
+
+        final db = Drift(schema.newConnection());
+        await verifier.migrateAndValidate(db, 35);
+
+        expect(await quickCheck(db, 'local_asset_entity'), ['ok']);
+        final row = await db
+            .customSelect('SELECT latitude, longitude FROM local_asset_entity')
+            .map((row) => row.data)
+            .getSingle();
+        expect(row, {'latitude': 51.5, 'longitude': -0.12});
         await db.close();
       },
     );

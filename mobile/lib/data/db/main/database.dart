@@ -450,12 +450,20 @@ Future<void> _healV33DateTimes(GeneratedDatabase db) async {
   }
 }
 
+const _storageClassesByColumnType = {
+  'TEXT': "'null', 'text'",
+  'INTEGER': "'null', 'integer'",
+  'REAL': "'null', 'real', 'integer'",
+};
+
 Future<void> _castToColumnTypes(GeneratedDatabase db, String table) async {
+  final columnTypes = _storageClassesByColumnType.keys.map((type) => "'$type'").join(', ');
   final columns = await db
-      .customSelect("SELECT name, type FROM pragma_table_info('$table') WHERE type IN ('TEXT', 'INTEGER')")
+      .customSelect("SELECT name, type FROM pragma_table_info('$table') WHERE type IN ($columnTypes)")
       .map((row) => (name: '"${row.read<String>('name')}"', type: row.read<String>('type')))
       .get();
-  String mismatch(({String name, String type}) c) => "typeof(${c.name}) NOT IN ('null', '${c.type.toLowerCase()}')";
+  String mismatch(({String name, String type}) c) =>
+      'typeof(${c.name}) NOT IN (${_storageClassesByColumnType[c.type]})';
   final assignments = columns.map(
     (c) => '${c.name} = CASE WHEN ${mismatch(c)} THEN CAST(${c.name} AS ${c.type}) ELSE ${c.name} END',
   );
