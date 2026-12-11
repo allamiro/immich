@@ -25,5 +25,9 @@ IMMICH_BUNDLE_ID_DEV = app.futo.immich
 // Build scheme suffixes (`.debug`/`.profile`) will be appended
 IMMICH_GROUP_ID = group.app.immich.share
 
+IMMICH_DISPLAY_NAME = Allamiro Photos
+IMMICH_DISPLAY_NAME_SUFFIX[config=Debug] = -Debug
+IMMICH_DISPLAY_NAME_SUFFIX[config=Profile] = -Profile
+
 // Optional per-developer configuration override
 #include? "Signing.local.xcconfig"

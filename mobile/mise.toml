@@ -183,7 +183,8 @@ run = "flutter run"
 description = "Generate i18n loader"
 hide = true
 run = [
-  "dart run easy_localization:generate -S ../i18n",
+  "node ../web/src/lib/fork/i18n-brand/cli.ts write ../i18n .dart_tool/i18n-brand",
+  "dart run easy_localization:generate -S .dart_tool/i18n-brand",
   "dart format lib/generated/codegen_loader.g.dart",
 ]
 depends = ["//:open-api-dart"]
