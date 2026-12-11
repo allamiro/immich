@@ -251,6 +251,31 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
     });
   }
 
+  Future<void> moveTimelineAssets(String albumId, List<String> assetIds) async {
+    if (assetIds.isEmpty) {
+      return;
+    }
+
+    final albumAssets = assetIds.map(
+      (assetId) => RemoteAlbumAssetEntityCompanion(albumId: Value(albumId), assetId: Value(assetId)),
+    );
+    const archived = RemoteAssetEntityCompanion(visibility: Value(AssetVisibility.archive));
+
+    await _db.transaction(() async {
+      await _db.batch((batch) {
+        batch.insertAll(_db.remoteAlbumAssetEntity, albumAssets, mode: InsertMode.insertOrIgnore);
+        for (final assetId in assetIds) {
+          batch.update(_db.remoteAssetEntity, archived, where: (row) => row.id.equals(assetId));
+        }
+      });
+
+      final album = _db.update(_db.remoteAlbumEntity)
+        ..where((row) => row.id.equals(albumId) & row.thumbnailAssetId.isNull());
+
+      await album.write(RemoteAlbumEntityCompanion(thumbnailAssetId: Value(assetIds.first)));
+    });
+  }
+
   Future<Set<String>> getAssetIdsInAlbum(String albumId, Iterable<String> assetIds) async {
     final found = <String>{};
     for (final slice in assetIds.toSet().slices(kDriftMaxChunk)) {

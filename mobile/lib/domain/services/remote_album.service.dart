@@ -203,6 +203,16 @@ class RemoteAlbumService {
     return result.moved;
   }
 
+  Future<List<String>> moveTimelineAssets({required String albumId, required List<String> assetIds}) async {
+    final result = await _albumApiRepository.moveTimelineAssets(albumId, assetIds);
+
+    if (result.moved.isNotEmpty) {
+      await _repository.moveTimelineAssets(albumId, result.moved);
+    }
+
+    return result.moved;
+  }
+
   /// !TODO The name here is not clear as we have addAssets method above,
   /// which is only add remote assets to album, for the next PR, we will allow
   /// adding local assets from album from the timeline as well with this flow.

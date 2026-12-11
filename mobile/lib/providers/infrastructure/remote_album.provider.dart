@@ -221,6 +221,19 @@ class RemoteAlbumNotifier extends Notifier<RemoteAlbumState> {
     }
   }
 
+  Future<List<String>> moveTimelineAssets({required String albumId, required List<String> assetIds}) async {
+    try {
+      final movedIds = await _remoteAlbumService.moveTimelineAssets(albumId: albumId, assetIds: assetIds);
+      if (movedIds.isNotEmpty) {
+        await _refreshAlbumInState(albumId);
+      }
+      return movedIds;
+    } catch (error, stack) {
+      _logger.severe('Failed to move timeline assets to album $albumId', error, stack);
+      rethrow;
+    }
+  }
+
   /// Links a freshly-uploaded local asset to an album using its new remote ID,
   /// upserting a placeholder remote asset row so the local DB join survives
   /// until the next sync catches up.
