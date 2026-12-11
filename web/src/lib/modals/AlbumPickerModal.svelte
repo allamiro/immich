@@ -165,7 +165,7 @@
 
 <Modal title={modalTitle} {onClose} size="small">
   <ModalBody>
-    <div class="mb-2 flex max-h-100 flex-col">
+    <div class={['mb-2 flex flex-col', multiple ? 'max-h-100' : 'h-full sm:max-h-100']}>
       {#if loading}
         <!-- eslint-disable-next-line svelte/require-each-key -->
         {#each { length: 3 } as _}
