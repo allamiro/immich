@@ -477,16 +477,9 @@ jobs:
           UPSTREAM_BASE_COMMIT: ${{ steps.source.outputs.upstream-base-commit }}
           SOURCE_COMMIT: ${{ steps.source.outputs.source-commit }}
         run: |
-          changes=unknown
-          if comparison=$(gh api "repos/${REPOSITORY}/compare/${UPSTREAM_BASE_COMMIT}...${SOURCE_COMMIT}" \
-            --jq '{count: (.files | length), files: [.files[].filename]}'); then
-            # The compare API lists at most 300 files.
-            if [[ $(jq .count <<< "$comparison") -lt 300 ]]; then
-              changes=$(jq -r '.files[] | select(startswith("server/src/schema/migrations/"))' <<< "$comparison")
-            fi
-          fi
-          if [[ "$changes" == unknown ]]; then
-            echo "::warning::Could not list the files that differ from upstream ${BASE}; the notes say so."
+          if ! changes=$(tools/.github/fork/migration-changes.sh); then
+            changes=unknown
+            echo "::warning::Could not list the migrations that differ from upstream ${BASE}; the notes say so."
           fi
           delimiter="FORK_EOF_$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
           {

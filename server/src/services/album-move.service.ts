@@ -2,7 +2,7 @@ import { BadRequestException, ForbiddenException, Injectable } from '@nestjs/com
 import { AlbumMoveAssetsDto } from 'src/dtos/album-move.dto.js';
 import { BulkIdErrorReason, BulkIdResponseDto } from 'src/dtos/asset-ids.response.dto.js';
 import { AuthDto } from 'src/dtos/auth.dto.js';
-import { Permission } from 'src/enum.js';
+import { AssetVisibility, Permission } from 'src/enum.js';
 import { Resource } from 'src/resource-paths.js';
 import { BaseService } from 'src/services/base.service.js';
 import { isGranted } from 'src/utils/access.js';
@@ -32,6 +32,10 @@ export class AlbumMoveService extends BaseService {
     const sourceAssetIds = await this.albumRepository.getAssetIds(id, assetIds);
     const targetAssetIds = await this.albumRepository.getAssetIds(targetAlbumId, [...sourceAssetIds]);
     const shareableAssetIds = await this.checkAccess({ auth, permission: Permission.AssetShare, ids: sourceAssetIds });
+    const sourceAssets = await this.assetRepository.getByIds([...sourceAssetIds]);
+    const lockedAssetIds = new Set(
+      sourceAssets.filter(({ visibility }) => visibility === AssetVisibility.Locked).map(({ id }) => id),
+    );
 
     const results: BulkIdResponseDto[] = [];
     for (const assetId of assetIds) {
@@ -41,7 +45,9 @@ export class AlbumMoveService extends BaseService {
         continue;
       }
 
-      const hasAccess = shareableAssetIds.has(assetId) || (canAlwaysRemove.has(id) && targetAssetIds.has(assetId));
+      const hasAccess =
+        !lockedAssetIds.has(assetId) &&
+        (shareableAssetIds.has(assetId) || (canAlwaysRemove.has(id) && targetAssetIds.has(assetId)));
       if (!hasAccess) {
         results.push({ id: assetId, success: false, error: BulkIdErrorReason.NO_PERMISSION });
         continue;
