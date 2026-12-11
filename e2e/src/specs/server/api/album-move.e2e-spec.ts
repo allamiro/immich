@@ -34,13 +34,14 @@ const findInBothAlbums = async (accessToken: string, sourceId: string, targetId:
 };
 
 describe('/albums', () => {
+  let admin: LoginResponseDto;
   let user1: LoginResponseDto;
   let user2: LoginResponseDto;
 
   beforeAll(async () => {
     await utils.resetDatabase();
 
-    const admin = await utils.adminSetup();
+    admin = await utils.adminSetup();
 
     [user1, user2] = await Promise.all([
       utils.userSetup(admin.accessToken, createUserDto.user1),
@@ -506,6 +507,388 @@ describe('/albums', () => {
           const missingPermission = canEditAssets(scenario.source) ? 'albumAsset.create' : 'albumAsset.delete';
           expect(status).toBe(400);
           expect(body).toEqual(errorDto.badRequest(`Not found or no ${missingPermission} access`));
+        }
+      });
+    });
+  });
+
+  describe('PUT /albums/:id/assets/move-from-timeline', () => {
+    let mover: LoginResponseDto;
+    let partner: LoginResponseDto;
+    let stranger: LoginResponseDto;
+
+    const getAssetState = async (assetId: string, albumId: string) => {
+      const client = await utils.connectDatabase();
+      const { rows } = await client.query<{ visibility: AssetVisibility; deletedAt: Date | null }>(
+        'SELECT "visibility", "deletedAt" FROM "asset" WHERE "id" = $1',
+        [assetId],
+      );
+      const [asset] = rows;
+      const { rowCount } = await client.query('SELECT 1 FROM "album_asset" WHERE "albumId" = $1 AND "assetId" = $2', [
+        albumId,
+        assetId,
+      ]);
+      return { inAlbum: rowCount === 1, visibility: asset.visibility, trashed: asset.deletedAt !== null };
+    };
+
+    const moveFromTimeline = (albumId: string, assetIds: string[], accessToken = mover.accessToken) =>
+      request(app)
+        .put(`/albums/${albumId}/assets/move-from-timeline`)
+        .set('Authorization', `Bearer ${accessToken}`)
+        .send({ assetIds });
+
+    const untouched = { inAlbum: false, visibility: AssetVisibility.Timeline, trashed: false };
+    const moved = { inAlbum: true, visibility: AssetVisibility.Archive, trashed: false };
+
+    beforeAll(async () => {
+      [mover, partner, stranger] = await Promise.all([
+        utils.userSetup(admin.accessToken, createUserDto.create('timeline-mover')),
+        utils.userSetup(admin.accessToken, createUserDto.create('timeline-partner')),
+        utils.userSetup(admin.accessToken, createUserDto.create('timeline-stranger')),
+      ]);
+      await utils.createPartner(partner.accessToken, mover.userId);
+    });
+
+    it('should require authentication', async () => {
+      const [asset, album] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAlbum(mover.accessToken, { albumName: 'album' }),
+      ]);
+
+      const { status } = await request(app)
+        .put(`/albums/${album.id}/assets/move-from-timeline`)
+        .send({ assetIds: [asset.id] });
+
+      expect(status).toBe(401);
+      expect(await getAssetState(asset.id, album.id)).toEqual(untouched);
+    });
+
+    it('should add own assets to an own album and archive them', async () => {
+      const [asset1, asset2, asset3] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAsset(mover.accessToken),
+        utils.createAsset(mover.accessToken),
+      ]);
+      const album = await utils.createAlbum(mover.accessToken, { albumName: 'album' });
+
+      const { status, body } = await moveFromTimeline(album.id, [asset1.id, asset2.id]);
+
+      expect(status).toBe(200);
+      expect(body).toEqual([
+        expect.objectContaining({ id: asset1.id, success: true }),
+        expect.objectContaining({ id: asset2.id, success: true }),
+      ]);
+      expect(await getAssetState(asset1.id, album.id)).toEqual(moved);
+      expect(await getAssetState(asset2.id, album.id)).toEqual(moved);
+      expect(await getAssetState(asset3.id, album.id)).toEqual(untouched);
+
+      const { body: assetBody } = await request(app)
+        .get(`/assets/${asset1.id}`)
+        .set('Authorization', `Bearer ${mover.accessToken}`);
+      expect(assetBody).toEqual(expect.objectContaining({ id: asset1.id, visibility: AssetVisibility.Archive }));
+
+      const { body: albumBody } = await request(app)
+        .get(`/albums/${album.id}`)
+        .set('Authorization', `Bearer ${mover.accessToken}`);
+      expect(albumBody).toEqual(expect.objectContaining({ assetCount: 2, albumThumbnailAssetId: asset1.id }));
+      expect(new Date(albumBody.updatedAt).getTime()).toBeGreaterThan(new Date(album.updatedAt).getTime());
+    });
+
+    it('should archive an asset that is already in the album', async () => {
+      const asset = await utils.createAsset(mover.accessToken);
+      const album = await utils.createAlbum(mover.accessToken, { albumName: 'album', assetIds: [asset.id] });
+
+      const { status, body } = await moveFromTimeline(album.id, [asset.id]);
+
+      expect(status).toBe(200);
+      expect(body).toEqual([expect.objectContaining({ id: asset.id, success: true })]);
+      expect(await getAssetState(asset.id, album.id)).toEqual(moved);
+    });
+
+    it('should add an asset that is already archived', async () => {
+      const asset = await utils.createAsset(mover.accessToken);
+      await utils.archiveAssets(mover.accessToken, [asset.id]);
+      const album = await utils.createAlbum(mover.accessToken, { albumName: 'album' });
+
+      const { status, body } = await moveFromTimeline(album.id, [asset.id]);
+
+      expect(status).toBe(200);
+      expect(body).toEqual([expect.objectContaining({ id: asset.id, success: true })]);
+      expect(await getAssetState(asset.id, album.id)).toEqual(moved);
+    });
+
+    it('should refuse a partner asset and leave it untouched', async () => {
+      const [ownAsset, partnerAsset, album] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAsset(partner.accessToken),
+        utils.createAlbum(mover.accessToken, { albumName: 'album' }),
+      ]);
+      const { status: viewStatus } = await request(app)
+        .get(`/assets/${partnerAsset.id}`)
+        .set('Authorization', `Bearer ${mover.accessToken}`);
+      expect(viewStatus).toBe(200);
+
+      const { status, body } = await moveFromTimeline(album.id, [partnerAsset.id, ownAsset.id]);
+
+      expect(status).toBe(200);
+      expect(body).toEqual([
+        expect.objectContaining({ id: partnerAsset.id, success: false, error: 'no_permission' }),
+        expect.objectContaining({ id: ownAsset.id, success: true }),
+      ]);
+      expect(await getAssetState(partnerAsset.id, album.id)).toEqual(untouched);
+      expect(await getAssetState(ownAsset.id, album.id)).toEqual(moved);
+    });
+
+    it('should refuse a locked asset and leave it untouched', async () => {
+      const [lockedAsset, album] = await Promise.all([
+        utils.createAsset(lockingUser.accessToken),
+        utils.createAlbum(lockingUser.accessToken, { albumName: 'album' }),
+      ]);
+      const { status: lockStatus } = await request(app)
+        .put(`/assets/${lockedAsset.id}`)
+        .set('Authorization', `Bearer ${lockingUser.accessToken}`)
+        .send({ visibility: AssetVisibility.Locked });
+      expect(lockStatus).toBe(200);
+
+      const { status, body } = await moveFromTimeline(album.id, [lockedAsset.id], lockingUser.accessToken);
+
+      expect(status).toBe(200);
+      expect(body).toEqual([expect.objectContaining({ id: lockedAsset.id, success: false, error: 'no_permission' })]);
+      expect(await getAssetState(lockedAsset.id, album.id)).toEqual({
+        ...untouched,
+        visibility: AssetVisibility.Locked,
+      });
+    });
+
+    it('should report trashed, unknown and repeated assets', async () => {
+      const [trashedAsset, strangerAsset, asset, album] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAsset(stranger.accessToken),
+        utils.createAsset(mover.accessToken),
+        utils.createAlbum(mover.accessToken, { albumName: 'album' }),
+      ]);
+      await utils.deleteAssets(mover.accessToken, [trashedAsset.id]);
+      const unknownAssetId = '00000000-0000-4000-8000-000000000000';
+
+      const { status, body } = await moveFromTimeline(album.id, [
+        trashedAsset.id,
+        strangerAsset.id,
+        unknownAssetId,
+        asset.id,
+        asset.id,
+      ]);
+
+      expect(status).toBe(200);
+      expect(body).toEqual([
+        expect.objectContaining({ id: trashedAsset.id, success: false, error: 'not_found' }),
+        expect.objectContaining({ id: strangerAsset.id, success: false, error: 'not_found' }),
+        expect.objectContaining({ id: unknownAssetId, success: false, error: 'not_found' }),
+        expect.objectContaining({ id: asset.id, success: true }),
+        expect.objectContaining({ id: asset.id, success: false, error: 'duplicate' }),
+      ]);
+      expect(await getAssetState(trashedAsset.id, album.id)).toEqual({ ...untouched, trashed: true });
+      expect(await getAssetState(strangerAsset.id, album.id)).toEqual(untouched);
+      expect(await getAssetState(asset.id, album.id)).toEqual(moved);
+    });
+
+    it('should not add assets to an album as a viewer', async () => {
+      const [asset, album] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAlbum(stranger.accessToken, {
+          albumName: 'album',
+          albumUsers: [{ userId: mover.userId, role: AlbumUserRole.Viewer }],
+        }),
+      ]);
+
+      const { status, body } = await moveFromTimeline(album.id, [asset.id]);
+
+      expect(status).toBe(400);
+      expect(body).toEqual(expect.objectContaining({ message: 'Not found or no albumAsset.create access' }));
+      expect(await getAssetState(asset.id, album.id)).toEqual(untouched);
+    });
+
+    it('should require asset.update for an API key', async () => {
+      const [asset, album, { secret }] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAlbum(mover.accessToken, { albumName: 'album' }),
+        utils.createApiKey(mover.accessToken, [Permission.AlbumAssetCreate]),
+      ]);
+
+      const { status, body } = await request(app)
+        .put(`/albums/${album.id}/assets/move-from-timeline`)
+        .set('x-api-key', secret)
+        .send({ assetIds: [asset.id] });
+
+      expect(status).toBe(403);
+      expect(body).toEqual(expect.objectContaining({ message: 'Missing required permission: asset.update' }));
+      expect(await getAssetState(asset.id, album.id)).toEqual(untouched);
+    });
+
+    it('should require albumAsset.create for an API key', async () => {
+      const [asset, album, { secret }] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAlbum(mover.accessToken, { albumName: 'album' }),
+        utils.createApiKey(mover.accessToken, [Permission.AssetUpdate]),
+      ]);
+
+      const { status, body } = await request(app)
+        .put(`/albums/${album.id}/assets/move-from-timeline`)
+        .set('x-api-key', secret)
+        .send({ assetIds: [asset.id] });
+
+      expect(status).toBe(403);
+      expect(body).toEqual(expect.objectContaining({ message: 'Missing required permission: albumAsset.create' }));
+      expect(await getAssetState(asset.id, album.id)).toEqual(untouched);
+    });
+
+    it('should move assets with an API key that has albumAsset.create and asset.update', async () => {
+      const [asset, album, { secret }] = await Promise.all([
+        utils.createAsset(mover.accessToken),
+        utils.createAlbum(mover.accessToken, { albumName: 'album' }),
+        utils.createApiKey(mover.accessToken, [Permission.AlbumAssetCreate, Permission.AssetUpdate]),
+      ]);
+
+      const { status, body } = await request(app)
+        .put(`/albums/${album.id}/assets/move-from-timeline`)
+        .set('x-api-key', secret)
+        .send({ assetIds: [asset.id] });
+
+      expect(status).toBe(200);
+      expect(body).toEqual([expect.objectContaining({ id: asset.id, success: true })]);
+      expect(await getAssetState(asset.id, album.id)).toEqual(moved);
+    });
+
+    it('should not move assets with a shared link', async () => {
+      const asset = await utils.createAsset(mover.accessToken);
+      const album = await utils.createAlbum(mover.accessToken, { albumName: 'album' });
+      const sharedLink = await utils.createSharedLink(mover.accessToken, {
+        type: SharedLinkType.Album,
+        albumId: album.id,
+        allowUpload: true,
+      });
+
+      const { status, body } = await request(app)
+        .put(`/albums/${album.id}/assets/move-from-timeline`)
+        .query({ key: sharedLink.key })
+        .send({ assetIds: [asset.id] });
+
+      expect(status).toBe(403);
+      expect(body).toEqual(expect.objectContaining({ message: 'Forbidden' }));
+      expect(await getAssetState(asset.id, album.id)).toEqual(untouched);
+    });
+
+    describe('compared with adding to the album and archiving', () => {
+      type Membership = AlbumUserRole | 'none';
+      type AssetKind = 'own' | 'own, already in album' | 'own, archived' | 'own, trashed' | 'partner' | 'shared';
+      type TimelineMoveScenario = {
+        name: string;
+        membership: Membership;
+        assetKind: AssetKind;
+        pairSucceeds: boolean;
+        canMove: boolean;
+      };
+
+      const memberships: Membership[] = [AlbumUserRole.Owner, AlbumUserRole.Editor, AlbumUserRole.Viewer, 'none'];
+      const assetKinds: AssetKind[] = [
+        'own',
+        'own, already in album',
+        'own, archived',
+        'own, trashed',
+        'partner',
+        'shared',
+      ];
+      const canEditAssets = (membership: Membership) =>
+        membership === AlbumUserRole.Owner || membership === AlbumUserRole.Editor;
+
+      const scenarios: TimelineMoveScenario[] = memberships.flatMap((membership) =>
+        assetKinds.map((assetKind) => {
+          const pairSucceeds = canEditAssets(membership) && assetKind.startsWith('own');
+          return {
+            name: `album ${membership}, ${assetKind} asset`,
+            membership,
+            assetKind,
+            pairSucceeds,
+            canMove: pairSucceeds && assetKind !== 'own, trashed',
+          };
+        }),
+      );
+
+      const createAlbumFor = (membership: Membership) =>
+        membership === AlbumUserRole.Owner
+          ? utils.createAlbum(mover.accessToken, { albumName: 'album' })
+          : utils.createAlbum(stranger.accessToken, {
+              albumName: 'album',
+              albumUsers: membership === 'none' ? [] : [{ userId: mover.userId, role: membership }],
+            });
+
+      const createAssetFor = async (assetKind: AssetKind) => {
+        if (assetKind === 'partner') {
+          return utils.createAsset(partner.accessToken);
+        }
+
+        if (assetKind === 'shared') {
+          const asset = await utils.createAsset(stranger.accessToken);
+          await utils.createAlbum(stranger.accessToken, {
+            albumName: 'carrier',
+            assetIds: [asset.id],
+            albumUsers: [{ userId: mover.userId, role: AlbumUserRole.Viewer }],
+          });
+          return asset;
+        }
+
+        const asset = await utils.createAsset(mover.accessToken);
+        if (assetKind === 'own, archived') {
+          await utils.archiveAssets(mover.accessToken, [asset.id]);
+        } else if (assetKind === 'own, trashed') {
+          await utils.deleteAssets(mover.accessToken, [asset.id]);
+        }
+        return asset;
+      };
+
+      const createFixture = async ({ membership, assetKind }: TimelineMoveScenario) => {
+        const [asset, album] = await Promise.all([createAssetFor(assetKind), createAlbumFor(membership)]);
+        if (assetKind === 'own, already in album') {
+          const client = await utils.connectDatabase();
+          await client.query('INSERT INTO "album_asset" ("albumId", "assetId") VALUES ($1, $2)', [album.id, asset.id]);
+        }
+        return { assetId: asset.id, albumId: album.id };
+      };
+
+      it.each(scenarios)('$name', async (scenario) => {
+        const [moveFixture, pairFixture] = await Promise.all([createFixture(scenario), createFixture(scenario)]);
+        const before = await getAssetState(moveFixture.assetId, moveFixture.albumId);
+
+        const { status: addStatus, body: addBody } = await request(app)
+          .put(`/albums/${pairFixture.albumId}/assets`)
+          .set('Authorization', `Bearer ${mover.accessToken}`)
+          .send({ ids: [pairFixture.assetId] });
+        const { status: archiveStatus } = await request(app)
+          .patch('/assets')
+          .set('Authorization', `Bearer ${mover.accessToken}`)
+          .send({ ids: [pairFixture.assetId], visibility: AssetVisibility.Archive });
+        const pairSucceeded =
+          addStatus === 200 && (addBody[0].success || addBody[0].error === 'duplicate') && archiveStatus === 204;
+
+        const { status, body } = await moveFromTimeline(moveFixture.albumId, [moveFixture.assetId]);
+        const after = await getAssetState(moveFixture.assetId, moveFixture.albumId);
+
+        expect(pairSucceeded).toBe(scenario.pairSucceeds);
+        expect(after).toEqual(scenario.canMove ? moved : before);
+        if (scenario.canMove) {
+          expect(status).toBe(200);
+          expect(body).toEqual([expect.objectContaining({ id: moveFixture.assetId, success: true })]);
+        } else if (canEditAssets(scenario.membership)) {
+          expect(status).toBe(200);
+          expect(body).toEqual([
+            expect.objectContaining({
+              id: moveFixture.assetId,
+              success: false,
+              error: scenario.assetKind === 'own, trashed' ? 'not_found' : 'no_permission',
+            }),
+          ]);
+        } else {
+          expect(status).toBe(400);
+          expect(body).toEqual(expect.objectContaining({ message: 'Not found or no albumAsset.create access' }));
         }
       });
     });
