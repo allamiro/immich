@@ -406,7 +406,7 @@ describe('moveTimelineAssetsToAlbumMutation', () => {
       {
         title: 'Moved to Trip',
         description: "Moved 2 assets to Trip. They're archived, so Photos no longer shows them.",
-        button: { label: 'View album', onclick: expect.any(Function) },
+        button: { label: 'View Album', onclick: expect.any(Function) },
       },
       { timeout: 5000 },
     );

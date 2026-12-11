@@ -135,7 +135,7 @@ const notifyMoveFromTimeline = (
       {
         title: $t('assets_moved_to_album_archived_title', { values: { album: albumName } }),
         description,
-        button: { label: $t('move_to_album_view_album'), onclick: () => goto(Route.viewAlbum({ id: album.id })) },
+        button: { label: $t('view_album'), onclick: () => goto(Route.viewAlbum({ id: album.id })) },
       },
       { timeout: 5000 },
     );

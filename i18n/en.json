@@ -1552,7 +1552,6 @@
   "move_to_album_duplicates_skip": "{count, plural, one {Skip it} other {Skip these}}",
   "move_to_album_duplicates_some_description": "{count, plural, one {Move all takes it out of this album as well. Skip it leaves it in both albums.} other {Move all takes them out of this album as well. Skip these leaves them in both albums.}}",
   "move_to_album_duplicates_some_title": "{count, plural, one {# asset is} other {# assets are}} already in {album}",
-  "move_to_album_view_album": "View album",
   "move_to_device_trash": "Move to device trash",
   "move_to_lock_folder_action_prompt": "{count} added to the locked folder",
   "move_to_lock_folder_partial_prompt": "{count} added to the locked folder, some local copies were kept",
