@@ -93,10 +93,7 @@ export class HlsService extends BaseService {
   ) {
     await this.requireAccess({ auth, permission: Permission.AssetView, ids: [assetId] });
 
-    const session = await this.videoStreamRepository.getSession(sessionId);
-    if (!session) {
-      throw new NotFoundException('Session not found');
-    }
+    await this.requireSessionForAsset(sessionId, assetId);
 
     const variantDir = StorageCore.getHlsVariantFolder({ ownerId: auth.user.id, sessionId, variantIndex });
     const path = join(variantDir, filename);
@@ -122,8 +119,16 @@ export class HlsService extends BaseService {
 
   async endSession(auth: AuthDto, assetId: string, sessionId: string): Promise<void> {
     await this.requireAccess({ auth, permission: Permission.AssetView, ids: [assetId] });
+    await this.requireSessionForAsset(sessionId, assetId);
 
     this.websocketRepository.serverSend('HlsSessionEnd', { sessionId });
+  }
+
+  private async requireSessionForAsset(sessionId: string, assetId: string) {
+    const session = await this.videoStreamRepository.getSession(sessionId);
+    if (session?.assetId !== assetId) {
+      throw new NotFoundException('Session not found');
+    }
   }
 
   private generateMainPlaylist(sessionId: string, ffmpeg: ConfigFFmpegDto, asset: AssetWithStreamInfo) {
