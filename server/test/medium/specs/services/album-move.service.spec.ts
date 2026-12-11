@@ -1,6 +1,6 @@
 import { Kysely, sql } from 'kysely';
 import { BulkIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
-import { AlbumUserRole } from 'src/enum.js';
+import { AlbumUserRole, AssetVisibility } from 'src/enum.js';
 import { AccessRepository } from 'src/repositories/access.repository.js';
 import { AlbumRepository } from 'src/repositories/album.repository.js';
 import { AssetRepository } from 'src/repositories/asset.repository.js';
@@ -177,6 +177,30 @@ describe(AlbumMoveService.name, () => {
 
       await expect(albumRepo.getAssetIds(source.id, [asset.id])).resolves.toEqual(new Set([asset.id]));
       await expect(albumRepo.getAssetIds(target.id, [asset.id])).resolves.toEqual(new Set());
+    });
+
+    it('should not move a locked asset that is still in the source album', async () => {
+      const { sut, ctx } = setup();
+      const albumRepo = ctx.get(AlbumRepository);
+      const { user } = await ctx.newUser();
+      const auth = factory.auth({ user, session: { hasElevatedPermission: true } });
+      const { asset } = await ctx.newAsset({ ownerId: user.id });
+      const { asset: lockedAsset } = await ctx.newAsset({ ownerId: user.id, visibility: AssetVisibility.Locked });
+      const { asset: lockedInBoth } = await ctx.newAsset({ ownerId: user.id, visibility: AssetVisibility.Locked });
+      const { album: source } = await ctx.newAlbum({ ownerId: user.id }, [asset.id, lockedAsset.id, lockedInBoth.id]);
+      const { album: target } = await ctx.newAlbum({ ownerId: user.id }, [lockedInBoth.id]);
+      const assetIds = [asset.id, lockedAsset.id, lockedInBoth.id];
+
+      await expect(sut.moveAssets(auth, source.id, { targetAlbumId: target.id, assetIds })).resolves.toEqual([
+        { id: asset.id, success: true },
+        { id: lockedAsset.id, success: false, error: BulkIdErrorReason.NO_PERMISSION },
+        { id: lockedInBoth.id, success: false, error: BulkIdErrorReason.NO_PERMISSION },
+      ]);
+
+      await expect(albumRepo.getAssetIds(source.id, assetIds)).resolves.toEqual(
+        new Set([lockedAsset.id, lockedInBoth.id]),
+      );
+      await expect(albumRepo.getAssetIds(target.id, assetIds)).resolves.toEqual(new Set([asset.id, lockedInBoth.id]));
     });
 
     it('should leave both albums untouched when removing from the source album fails', async () => {
