@@ -6,7 +6,7 @@ import { executeMutation } from '#lib/queries/client.ts';
 import { isAlbumOwner } from '#lib/services/album.service.ts';
 import { handleError } from '#lib/utils/handle-error.ts';
 import type { AlbumResponseDto } from '@immich/sdk';
-import { modalManager, type ActionItem } from '@immich/ui';
+import { modalManager, toastManager, type ActionItem } from '@immich/ui';
 import { mdiTransferRight } from '@mdi/js';
 import type { MessageFormatter } from 'svelte-i18n';
 
@@ -26,11 +26,37 @@ const findAssetsAlreadyInAlbum = async (
   }
 };
 
+const confirmMoveSelection = async ($t: MessageFormatter, sourceAlbum: AlbumResponseDto, assetIds: string[]) => {
+  const count = assetIds.length;
+  const values = { count, album: sourceAlbum.albumName, albumCount: sourceAlbum.assetCount };
+  if (count > sourceAlbum.assetCount) {
+    toastManager.warning({
+      title: $t('move_to_album_selection_too_large_title'),
+      description: $t('move_to_album_selection_too_large_description', { values }),
+    });
+    return false;
+  }
+
+  if (count < 2 || count < sourceAlbum.assetCount) {
+    return true;
+  }
+
+  return modalManager.showDialog({
+    title: $t('move_to_album_whole_album_title', { values }),
+    prompt: $t('move_to_album_whole_album_description', { values }),
+    confirmText: $t('move_to_album_whole_album_confirm', { values }),
+  });
+};
+
 export const moveAssetsToAlbum = async (
   $t: MessageFormatter,
   sourceAlbum: AlbumResponseDto,
   assetIds: string[],
 ): Promise<boolean> => {
+  if (!(await confirmMoveSelection($t, sourceAlbum, assetIds))) {
+    return false;
+  }
+
   const albums = (await modalManager.show(AlbumPickerModal, {
     title: $t('move_to_album'),
     excludedAlbumIds: [sourceAlbum.id],
