@@ -40,10 +40,9 @@ export type ZoneOption = {
 const userTimeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
 const knownTimezones = Intl.supportedValuesOf('timeZone');
 
+const isQuarterHourOffset = (offsetMinutes: number) => offsetMinutes % 15 === 0;
+
 export function getTimezones(selectedDate: string) {
-  // Use a fixed modern date to calculate stable timezone offsets for the list
-  // This ensures that the offsets shown in the combobox are always current,
-  // regardless of the historical date selected by the user.
   return knownTimezones
     .map((zone) => zoneOptionForDate(zone, selectedDate))
     .filter((zone) => zone.valid)
@@ -68,8 +67,20 @@ function getModernOffsetForZoneAndDate(
   return { offsetMinutes: modernOffsetMinutes, offsetFormat: modernOffsetFormat };
 }
 
+function getSavedOffsetForZoneAndDate(
+  zone: string,
+  dateString: string,
+): { offsetMinutes: number; offsetFormat: string } {
+  const dateTime = DateTime.fromISO(dateString, { zone });
+  if (isQuarterHourOffset(dateTime.offset)) {
+    return { offsetMinutes: dateTime.offset, offsetFormat: dateTime.toFormat('ZZ') };
+  }
+
+  return getModernOffsetForZoneAndDate(zone, dateString);
+}
+
 function zoneOptionForDate(zone: string, date: string) {
-  const { offsetMinutes, offsetFormat: zoneOffsetAtDate } = getModernOffsetForZoneAndDate(zone, date);
+  const { offsetMinutes, offsetFormat: zoneOffsetAtDate } = getSavedOffsetForZoneAndDate(zone, date);
   // For validity, we still need to check if the exact date/time exists in the *original* timezone.
   // Use the fact that in DST gaps Luxon advances the missing time by an hour.
   // Ignore milliseconds:
@@ -134,8 +145,6 @@ export function getPreferredTimeZone(
   };
   return previousSelection ?? fromInitialTimeZone ?? sameAsUserTimeZone ?? firstWithSameOffset ?? utcFallback;
 }
-
-const isQuarterHourOffset = (offsetMinutes: number) => offsetMinutes % 15 === 0;
 
 export function toDatetime(selectedDate: string, selectedZone: ZoneOption) {
   const dateTime = DateTime.fromISO(selectedDate, { zone: selectedZone.value });
