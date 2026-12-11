@@ -4,7 +4,7 @@ Allamiro Photos is an unofficial, personal fork of Immich ([immich-app/immich](h
 
 ## Name
 
-IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the fork's own pages (the front page `.github/README.md`, this file, the release notes and the download statistics page) do not use Immich's logo. The fork has its own logo, a fan of three photo prints, shown on the front page and the download statistics page. Upstream's `README.md` in the repository root is upstream's file and keeps Immich's logo. The fork uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app inside the image is still upstream's interface and shows upstream's name and logo in some places. Fork releases up to v3.4.2-fork.1, and this line's mobile builds until the fork's own icon replaces it, have a launcher icon derived from upstream's logo.
+IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the fork's own pages (the front page `.github/README.md`, this file, the release notes and the download statistics page) do not use Immich's logo. The fork has its own logo, a fan of three photo prints, shown on the front page and the download statistics page and used as the launcher and notification icon of the mobile apps built from this line. Upstream's `README.md` in the repository root is upstream's file and keeps Immich's logo. The fork uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app, the emails the server sends and the splash screen, screens and widgets of the mobile app show the fork's logo, and page titles, emails and widgets name the fork; the translated interface texts still say Immich in some places, and Immich's purchase and supporter screens keep Immich's logo because they sell FUTO's product. Fork releases up to v3.4.2-fork.1 have a launcher icon derived from upstream's logo.
 
 The fork is published under the same license as upstream, the GNU Affero General Public License v3 (see [LICENSE](LICENSE)). All upstream copyright notices are unchanged. The source for every published image or app build is this repository, at the commit named in the image tag.
 
@@ -17,8 +17,41 @@ Changes begin on 14 November 2026.
 - **Move to album.** Select assets in an album and move them to another existing or new album in one step. The server adds the assets to the target album and removes them from the source album in a single database transaction, so a failed request moves nothing. The endpoint is `PUT /albums/{id}/assets/move`. It is available in the web app and the mobile app. The feature adds no database migration.
 - **Fork automation** in `.github/workflows/fork-*.yml`: image builds, a scheduled merge of upstream, and regression and mutation tests that check Move to album after every merge.
 - **Carried upstream pull requests** that are approved but not yet merged upstream are listed in [.github/fork/upstream-prs.md](.github/fork/upstream-prs.md). Each is dropped once upstream merges it.
+- **Backported upstream fixes** on this stable line: fixes already merged on upstream `main` but not on upstream `release/v3.4`, listed below.
 
 Everything else is upstream code. The fork merges upstream regularly, and conflicts are tracked as issues in this repository.
+
+When some of the selected assets are already in the target album, the apps ask first: move all of them (the ones already there only leave this album), skip those, or cancel. When all of them are already there, the choice is to remove them from this album or keep them in both. The message after the move says what happened to each group. In the web app, adding assets to an album they are already in says so instead of reporting success, as the mobile app already did.
+
+## Feature tests
+
+Fork Sync Upstream calls two workflows after every merge of upstream, and both must be green before a release is tagged or a build starts. They also run on pull requests that touch the feature.
+
+- **Fork Regression** (`fork-regression.yml`) runs, each as its own job: the OpenAPI clients (`mise //:open-api`, failing when the committed spec or SDK differ or the move operation is gone), the server (lint, type check, the album and album-move unit specs, and the medium specs against a real Postgres), the web app (type check, eslint on the feature files, the unit specs of the move query, the move flow, the duplicates dialog and the add-to-album duplicates toast, and the move Playwright spec against the production build with a mocked API), the mobile app (codegen, the Dart analyzer, every test that mentions the move, and the OpenAPI patch coverage test against upstream's spec), and the album and album-move end-to-end specs against the Docker stack. Every test step also checks that at least the expected number of move tests ran, using the counts in the workflow's `env`, so deleting or skipping a test fails the job.
+- **Fork Mutation Test** (`fork-mutation-test.yml`) runs Stryker on the move code of the web app and the server, and the fork's own runner `.github/mutation/dart/run.py` with the hand-written mutants in `.github/mutation/dart/mutants.json` on the mobile app, because Dart has no maintained mutation tool that parses the language. The web and server functions to mutate are listed in the workflow's target definitions; a function in a file other than the first `mutate` entry of the Stryker config is written as `<file>:<function>`. The Dart runner finds no mutants on its own, so new mobile move code needs new entries in `mutants.json`; it mutates a temporary copy of `mobile/lib`. The break thresholds are in `.github/mutation/stryker.*.config.json` and `mutants.json`.
+
+## Translations
+
+Upstream's strings are translated in upstream's Weblate project and reach the fork through its regular merge of upstream. Strings that exist only in this fork, such as the Move to album labels and messages, are not part of that Weblate project, so they are added to `i18n/en.json` and translated directly in this repository's other locale files: currently 75 of them, while the remaining locales show the English text. This is the fork's only exception to the rule in `AGENTS.md` that only `i18n/en.json` is edited by hand. These translations have not been reviewed by native speakers; if one reads wrong, please open an issue in this repository with the language, the string and a better wording.
+
+## Backported upstream fixes
+
+This line follows upstream's `release/v3.4`. The fixes below are merged on upstream `main` but not on `release/v3.4`, so they were cherry-picked onto this line with their original authors (`git cherry-pick -x`, so each commit names the upstream commit it came from). Remove a row once this line's upstream base contains the fix, for example after a later upstream v3.4.x release or when the line moves to the next upstream minor release; the fix then comes in with the regular merge.
+
+| Upstream PR | Upstream commit | Fix | Fork issue | Backported |
+| --- | --- | --- | --- | --- |
+| `upstream PR 33588` | `aad08d76c` | Web: workflow number fields without a precision, such as the geolocation filter's coordinates and distance, accept decimals | [#63](https://github.com/allamiro/immich/issues/63) | 10 December 2026 |
+| `upstream PR 31407` | `4363d029d` | Server: transcoding keeps the source timestamps of variable-frame-rate video, so transcoded HDR videos no longer stutter | [#30](https://github.com/allamiro/immich/issues/30) | 10 December 2026 |
+| `upstream PR 33481` | `08fe0470f` | Mobile: preload only the preview of big neighbouring photos | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33513` | `645d2b8fd` | Mobile: skip loading the original when the local preview is already full size | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33584` | `b4ae842fc` | Mobile: dispose image frames in the photo view | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33775` | `1d0ff3e8d` | Mobile: decode big originals one at a time on iOS | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33830` | `0bdedb2af` | Mobile: wait for the frame before the next big decode | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 33865` | `264db34ec` | Mobile: drop big originals from the image cache | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 32622` | `025ba3cc8` | Server: a shared link created through the API without `allowUpload` no longer allows uploads. The web and mobile forms already sent the value, so only API clients that leave it out see a change | none | 10 December 2026 |
+| `upstream PR 33682` | `2b39051d6` | Server: the debug request log masks session keys, shared link keys, slugs, API keys and OAuth codes in query parameters, and the verbose body log masks more credential fields | none | 10 December 2026 |
+
+The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 
 ## Container image
 
