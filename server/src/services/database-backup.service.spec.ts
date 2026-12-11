@@ -677,6 +677,50 @@ describe(DatabaseBackupService.name, () => {
       });
     });
 
+    describe.each([
+      {
+        name: 'a password in both the userinfo and the query',
+        dbUrl: 'postgresql://mypg:old@myhost:1234/myimmich?password=new',
+        args: ['postgresql://mypg@myhost:1234/myimmich', '--clean', '--if-exists'],
+        databasePassword: 'new',
+      },
+      {
+        name: 'a host named like the empty host placeholder',
+        dbUrl: 'postgresql://mypg:mypwd@immich-empty-host:1234/myimmich',
+        args: ['postgresql://mypg@immich-empty-host:1234/myimmich', '--clean', '--if-exists'],
+        databasePassword: 'mypwd',
+      },
+    ])('using URL with $name', ({ dbUrl, args, databasePassword }) => {
+      beforeEach(() => {
+        const configMock = {
+          getEnv: () => ({ database: { config: { connectionType: 'url', url: dbUrl }, skipMigrations: false } }),
+          getWorker: () => ImmichWorker.Api,
+          isDev: () => false,
+        } as unknown as any;
+
+        sut = new DatabaseBackupService(
+          mocks.logger as never,
+          mocks.storage as never,
+          configMock as never,
+          mocks.systemMetadata as never,
+          mocks.process,
+          mocks.database as never,
+          mocks.user as never,
+          mocks.cron as never,
+          mocks.job as never,
+          void 0 as never,
+        );
+      });
+
+      it('should pass the password libpq would use and keep the rest of the URL', async () => {
+        await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchObject({
+          args,
+          databasePassword,
+          databaseUsername: 'mypg',
+        });
+      });
+    });
+
     describe('using bad URL', () => {
       beforeEach(() => {
         const dbUrl = 'post://gresql://mypg:myp@wd@myhos:t:1234/myimmich?sslmode=require&uselibpqcompat=true';
