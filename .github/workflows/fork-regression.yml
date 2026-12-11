@@ -50,13 +50,17 @@ on:
       - 'e2e/src/specs/server/api/album-move.e2e-spec.ts'
       - 'open-api/immich-openapi-specs.json'
       - 'packages/sdk/src/fetch-client.ts'
-      - 'i18n/en.json'
-      - '.github/fork/**'
+      - 'i18n/**'
+      - 'web/src/lib/fork/i18n-brand/**'
+      - 'web/vite.config.ts'
+      - 'mobile/mise.toml'
+      - '.github/fork/assert-vitest-tests.sh'
+      - '.github/fork/upstream-spec.sh'
       - '.github/workflows/fork-regression.yml'
 
 concurrency:
-  group: fork-regression-${{ inputs.ref || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: fork-regression-${{ contains(github.workflow_ref, '/.github/workflows/fork-regression.yml@') && format('run-{0}', github.event.pull_request.head.repo.full_name || github.repository) || format('gate-{0}-{1}', github.run_id, github.run_attempt) }}-${{ inputs.ref || github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ contains(github.workflow_ref, '/.github/workflows/fork-regression.yml@') }}
 
 permissions: {}
 
@@ -82,13 +86,14 @@ env:
   WEB_ADD_DUPLICATE_TESTS: 9
   WEB_RANGE_SELECTION_TESTS: 5
   WEB_MEDIUM_MOVE_TESTS: 6
+  WEB_I18N_BRAND_TESTS: 40
   MOBILE_MOVE_TESTS: 39
   E2E_MOVE_TESTS: 72
 
 jobs:
   openapi:
     name: OpenAPI clients
-    if: ${{ github.repository_owner != 'immich-app' }}
+    if: ${{ github.repository_owner != 'immich-app' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34
@@ -302,6 +307,10 @@ jobs:
       - name: Run svelte-check and tsc
         run: mise run //web:check
 
+      - name: Check that the i18n brand overlay fits upstream's translations
+        if: ${{ !cancelled() }}
+        run: mise exec -- node web/src/lib/fork/i18n-brand/cli.ts check i18n
+
       - name: Lint the feature files
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         working-directory: web
@@ -320,15 +329,16 @@ jobs:
           pnpm exec eslint --max-warnings 0 "${files[@]}"
           exit "$missing"
 
-      - name: Run the move unit specs
+      - name: Run the move and i18n brand unit specs
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           mise run //web:test --run src/lib/queries/album-move.query.spec.ts src/lib/services/album-move.service.spec.ts \
             src/lib/modals/AssetMoveDuplicatesModal.spec.ts src/lib/queries/album-add-notice.spec.ts \
             src/lib/managers/timeline-manager/timeline-range-selection.spec.ts \
+            src/lib/fork/i18n-brand/i18n-brand.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/web-unit.json"
 
-      - name: Check the move tests ran
+      - name: Check the move and i18n brand tests ran
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           status=0
@@ -341,6 +351,8 @@ jobs:
             "$WEB_RANGE_SELECTION_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'adding assets that are already in the album' \
             "$WEB_ADD_DUPLICATE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" 'i18n brand overlay' "$WEB_I18N_BRAND_TESTS" \
+            'brands the en messages it loads' || status=1
           exit "$status"
 
       - name: Build the web app and install Chromium
