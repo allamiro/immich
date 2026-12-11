@@ -8,4 +8,11 @@ const AlbumMoveAssetsSchema = z
   })
   .meta({ id: 'AlbumMoveAssetsDto' });
 
+const AlbumMoveFromTimelineSchema = z
+  .object({
+    assetIds: z.array(z.uuidv4()).describe('Asset IDs'),
+  })
+  .meta({ id: 'AlbumMoveFromTimelineDto' });
+
 export class AlbumMoveAssetsDto extends createZodDto(AlbumMoveAssetsSchema) {}
+export class AlbumMoveFromTimelineDto extends createZodDto(AlbumMoveFromTimelineSchema) {}
