@@ -4,11 +4,11 @@ Allamiro Photos is an unofficial fork of Immich. It adds Move to album and its o
 
 ## Supported versions
 
-| Version | Supported |
-| --- | --- |
-| Newest `vX.Y.Z-fork.N` release on the stable line (`fork/v3.4`) | Yes |
-| `edge` image built from `main` | Yes, best effort |
-| Older fork releases | No, update to the newest release |
+| Version                                                         | Supported                        |
+| --------------------------------------------------------------- | -------------------------------- |
+| Newest `vX.Y.Z-fork.N` release on the stable line (`fork/v3.4`) | Yes                              |
+| `edge` image built from `main`                                  | Yes, best effort                 |
+| Older fork releases                                             | No, update to the newest release |
 
 ## Reporting a vulnerability
 
