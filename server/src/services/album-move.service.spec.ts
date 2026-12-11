@@ -488,18 +488,24 @@ describe(AlbumMoveService.name, () => {
       expect(mocks.album.addAssetIdsAndArchive).not.toHaveBeenCalled();
     });
 
-    it('should refuse a locked asset of the owner without an elevated session', async () => {
+    it('should refuse a locked asset of the owner even with an elevated session', async () => {
       const owner = UserFactory.create();
       const album = AlbumFactory.from().owner(owner).build();
       const lockedAsset = AssetFactory.create({ ownerId: owner.id, visibility: AssetVisibility.Locked });
+      const auth = AuthFactory.from(owner).session({ hasElevatedPermission: true }).build();
       mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      mocks.access.asset.checkOwnerAccess.mockImplementation((_userId, ids, hasElevatedPermission) =>
+        Promise.resolve(hasElevatedPermission ? ids : new Set()),
+      );
       mocks.album.getById.mockResolvedValue(getForAlbum(album));
       mocks.asset.getByIds.mockResolvedValue([lockedAsset]);
 
-      await expect(
-        sut.moveTimelineAssets(AuthFactory.create(owner), album.id, { assetIds: [lockedAsset.id] }),
-      ).resolves.toEqual([{ success: false, id: lockedAsset.id, error: BulkIdErrorReason.NO_PERMISSION }]);
+      await expect(sut.moveTimelineAssets(auth, album.id, { assetIds: [lockedAsset.id] })).resolves.toEqual([
+        { success: false, id: lockedAsset.id, error: BulkIdErrorReason.NO_PERMISSION },
+      ]);
 
+      expect(mocks.access.asset.checkOwnerAccess).toHaveBeenCalledWith(owner.id, new Set([lockedAsset.id]), false);
+      expect(mocks.access.asset.checkOwnerAccess).toHaveBeenCalledWith(owner.id, new Set([lockedAsset.id]), true);
       expect(mocks.album.addAssetIdsAndArchive).not.toHaveBeenCalled();
     });
 
