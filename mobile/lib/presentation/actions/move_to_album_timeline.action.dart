@@ -99,7 +99,8 @@ class TimelineMoveToAlbumAction extends AssetActionBuilder {
       return;
     }
 
-    final movedMessage = translations.assets_moved_to_album_archived_count(count: movedIds.length, album: album.name);
+    final albumName = album.name.isEmpty ? translations.unnamed_album : album.name;
+    final movedMessage = translations.assets_moved_to_album_archived_count(count: movedIds.length, album: albumName);
     clearSelection();
     toastService.success(notMovedCount > 0 ? '$movedMessage\n$notMovedMessage' : movedMessage);
   }
