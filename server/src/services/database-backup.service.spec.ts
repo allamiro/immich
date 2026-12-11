@@ -685,6 +685,18 @@ describe(DatabaseBackupService.name, () => {
         databasePassword: 'new',
       },
       {
+        name: 'a plus sign in the query password',
+        dbUrl: 'postgresql://mypg@myhost:1234/myimmich?password=a+b%2Fc',
+        args: ['postgresql://mypg@myhost:1234/myimmich', '--clean', '--if-exists'],
+        databasePassword: 'a+b/c',
+      },
+      {
+        name: 'a repeated query password',
+        dbUrl: 'postgresql://mypg@myhost:1234/myimmich?password=first&sslmode=require&password=last',
+        args: ['postgresql://mypg@myhost:1234/myimmich?sslmode=require', '--clean', '--if-exists'],
+        databasePassword: 'last',
+      },
+      {
         name: 'a host named like the empty host placeholder',
         dbUrl: 'postgresql://mypg:mypwd@immich-empty-host:1234/myimmich',
         args: ['postgresql://mypg@immich-empty-host:1234/myimmich', '--clean', '--if-exists'],
