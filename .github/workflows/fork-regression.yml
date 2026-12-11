@@ -94,9 +94,29 @@ jobs:
         with:
           github_token: ${{ github.token }}
 
+      - name: Locate the OpenAPI generator jar
+        id: generator-jar
+        run: |
+          package=$(find "$(mise where npm:@openapitools/openapi-generator-cli)" -path '*/@openapitools/openapi-generator-cli/package.json' -print -quit)
+          echo "directory=$(dirname "$package")/versions" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the OpenAPI generator jar
+        id: generator-jar-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: fork-openapi-generator-${{ hashFiles('open-api/openapitools.json', 'mise.toml') }}
+
       - name: Regenerate the spec and the clients
         id: generate
         run: mise run //:open-api
+
+      - name: Save the OpenAPI generator jar
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' && steps.generator-jar-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: ${{ steps.generator-jar-cache.outputs.cache-primary-key }}
 
       - name: Check the committed spec and SDK are up to date
         if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
@@ -352,6 +372,19 @@ jobs:
           github_token: ${{ github.token }}
           working_directory: ./mobile
 
+      - name: Locate the OpenAPI generator jar
+        id: generator-jar
+        run: |
+          package=$(find "$(mise where npm:@openapitools/openapi-generator-cli)" -path '*/@openapitools/openapi-generator-cli/package.json' -print -quit)
+          echo "directory=$(dirname "$package")/versions" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the OpenAPI generator jar
+        id: generator-jar-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: fork-openapi-generator-${{ hashFiles('open-api/openapitools.json', 'mise.toml') }}
+
       - name: Install dependencies
         id: install
         run: |
@@ -361,6 +394,13 @@ jobs:
       - name: Generate code and translations
         id: codegen
         run: mise run //mobile:codegen
+
+      - name: Save the OpenAPI generator jar
+        if: ${{ !cancelled() && steps.codegen.outcome == 'success' && steps.generator-jar-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: ${{ steps.generator-jar-cache.outputs.cache-primary-key }}
 
       - name: Analyze
         run: mise run //mobile:analyze:dart

@@ -325,11 +325,32 @@ jobs:
           github_token: ${{ github.token }}
           working_directory: ./mobile
 
+      - name: Locate the OpenAPI generator jar
+        id: generator-jar
+        run: |
+          package=$(find "$(mise where npm:@openapitools/openapi-generator-cli)" -path '*/@openapitools/openapi-generator-cli/package.json' -print -quit)
+          echo "directory=$(dirname "$package")/versions" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the OpenAPI generator jar
+        id: generator-jar-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: fork-openapi-generator-${{ hashFiles('open-api/openapitools.json', 'mise.toml') }}
+
       - name: Install dependencies
         run: mise run //mobile:install:ci
 
       - name: Generate code and translations
+        id: codegen
         run: mise run //mobile:codegen
+
+      - name: Save the OpenAPI generator jar
+        if: ${{ !cancelled() && steps.codegen.outcome == 'success' && steps.generator-jar-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ steps.generator-jar.outputs.directory }}
+          key: ${{ steps.generator-jar-cache.outputs.cache-primary-key }}
 
       - name: Run the mutants
         run: python3 .github/mutation/dart/run.py --mobile-dir mobile --report-dir "${RUNNER_TEMP}/mutation-report-mobile"
