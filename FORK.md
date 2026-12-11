@@ -4,7 +4,7 @@ Allamiro Photos is an unofficial, personal fork of Immich ([immich-app/immich](h
 
 ## Name
 
-IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the fork's own pages (the front page `.github/README.md`, this file, the release notes and the download statistics page) do not use Immich's logo. The fork has its own logo, a fan of three photo prints, shown on the front page and the download statistics page. Upstream's `README.md` in the repository root is upstream's file and keeps Immich's logo. The fork uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app, the emails the server sends and the screens and widgets of the mobile app show the fork's logo, and page titles, emails, widgets and the interface texts in every language name the fork. FUTO Backups' own texts stay as upstream ships them, and Immich's purchase and supporter screens keep Immich's logo because they sell FUTO's product. Fork releases up to v3.4.2-fork.1 have a launcher icon derived from upstream's logo; `FORK.md` on `fork/v3.4` describes the icon of the stable line's current builds.
+IMMICH is a trademark of FUTO, and the code license (AGPL-3.0) grants no trademark rights. This fork therefore has its own name, Allamiro Photos, and the fork's own pages (the front page `.github/README.md`, this file, the release notes and the download statistics page) do not use Immich's logo. The fork has its own logo, a fan of three photo prints, shown on the front page and the download statistics page. Upstream's `README.md` in the repository root is upstream's file and keeps Immich's logo. The fork uses the word Immich only to say what it is based on: "Allamiro Photos is an unofficial fork of Immich. It is not affiliated with or endorsed by FUTO or the Immich team." The repository keeps its name `allamiro/immich`, and the mobile apps keep their identifiers, because changing those would break links and force a reinstall. The web app, the emails the server sends and the screens and widgets of the mobile app show the fork's logo, and page titles, emails, widgets and the interface texts in every language name the fork. FUTO Backups' own texts stay as upstream ships them, and Immich's purchase and supporter screens keep Immich's logo because they sell FUTO's product. The mobile apps built from `main` are named Allamiro Photos on the home screen and use the fork's logo as their launcher and notification icon. Fork releases up to v3.4.2-fork.1 have a launcher icon derived from upstream's logo; `FORK.md` on `fork/v3.4` describes the icon of the stable line's current builds.
 
 The fork is published under the same license as upstream, the GNU Affero General Public License v3 (see [LICENSE](LICENSE)). All upstream copyright notices are unchanged. The source for every published image or app build is this repository, at the commit named in the image tag.
 
@@ -24,7 +24,7 @@ When some of the selected assets are already in the target album, the apps ask f
 
 ## Feature tests
 
-Fork Sync Upstream calls two workflows after every merge of upstream, and both must be green before a release is tagged or a build starts. They also run on pull requests that touch the feature.
+Fork Sync Upstream calls two workflows after every merge of upstream, and both must be green before a release is tagged or a build starts. They also run on pull requests that touch the feature, without the OpenAPI clients job of Fork Regression: on a pull request the OpenAPI Clients job of the Test workflow checks the same generated files.
 
 - **Fork Regression** (`fork-regression.yml`) runs, each as its own job: the OpenAPI clients (`mise //:open-api`, failing when the committed spec or SDK differ or the move operation is gone), the server (lint, type check, the album and album-move unit specs, and the medium specs against a real Postgres), the web app (type check, eslint on the feature files, the unit specs of the move query, the move flow, the duplicates dialog and the add-to-album duplicates toast, and the move Playwright spec against the production build with a mocked API), the mobile app (codegen, the Dart analyzer, every test that mentions the move, and the OpenAPI patch coverage test against upstream's spec of the branch's own line: upstream main, or upstream `release/vX.Y` for `fork/vX.Y`, resolved by `.github/fork/upstream-spec.sh`), and the album and album-move end-to-end specs against the Docker stack. Every test step also checks that at least the expected number of move tests ran, using the counts in the workflow's `env`, so deleting or skipping a test fails the job.
 - **Fork Mutation Test** (`fork-mutation-test.yml`) runs Stryker on the move code of the web app and the server, and the fork's own runner `.github/mutation/dart/run.py` with the hand-written mutants in `.github/mutation/dart/mutants.json` on the mobile app, because Dart has no maintained mutation tool that parses the language. The web and server functions to mutate are listed in the workflow's target definitions; a function in a file other than the first `mutate` entry of the Stryker config is written as `<file>:<function>`. The Dart runner finds no mutants on its own, so new mobile move code needs new entries in `mutants.json`; it mutates a temporary copy of `mobile/lib`. The break thresholds are in `.github/mutation/stryker.*.config.json` and `mutants.json`.
@@ -74,7 +74,7 @@ Put the newest stable fork release on the server image in upstream's `docker-com
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.2
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.3
 ```
 
 ```dotenv
@@ -134,7 +134,7 @@ Such a build keeps upstream's links in the About dialog. To point them at this r
 
 ## Mobile apps
 
-Mobile builds of fork releases (the `vX.Y.Z-fork.N` tags and the release branch `fork/v3.4`) are named Allamiro Photos and have their own identifiers, so they install next to the official Immich app instead of replacing it. Builds of `main` keep upstream's name and identifiers.
+Mobile builds of both lines are named Allamiro Photos and use the fork's icon. Builds of fork releases (the `vX.Y.Z-fork.N` tags and the release branch `fork/v3.4`) also have their own identifiers, so they install next to the official Immich app instead of replacing it. Builds of `main` keep upstream's identifiers (`app.alextran.immich`), so they cannot be installed next to the official app.
 
 Their identifiers:
 

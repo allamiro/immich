@@ -409,7 +409,10 @@
     lastAssetMouseEvent = asset;
   };
 
+  let latestPick = 0;
+
   const handleGroupSelect = (timelineDay: TimelineDay, assets: TimelineAsset[]) => {
+    latestPick++;
     const group = timelineDay.groupTitle;
     if (assetInteraction.selectedGroup.has(group)) {
       assetInteraction.removeGroupFromMultiselectGroup(group);
@@ -417,19 +420,61 @@
         assetInteraction.removeAssetFromMultiselectGroup(asset.id);
       }
     } else {
+      const rangeStart = keyboardManager.shift ? assetInteraction.startAsset : null;
       assetInteraction.addGroupToMultiselectGroup(group);
       for (const asset of assets) {
         handleSelectAsset(asset);
+      }
+      const anchor = assets[0] ?? null;
+      assetInteraction.setAssetSelectionStart(anchor);
+      if (rangeStart && anchor) {
+        void selectRangeToDay(rangeStart, anchor, group);
       }
     }
 
     assetInteraction.selectAll = timelineManager.assetCount === assetInteraction.assets.length;
   };
 
+  const selectRangeToDay = async (rangeStart: TimelineAsset, anchor: TimelineAsset, group: string) => {
+    const pick = latestPick;
+    const range = assetsSnapshot(await timelineManager.retrieveRange(rangeStart, anchor));
+    const isSameSelection =
+      pick === latestPick && assetInteraction.startAsset?.id === anchor.id && assetInteraction.selectedGroup.has(group);
+    if (!isSameSelection) {
+      return;
+    }
+
+    for (const asset of range) {
+      handleSelectAsset(asset);
+    }
+
+    const startMonth = timelineManager.getTimelineMonthByAssetId(rangeStart.id);
+    const dayMonth = timelineManager.getTimelineMonthByAssetId(anchor.id);
+    if (startMonth && dayMonth) {
+      syncDayGroupSelection(timelineManager.months.indexOf(startMonth), timelineManager.months.indexOf(dayMonth));
+    }
+    assetInteraction.selectAll = timelineManager.assetCount === assetInteraction.assets.length;
+  };
+
+  const syncDayGroupSelection = (fromMonthIndex: number, toMonthIndex: number) => {
+    const timelineMonths = timelineManager.months;
+    for (let index = Math.min(fromMonthIndex, toMonthIndex); index <= Math.max(fromMonthIndex, toMonthIndex); index++) {
+      for (const timelineDay of timelineMonths[index].timelineDays) {
+        const timelineDayTitle = timelineDay.groupTitle;
+        if (timelineDay.getAssets().every((a) => assetInteraction.hasSelectedAsset(a.id))) {
+          assetInteraction.addGroupToMultiselectGroup(timelineDayTitle);
+        } else {
+          assetInteraction.removeGroupFromMultiselectGroup(timelineDayTitle);
+        }
+      }
+    }
+  };
+
   const onSelectAssets = async (asset: TimelineAsset) => {
     if (!asset) {
       return;
     }
+    latestPick++;
     onSelect(asset);
 
     const rangeSelection = assetInteraction.candidates.length > 0;
@@ -482,20 +527,7 @@
         }
       }
 
-      // Update date group selection in range [start,end]
-      for (let index = rangeStartIndex; index <= rangeEndIndex; index++) {
-        const timelineMonth = timelineMonths[index];
-
-        // Split month group into day groups and check each group
-        for (const timelineDay of timelineMonth.timelineDays) {
-          const timelineDayTitle = timelineDay.groupTitle;
-          if (timelineDay.getAssets().every((a) => assetInteraction.hasSelectedAsset(a.id))) {
-            assetInteraction.addGroupToMultiselectGroup(timelineDayTitle);
-          } else {
-            assetInteraction.removeGroupFromMultiselectGroup(timelineDayTitle);
-          }
-        }
-      }
+      syncDayGroupSelection(rangeStartIndex, rangeEndIndex);
     }
 
     assetInteraction.setAssetSelectionStart(deselect ? null : asset);
