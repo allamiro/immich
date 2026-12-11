@@ -24,7 +24,7 @@ git fetch upstream pull/<number>/head:refs/remotes/upstream-pr/<number>
 git merge --no-ff upstream-pr/<number> -m "merge: upstream PR <number> <title>"
 ```
 
-Add a row with the head SHA that was merged. Write the number without `#` in the commit message so it does not link to an issue. When the pull request needs a change before the fork can use it, add that change as a separate fork commit on top of the merge, with a test, and name the commit in the Fork fix column.
+Add a row with the head SHA that was merged. Write its PR column as `upstream PR <number>` in inline code, without a link; only the rows that were here before keep their links. Write the number without `#` in the commit message so it does not link to an issue. When the pull request needs a change before the fork can use it, add that change as a separate fork commit on top of the merge, with a test, and name the commit in the Fork fix column.
 
 ## Dropping an entry
 
