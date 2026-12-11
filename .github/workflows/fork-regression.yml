@@ -49,6 +49,8 @@ on:
       - 'mobile/lib/**/*album*'
       - 'mobile/lib/presentation/widgets/album/move_duplicates_dialog.widget.dart'
       - 'mobile/test/**/*album*'
+      - 'mobile/lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart'
+      - 'mobile/test/unit/presentation/widgets/bottom_sheet_timeline_move_test.dart'
       - 'e2e/src/specs/server/api/album.e2e-spec.ts'
       - 'e2e/src/specs/server/api/album-move.e2e-spec.ts'
       - 'open-api/immich-openapi-specs.json'
@@ -81,16 +83,24 @@ env:
   SERVER_MEDIUM_MOVE_TESTS: 8
   SERVER_MEDIUM_LOCK_TESTS: 3
   SERVER_MEDIUM_ROLLBACK_TEST: untouched when removing from the source album fails
+  SERVER_UNIT_TIMELINE_MOVE_TESTS: 13
+  SERVER_CONTROLLER_TIMELINE_MOVE_TESTS: 3
+  SERVER_MEDIUM_TIMELINE_MOVE_TESTS: 7
+  SERVER_MEDIUM_TIMELINE_ROLLBACK_TEST: untouched when archiving fails
   WEB_MOVE_TESTS: 14
   WEB_MOVE_LOOKUP_TESTS: 3
   WEB_MOVE_FLOW_TESTS: 18
   WEB_MOVE_DIALOG_TESTS: 5
   WEB_ADD_DUPLICATE_TESTS: 9
   WEB_RANGE_SELECTION_TESTS: 5
+  WEB_TIMELINE_MOVE_TESTS: 8
+  WEB_TIMELINE_MOVE_FLOW_TESTS: 5
+  WEB_TIMELINE_MOVE_ACTION_TESTS: 3
   WEB_MEDIUM_MOVE_TESTS: 11
   WEB_I18N_BRAND_TESTS: 40
   MOBILE_MOVE_TESTS: 39
   E2E_MOVE_TESTS: 72
+  E2E_TIMELINE_MOVE_TESTS: 36
 
 jobs:
   openapi:
@@ -243,6 +253,9 @@ jobs:
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" moveAssets "$SERVER_UNIT_MOVE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'PUT /albums/:id/assets/move' "$SERVER_CONTROLLER_MOVE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'update locked visibility' "$SERVER_UNIT_LOCK_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" moveTimelineAssets "$SERVER_UNIT_TIMELINE_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'PUT /albums/:id/assets/move-from-timeline' \
+            "$SERVER_CONTROLLER_TIMELINE_MOVE_TESTS" || status=1
           exit "$status"
 
       - name: Run the album and album-move medium specs on Postgres
@@ -261,6 +274,8 @@ jobs:
             "$SERVER_MEDIUM_MOVE_TESTS" "$SERVER_MEDIUM_ROLLBACK_TEST" || status=1
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-medium.json" 'update locked visibility' \
             "$SERVER_MEDIUM_LOCK_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-medium.json" moveTimelineAssets \
+            "$SERVER_MEDIUM_TIMELINE_MOVE_TESTS" "$SERVER_MEDIUM_TIMELINE_ROLLBACK_TEST" || status=1
           exit "$status"
 
   web:
@@ -358,6 +373,9 @@ jobs:
             "$WEB_ADD_DUPLICATE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'i18n brand overlay' "$WEB_I18N_BRAND_TESTS" \
             'brands the en messages it loads' || status=1
+          .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbumMutation "$WEB_TIMELINE_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbum "$WEB_TIMELINE_MOVE_FLOW_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" getTimelineMoveToAlbumAction "$WEB_TIMELINE_MOVE_ACTION_TESTS" || status=1
           exit "$status"
 
       - name: Build the web app and install Chromium
@@ -564,7 +582,12 @@ jobs:
 
       - name: Check the move tests ran
         if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
-        run: .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/e2e-album.json" 'PUT /albums/:id/assets/move' "$E2E_MOVE_TESTS"
+        run: |
+          status=0
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/e2e-album.json" 'PUT /albums/:id/assets/move' "$E2E_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/e2e-album.json" 'PUT /albums/:id/assets/move-from-timeline' \
+            "$E2E_TIMELINE_MOVE_TESTS" || status=1
+          exit "$status"
 
       - name: Capture the stack logs
         if: ${{ always() }}
