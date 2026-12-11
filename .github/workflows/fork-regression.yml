@@ -34,12 +34,17 @@ on:
       - 'web/src/lib/queries/album-add-notice*.ts'
       - 'web/src/lib/modals/AssetMoveDuplicatesModal*'
       - 'web/test/medium/specs/albums/album-move.spec.ts'
+      - 'web/test/medium/specs/albums/album-move-timeline.spec.ts'
+      - 'web/src/lib/utils/album-move-announcer*'
+      - 'web/src/routes/(user)/photos/**'
       - 'web/src/lib/modals/AlbumPickerModal.svelte'
       - 'web/src/lib/components/asset-viewer/AlbumListItem.svelte'
       - 'web/src/routes/(user)/albums/**'
       - 'mobile/lib/**/*album*'
       - 'mobile/lib/presentation/widgets/album/move_duplicates_dialog.widget.dart'
       - 'mobile/test/**/*album*'
+      - 'mobile/lib/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart'
+      - 'mobile/test/unit/presentation/widgets/bottom_sheet_timeline_move_test.dart'
       - 'e2e/src/specs/server/api/album.e2e-spec.ts'
       - 'e2e/src/specs/server/api/album-move.e2e-spec.ts'
       - 'open-api/immich-openapi-specs.json'
@@ -66,14 +71,22 @@ env:
   SERVER_CONTROLLER_MOVE_TESTS: 2
   SERVER_MEDIUM_MOVE_TESTS: 7
   SERVER_MEDIUM_ROLLBACK_TEST: untouched when removing from the source album fails
+  SERVER_UNIT_TIMELINE_MOVE_TESTS: 13
+  SERVER_CONTROLLER_TIMELINE_MOVE_TESTS: 3
+  SERVER_MEDIUM_TIMELINE_MOVE_TESTS: 7
+  SERVER_MEDIUM_TIMELINE_ROLLBACK_TEST: untouched when archiving fails
   WEB_MOVE_TESTS: 14
   WEB_MOVE_LOOKUP_TESTS: 3
   WEB_MOVE_FLOW_TESTS: 12
   WEB_MOVE_DIALOG_TESTS: 5
   WEB_ADD_DUPLICATE_TESTS: 9
-  WEB_MEDIUM_MOVE_TESTS: 4
+  WEB_TIMELINE_MOVE_TESTS: 8
+  WEB_TIMELINE_MOVE_FLOW_TESTS: 5
+  WEB_TIMELINE_MOVE_ACTION_TESTS: 3
+  WEB_MEDIUM_MOVE_TESTS: 9
   MOBILE_MOVE_TESTS: 39
   E2E_MOVE_TESTS: 71
+  E2E_TIMELINE_MOVE_TESTS: 36
 
 jobs:
   openapi:
@@ -218,6 +231,9 @@ jobs:
           status=0
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" moveAssets "$SERVER_UNIT_MOVE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'PUT /albums/:id/assets/move' "$SERVER_CONTROLLER_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" moveTimelineAssets "$SERVER_UNIT_TIMELINE_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'PUT /albums/:id/assets/move-from-timeline' \
+            "$SERVER_CONTROLLER_TIMELINE_MOVE_TESTS" || status=1
           exit "$status"
 
       - name: Run the album and album-move medium specs on Postgres
@@ -230,8 +246,12 @@ jobs:
       - name: Check the move medium tests and the rollback case ran
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
+          status=0
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-medium.json" moveAssets \
-            "$SERVER_MEDIUM_MOVE_TESTS" "$SERVER_MEDIUM_ROLLBACK_TEST"
+            "$SERVER_MEDIUM_MOVE_TESTS" "$SERVER_MEDIUM_ROLLBACK_TEST" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-medium.json" moveTimelineAssets \
+            "$SERVER_MEDIUM_TIMELINE_MOVE_TESTS" "$SERVER_MEDIUM_TIMELINE_ROLLBACK_TEST" || status=1
+          exit "$status"
 
   web:
     name: Web
@@ -252,9 +272,12 @@ jobs:
         src/lib/modals/AssetMoveDuplicatesModal.svelte
         src/lib/modals/AssetMoveDuplicatesModal.spec.ts
         test/medium/specs/albums/album-move.spec.ts
+        test/medium/specs/albums/album-move-timeline.spec.ts
+        src/lib/utils/album-move-announcer.ts
         src/lib/modals/AlbumPickerModal.svelte
         src/lib/components/asset-viewer/AlbumListItem.svelte
         src/routes/(user)/albums/[albumId=id]/[[photos=photos]]/[[assetId=id]]/+page.svelte
+        src/routes/(user)/photos/[[assetId=id]]/+page.svelte
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -313,6 +336,9 @@ jobs:
           .github/fork/assert-vitest-tests.sh "$report" AssetMoveDuplicatesModal "$WEB_MOVE_DIALOG_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'adding assets that are already in the album' \
             "$WEB_ADD_DUPLICATE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbumMutation "$WEB_TIMELINE_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbum "$WEB_TIMELINE_MOVE_FLOW_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" getTimelineMoveToAlbumAction "$WEB_TIMELINE_MOVE_ACTION_TESTS" || status=1
           exit "$status"
 
       - name: Build the web app and install Chromium
@@ -329,7 +355,8 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/web-medium.json
         run: |
           status=0
-          pnpm exec playwright test test/medium/specs/albums/album-move.spec.ts --reporter=list,json || status=1
+          pnpm exec playwright test test/medium/specs/albums/album-move.spec.ts \
+            test/medium/specs/albums/album-move-timeline.spec.ts --reporter=list,json || status=1
           read -r passed failed skipped < <(jq -r '.stats | [.expected, .unexpected + .flaky, .skipped] | @tsv' \
             "$PLAYWRIGHT_JSON_OUTPUT_NAME")
           echo "Move Playwright tests: ${passed} passed, ${failed} failed or flaky, ${skipped} skipped."
@@ -518,7 +545,12 @@ jobs:
 
       - name: Check the move tests ran
         if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
-        run: .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/e2e-album.json" 'PUT /albums/:id/assets/move' "$E2E_MOVE_TESTS"
+        run: |
+          status=0
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/e2e-album.json" 'PUT /albums/:id/assets/move' "$E2E_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/e2e-album.json" 'PUT /albums/:id/assets/move-from-timeline' \
+            "$E2E_TIMELINE_MOVE_TESTS" || status=1
+          exit "$status"
 
       - name: Capture the stack logs
         if: ${{ always() }}
