@@ -1,5 +1,5 @@
-import PurchaseInfo from '#lib/components/shared-components/side-bar/PurchaseInfo.svelte';
 import TestWrapper from '#lib/components/TestWrapper.svelte';
+import PurchaseInfo from '#lib/components/shared-components/side-bar/PurchaseInfo.svelte';
 import UpstreamLogo from '#lib/fork/brand/UpstreamLogo.svelte';
 import mark from '#lib/fork/brand/assets/mark.svg';
 import { expect } from 'vitest';
