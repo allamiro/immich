@@ -68,16 +68,26 @@ Every image names this repository as its source. The About dialog and `/api/serv
 
 A `vX.Y.Z-fork.N` build uses the same database schema as upstream release `vX.Y.Z`, because the fork adds no migration. An `edge` build follows upstream development, whose migrations only move forward. Use a separate test instance or back up your database before trying it.
 
-To use it, put a fork release tag on the server image in the upstream `docker-compose.yml`, and in `.env` set `IMMICH_VERSION` to the upstream release it is based on (`vX.Y.Z` for `vX.Y.Z-fork.N`), so that the machine-learning container runs the same version. Leave everything else as it is:
+## Quick start
+
+Put the newest stable fork release on the server image in upstream's `docker-compose.yml`, and set `IMMICH_VERSION` in `.env` to the upstream release it is built on, so that the machine-learning container runs the same version. Leave everything else as it is:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:vX.Y.Z-fork.N
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.2
 ```
+
+```dotenv
+IMMICH_VERSION=v3.4.2
+```
+
+`latest` follows the newest stable release as well; with it, change `IMMICH_VERSION` when the release notes name a new upstream base.
 
 ## Releases
 
 Each `vX.Y.Z-fork.N` tag has a GitHub release in this repository: <https://github.com/allamiro/immich/releases>. Its notes are written by the build from facts: the upstream release it is based on, the fork commit and its changes, the image digest and platforms. Upstream's release notes describe upstream's changes only. Android APKs are attached to the same release only when they are signed with this repository's release keystore.
+
+When a stable release becomes `latest`, the job "Point the quick start at the release" of Fork Build Image checks out the default branch, runs `.github/fork/quick-start.sh` with the release tag, and commits the new values of the Quick start blocks in `.github/README.md` and this file as github-actions[bot], with the message `docs(fork): point the quick start at vX.Y.Z-fork.N`. The script changes only the image line and the `IMMICH_VERSION` line inside the fenced blocks under the heading Quick start, refuses a file that has not exactly one of each there, and changes neither file when one of them already names a newer release. The job pushes nothing when the values are already current, and refuses to push a change to any other file.
 
 ## Download statistics
 
