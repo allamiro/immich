@@ -20,6 +20,9 @@ on:
       - 'server/src/controllers/index.ts'
       - 'server/src/services/album.service*.ts'
       - 'server/src/services/album-move.service*.ts'
+      - 'server/src/services/asset.service.ts'
+      - 'server/src/services/asset-lock.service.spec.ts'
+      - 'server/src/utils/asset-lock.util.ts'
       - 'server/src/services/index.ts'
       - 'server/src/repositories/album.repository.ts'
       - 'server/src/dtos/album.dto.ts'
@@ -27,6 +30,7 @@ on:
       - 'server/src/queries/album.repository.sql'
       - 'server/test/medium/specs/services/album.service.spec.ts'
       - 'server/test/medium/specs/services/album-move.service.spec.ts'
+      - 'server/test/medium/specs/services/asset-lock.service.spec.ts'
       - 'web/src/lib/queries/album.query*.ts'
       - 'web/src/lib/queries/album-move.query*.ts'
       - 'web/src/lib/services/asset.service.ts'
@@ -34,6 +38,8 @@ on:
       - 'web/src/lib/queries/album-add-notice*.ts'
       - 'web/src/lib/modals/AssetMoveDuplicatesModal*'
       - 'web/test/medium/specs/albums/album-move.spec.ts'
+      - 'web/src/lib/managers/timeline-manager/internal/search-support.svelte.ts'
+      - 'web/src/lib/managers/timeline-manager/timeline-range-selection.spec.ts'
       - 'web/src/lib/modals/AlbumPickerModal.svelte'
       - 'web/src/lib/components/asset-viewer/AlbumListItem.svelte'
       - 'web/src/routes/(user)/albums/**'
@@ -66,19 +72,22 @@ env:
   MOVE_OPERATION_ID: moveAssetsToAlbum
   MOVE_DTO: AlbumMoveAssetsDto
   MOVE_ROUTE: /albums/{id}/assets/move
-  SERVER_UNIT_MOVE_TESTS: 12
+  SERVER_UNIT_MOVE_TESTS: 14
+  SERVER_UNIT_LOCK_TESTS: 7
   SERVER_CONTROLLER_MOVE_TESTS: 2
-  SERVER_MEDIUM_MOVE_TESTS: 7
+  SERVER_MEDIUM_MOVE_TESTS: 8
+  SERVER_MEDIUM_LOCK_TESTS: 3
   SERVER_MEDIUM_ROLLBACK_TEST: untouched when removing from the source album fails
   WEB_MOVE_TESTS: 14
   WEB_MOVE_LOOKUP_TESTS: 3
-  WEB_MOVE_FLOW_TESTS: 12
+  WEB_MOVE_FLOW_TESTS: 18
   WEB_MOVE_DIALOG_TESTS: 5
   WEB_ADD_DUPLICATE_TESTS: 9
-  WEB_MEDIUM_MOVE_TESTS: 4
+  WEB_RANGE_SELECTION_TESTS: 5
+  WEB_MEDIUM_MOVE_TESTS: 6
   WEB_I18N_BRAND_TESTS: 40
   MOBILE_MOVE_TESTS: 39
-  E2E_MOVE_TESTS: 71
+  E2E_MOVE_TESTS: 72
 
 jobs:
   openapi:
@@ -221,6 +230,7 @@ jobs:
           mise run //server:test --run \
             src/services/album.service.spec.ts src/controllers/album.controller.spec.ts \
             src/services/album-move.service.spec.ts src/controllers/album-move.controller.spec.ts \
+            src/services/asset-lock.service.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/server-unit.json"
 
       - name: Check the move unit tests ran
@@ -229,6 +239,7 @@ jobs:
           status=0
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" moveAssets "$SERVER_UNIT_MOVE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'PUT /albums/:id/assets/move' "$SERVER_CONTROLLER_MOVE_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-unit.json" 'update locked visibility' "$SERVER_UNIT_LOCK_TESTS" || status=1
           exit "$status"
 
       - name: Run the album and album-move medium specs on Postgres
@@ -236,13 +247,18 @@ jobs:
         run: |
           mise run //server:test-medium --run \
             test/medium/specs/services/album.service.spec.ts test/medium/specs/services/album-move.service.spec.ts \
+            test/medium/specs/services/asset-lock.service.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/server-medium.json"
 
       - name: Check the move medium tests and the rollback case ran
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
+          status=0
           .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-medium.json" moveAssets \
-            "$SERVER_MEDIUM_MOVE_TESTS" "$SERVER_MEDIUM_ROLLBACK_TEST"
+            "$SERVER_MEDIUM_MOVE_TESTS" "$SERVER_MEDIUM_ROLLBACK_TEST" || status=1
+          .github/fork/assert-vitest-tests.sh "${RUNNER_TEMP}/server-medium.json" 'update locked visibility' \
+            "$SERVER_MEDIUM_LOCK_TESTS" || status=1
+          exit "$status"
 
   web:
     name: Web
@@ -258,6 +274,8 @@ jobs:
         src/lib/services/asset.service.ts
         src/lib/services/album-move.service.ts
         src/lib/services/album-move.service.spec.ts
+        src/lib/managers/timeline-manager/internal/search-support.svelte.ts
+        src/lib/managers/timeline-manager/timeline-range-selection.spec.ts
         src/lib/queries/album-add-notice.ts
         src/lib/queries/album-add-notice.spec.ts
         src/lib/modals/AssetMoveDuplicatesModal.svelte
@@ -315,6 +333,7 @@ jobs:
         run: |
           mise run //web:test --run src/lib/queries/album-move.query.spec.ts src/lib/services/album-move.service.spec.ts \
             src/lib/modals/AssetMoveDuplicatesModal.spec.ts src/lib/queries/album-add-notice.spec.ts \
+            src/lib/managers/timeline-manager/timeline-range-selection.spec.ts \
             src/lib/fork/i18n-brand/i18n-brand.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/web-unit.json"
 
@@ -327,6 +346,8 @@ jobs:
           .github/fork/assert-vitest-tests.sh "$report" getAssetIdsAlreadyInAlbum "$WEB_MOVE_LOOKUP_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" moveAssetsToAlbum "$WEB_MOVE_FLOW_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" AssetMoveDuplicatesModal "$WEB_MOVE_DIALOG_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" 'TimelineManager range selection' \
+            "$WEB_RANGE_SELECTION_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'adding assets that are already in the album' \
             "$WEB_ADD_DUPLICATE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'i18n brand overlay' "$WEB_I18N_BRAND_TESTS" \
