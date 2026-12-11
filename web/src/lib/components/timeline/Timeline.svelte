@@ -409,7 +409,10 @@
     lastAssetMouseEvent = asset;
   };
 
+  let latestPick = 0;
+
   const handleGroupSelect = (timelineDay: TimelineDay, assets: TimelineAsset[]) => {
+    latestPick++;
     const group = timelineDay.groupTitle;
     if (assetInteraction.selectedGroup.has(group)) {
       assetInteraction.removeGroupFromMultiselectGroup(group);
@@ -422,25 +425,31 @@
       for (const asset of assets) {
         handleSelectAsset(asset);
       }
-      assetInteraction.setAssetSelectionStart(assets[0] ?? null);
-      if (rangeStart && assets.length > 0) {
-        void selectRangeToDay(rangeStart, assets);
+      const anchor = assets[0] ?? null;
+      assetInteraction.setAssetSelectionStart(anchor);
+      if (rangeStart && anchor) {
+        void selectRangeToDay(rangeStart, anchor, group);
       }
     }
 
     assetInteraction.selectAll = timelineManager.assetCount === assetInteraction.assets.length;
   };
 
-  const selectRangeToDay = async (rangeStart: TimelineAsset, dayAssets: TimelineAsset[]) => {
-    const dayEnds = [dayAssets[0], dayAssets.at(-1) ?? dayAssets[0]];
-    for (const dayEnd of dayEnds) {
-      for (const asset of assetsSnapshot(await timelineManager.retrieveRange(rangeStart, dayEnd))) {
-        handleSelectAsset(asset);
-      }
+  const selectRangeToDay = async (rangeStart: TimelineAsset, anchor: TimelineAsset, group: string) => {
+    const pick = latestPick;
+    const range = assetsSnapshot(await timelineManager.retrieveRange(rangeStart, anchor));
+    const isSameSelection =
+      pick === latestPick && assetInteraction.startAsset?.id === anchor.id && assetInteraction.selectedGroup.has(group);
+    if (!isSameSelection) {
+      return;
+    }
+
+    for (const asset of range) {
+      handleSelectAsset(asset);
     }
 
     const startMonth = timelineManager.getTimelineMonthByAssetId(rangeStart.id);
-    const dayMonth = timelineManager.getTimelineMonthByAssetId(dayAssets[0].id);
+    const dayMonth = timelineManager.getTimelineMonthByAssetId(anchor.id);
     if (startMonth && dayMonth) {
       syncDayGroupSelection(timelineManager.months.indexOf(startMonth), timelineManager.months.indexOf(dayMonth));
     }
@@ -465,6 +474,7 @@
     if (!asset) {
       return;
     }
+    latestPick++;
     onSelect(asset);
 
     const rangeSelection = assetInteraction.candidates.length > 0;
