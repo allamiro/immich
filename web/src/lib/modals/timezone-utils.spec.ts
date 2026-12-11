@@ -26,6 +26,14 @@ describe('getPreferredTimeZone', () => {
     expect(getPreferredTimeZone(date, 'Europe/Berlin', timezones, tokyo)).toBe(tokyo);
   });
 
+  it('matches zones by the offset they had on that date', () => {
+    const date = DateTime.fromISO('1969-01-15T12:00:00.000+00:00', { setZone: true });
+    const timezones = getTimezones('1969-01-15T12:00:00.000');
+    const sameOffset = timezones.filter((zone) => zone.offsetMinutes === 0).map((zone) => zone.value);
+    expect(sameOffset).not.toContain('Europe/London');
+    expect(getPreferredTimeZone(date, undefined, timezones).offsetMinutes).toBe(0);
+  });
+
   it('falls back to UTC when nothing matches', () => {
     expect(getPreferredTimeZone(DateTime.fromISO('2024-01-01'), undefined, [])).toMatchObject({ value: 'UTC' });
   });
@@ -41,6 +49,20 @@ describe('getTimezones', () => {
 
   it('marks a time that does not exist in a zone as invalid', () => {
     expect(getTimezones('2024-03-31T02:30:00').some((zone) => zone.value === 'Europe/Berlin')).toBe(false);
+  });
+
+  it('labels a zone with the offset it is saved with on that date', () => {
+    const date = '1969-01-15T12:00:00.000';
+    const london = getTimezones(date).find((zone) => zone.value === 'Europe/London')!;
+    expect(london).toMatchObject({ offsetMinutes: 60, label: 'Europe/London (+01:00)' });
+    expect(toIsoDate(date, london)).toBe('1969-01-15T12:00:00.000+01:00');
+  });
+
+  it('labels a zone that used local mean time on that date with its current offset', () => {
+    const date = '1850-01-15T11:22:00.000';
+    const rome = getTimezones(date).find((zone) => zone.value === 'Europe/Rome')!;
+    expect(rome).toMatchObject({ offsetMinutes: 60, label: 'Europe/Rome (+01:00)' });
+    expect(toIsoDate(date, rome)).toBe('1850-01-15T11:22:00.000+01:00');
   });
 });
 
