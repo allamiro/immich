@@ -167,11 +167,11 @@ overrides:
   canvas: 3.2.3
   sharp: ^0.35.3
   tsc-alias: 1.9.9
-  engine.io@<6.6.13: ^6.6.13
+  engine.io@>=6 <6.6.13: ^6.6.13
   fast-uri@>=3 <3.1.9: ^3.1.9
-  multer@<2.5.0: ^2.5.0
-  postcss-selector-parser@<6.1.5: ^6.1.5
-  systeminformation@<5.33.16: ^5.33.16
+  multer@>=2 <2.5.0: ^2.5.0
+  postcss-selector-parser@>=6 <6.1.5: ^6.1.5
+  systeminformation@>=5 <5.33.16: ^5.33.16
   ws@>=8 <8.23.0: ^8.23.1
 
 packageExtensionsChecksum: sha256-W6pFzyf+6QXnV91iA6oob0OGVkergPXDN1afLgoF53k=
@@ -8443,7 +8443,6 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
-    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
