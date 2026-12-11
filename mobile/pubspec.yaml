@@ -150,9 +150,10 @@ flutter:
         - asset: fonts/GoogleSansCode/GoogleSansCode-SemiBold.ttf
           weight: 600
 flutter_launcher_icons:
-  image_path_android: 'assets/immich-logo.png'
-  adaptive_icon_background: '#ffffff'
+  image_path_android: 'assets/immich-logo-w-bg-android.png'
+  adaptive_icon_background: '#F6F4EF'
   adaptive_icon_foreground: 'assets/immich-logo-android-adaptive-icon.png'
+  adaptive_icon_monochrome: 'assets/immich-logo-android-monochrome.png'
   image_path_ios: 'assets/immich-logo-w-bg.png'
   android: 'ic_launcher'
   ios: false

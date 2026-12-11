@@ -32,6 +32,8 @@
     "authentication_settings": "Նույնականացման կարգավորումներ",
     "authentication_settings_disable_all": "Վստա՞հ եք, որ ցանկանում եք անջատել մուտքային մեթոդները։ Մուտքն ամբողջությամբ կանջատվի։"
   },
+  "assets_cannot_be_moved_to_album_count": "Չհաջողվեց տեղափոխել {count, plural, one {# ակտիվ} other {# ակտիվ}} ալբոմ",
+  "assets_moved_to_album_count": "{count, plural, one {# ակտիվ} other {# ակտիվ}} տեղափոխվեց ալբոմ",
   "back": "Հետ",
   "backup_controller_page_background_battery_info_link": "Ցույց տուր ինչպես",
   "backup_controller_page_background_battery_info_ok": "Լավ",
@@ -62,6 +64,9 @@
   "download_notfound": "Ներբեռնվածը չի հայտնաբերվել",
   "edit_location": "Փոխել տեղը",
   "enter_wifi_name": "Մուտքագրել Wi-Fi անունը",
+  "errors": {
+    "error_moving_assets_to_album": "Ակտիվները ալբոմ տեղափոխելիս սխալ առաջացավ"
+  },
   "failed_to_authenticate": "Նույնականացումը ձախողվել է",
   "folder_not_found": "Թղթապանակը չի հայտնաբերվել",
   "hi_user": "Բարեւ {name} ({email})",
@@ -76,6 +81,7 @@
   "map_settings_date_range_option_day": "Վերջին 24 ժամում",
   "map_settings_date_range_option_days": "Վերջին {days} օրում",
   "map_settings_date_range_option_years": "Վերջին {years} տարում",
+  "move_to_album": "Տեղափոխել ալբոմ",
   "new_pin_code": "Նոր ՊԻՆ կոդ",
   "on_this_device": "Այս սարքավորումում",
   "partner_list_user_photos": "{}-ին նկարները",
