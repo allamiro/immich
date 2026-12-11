@@ -1159,6 +1159,8 @@ describe(MediaService.name, () => {
         {
           colorspace: Colorspace.P3,
           format: ImageFormat.Webp,
+          size: 16_383,
+          fit: 'inside',
           quality: 80,
           progressive: false,
           processInvalidImages: false,
@@ -1367,6 +1369,8 @@ describe(MediaService.name, () => {
         {
           colorspace: Colorspace.P3,
           format: ImageFormat.Webp,
+          size: 16_383,
+          fit: 'inside',
           quality: 90,
           progressive: false,
           processInvalidImages: false,
