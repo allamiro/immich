@@ -108,8 +108,9 @@ export class AlbumMoveService extends BaseService {
     const { assetIds } = dto;
     const shareableAssetIds = await this.checkAccess({ auth, permission: Permission.AssetShare, ids: assetIds });
     const updatableAssetIds = await this.checkAccess({ auth, permission: Permission.AssetUpdate, ids: assetIds });
+    const assets = await this.assetRepository.getByIds(assetIds);
     const visibleAssets = new Map(
-      (await this.assetRepository.getByIds(assetIds))
+      assets
         .filter((asset) => asset.ownerId === auth.user.id || shareableAssetIds.has(asset.id))
         .map((asset) => [asset.id, asset]),
     );
