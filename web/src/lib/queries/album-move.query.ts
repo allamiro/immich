@@ -2,8 +2,9 @@ import { eventManager } from '#lib/managers/event-manager.svelte.ts';
 import { invalidateAlbum, invalidateAlbums } from '#lib/queries/album.query.ts';
 import { asMutation } from '#lib/queries/client.ts';
 import { Route } from '#lib/route.ts';
+import { announceAlbumMove } from '#lib/utils/album-move-announcer.ts';
 import { getFormatter } from '#lib/utils/i18n.ts';
-import { moveAssetsToAlbum, searchAssets } from '@immich/sdk';
+import { moveAssetsToAlbum, moveTimelineAssetsToAlbum, searchAssets } from '@immich/sdk';
 import { toastManager } from '@immich/ui';
 import type { MessageFormatter } from 'svelte-i18n';
 import { goto } from '$app/navigation';
@@ -114,6 +115,59 @@ export const moveAssetsToAlbumMutation = ({ skippedCount = 0, alreadyInAlbum }: 
         alreadyInAlbum?.name,
       );
       await onAlbumAssetsChange([id, targetAlbumId]);
+    },
+    meta: { error: { toast: 'errors.error_moving_assets_to_album' } },
+  });
+
+const notifyMoveFromTimeline = (
+  $t: MessageFormatter,
+  album: { id: string; name: string },
+  movedCount: number,
+  notMovedCount: number,
+) => {
+  const albumName = album.name || $t('unnamed_album');
+  const messages: string[] = [];
+
+  if (movedCount > 0) {
+    const description = $t('assets_moved_to_album_archived_count', { values: { count: movedCount, album: albumName } });
+    messages.push(description);
+    toastManager.primary(
+      {
+        title: $t('assets_moved_to_album_archived_title', { values: { album: albumName } }),
+        description,
+        button: { label: $t('move_to_album_view_album'), onclick: () => goto(Route.viewAlbum({ id: album.id })) },
+      },
+      { timeout: 5000 },
+    );
+  }
+
+  if (notMovedCount > 0) {
+    const notMoved = $t('assets_cannot_be_moved_to_album_count', { values: { count: notMovedCount } });
+    messages.push(notMoved);
+    toastManager.warning(notMoved);
+  }
+
+  if (messages.length > 0) {
+    announceAlbumMove(messages.join(' '));
+  }
+};
+
+export const moveTimelineAssetsToAlbumMutation = (albumName: string) =>
+  asMutation(moveTimelineAssetsToAlbum, {
+    onSuccess: async (results, [{ id, albumMoveFromTimelineDto }]) => {
+      const movedIds = results.filter(({ success }) => success).map(({ id }) => id);
+      if (movedIds.length > 0) {
+        eventManager.emit('AlbumAddAssets', { assetIds: movedIds, albumIds: [id] });
+        eventManager.emit('AssetsArchive', movedIds);
+      }
+
+      notifyMoveFromTimeline(
+        await getFormatter(),
+        { id, name: albumName },
+        movedIds.length,
+        albumMoveFromTimelineDto.assetIds.length - movedIds.length,
+      );
+      await onAlbumAssetsChange([id]);
     },
     meta: { error: { toast: 'errors.error_moving_assets_to_album' } },
   });
