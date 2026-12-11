@@ -550,7 +550,9 @@ describe('/albums', () => {
             expect.objectContaining({ id: moveFixture.assetId, success: false, error: 'no_permission' }),
           ]);
         } else {
+          const missingPermission = canEditAssets(scenario.source) ? 'albumAsset.create' : 'albumAsset.delete';
           expect(status).toBe(400);
+          expect(body).toEqual(errorDto.badRequest(`Not found or no ${missingPermission} access`));
         }
       });
     });
