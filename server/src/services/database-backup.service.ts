@@ -148,14 +148,17 @@ export class DatabaseBackupService {
         parsedUrl.searchParams.delete('uselibpqcompat');
 
         databaseUsername = parsedUrl.username || parsedUrl.searchParams.get('user');
-        databasePassword = decodeUrlComponent(parsedUrl.password) || parsedUrl.searchParams.get('password');
+        databasePassword = parsedUrl.searchParams.get('password') ?? decodeUrlComponent(parsedUrl.password);
 
         // the password is handed over via `PGPASSWORD`, so that it is not visible
         // in the arguments of the spawned process
         parsedUrl.password = '';
         parsedUrl.searchParams.delete('password');
 
-        url = parsedUrl.href.replace(EMPTY_HOST_PLACEHOLDER, '');
+        url =
+          parsableUrl === databaseConfig.url
+            ? parsedUrl.href
+            : parsedUrl.href.replace(`@${EMPTY_HOST_PLACEHOLDER}/`, '@/');
       }
 
       // assume typical values if we can't parse URL or not present
