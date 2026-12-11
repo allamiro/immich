@@ -7,7 +7,9 @@ import {
   LoginResponseDto,
   Permission,
   searchAssets,
+  setupPinCode,
   SharedLinkType,
+  unlockAuthSession,
 } from '@immich/sdk';
 import { createUserDto } from 'src/fixtures.js';
 import { errorDto } from 'src/responses.js';
@@ -36,16 +38,22 @@ const findInBothAlbums = async (accessToken: string, sourceId: string, targetId:
 describe('/albums', () => {
   let user1: LoginResponseDto;
   let user2: LoginResponseDto;
+  let lockingUser: LoginResponseDto;
 
   beforeAll(async () => {
     await utils.resetDatabase();
 
     const admin = await utils.adminSetup();
 
-    [user1, user2] = await Promise.all([
+    [user1, user2, lockingUser] = await Promise.all([
       utils.userSetup(admin.accessToken, createUserDto.user1),
       utils.userSetup(admin.accessToken, createUserDto.user2),
+      utils.userSetup(admin.accessToken, createUserDto.user3),
     ]);
+
+    const headers = asBearerAuth(lockingUser.accessToken);
+    await setupPinCode({ pinCodeSetupDto: { pinCode: '123456' } }, { headers });
+    await unlockAuthSession({ sessionUnlockDto: { pinCode: '123456' } }, { headers });
   });
 
   describe('PUT /albums/:id/assets/move', () => {
@@ -280,6 +288,45 @@ describe('/albums', () => {
       expect(status).toBe(400);
       expect(body).toEqual(errorDto.badRequest('Not found or no albumAsset.delete access'));
       expect(await getAlbumIdsForAsset(user1.accessToken, asset.id)).toEqual(new Set([source.id]));
+    });
+
+    it('should not carry an asset that was locked on its own while in the source album', async () => {
+      const [lockedAsset, keptAsset] = await Promise.all([
+        utils.createAsset(lockingUser.accessToken),
+        utils.createAsset(lockingUser.accessToken),
+      ]);
+      const [source, target] = await Promise.all([
+        utils.createAlbum(lockingUser.accessToken, {
+          albumName: 'source',
+          assetIds: [lockedAsset.id, keptAsset.id],
+          albumUsers: [{ userId: user2.userId, role: AlbumUserRole.Viewer }],
+        }),
+        utils.createAlbum(lockingUser.accessToken, { albumName: 'target' }),
+      ]);
+
+      const { status: lockStatus } = await request(app)
+        .put(`/assets/${lockedAsset.id}`)
+        .set('Authorization', `Bearer ${lockingUser.accessToken}`)
+        .send({ visibility: AssetVisibility.Locked });
+      expect(lockStatus).toBe(200);
+
+      const { status: memberStatus } = await request(app)
+        .get(`/assets/${lockedAsset.id}`)
+        .set('Authorization', `Bearer ${user2.accessToken}`);
+      expect(memberStatus).toBe(400);
+
+      const { status, body } = await request(app)
+        .put(`/albums/${source.id}/assets/move`)
+        .set('Authorization', `Bearer ${lockingUser.accessToken}`)
+        .send({ targetAlbumId: target.id, assetIds: [lockedAsset.id, keptAsset.id] });
+
+      expect(status).toBe(200);
+      expect(body).toEqual([
+        expect.objectContaining({ id: lockedAsset.id, success: false, error: 'not_found' }),
+        expect.objectContaining({ id: keptAsset.id, success: true }),
+      ]);
+      expect(await getAlbumIdsForAsset(lockingUser.accessToken, lockedAsset.id)).toEqual(new Set());
+      expect(await getAlbumIdsForAsset(lockingUser.accessToken, keptAsset.id)).toEqual(new Set([target.id]));
     });
 
     it('should update asset counts, thumbnails and updatedAt', async () => {
