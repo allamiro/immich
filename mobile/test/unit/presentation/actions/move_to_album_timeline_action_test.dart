@@ -256,6 +256,22 @@ void main() {
       );
     });
 
+    testWidgets('names an album without a name as an unnamed album', (tester) async {
+      targetAlbum = RemoteAlbumFactory.create(name: '', ownerId: context.currentUser.id);
+      when(() => remoteAlbumRepository.getAll()).thenAnswer((_) async => [otherAlbum, targetAlbum]);
+      stubMove(moved: selectedIds, failed: []);
+      await pumpAction(tester);
+      await openPicker(tester);
+
+      await tester.tap(find.byType(AlbumTile).first);
+      await tester.pumpAndSettle();
+
+      expect(
+        successToast(),
+        translations.assets_moved_to_album_archived_count(count: 2, album: translations.unnamed_album),
+      );
+    });
+
     testWidgets('keeps the selection and changes nothing when no asset could be moved', (tester) async {
       stubMove(moved: [], failed: selectedIds);
       await pumpAction(tester);
