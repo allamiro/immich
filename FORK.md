@@ -74,7 +74,7 @@ Put the newest stable fork release on the server image in upstream's `docker-com
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.2
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.3
 ```
 
 ```dotenv
