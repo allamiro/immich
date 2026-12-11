@@ -146,7 +146,7 @@ export class DatabaseBackupService {
         const parsedUrl = new URL(parsableUrl);
         const queryPassword = getLastQueryValue(parsedUrl.search, 'password');
         // remove known bad parameters
-        parsedUrl.searchParams.delete('uselibpqcompat');
+        parsedUrl.search = withoutQueryParameter(parsedUrl.search, 'uselibpqcompat');
 
         databaseUsername = parsedUrl.username || parsedUrl.searchParams.get('user');
         databasePassword = queryPassword ?? decodeUrlComponent(parsedUrl.password);
@@ -154,7 +154,7 @@ export class DatabaseBackupService {
         // the password is handed over via `PGPASSWORD`, so that it is not visible
         // in the arguments of the spawned process
         parsedUrl.password = '';
-        parsedUrl.searchParams.delete('password');
+        parsedUrl.search = withoutQueryParameter(parsedUrl.search, 'password');
 
         url = parsableUrl === databaseConfig.url ? parsedUrl.href : removeEmptyHostPlaceholder(parsedUrl.href);
       }
@@ -518,6 +518,18 @@ function getLastQueryValue(search: string, key: string) {
     }
   }
   return value;
+}
+
+function withoutQueryParameter(search: string, key: string) {
+  const parameters = search
+    .slice(1)
+    .split('&')
+    .filter((parameter) => {
+      const separator = parameter.indexOf('=');
+      const name = separator === -1 ? parameter : parameter.slice(0, separator);
+      return parameter !== '' && decodeUrlComponent(name) !== key;
+    });
+  return parameters.length > 0 ? `?${parameters.join('&')}` : '';
 }
 
 const EMPTY_HOST_PLACEHOLDER = 'immich-empty-host';
