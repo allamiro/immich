@@ -1971,7 +1971,9 @@ describe(MetadataService.name, () => {
       await sut.handleQueueSidecar({ force: true });
 
       expect(mocks.assetJob.streamForSidecar).toHaveBeenCalledWith(true);
-      expect(mocks.job.queueAll).toHaveBeenCalledWith([{ name: JobName.SidecarCheck, data: { id: asset.id } }]);
+      expect(mocks.job.queueAll).toHaveBeenCalledWith([
+        { name: JobName.SidecarCheck, data: { id: asset.id, force: true } },
+      ]);
     });
 
     it('should queue assets without sidecar files', async () => {
@@ -1981,7 +1983,9 @@ describe(MetadataService.name, () => {
       await sut.handleQueueSidecar({ force: false });
 
       expect(mocks.assetJob.streamForSidecar).toHaveBeenCalledWith(false);
-      expect(mocks.job.queueAll).toHaveBeenCalledWith([{ name: JobName.SidecarCheck, data: { id: asset.id } }]);
+      expect(mocks.job.queueAll).toHaveBeenCalledWith([
+        { name: JobName.SidecarCheck, data: { id: asset.id, force: false } },
+      ]);
     });
   });
 
@@ -2244,13 +2248,13 @@ describe(MetadataService.name, () => {
         GPSLatitude: gps,
         GPSLongitude: gps,
       });
-      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, [
-        'description',
-        'latitude',
-        'longitude',
-        'dateTimeOriginal',
-        'timeZone',
-      ]);
+      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, {
+        description,
+        latitude: gps,
+        longitude: gps,
+        dateTimeOriginal: new Date(date).toISOString(),
+        timeZone: asset.exifInfo.timeZone,
+      });
     });
 
     it('should write rating', async () => {
@@ -2261,7 +2265,7 @@ describe(MetadataService.name, () => {
       mocks.assetJob.getForSidecarWriteJob.mockResolvedValue(getForSidecarWrite(asset));
       await expect(sut.handleSidecarWrite({ id: asset.id })).resolves.toBe(JobStatus.Success);
       expect(mocks.metadata.writeTags).toHaveBeenCalledWith(asset.files[0].path, { Rating: 4 });
-      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, ['rating']);
+      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, { rating: 4 });
     });
 
     it('should write null rating as 0', async () => {
@@ -2272,7 +2276,7 @@ describe(MetadataService.name, () => {
       mocks.assetJob.getForSidecarWriteJob.mockResolvedValue(getForSidecarWrite(asset));
       await expect(sut.handleSidecarWrite({ id: asset.id })).resolves.toBe(JobStatus.Success);
       expect(mocks.metadata.writeTags).toHaveBeenCalledWith(asset.files[0].path, { Rating: 0 });
-      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, ['rating']);
+      expect(mocks.asset.unlockProperties).toHaveBeenCalledWith(asset.id, { rating: null });
     });
   });
 
