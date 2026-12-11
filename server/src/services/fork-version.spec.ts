@@ -1,3 +1,4 @@
+import { NotFoundException } from '@nestjs/common';
 import { DateTime } from 'luxon';
 import { PassThrough } from 'node:stream';
 import { defaults } from 'src/dtos/config.dto.js';
@@ -140,10 +141,8 @@ describe('fork version 3.4.1-fork.1', () => {
       );
     });
 
-    it('should download the apks of the upstream release', () => {
-      expect(sut.getApkLinks().universal).toBe(
-        'https://github.com/immich-app/immich/releases/download/v3.4.1/app-release.apk',
-      );
+    it('should not link to APKs because the fork publishes none', () => {
+      expect(() => sut.getApkLinks()).toThrow(NotFoundException);
     });
   });
 
