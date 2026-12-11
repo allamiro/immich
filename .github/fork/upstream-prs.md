@@ -2,7 +2,7 @@
 
 These pull requests from `immich-app/immich` are still open upstream. They are carried on `fork/v3.4` because they fix bugs that also affect v3.4.2. The same pull requests are carried on `main`, where the list is `.github/fork/upstream-prs.md` on that branch.
 
-A pull request whose head is based on commits the line already has is merged as a real merge commit of the head. A head based on a newer upstream `main` cannot be merged here without bringing that `main` along, so its commits are cherry-picked with `-x` and keep their authors.
+A pull request whose head is based on commits the line already has is merged as a real merge commit of the head. A head based on a newer upstream `main` cannot be merged here without bringing that `main` along, so its commits are cherry-picked with `-x` and keep their authors. Write the PR column of a newly carried pull request as `upstream PR <number>` in inline code, without a link.
 
 | PR                  | Title                                                                      | Head SHA                                   | Carried on | How                                                                                                                                                    |
 | ------------------- | -------------------------------------------------------------------------- | ------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
