@@ -5,7 +5,7 @@ import { InjectKysely } from 'nestjs-kysely';
 import { columns } from 'src/database.js';
 import { Chunked, ChunkedArray, ChunkedSet, DummyValue, GenerateSql } from 'src/decorators.js';
 import { AlbumUserCreateDto, MapAlbumDto } from 'src/dtos/album.dto.js';
-import { AlbumUserRole } from 'src/enum.js';
+import { AlbumUserRole, AssetVisibility } from 'src/enum.js';
 import { DB } from 'src/schema/index.js';
 import { AlbumTable } from 'src/schema/tables/album.table.js';
 import { anyUuid, asUuid, dummy, withDefaultVisibility } from 'src/utils/database.js';
@@ -285,6 +285,30 @@ export class AlbumRepository {
         .deleteFrom('album_asset')
         .where('album_asset.albumId', '=', sourceAlbumId)
         .where('album_asset.assetId', '=', anyUuid(assetIds))
+        .execute();
+    });
+  }
+
+  @GenerateSql({ params: [DummyValue.UUID, [DummyValue.UUID]] })
+  async addAssetIdsAndArchive(albumId: string, assetIds: string[]): Promise<void> {
+    if (assetIds.length === 0) {
+      return;
+    }
+
+    await this.db.transaction().execute(async (tx) => {
+      await tx
+        .insertInto('album_asset')
+        .expression((eb) =>
+          eb.selectFrom(dummy).select([asUuid(albumId).as('albumId'), sql`unnest(${assetIds}::uuid[])`.as('assetId')]),
+        )
+        .onConflict((oc) => oc.doNothing())
+        .execute();
+
+      await tx
+        .updateTable('asset')
+        .set({ visibility: AssetVisibility.Archive })
+        .where('asset.id', '=', anyUuid(assetIds))
+        .where('asset.visibility', '=', AssetVisibility.Timeline)
         .execute();
     });
   }
