@@ -7,7 +7,9 @@ import {
   LoginResponseDto,
   Permission,
   searchAssets,
+  setupPinCode,
   SharedLinkType,
+  unlockAuthSession,
 } from '@immich/sdk';
 import { createUserDto } from 'src/fixtures.js';
 import { errorDto } from 'src/responses.js';
@@ -516,6 +518,7 @@ describe('/albums', () => {
     let mover: LoginResponseDto;
     let partner: LoginResponseDto;
     let stranger: LoginResponseDto;
+    let locker: LoginResponseDto;
 
     const getAssetState = async (assetId: string, albumId: string) => {
       const client = await utils.connectDatabase();
@@ -541,12 +544,17 @@ describe('/albums', () => {
     const moved = { inAlbum: true, visibility: AssetVisibility.Archive, trashed: false };
 
     beforeAll(async () => {
-      [mover, partner, stranger] = await Promise.all([
+      [mover, partner, stranger, locker] = await Promise.all([
         utils.userSetup(admin.accessToken, createUserDto.create('timeline-mover')),
         utils.userSetup(admin.accessToken, createUserDto.create('timeline-partner')),
         utils.userSetup(admin.accessToken, createUserDto.create('timeline-stranger')),
+        utils.userSetup(admin.accessToken, createUserDto.create('timeline-locker')),
       ]);
       await utils.createPartner(partner.accessToken, mover.userId);
+
+      const headers = asBearerAuth(locker.accessToken);
+      await setupPinCode({ pinCodeSetupDto: { pinCode: '123456' } }, { headers });
+      await unlockAuthSession({ sessionUnlockDto: { pinCode: '123456' } }, { headers });
     });
 
     it('should require authentication', async () => {
@@ -641,16 +649,16 @@ describe('/albums', () => {
 
     it('should refuse a locked asset and leave it untouched', async () => {
       const [lockedAsset, album] = await Promise.all([
-        utils.createAsset(lockingUser.accessToken),
-        utils.createAlbum(lockingUser.accessToken, { albumName: 'album' }),
+        utils.createAsset(locker.accessToken),
+        utils.createAlbum(locker.accessToken, { albumName: 'album' }),
       ]);
       const { status: lockStatus } = await request(app)
         .put(`/assets/${lockedAsset.id}`)
-        .set('Authorization', `Bearer ${lockingUser.accessToken}`)
+        .set('Authorization', `Bearer ${locker.accessToken}`)
         .send({ visibility: AssetVisibility.Locked });
       expect(lockStatus).toBe(200);
 
-      const { status, body } = await moveFromTimeline(album.id, [lockedAsset.id], lockingUser.accessToken);
+      const { status, body } = await moveFromTimeline(album.id, [lockedAsset.id], locker.accessToken);
 
       expect(status).toBe(200);
       expect(body).toEqual([expect.objectContaining({ id: lockedAsset.id, success: false, error: 'no_permission' })]);
