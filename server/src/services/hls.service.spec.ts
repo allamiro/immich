@@ -395,6 +395,18 @@ describe(HlsService.name, () => {
       );
     });
 
+    it('throws NotFoundException without serving or requesting a segment when the session belongs to another asset', async () => {
+      mocks.videoStream.getSession.mockResolvedValue({ id: sessionId, assetId: 'other-asset' } as never);
+
+      await expect(sut.getSegment(auth, assetId, sessionId, variantIndex, 'seg_0.m4s')).rejects.toBeInstanceOf(
+        NotFoundException,
+      );
+
+      expect(mocks.videoStream.getSession).toHaveBeenCalledWith(sessionId);
+      expect(mocks.storage.checkFileExists).not.toHaveBeenCalled();
+      expect(mocks.websocket.serverSend).not.toHaveBeenCalled();
+    });
+
     it('uses the initSegment hint for init.mp4', async () => {
       await sut.getSegment(auth, assetId, sessionId, variantIndex, 'init.mp4', 7);
       expect(mocks.websocket.serverSend).toHaveBeenCalledWith('HlsHeartbeat', {
@@ -426,12 +438,29 @@ describe(HlsService.name, () => {
   });
 
   describe('endSession', () => {
-    it('emits HlsSessionEnd', async () => {
-      const auth = factory.auth();
-      const assetId = 'asset-1';
+    const auth = factory.auth();
+    const assetId = 'asset-1';
+
+    beforeEach(() => {
       mocks.access.asset.checkOwnerAccess.mockResolvedValue(new Set([assetId]));
+    });
+
+    it('emits HlsSessionEnd', async () => {
+      mocks.videoStream.getSession.mockResolvedValue({ id: sessionId, assetId } as never);
       await sut.endSession(auth, assetId, sessionId);
+      expect(mocks.videoStream.getSession).toHaveBeenCalledWith(sessionId);
       expect(mocks.websocket.serverSend).toHaveBeenCalledWith('HlsSessionEnd', { sessionId });
+    });
+
+    it('throws NotFoundException without ending anything when the session does not exist', async () => {
+      await expect(sut.endSession(auth, assetId, sessionId)).rejects.toBeInstanceOf(NotFoundException);
+      expect(mocks.websocket.serverSend).not.toHaveBeenCalled();
+    });
+
+    it('throws NotFoundException without ending anything when the session belongs to another asset', async () => {
+      mocks.videoStream.getSession.mockResolvedValue({ id: sessionId, assetId: 'other-asset' } as never);
+      await expect(sut.endSession(auth, assetId, sessionId)).rejects.toBeInstanceOf(NotFoundException);
+      expect(mocks.websocket.serverSend).not.toHaveBeenCalled();
     });
   });
 });

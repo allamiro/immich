@@ -42,6 +42,7 @@ import { Resource } from 'src/resource-paths.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { JobItem, JobOf } from 'src/types.js';
 import { requireElevatedPermission } from 'src/utils/access.js';
+import { removeLockedAssetFromAlbums } from 'src/utils/asset-lock.util.js';
 import {
   getAssetFiles,
   getDimensions,
@@ -116,6 +117,14 @@ export class AssetService extends BaseService {
 
     if (!asset) {
       throw new BadRequestException('Asset not found');
+    }
+
+    if (rest.visibility === AssetVisibility.Locked) {
+      await removeLockedAssetFromAlbums(
+        { album: this.albumRepository, event: this.eventRepository, resource: this.resourceRepository },
+        auth.user.id,
+        id,
+      );
     }
 
     if (Object.values(dto).some((value) => value !== undefined)) {
