@@ -1,4 +1,5 @@
 import PurchaseInfo from '#lib/components/shared-components/side-bar/PurchaseInfo.svelte';
+import TestWrapper from '#lib/components/TestWrapper.svelte';
 import UpstreamLogo from '#lib/fork/brand/UpstreamLogo.svelte';
 import mark from '#lib/fork/brand/assets/mark.svg';
 import { expect } from 'vitest';
@@ -32,12 +33,12 @@ describe("Immich's purchase surfaces", () => {
   });
 
   it('shows the upstream logo on the supporter badge', async () => {
-    const { baseElement } = await render(SupporterBadge, {});
+    const { baseElement } = await render(TestWrapper, { component: SupporterBadge, componentProps: {} });
     expect(logos(baseElement)).toEqual([{ src: upstreamMark, alt: 'Immich logo' }]);
   });
 
   it('shows the upstream logo on the buy button in the sidebar', async () => {
-    const { baseElement } = await render(PurchaseInfo, {});
+    const { baseElement } = await render(TestWrapper, { component: PurchaseInfo, componentProps: {} });
     expect(logos(baseElement)).toEqual([{ src: upstreamMark, alt: 'Immich logo' }]);
   });
 });
