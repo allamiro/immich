@@ -6,6 +6,7 @@ on:
     paths:
       - 'mobile/ios/**'
       - 'mobile/pubspec.*'
+      - 'mobile/mise.toml'
       - 'mobile/packages/**'
       - 'mobile/pigeon/**'
       - 'native/**'
