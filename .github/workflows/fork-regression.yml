@@ -34,6 +34,9 @@ on:
       - 'web/src/lib/queries/album-add-notice*.ts'
       - 'web/src/lib/modals/AssetMoveDuplicatesModal*'
       - 'web/test/medium/specs/albums/album-move.spec.ts'
+      - 'web/test/medium/specs/albums/album-move-timeline.spec.ts'
+      - 'web/src/lib/utils/album-move-announcer*'
+      - 'web/src/routes/(user)/photos/**'
       - 'web/src/lib/modals/AlbumPickerModal.svelte'
       - 'web/src/lib/components/asset-viewer/AlbumListItem.svelte'
       - 'web/src/routes/(user)/albums/**'
@@ -71,7 +74,7 @@ env:
   WEB_MOVE_FLOW_TESTS: 12
   WEB_MOVE_DIALOG_TESTS: 5
   WEB_ADD_DUPLICATE_TESTS: 9
-  WEB_MEDIUM_MOVE_TESTS: 4
+  WEB_MEDIUM_MOVE_TESTS: 9
   MOBILE_MOVE_TESTS: 39
   E2E_MOVE_TESTS: 71
 
@@ -252,9 +255,12 @@ jobs:
         src/lib/modals/AssetMoveDuplicatesModal.svelte
         src/lib/modals/AssetMoveDuplicatesModal.spec.ts
         test/medium/specs/albums/album-move.spec.ts
+        test/medium/specs/albums/album-move-timeline.spec.ts
+        src/lib/utils/album-move-announcer.ts
         src/lib/modals/AlbumPickerModal.svelte
         src/lib/components/asset-viewer/AlbumListItem.svelte
         src/routes/(user)/albums/[albumId=id]/[[photos=photos]]/[[assetId=id]]/+page.svelte
+        src/routes/(user)/photos/[[assetId=id]]/+page.svelte
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -329,7 +335,8 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/web-medium.json
         run: |
           status=0
-          pnpm exec playwright test test/medium/specs/albums/album-move.spec.ts --reporter=list,json || status=1
+          pnpm exec playwright test test/medium/specs/albums/album-move.spec.ts \
+            test/medium/specs/albums/album-move-timeline.spec.ts --reporter=list,json || status=1
           read -r passed failed skipped < <(jq -r '.stats | [.expected, .unexpected + .flaky, .skipped] | @tsv' \
             "$PLAYWRIGHT_JSON_OUTPUT_NAME")
           echo "Move Playwright tests: ${passed} passed, ${failed} failed or flaky, ${skipped} skipped."
