@@ -1544,8 +1544,8 @@ describe(MediaService.name, () => {
         .build();
 
       mocks.systemMetadata.get.mockResolvedValue({ image: { extractEmbedded: true } });
-      mocks.media.extract.mockResolvedValue({ buffer: extractedBuffer, format: RawExtractedFormat.Jpeg });
-      mocks.media.getImageMetadata.mockResolvedValue({ width: 4032, height: 3024, isTransparent: false });
+      mocks.media.getEmbeddedImages.mockResolvedValue([{ tag: 'JpgFromRaw', buffer: extractedBuffer }]);
+      mocks.media.getImageMetadata.mockResolvedValue({ width: 4032, height: 3024 });
       mocks.assetJob.getForGenerateThumbnailJob.mockResolvedValue(getForGenerateThumbnail(asset));
       mocks.person.getFaces.mockResolvedValue([]);
       mocks.ocr.getByAssetId.mockResolvedValue([]);
@@ -1553,9 +1553,9 @@ describe(MediaService.name, () => {
       await sut.handleAssetEditThumbnailGeneration({ id: asset.id });
 
       expect(mocks.media.decodeImage).toHaveBeenCalledWith(extractedBuffer, {
-        colorspace: Colorspace.Srgb,
+        profile: Colorspace.Srgb,
+        strict: true,
         orientation: 6,
-        processInvalidImages: false,
         size: undefined,
       });
       expect(mocks.media.generateThumbnail).toHaveBeenCalledTimes(3);
