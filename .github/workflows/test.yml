@@ -978,6 +978,8 @@ jobs:
             **/open-api/** **/openapi** **/node_modules/**
   generated-api-up-to-date:
     name: OpenAPI Clients
+    needs: pre-job
+    if: ${{ github.event_name != 'pull_request' || fromJSON(needs.pre-job.outputs.should_run).server == true || fromJSON(needs.pre-job.outputs.should_run).web == true || fromJSON(needs.pre-job.outputs.should_run).mobile == true || fromJSON(needs.pre-job.outputs.should_run).cli == true }}
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34
@@ -1031,6 +1033,8 @@ jobs:
 
   sql-schema-up-to-date:
     name: SQL Schema Checks
+    needs: pre-job
+    if: ${{ github.event_name != 'pull_request' || fromJSON(needs.pre-job.outputs.should_run).server == true || fromJSON(needs.pre-job.outputs.should_run).web == true || fromJSON(needs.pre-job.outputs.should_run).mobile == true || fromJSON(needs.pre-job.outputs.should_run).cli == true }}
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/immich-app/base-server-dev:202612070947@sha256:1b2038a667a298c943d8d9b9966029a73319a3b6b08b808edf5573b0b5e04a34

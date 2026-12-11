@@ -1,0 +1,831 @@
+{
+  "brand": "Allamiro Photos",
+  "keepUpstreamKeys": [
+    "admin.backups",
+    "admin.backups_attempts",
+    "admin.backups_hide_reminder",
+    "admin.backups_hide_reminder_description",
+    "admin.backups_settings",
+    "admin.backups_snapshots",
+    "maintenance_restore_source_futo_backups"
+  ],
+  "keys": [
+    "advanced_settings_proxy_headers_subtitle",
+    "asset_offline_description",
+    "background_location_permission_content",
+    "backup_controller_page_background_battery_info_message",
+    "cleanup_confirm_description",
+    "cleanup_step4_summary",
+    "delete_dialog_alert",
+    "delete_dialog_alert_local",
+    "delete_dialog_alert_local_ios",
+    "delete_dialog_alert_local_non_backed_up",
+    "empty_trash_confirmation",
+    "immich_logo",
+    "location_permission_content",
+    "maintenance_description",
+    "manage_media_access_subtitle",
+    "notification_enabled_list_tile_content",
+    "ocr_body",
+    "open_in_immich_body",
+    "open_in_immich_title",
+    "passkeys_on_server",
+    "passkeys_on_server_description",
+    "recently_added_description",
+    "reset_sqlite_done",
+    "search_type_description",
+    "sync_upload_album_setting_subtitle",
+    "upload_to_immich",
+    "welcome_to_immich"
+  ],
+  "overrides": {
+    "ar": {
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "للحصول على أفضل تجربة نسخ احتياطي في الخلفية، يرجى تعطيل أي تحسينات للبطارية تقيد نشاط الخلفية لـ تطبيق.\n\nنظرًا لأن هذا خاص بالجهاز، يرجى البحث عن المعلومات المطلوبة للشركة المصنعة لجهازك.",
+        "value": "للحصول على أفضل تجربة نسخ احتياطي في الخلفية، يرجى تعطيل أي تحسينات للبطارية تقيد نشاط الخلفية لـ تطبيق.\n\nنظرًا لأن هذا خاص بالجهاز، يرجى البحث عن المعلومات المطلوبة للشركة المصنعة لجهازك."
+      },
+      "immich_logo": {
+        "upstream": "شعار immich",
+        "value": "شعار Allamiro Photos"
+      },
+      "upload_to_immich": {
+        "upstream": "الرفع الىImmich ‎ ‏ ({count})",
+        "value": "الرفع إلى Allamiro Photos ‎ ‏ ({count})"
+      }
+    },
+    "be": {
+      "empty_trash_confirmation": {
+        "upstream": "Вы ўпэўнены, што хочаце ачысціць сметніцу? Гэта незваротна выдаліць усе аб’екты са сметніцы.\nГэтае дзеянне нельга адрабіць!",
+        "value": "Вы ўпэўнены, што хочаце ачысціць сметніцу? Гэта незваротна выдаліць усе аб’екты са сметніцы.\nГэтае дзеянне нельга адрабіць!"
+      }
+    },
+    "bn": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "ইমিচ-এর প্রতিটি নেটওয়ার্ক রিকোয়েস্টে পাঠানো প্রক্সি হেডার নির্ধারণ করুন",
+        "value": "Allamiro Photos-এর প্রতিটি নেটওয়ার্ক রিকোয়েস্টে পাঠানো প্রক্সি হেডার নির্ধারণ করুন"
+      },
+      "background_location_permission_content": {
+        "upstream": "ব্যাকগ্রাউন্ডে চলার সময় নেটওয়ার্ক পরিবর্তন করতে হলে, ইমিচ-কে সবসময় সুনির্দিষ্ট লোকেশন অ্যাক্সেস দিতে হবে, যাতে অ্যাপটি Wi-Fi নেটওয়ার্কের নাম পড়তে পারে",
+        "value": "ব্যাকগ্রাউন্ডে চলার সময় নেটওয়ার্ক পরিবর্তন করতে হলে, Allamiro Photos-কে সবসময় সুনির্দিষ্ট লোকেশন অ্যাক্সেস দিতে হবে, যাতে অ্যাপটি Wi-Fi নেটওয়ার্কের নাম পড়তে পারে"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "সবচেয়ে ভালো ব্যাকগ্রাউন্ড ব্যাকআপ অভিজ্ঞতার জন্য, ইমিচ-এর ব্যাকগ্রাউন্ড কার্যক্রম সীমিত করে এমন যেকোনো ব্যাটারি অপ্টিমাইজেশন বন্ধ করুন।\n\nএটি ডিভাইস-নির্দিষ্ট বিষয় বলে, আপনার ডিভাইস প্রস্তুতকারকের জন্য প্রয়োজনীয় তথ্য খুঁজে দেখুন।",
+        "value": "সবচেয়ে ভালো ব্যাকগ্রাউন্ড ব্যাকআপ অভিজ্ঞতার জন্য, Allamiro Photos-এর ব্যাকগ্রাউন্ড কার্যক্রম সীমিত করে এমন যেকোনো ব্যাটারি অপ্টিমাইজেশন বন্ধ করুন।\n\nএটি ডিভাইস-নির্দিষ্ট বিষয় বলে, আপনার ডিভাইস প্রস্তুতকারকের জন্য প্রয়োজনীয় তথ্য খুঁজে দেখুন।"
+      },
+      "cleanup_confirm_description": {
+        "upstream": "ইমিচ সার্ভারে নিরাপদে ব্যাকআপ হওয়া {count}টি সম্পদ (যেগুলো {date}-এর আগে তৈরি) খুঁজে পেয়েছে। এই ডিভাইস থেকে স্থানীয় কপিগুলো মুছে ফেলবেন?",
+        "value": "Allamiro Photos সার্ভারে নিরাপদে ব্যাকআপ হওয়া {count}টি সম্পদ (যেগুলো {date}-এর আগে তৈরি) খুঁজে পেয়েছে। এই ডিভাইস থেকে স্থানীয় কপিগুলো মুছে ফেলবেন?"
+      },
+      "cleanup_step4_summary": {
+        "upstream": "আপনার স্থানীয় ডিভাইস থেকে মুছে ফেলার জন্য {count}টি সম্পদ ({date}-এর আগে তৈরি)। ইমিচ অ্যাপ থেকে ছবিগুলো দেখা যাবে।",
+        "value": "আপনার স্থানীয় ডিভাইস থেকে মুছে ফেলার জন্য {count}টি সম্পদ ({date}-এর আগে তৈরি)। Allamiro Photos অ্যাপ থেকে ছবিগুলো দেখা যাবে।"
+      },
+      "delete_dialog_alert": {
+        "upstream": "এই আইটেমগুলো ইমিচ এবং আপনার ডিভাইস থেকে স্থায়ীভাবে মুছে ফেলা হবে",
+        "value": "এই আইটেমগুলো Allamiro Photos এবং আপনার ডিভাইস থেকে স্থায়ীভাবে মুছে ফেলা হবে"
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "এই আইটেমগুলো আপনার ডিভাইস থেকে স্থায়ীভাবে সরানো হবে, তবে ইমিচ সার্ভারে উপলব্ধ থাকবে",
+        "value": "এই আইটেমগুলো আপনার ডিভাইস থেকে স্থায়ীভাবে সরানো হবে, তবে Allamiro Photos সার্ভারে উপলব্ধ থাকবে"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "কিছু আইটেম ইমিচ-এ ব্যাকআপ করা নেই এবং সেগুলো আপনার ডিভাইস থেকে স্থায়ীভাবে সরানো হবে",
+        "value": "কিছু আইটেম Allamiro Photos-এ ব্যাকআপ করা নেই এবং সেগুলো আপনার ডিভাইস থেকে স্থায়ীভাবে সরানো হবে"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "আপনি কি নিশ্চিত যে আবর্জনা খালি করতে চান? এটি ইমিচ থেকে আবর্জনায় থাকা সব সম্পদ স্থায়ীভাবে মুছে ফেলবে।\nএই কাজ পূর্বাবস্থায় ফেরানো যাবে না!",
+        "value": "আপনি কি নিশ্চিত যে আবর্জনা খালি করতে চান? এটি Allamiro Photos থেকে আবর্জনায় থাকা সব সম্পদ স্থায়ীভাবে মুছে ফেলবে।\nএই কাজ পূর্বাবস্থায় ফেরানো যাবে না!"
+      },
+      "immich_logo": {
+        "upstream": "ইমিচ লোগো",
+        "value": "Allamiro Photos লোগো"
+      },
+      "maintenance_description": {
+        "upstream": "ইমিচ-কে <link>রক্ষণাবেক্ষণ মোডে</link> রাখা হয়েছে।",
+        "value": "Allamiro Photos-কে <link>রক্ষণাবেক্ষণ মোডে</link> রাখা হয়েছে।"
+      }
+    },
+    "cs": {
+      "empty_trash_confirmation": {
+        "upstream": "Opravdu chcete vysypat koš? Tím se z Immiche trvale odstraní všechny položky v koši.\nTuto akci nelze vrátit zpět!",
+        "value": "Opravdu chcete vysypat koš? Tím se z Allamiro Photos trvale odstraní všechny položky v koši.\nTuto akci nelze vrátit zpět!"
+      },
+      "open_in_immich_title": {
+        "upstream": "Otevřít fotografie v Immichi",
+        "value": "Otevřít fotografie v Allamiro Photos"
+      },
+      "recently_added_description": {
+        "upstream": "Prohlížejte si svá média seřazená podle data, kdy byla nahrána do Immiche",
+        "value": "Prohlížejte si svá média seřazená podle data, kdy byla nahrána do Allamiro Photos"
+      },
+      "welcome_to_immich": {
+        "upstream": "Vítejte v Immichi",
+        "value": "Vítejte v Allamiro Photos"
+      }
+    },
+    "da": {
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "Slå batterioptimeringer fra, hvis de begrænser Immichs aktivitet i baggrunden. Det gør sikkerhedskopieringen mere pålidelig.\n\nFremgangsmåden afhænger af din enhed. Du kan finde vejledning hos producenten.",
+        "value": "Slå batterioptimeringer fra, hvis de begrænser Allamiro Photos' aktivitet i baggrunden. Det gør sikkerhedskopieringen mere pålidelig.\n\nFremgangsmåden afhænger af din enhed. Du kan finde vejledning hos producenten."
+      }
+    },
+    "el": {
+      "welcome_to_immich": {
+        "upstream": "Καλωσορίσατε στο Ιmmich",
+        "value": "Καλωσορίσατε στο Allamiro Photos"
+      }
+    },
+    "eo": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "Aldoni paĝokapoj pri prokurilo, kiujn immich sendu kun ĉiu reta peto",
+        "value": "Aldoni paĝokapoj pri prokurilo, kiujn Allamiro Photos sendu kun ĉiu reta peto"
+      }
+    },
+    "eu": {
+      "background_location_permission_content": {
+        "upstream": "Atzeko planoan exekutatzen denean sarez aldatzeko, Immichek *beti* izan behar du kokapen zehatzaren sarbidea, aplikazioak Wi-Fi sarearen izena irakur dezan",
+        "value": "Atzeko planoan exekutatzen denean sarez aldatzeko, Allamiro Photosek *beti* izan behar du kokapen zehatzaren sarbidea, aplikazioak Wi-Fi sarearen izena irakur dezan"
+      },
+      "ocr_body": {
+        "upstream": "Immichek orain zure argazkien barruan dagoen testua irakurtzen du, haiek esaten dutenaren arabera bilatu ahal izateko.",
+        "value": "Allamiro Photosek orain zure argazkien barruan dagoen testua irakurtzen du, haiek esaten dutenaren arabera bilatu ahal izateko."
+      },
+      "welcome_to_immich": {
+        "upstream": "Ongi egorri Immich-era",
+        "value": "Ongi etorri Allamiro Photos-era"
+      }
+    },
+    "fi": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "Määritä välityspalvelimen otsikot(proxy headers), jotka Immichin tulisi lähettää jokaisen verkkopyynnön mukana",
+        "value": "Määritä välityspalvelimen otsikot(proxy headers), jotka Allamiro Photosin tulisi lähettää jokaisen verkkopyynnön mukana"
+      },
+      "asset_offline_description": {
+        "upstream": "Tätä ulkoista kohdetta ei enää löydy levyltä. Ole hyvä ja ota yhteyttä Immich-järjestelmänvalvojaan saadaksesi apua.",
+        "value": "Tätä ulkoista kohdetta ei enää löydy levyltä. Ole hyvä ja ota yhteyttä Allamiro Photos -järjestelmänvalvojaan saadaksesi apua."
+      },
+      "background_location_permission_content": {
+        "upstream": "Jotta sovellus voi vaihtaa verkkoa taustalla toimiessaan, Immichillä on *aina* oltava pääsy tarkkaan sijaintiin, jotta se voi lukea Wi-Fi-verkon nimen",
+        "value": "Jotta sovellus voi vaihtaa verkkoa taustalla toimiessaan, Allamiro Photosilla on *aina* oltava pääsy tarkkaan sijaintiin, jotta se voi lukea Wi-Fi-verkon nimen"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "Kytke pois päältä kaikki Immichin taustatyöskentelyyn liittyvät akun optimoinnit, jotta varmistat taustavarmuuskopioinnin parhaan mahdollisen toiminnan.\n\nKoska tämä on laitekohtaista, tarkista tarvittavat toimet laitevalmistajan ohjeista.",
+        "value": "Kytke pois päältä kaikki Allamiro Photosin taustatyöskentelyyn liittyvät akun optimoinnit, jotta varmistat taustavarmuuskopioinnin parhaan mahdollisen toiminnan.\n\nKoska tämä on laitekohtaista, tarkista tarvittavat toimet laitevalmistajan ohjeista."
+      },
+      "cleanup_step4_summary": {
+        "upstream": "{count} kohdetta (luotu ennen {date}) poistetaan paikalliselta laitteeltasi. Kuvat pysyvät saatavilla Immich-sovelluksessa.",
+        "value": "{count} kohdetta (luotu ennen {date}) poistetaan paikalliselta laitteeltasi. Kuvat pysyvät saatavilla Allamiro Photos -sovelluksessa."
+      },
+      "delete_dialog_alert": {
+        "upstream": "Nämä kohteet poistetaan pysyvästi Immich:stä ja laitteeltasi",
+        "value": "Nämä kohteet poistetaan pysyvästi Allamiro Photosista ja laitteeltasi"
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "Kohteet poistetaan pysyvästi laitteelta, mutta ovat saatavilla Immich-palvelimella",
+        "value": "Kohteet poistetaan pysyvästi laitteelta, mutta ovat saatavilla Allamiro Photos -palvelimella"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "Joitain kohteista ei ole varmuuskopioitu Immichiin ja ne poistetaan laitteelta pysyvästi",
+        "value": "Joitain kohteista ei ole varmuuskopioitu Allamiro Photosiin ja ne poistetaan laitteelta pysyvästi"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "Haluatko varmasti tyhjentää roskakorin? Tämä poistaa pysyvästi kaikki tiedostot Immich:stä.\nToimintoa ei voi perua!",
+        "value": "Haluatko varmasti tyhjentää roskakorin? Tämä poistaa pysyvästi kaikki tiedostot Allamiro Photosista.\nToimintoa ei voi perua!"
+      },
+      "immich_logo": {
+        "upstream": "Immich-logo",
+        "value": "Allamiro Photos -logo"
+      },
+      "manage_media_access_subtitle": {
+        "upstream": "Anna Immich-sovellukselle lupa hallinoida ja siirtää mediatiedostoja.",
+        "value": "Anna Allamiro Photos -sovellukselle lupa hallinoida ja siirtää mediatiedostoja."
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "Luo ja lataa valokuvasi ja videosi valittuihin albumeihin Immichissä",
+        "value": "Luo ja lataa valokuvasi ja videosi valittuihin albumeihin Allamiro Photosissa"
+      },
+      "upload_to_immich": {
+        "upstream": "Lähetä Immichiin ({count})",
+        "value": "Lähetä Allamiro Photosiin ({count})"
+      },
+      "welcome_to_immich": {
+        "upstream": "Tervetuloa Immichiin",
+        "value": "Tervetuloa Allamiro Photosiin"
+      }
+    },
+    "fr": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "Ajoutez des en-têtes personnalisés à chaque requête réseau",
+        "value": "Ajoutez des en-têtes personnalisés à chaque requête réseau"
+      }
+    },
+    "ga": {
+      "welcome_to_immich": {
+        "upstream": "Fáilte go hImmich",
+        "value": "Fáilte go hAllamiro Photos"
+      }
+    },
+    "he": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "הגדר proxy headers שהיישום צריך לשלוח עם כל בקשת רשת",
+        "value": "הגדר proxy headers שהיישום צריך לשלוח עם כל בקשת רשת"
+      },
+      "background_location_permission_content": {
+        "upstream": "כדי להחליף רשתות בעת ריצה ברקע, היישום צריך *תמיד* גישה למיקום מדויק על מנת לקרוא את השם של רשת האינטרנט האלחוטי",
+        "value": "כדי להחליף רשתות בעת ריצה ברקע, היישום צריך *תמיד* גישה למיקום מדויק על מנת לקרוא את השם של רשת האינטרנט האלחוטי"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "עבור חווית גיבוי ברקע הטובה ביותר, נא להשבית את כל מיטובי הסוללה המגבילים פעילות ברקע עבור היישום.\n\nמכיוון שזה תלוי מכשיר, בבקשה חפש/י את המידע הנדרש עבור יצרן המכשיר שלך.",
+        "value": "עבור חווית גיבוי ברקע הטובה ביותר, נא להשבית את כל מיטובי הסוללה המגבילים פעילות ברקע עבור היישום.\n\nמכיוון שזה תלוי מכשיר, בבקשה חפש/י את המידע הנדרש עבור יצרן המכשיר שלך."
+      },
+      "delete_dialog_alert": {
+        "upstream": "הפריטים האלה ימחקו לצמיתות מהשרת ומהמכשיר שלך",
+        "value": "הפריטים האלה ימחקו לצמיתות מהשרת ומהמכשיר שלך"
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "הפריטים האלה יוסרו לצמיתות מהמכשיר שלך אבל עדיין יהיו זמינים בשרת",
+        "value": "הפריטים האלה יוסרו לצמיתות מהמכשיר שלך אבל עדיין יהיו זמינים בשרת"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "חלק מהפריטים לא מגובים לשרת ויוסרו לצמיתות מהמכשיר שלך",
+        "value": "חלק מהפריטים לא מגובים לשרת ויוסרו לצמיתות מהמכשיר שלך"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "האם באמת ברצונך לרוקן את האשפה? זה יסיר לצמיתות את כל התמונות מהאשפה של השרת.\nאין באפשרותך לבטל פעולה זו!",
+        "value": "האם באמת ברצונך לרוקן את האשפה? זה יסיר לצמיתות את כל התמונות מהאשפה של השרת.\nאין באפשרותך לבטל פעולה זו!"
+      },
+      "location_permission_content": {
+        "upstream": "כדי להשתמש בתכונת ההחלפה האוטומטית, היישום צריך הרשאה למיקום מדויק על מנת לקרוא את השם של רשת האינטרנט האלחוטי",
+        "value": "כדי להשתמש בתכונת ההחלפה האוטומטית, היישום צריך הרשאה למיקום מדויק על מנת לקרוא את השם של רשת האינטרנט האלחוטי"
+      },
+      "open_in_immich_title": {
+        "upstream": "פתח תמונות ב Immich",
+        "value": "פתח תמונות ב־Allamiro Photos"
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "צור והעלה תמונות וסרטונים שלך לאלבומים שנבחרו ביישום",
+        "value": "צור והעלה תמונות וסרטונים שלך לאלבומים שנבחרו ביישום"
+      },
+      "upload_to_immich": {
+        "upstream": "העלה לשרת ({count})",
+        "value": "העלה לשרת ({count})"
+      },
+      "welcome_to_immich": {
+        "upstream": "ברוכים הבאים אל immich",
+        "value": "ברוכים הבאים אל Allamiro Photos"
+      }
+    },
+    "hi": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "प्रत्येक नेटवर्क अनुरोध के साथ इम्मिच द्वारा भेजे जाने वाले प्रॉक्सी हेडर को परिभाषित करें",
+        "value": "प्रत्येक नेटवर्क अनुरोध के साथ Allamiro Photos द्वारा भेजे जाने वाले प्रॉक्सी हेडर को परिभाषित करें"
+      },
+      "asset_offline_description": {
+        "upstream": "यह संपत्ति ऑफ़लाइन है।",
+        "value": "यह संपत्ति ऑफ़लाइन है।"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "क्या आपको यकीन है कि आप कचरा खाली करना चाहते हैं? यह इमिच से स्थायी रूप से कचरा में सभी संपत्तियों को हटा देगा।\nआप इस कार्रवाई को नहीं रोक सकते!",
+        "value": "क्या आपको यकीन है कि आप कचरा खाली करना चाहते हैं? यह Allamiro Photos से स्थायी रूप से कचरा में सभी संपत्तियों को हटा देगा।\nआप इस कार्रवाई को नहीं रोक सकते!"
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "अपनी फ़ोटो और वीडियो बनाएँ और उन्हें इमिच पर चुने हुए एल्बम्स में अपलोड करें",
+        "value": "अपनी फ़ोटो और वीडियो बनाएँ और उन्हें Allamiro Photos पर चुने हुए एल्बम्स में अपलोड करें"
+      }
+    },
+    "hr": {
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "Za najbolje iskustvo sigurnosnog kopiranja u pozadini, molimo onemogućite sve optimizacije baterije koje ograničavaju pozadinsku aktivnost Immicha.\n\nBudući da je ovo specifično za uređaj, molimo potražite potrebne informacije za proizvođača vašeg uređaja.",
+        "value": "Za najbolje iskustvo sigurnosnog kopiranja u pozadini, molimo onemogućite sve optimizacije baterije koje ograničavaju pozadinsku aktivnost aplikacije Allamiro Photos.\n\nBudući da je ovo specifično za uređaj, molimo potražite potrebne informacije za proizvođača vašeg uređaja."
+      },
+      "cleanup_step4_summary": {
+        "upstream": "{count} stavki (stvorene prije {date}) za ukloniti s vašeg lokalnog uređaja. Slike će ostat dostupne s Immich aplikacije.",
+        "value": "{count} stavki (stvorene prije {date}) za ukloniti s vašeg lokalnog uređaja. Slike će ostat dostupne iz aplikacije Allamiro Photos."
+      },
+      "delete_dialog_alert": {
+        "upstream": "Ove stavke bit će trajno izbrisane iz Immicha i s vašeg uređaja",
+        "value": "Ove stavke bit će trajno izbrisane iz aplikacije Allamiro Photos i s vašeg uređaja"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "Jeste li sigurni da želite isprazniti smeće? Time će se iz Immicha trajno ukloniti sve stavke u smeću.\nNe možete poništiti ovu radnju!",
+        "value": "Jeste li sigurni da želite isprazniti smeće? Time će se iz aplikacije Allamiro Photos trajno ukloniti sve stavke u smeću.\nNe možete poništiti ovu radnju!"
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "Kreiraj i prenesi svoje fotografije i videozapise u odabrane albume na Immichu",
+        "value": "Kreiraj i prenesi svoje fotografije i videozapise u odabrane albume u aplikaciji Allamiro Photos"
+      }
+    },
+    "hu": {
+      "background_location_permission_content": {
+        "upstream": "Hálózatok automatikus váltásához az Immich-nek *mindenképpen* hozzá kell férnie a pontos helyzethez, hogy az alkalmazás le tudja kérni a Wi-Fi hálózat nevét",
+        "value": "Hálózatok automatikus váltásához az Allamiro Photos-nak *mindenképpen* hozzá kell férnie a pontos helyzethez, hogy az alkalmazás le tudja kérni a Wi-Fi hálózat nevét"
+      },
+      "delete_dialog_alert": {
+        "upstream": "Ezek az elemek véglegesen törölve lesznek Immich-ről és az eszközödről is",
+        "value": "Ezek az elemek véglegesen törölve lesznek Allamiro Photos-ról és az eszközödről is"
+      },
+      "delete_dialog_alert_local_ios": {
+        "upstream": "A kiválasztott elemek törlődnek a Fotókból, az Immich-szerveren viszont megmaradnak. A Közelmúltban töröltek között még 30 napig elérheted őket.",
+        "value": "A kiválasztott elemek törlődnek a Fotókból, az Allamiro Photos-szerveren viszont megmaradnak. A Közelmúltban töröltek között még 30 napig elérheted őket."
+      },
+      "location_permission_content": {
+        "upstream": "A hálózatok automatikus váltásához az Immich-nek szüksége van a pontos helymeghatározásra, hogy az alkalmazás le tudja kérni a Wi-Fi hálózat nevét",
+        "value": "A hálózatok automatikus váltásához az Allamiro Photos-nak szüksége van a pontos helymeghatározásra, hogy az alkalmazás le tudja kérni a Wi-Fi hálózat nevét"
+      },
+      "manage_media_access_subtitle": {
+        "upstream": "Engedélyezd az Immich-nek a médiafájlok kezelését és áthelyezését.",
+        "value": "Engedélyezd az Allamiro Photos-nak a médiafájlok kezelését és áthelyezését."
+      },
+      "open_in_immich_body": {
+        "upstream": "Állítsd be az Immich-et galériádként az Androidon, hogy a fotókat közvetlenül más alkalmazásokból nyithasd meg.",
+        "value": "Állítsd be az Allamiro Photos-t galériádként az Androidon, hogy a fotókat közvetlenül más alkalmazásokból nyithasd meg."
+      },
+      "open_in_immich_title": {
+        "upstream": "Fotók megnyitása az Immich-ben",
+        "value": "Fotók megnyitása az Allamiro Photos-ban"
+      },
+      "passkeys_on_server": {
+        "upstream": "Immich-szerveren regisztrált azonosítókulcsok",
+        "value": "Allamiro Photos-szerveren regisztrált azonosítókulcsok"
+      },
+      "passkeys_on_server_description": {
+        "upstream": "Megjegyzés: az azonosítókulcs eltávolítása az Immich-szerverről nem távolítja el azt az eszközödről",
+        "value": "Megjegyzés: az azonosítókulcs eltávolítása az Allamiro Photos-szerverről nem távolítja el azt az eszközödről"
+      },
+      "recently_added_description": {
+        "upstream": "Az Immich-re való feltöltés időpontja szerint rendezve böngészheted a fájljaid",
+        "value": "Az Allamiro Photos-ra való feltöltés időpontja szerint rendezve böngészheted a fájljaid"
+      },
+      "reset_sqlite_done": {
+        "upstream": "Az alkalmazásadatokat töröltük. Indítsd újra Immich-et és jelentkezz be újra.",
+        "value": "Az alkalmazásadatokat töröltük. Indítsd újra Allamiro Photos-t és jelentkezz be újra."
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "Fotóid és videóid feltöltése a kiválasztott Immich-albumokba",
+        "value": "Fotóid és videóid feltöltése a kiválasztott Allamiro Photos-albumokba"
+      },
+      "upload_to_immich": {
+        "upstream": "Feltöltés Immich-be ({count})",
+        "value": "Feltöltés Allamiro Photos-ba ({count})"
+      },
+      "welcome_to_immich": {
+        "upstream": "Üdvözlünk az Immichben",
+        "value": "Üdvözlünk az Allamiro Photos-ban"
+      }
+    },
+    "it": {
+      "passkeys_on_server": {
+        "upstream": "Passkey registrata col server immich",
+        "value": "Passkey registrata col server Allamiro Photos"
+      }
+    },
+    "ja": {
+      "background_location_permission_content": {
+        "upstream": "正常にWi-Fiの名前(SSID)を獲得するには、アプリが常に詳細な位置情報にアクセスできる必要があります",
+        "value": "正常にWi-Fiの名前(SSID)を獲得するには、アプリが常に詳細な位置情報にアクセスできる必要があります"
+      },
+      "cleanup_confirm_description": {
+        "upstream": "サーバーにバックアップ済みの写真/動画（{date} 以前に作成）を {count} 件発見しました。このデバイスからローカルコピーを削除しますか？",
+        "value": "サーバーにバックアップ済みの写真/動画（{date} 以前に作成）を {count} 件発見しました。このデバイスからローカルコピーを削除しますか？"
+      },
+      "delete_dialog_alert": {
+        "upstream": "選択した項目はサーバーと端末の両方から完全に削除されます",
+        "value": "選択した項目はサーバーと端末の両方から完全に削除されます"
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "選択された項目はデバイスから完全に削除されますが、サーバーには残ります",
+        "value": "選択された項目はデバイスから完全に削除されますが、サーバーには残ります"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "選択された項目の一部はサーバーにバックアップされておらず、デバイスから完全に削除されます",
+        "value": "選択された項目の一部はサーバーにバックアップされておらず、デバイスから完全に削除されます"
+      },
+      "location_permission_content": {
+        "upstream": "自動URL切り替えを使用するには現在のWi-Fi名を取得する必要があり、アプリが常に詳細な位置情報にアクセスできる必要があります",
+        "value": "自動URL切り替えを使用するには現在のWi-Fi名を取得する必要があり、アプリが常に詳細な位置情報にアクセスできる必要があります"
+      },
+      "reset_sqlite_done": {
+        "upstream": "アプリのデータを消去しました。アプリを再起動し、もう一度ログインしてください。",
+        "value": "アプリのデータを消去しました。アプリを再起動し、もう一度ログインしてください。"
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "選択したアルバムをサーバー上にも作成して、写真と動画を自動追加します",
+        "value": "選択したアルバムをサーバー上にも作成して、写真と動画を自動追加します"
+      }
+    },
+    "kn": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "ಪ್ರತಿ ನೆಟ್‌ವರ್ಕ್ ವಿನಂತಿಯೊಂದಿಗೆ ಇಮ್ಮಿಚ್ ಕಳುಹಿಸಬೇಕಾದ ಪ್ರಾಕ್ಸಿ ಹೆಡರ್‌ಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿ",
+        "value": "ಪ್ರತಿ ನೆಟ್‌ವರ್ಕ್ ವಿನಂತಿಯೊಂದಿಗೆ Allamiro Photos ಕಳುಹಿಸಬೇಕಾದ ಪ್ರಾಕ್ಸಿ ಹೆಡರ್‌ಗಳನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಿ"
+      },
+      "asset_offline_description": {
+        "upstream": "ಈ ಬಾಹ್ಯ ಆಸ್ತಿ ಇನ್ನು ಮುಂದೆ ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಕಂಡುಬರುವುದಿಲ್ಲ. ಸಹಾಯಕ್ಕಾಗಿ ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮ್ಮಿಚ್ ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+        "value": "ಈ ಬಾಹ್ಯ ಆಸ್ತಿ ಇನ್ನು ಮುಂದೆ ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಕಂಡುಬರುವುದಿಲ್ಲ. ಸಹಾಯಕ್ಕಾಗಿ ದಯವಿಟ್ಟು ನಿಮ್ಮ Allamiro Photos ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+      },
+      "background_location_permission_content": {
+        "upstream": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲು, ಇಮ್ಮಿಚ್ *ಯಾವಾಗಲೂ* ನಿಖರವಾದ ಸ್ಥಳ ಪ್ರವೇಶವನ್ನು ಹೊಂದಿರಬೇಕು ಇದರಿಂದ ಅಪ್ಲಿಕೇಶನ್ ವೈ-ಫೈ ನೆಟ್‌ವರ್ಕ್‌ನ ಹೆಸರನ್ನು ಓದಬಹುದು",
+        "value": "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲು, Allamiro Photos *ಯಾವಾಗಲೂ* ನಿಖರವಾದ ಸ್ಥಳ ಪ್ರವೇಶವನ್ನು ಹೊಂದಿರಬೇಕು ಇದರಿಂದ ಅಪ್ಲಿಕೇಶನ್ ವೈ-ಫೈ ನೆಟ್‌ವರ್ಕ್‌ನ ಹೆಸರನ್ನು ಓದಬಹುದು"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "ಅತ್ಯುತ್ತಮ ಹಿನ್ನೆಲೆ ಬ್ಯಾಕಪ್ ಅನುಭವಕ್ಕಾಗಿ, ಇಮ್ಮಿಚ್‌ಗಾಗಿ ಹಿನ್ನೆಲೆ ಚಟುವಟಿಕೆಯನ್ನು ನಿರ್ಬಂಧಿಸುವ ಯಾವುದೇ ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್‌ಗಳನ್ನು ದಯವಿಟ್ಟು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.\n\nಇದು ಸಾಧನ-ನಿರ್ದಿಷ್ಟವಾಗಿರುವುದರಿಂದ, ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಾಧನ ತಯಾರಕರಿಗೆ ಅಗತ್ಯವಿರುವ ಮಾಹಿತಿಯನ್ನು ನೋಡಿ.",
+        "value": "ಅತ್ಯುತ್ತಮ ಹಿನ್ನೆಲೆ ಬ್ಯಾಕಪ್ ಅನುಭವಕ್ಕಾಗಿ, Allamiro Photos‌ಗಾಗಿ ಹಿನ್ನೆಲೆ ಚಟುವಟಿಕೆಯನ್ನು ನಿರ್ಬಂಧಿಸುವ ಯಾವುದೇ ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್‌ಗಳನ್ನು ದಯವಿಟ್ಟು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.\n\nಇದು ಸಾಧನ-ನಿರ್ದಿಷ್ಟವಾಗಿರುವುದರಿಂದ, ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಾಧನ ತಯಾರಕರಿಗೆ ಅಗತ್ಯವಿರುವ ಮಾಹಿತಿಯನ್ನು ನೋಡಿ."
+      },
+      "cleanup_confirm_description": {
+        "upstream": "ಇಮ್ಮಿಚ್ {date} ಕ್ಕಿಂತ ಮೊದಲು ರಚಿಸಲಾದ {count} ಸ್ವತ್ತುಗಳನ್ನು ಸರ್ವರ್‌ಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಬ್ಯಾಕಪ್ ಮಾಡಿರುವುದನ್ನು ಕಂಡುಕೊಂಡರು. ಈ ಸಾಧನದಿಂದ ಸ್ಥಳೀಯ ಪ್ರತಿಗಳನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?",
+        "value": "Allamiro Photos {date} ಕ್ಕಿಂತ ಮೊದಲು ರಚಿಸಲಾದ {count} ಸ್ವತ್ತುಗಳನ್ನು ಸರ್ವರ್‌ಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಬ್ಯಾಕಪ್ ಮಾಡಿರುವುದನ್ನು ಕಂಡುಕೊಂಡರು. ಈ ಸಾಧನದಿಂದ ಸ್ಥಳೀಯ ಪ್ರತಿಗಳನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?"
+      },
+      "cleanup_step4_summary": {
+        "upstream": "ನಿಮ್ಮ ಸ್ಥಳೀಯ ಸಾಧನದಿಂದ ತೆಗೆದುಹಾಕಲು {count} ಸ್ವತ್ತುಗಳನ್ನು ({date} ಕ್ಕಿಂತ ಮೊದಲು ರಚಿಸಲಾಗಿದೆ). ಇಮ್ಮಿಚ್ ಅಪ್ಲಿಕೇಶನ್‌ನಿಂದ ಫೋಟೋಗಳನ್ನು ಪ್ರವೇಶಿಸಬಹುದು.",
+        "value": "ನಿಮ್ಮ ಸ್ಥಳೀಯ ಸಾಧನದಿಂದ ತೆಗೆದುಹಾಕಲು {count} ಸ್ವತ್ತುಗಳನ್ನು ({date} ಕ್ಕಿಂತ ಮೊದಲು ರಚಿಸಲಾಗಿದೆ). Allamiro Photos ಅಪ್ಲಿಕೇಶನ್‌ನಿಂದ ಫೋಟೋಗಳನ್ನು ಪ್ರವೇಶಿಸಬಹುದು."
+      },
+      "delete_dialog_alert": {
+        "upstream": "ಈ ಐಟಂಗಳನ್ನು ಇಮ್ಮಿಚ್ ಮತ್ತು ನಿಮ್ಮ ಸಾಧನದಿಂದ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ",
+        "value": "ಈ ಐಟಂಗಳನ್ನು Allamiro Photos ಮತ್ತು ನಿಮ್ಮ ಸಾಧನದಿಂದ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ"
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "ಈ ಐಟಂಗಳನ್ನು ನಿಮ್ಮ ಸಾಧನದಿಂದ ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ ಆದರೆ ಇಮ್ಮಿಚ್ ಸರ್ವರ್‌ನಲ್ಲಿ ಇನ್ನೂ ಲಭ್ಯವಿರುತ್ತದೆ",
+        "value": "ಈ ಐಟಂಗಳನ್ನು ನಿಮ್ಮ ಸಾಧನದಿಂದ ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ ಆದರೆ Allamiro Photos ಸರ್ವರ್‌ನಲ್ಲಿ ಇನ್ನೂ ಲಭ್ಯವಿರುತ್ತದೆ"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "ಕೆಲವು ಐಟಂಗಳನ್ನು ಇಮ್ಮಿಚ್‌ಗೆ ಬ್ಯಾಕಪ್ ಮಾಡಲಾಗಿಲ್ಲ ಮತ್ತು ನಿಮ್ಮ ಸಾಧನದಿಂದ ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ",
+        "value": "ಕೆಲವು ಐಟಂಗಳನ್ನು Allamiro Photos‌ಗೆ ಬ್ಯಾಕಪ್ ಮಾಡಲಾಗಿಲ್ಲ ಮತ್ತು ನಿಮ್ಮ ಸಾಧನದಿಂದ ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "ನೀವು ಕಸವನ್ನು ಖಾಲಿ ಮಾಡಲು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ? ಇದು ಇಮ್ಮಿಚ್‌ನಿಂದ ಕಸದಲ್ಲಿರುವ ಎಲ್ಲಾ ಸ್ವತ್ತುಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕುತ್ತದೆ.\nನೀವು ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ!",
+        "value": "ನೀವು ಕಸವನ್ನು ಖಾಲಿ ಮಾಡಲು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ? ಇದು Allamiro Photos‌ನಿಂದ ಕಸದಲ್ಲಿರುವ ಎಲ್ಲಾ ಸ್ವತ್ತುಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ತೆಗೆದುಹಾಕುತ್ತದೆ.\nನೀವು ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ!"
+      },
+      "location_permission_content": {
+        "upstream": "ಸ್ವಯಂ-ಬದಲಾವಣೆ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಬಳಸಲು, ಇಮ್ಮಿಚ್‌ಗೆ ಪ್ರಸ್ತುತ ವೈ-ಫೈ ನೆಟ್‌ವರ್ಕ್‌ನ ಹೆಸರನ್ನು ಓದಲು ನಿಖರವಾದ ಸ್ಥಳ ಅನುಮತಿಯ ಅಗತ್ಯವಿದೆ",
+        "value": "ಸ್ವಯಂ-ಬದಲಾವಣೆ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಬಳಸಲು, Allamiro Photos‌ಗೆ ಪ್ರಸ್ತುತ ವೈ-ಫೈ ನೆಟ್‌ವರ್ಕ್‌ನ ಹೆಸರನ್ನು ಓದಲು ನಿಖರವಾದ ಸ್ಥಳ ಅನುಮತಿಯ ಅಗತ್ಯವಿದೆ"
+      },
+      "maintenance_description": {
+        "upstream": "ಇಮ್ಮಿಚ್ ಅನ್ನು <link>maintenance mode</link> ಕ್ಕೆ ಇರಿಸಲಾಗಿದೆ.",
+        "value": "Allamiro Photos ಅನ್ನು <link>maintenance mode</link> ಕ್ಕೆ ಇರಿಸಲಾಗಿದೆ."
+      },
+      "manage_media_access_subtitle": {
+        "upstream": "ಇಮ್ಮಿಚ್ ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಮಾಧ್ಯಮ ಫೈಲ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಮತ್ತು ಸರಿಸಲು ಅನುಮತಿಸಿ.",
+        "value": "Allamiro Photos ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಮಾಧ್ಯಮ ಫೈಲ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಲು ಮತ್ತು ಸರಿಸಲು ಅನುಮತಿಸಿ."
+      },
+      "notification_enabled_list_tile_content": {
+        "upstream": "ಇಮ್ಮಿಚ್ ಹಿನ್ನೆಲೆ ಬ್ಯಾಕಪ್ ಗಾಗಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ಬಳಸುತ್ತದೆ. ನಿಮ್ಮ ಸಾಧನ ಸೆಟ್ಟಿಂಗ್ ಗಳಲ್ಲಿ ಅವುಗಳನ್ನು ನಿರ್ವಹಿಸಿ.",
+        "value": "Allamiro Photos ಹಿನ್ನೆಲೆ ಬ್ಯಾಕಪ್ ಗಾಗಿ ಅಧಿಸೂಚನೆಗಳನ್ನು ಬಳಸುತ್ತದೆ. ನಿಮ್ಮ ಸಾಧನ ಸೆಟ್ಟಿಂಗ್ ಗಳಲ್ಲಿ ಅವುಗಳನ್ನು ನಿರ್ವಹಿಸಿ."
+      },
+      "ocr_body": {
+        "upstream": "ಇಮ್ಮಿಚ್ ಈಗ ನಿಮ್ಮ ಫೋಟೋಗಳೊಳಗಿನ ಪಠ್ಯವನ್ನು ಓದುತ್ತದೆ, ಆದ್ದರಿಂದ ಅವರು ಹೇಳುವ ಮೂಲಕ ನೀವು ಅವುಗಳನ್ನು ಹುಡುಕಬಹುದು.",
+        "value": "Allamiro Photos ಈಗ ನಿಮ್ಮ ಫೋಟೋಗಳೊಳಗಿನ ಪಠ್ಯವನ್ನು ಓದುತ್ತದೆ, ಆದ್ದರಿಂದ ಅವರು ಹೇಳುವ ಮೂಲಕ ನೀವು ಅವುಗಳನ್ನು ಹುಡುಕಬಹುದು."
+      },
+      "open_in_immich_body": {
+        "upstream": "ಸೆಟ್ ಇಮ್ಮಿಚ್ ಇತರ ಅಪ್ಲಿಕೇಶನ್ ಗಳಿಂದ ನೇರವಾಗಿ ಫೋಟೋಗಳನ್ನು ತೆರೆಯಲು ಆಂಡ್ರಾಯ್ಡ್ ನಲ್ಲಿ ನಿಮ್ಮ ಗ್ಯಾಲರಿಯಂತೆ.",
+        "value": "ಸೆಟ್ Allamiro Photos ಇತರ ಅಪ್ಲಿಕೇಶನ್ ಗಳಿಂದ ನೇರವಾಗಿ ಫೋಟೋಗಳನ್ನು ತೆರೆಯಲು ಆಂಡ್ರಾಯ್ಡ್ ನಲ್ಲಿ ನಿಮ್ಮ ಗ್ಯಾಲರಿಯಂತೆ."
+      },
+      "open_in_immich_title": {
+        "upstream": "ಫೋಟೋಗಳನ್ನು ತೆರೆಯಿರಿ ಇಮ್ಮಿಚ್",
+        "value": "ಫೋಟೋಗಳನ್ನು ತೆರೆಯಿರಿ Allamiro Photos"
+      },
+      "recently_added_description": {
+        "upstream": "ನಿಮ್ಮ ಸ್ವತ್ತುಗಳನ್ನು ಅಪ್ ಲೋಡ್ ಮಾಡಿದಾಗ ಅವುಗಳನ್ನು ವಿಂಗಡಿಸಿದಾಗ ಅವುಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ ಇಮ್ಮಿಚ್",
+        "value": "ನಿಮ್ಮ ಸ್ವತ್ತುಗಳನ್ನು ಅಪ್ ಲೋಡ್ ಮಾಡಿದಾಗ ಅವುಗಳನ್ನು ವಿಂಗಡಿಸಿದಾಗ ಅವುಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ Allamiro Photos"
+      },
+      "reset_sqlite_done": {
+        "upstream": "ಅಪ್ಲಿಕೇಶನ್ ಡೇಟಾವನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಇಮ್ಮಿಚ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ.",
+        "value": "ಅಪ್ಲಿಕೇಶನ್ ಡೇಟಾವನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು Allamiro Photos ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಮತ್ತು ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಿ."
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "ಇಮ್ಮಿಚ್‌ನಲ್ಲಿ ಆಯ್ದ ಆಲ್ಬಮ್‌ಗಳಿಗೆ ನಿಮ್ಮ ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+        "value": "Allamiro Photos‌ನಲ್ಲಿ ಆಯ್ದ ಆಲ್ಬಮ್‌ಗಳಿಗೆ ನಿಮ್ಮ ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ರಚಿಸಿ ಮತ್ತು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
+      },
+      "upload_to_immich": {
+        "upstream": "ಇಮ್ಮಿಚ್ ({count}) ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+        "value": "Allamiro Photos ({count}) ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
+      },
+      "welcome_to_immich": {
+        "upstream": "ಸ್ವಾಗತ ಇಮ್ಮಿಚ್",
+        "value": "ಸ್ವಾಗತ Allamiro Photos"
+      }
+    },
+    "ko": {
+      "asset_offline_description": {
+        "upstream": "디스크에서 항목을 더이상 찾을 수 없습니다. 서버 관리자에게 연락하세요.",
+        "value": "디스크에서 항목을 더이상 찾을 수 없습니다. 서버 관리자에게 연락하세요."
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "이 항목들이 기기에서 영구적으로 삭제됩니다. 서버에서는 삭제되지 않습니다.",
+        "value": "이 항목들이 기기에서 영구적으로 삭제됩니다. 서버에서는 삭제되지 않습니다."
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "일부 항목이 서버에 백업되지 않았으며, 기기에서 영구적으로 삭제됩니다.",
+        "value": "일부 항목이 서버에 백업되지 않았으며, 기기에서 영구적으로 삭제됩니다."
+      }
+    },
+    "ml": {
+      "cleanup_confirm_description": {
+        "upstream": "സെർവറിലേക്ക് സുരക്ഷിതമായി ബാക്കപ്പ് ചെയ്‌തിരിക്കുന്ന {count} അസറ്റുകൾ ({date}-ന് മുമ്പ് സൃഷ്‌ടിച്ചത്) ഇമ്മിച്ച് കണ്ടെത്തി. ഈ ഉപകരണത്തിൽ നിന്ന് പ്രാദേശിക പകർപ്പുകൾ നീക്കം ചെയ്യണോ?",
+        "value": "സെർവറിലേക്ക് സുരക്ഷിതമായി ബാക്കപ്പ് ചെയ്‌തിരിക്കുന്ന {count} അസറ്റുകൾ ({date}-ന് മുമ്പ് സൃഷ്‌ടിച്ചത്) Allamiro Photos കണ്ടെത്തി. ഈ ഉപകരണത്തിൽ നിന്ന് പ്രാദേശിക പകർപ്പുകൾ നീക്കം ചെയ്യണോ?"
+      },
+      "cleanup_step4_summary": {
+        "upstream": "നിങ്ങളുടെ പ്രാദേശിക ഉപകരണത്തിൽ നിന്ന് നീക്കംചെയ്യുന്നതിന് {count} അസറ്റുകൾ ({date}-ന് മുമ്പ് സൃഷ്‌ടിച്ചത്). ഇമ്മിച്ച് ആപ്പിൽ നിന്ന് ഫോട്ടോകൾ തുടർന്നും ആക്‌സസ് ചെയ്യാനാകും.",
+        "value": "നിങ്ങളുടെ പ്രാദേശിക ഉപകരണത്തിൽ നിന്ന് നീക്കംചെയ്യുന്നതിന് {count} അസറ്റുകൾ ({date}-ന് മുമ്പ് സൃഷ്‌ടിച്ചത്). Allamiro Photos ആപ്പിൽ നിന്ന് ഫോട്ടോകൾ തുടർന്നും ആക്‌സസ് ചെയ്യാനാകും."
+      },
+      "maintenance_description": {
+        "upstream": "ഇമ്മിക്ക് <link>മെയിന്റനൻസ് മോഡിലേക്ക്</link> മാറ്റിയിരിക്കുന്നു.",
+        "value": "Allamiro Photos <link>മെയിന്റനൻസ് മോഡിലേക്ക്</link> മാറ്റിയിരിക്കുന്നു."
+      },
+      "manage_media_access_subtitle": {
+        "upstream": "മീഡിയ ഫയലുകൾ കൈകാര്യം ചെയ്യുന്നതിനും മാറ്റുന്നതിനും ഇമ്മിക്ക് ആപ്പിനെ അനുവദിക്കുക.",
+        "value": "മീഡിയ ഫയലുകൾ കൈകാര്യം ചെയ്യുന്നതിനും മാറ്റുന്നതിനും Allamiro Photos ആപ്പിനെ അനുവദിക്കുക."
+      },
+      "notification_enabled_list_tile_content": {
+        "upstream": "പശ്ചാത്തല ബാക്കപ്പിനായി ഇമ്മിച്ച് അറിയിപ്പുകൾ ഉപയോഗിക്കുന്നു. നിങ്ങളുടെ ഉപകരണ ക്രമീകരണങ്ങളിൽ അവ നിയന്ത്രിക്കുക.",
+        "value": "പശ്ചാത്തല ബാക്കപ്പിനായി Allamiro Photos അറിയിപ്പുകൾ ഉപയോഗിക്കുന്നു. നിങ്ങളുടെ ഉപകരണ ക്രമീകരണങ്ങളിൽ അവ നിയന്ത്രിക്കുക."
+      },
+      "ocr_body": {
+        "upstream": "ഇമ്മിച്ച് ഇപ്പോൾ നിങ്ങളുടെ ഫോട്ടോകൾക്കുള്ളിലെ വാചകം വായിക്കുന്നു, അതിനാൽ അവർ പറയുന്നതനുസരിച്ച് നിങ്ങൾക്ക് അവ തിരയാനാകും.",
+        "value": "Allamiro Photos ഇപ്പോൾ നിങ്ങളുടെ ഫോട്ടോകൾക്കുള്ളിലെ വാചകം വായിക്കുന്നു, അതിനാൽ അവർ പറയുന്നതനുസരിച്ച് നിങ്ങൾക്ക് അവ തിരയാനാകും."
+      },
+      "open_in_immich_title": {
+        "upstream": "ഇമ്മിച്ചിൽ ഫോട്ടോകൾ തുറക്കുക",
+        "value": "Allamiro Photos-ൽ ഫോട്ടോകൾ തുറക്കുക"
+      },
+      "recently_added_description": {
+        "upstream": "നിങ്ങളുടെ അസറ്റുകൾ ഇമ്മിച്ചിലേക്ക് അപ്‌ലോഡ് ചെയ്‌തപ്പോൾ തരംതിരിച്ച ബ്രൗസ് ചെയ്യുക",
+        "value": "നിങ്ങളുടെ അസറ്റുകൾ Allamiro Photos-ലേക്ക് അപ്‌ലോഡ് ചെയ്‌തപ്പോൾ തരംതിരിച്ച ബ്രൗസ് ചെയ്യുക"
+      },
+      "reset_sqlite_done": {
+        "upstream": "ആപ്പ് ഡാറ്റ മായ്‌ച്ചു. ദയവായി ഇമ്മിച്ച് പുനരാരംഭിച്ച് വീണ്ടും ലോഗിൻ ചെയ്യുക.",
+        "value": "ആപ്പ് ഡാറ്റ മായ്‌ച്ചു. ദയവായി Allamiro Photos പുനരാരംഭിച്ച് വീണ്ടും ലോഗിൻ ചെയ്യുക."
+      }
+    },
+    "pl": {
+      "welcome_to_immich": {
+        "upstream": "Witamy w immich",
+        "value": "Witamy w Allamiro Photos"
+      }
+    },
+    "pt_BR": {
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "Não há backup de alguns dos arquivos no servidor e eles serão excluídos permanentemente do seu dispositivo",
+        "value": "Não há backup de alguns dos arquivos no servidor e eles serão excluídos permanentemente do seu dispositivo"
+      }
+    },
+    "ru": {
+      "background_location_permission_content": {
+        "upstream": "Чтобы считывать имя Wi-Fi сети в фоне, приложению *всегда* необходим доступ к точному местоположению устройства",
+        "value": "Чтобы считывать имя Wi-Fi сети в фоне, приложению *всегда* необходим доступ к точному местоположению устройства"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "Для стабильного резервного копирования в фоновом режиме, отключите любые настройки оптимизации батареи, ограничивающие фоновую активность приложения.\n\nПоскольку настройки зависят от устройства, найдите необходимую информацию для производителя вашего устройства.",
+        "value": "Для стабильного резервного копирования в фоновом режиме, отключите любые настройки оптимизации батареи, ограничивающие фоновую активность приложения.\n\nПоскольку настройки зависят от устройства, найдите необходимую информацию для производителя вашего устройства."
+      },
+      "cleanup_confirm_description": {
+        "upstream": "Обнаружены объекты ({count} шт.), созданные до {date} и уже загруженные на сервер. Удалить их копии с устройства?",
+        "value": "Обнаружены объекты ({count} шт.), созданные до {date} и уже загруженные на сервер. Удалить их копии с устройства?"
+      },
+      "delete_dialog_alert": {
+        "upstream": "Эти элементы будут безвозвратно удалены с сервера, а также с вашего устройства",
+        "value": "Эти элементы будут безвозвратно удалены с сервера, а также с вашего устройства"
+      },
+      "delete_dialog_alert_local_ios": {
+        "upstream": "Объекты будут удалены из Фото, но останутся доступны на устройстве в Недавно удалённых в течение 30 дней.",
+        "value": "Объекты будут удалены из Фото, но останутся доступны на устройстве в Недавно удалённых в течение 30 дней."
+      },
+      "empty_trash_confirmation": {
+        "upstream": "Вы действительно хотите очистить корзину? Все объекты в ней будут безвозвратно удалены\nВы не сможете отменить это действие!",
+        "value": "Вы действительно хотите очистить корзину? Все объекты в ней будут безвозвратно удалены\nВы не сможете отменить это действие!"
+      },
+      "search_type_description": {
+        "upstream": "Тип поиска: по визуальному содержанию, сведениям или распознанному тексту.",
+        "value": "Тип поиска: по визуальному содержанию, сведениям или распознанному тексту."
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "Создавать на сервере такие же альбомы, как выбранные на устройстве, и загружать в них фото и видео",
+        "value": "Создавать на сервере такие же альбомы, как выбранные на устройстве, и загружать в них фото и видео"
+      }
+    },
+    "sl": {
+      "delete_dialog_alert": {
+        "upstream": "Ti elementi bodo trajno izbrisani iz Immicha in vaše naprave",
+        "value": "Ti elementi bodo trajno izbrisani iz Allamiro Photos in vaše naprave"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "Ste prepričani, da želite izprazniti smetnjak? S tem boste iz Immicha trajno odstranili vsa sredstva v smetnjaku.\nTega dejanja ne morete razveljaviti!",
+        "value": "Ste prepričani, da želite izprazniti smetnjak? S tem boste iz Allamiro Photos trajno odstranili vsa sredstva v smetnjaku.\nTega dejanja ne morete razveljaviti!"
+      },
+      "open_in_immich_title": {
+        "upstream": "Odpri fotografije v Immichu",
+        "value": "Odpri fotografije v Allamiro Photos"
+      }
+    },
+    "sq": {
+      "delete_dialog_alert_local_ios": {
+        "upstream": "Këta artikuj do të fshihen nga Photos, por do të mbeten të disponueshëm në serverin e Immich-it. Ata do të qëndrojnë në \"Të fshirat së fundmi\" për 30 ditë.",
+        "value": "Këta artikuj do të fshihen nga Photos, por do të mbeten të disponueshëm në serverin e Allamiro Photos. Ata do të qëndrojnë në \"Të fshirat së fundmi\" për 30 ditë."
+      }
+    },
+    "sr_Cyrl": {
+      "background_location_permission_content": {
+        "upstream": "Да би се мењале мреже док се ради у позадини, Имих мора *увек* имати прецизан приступ локацији како би апликација могла да прочита име Wi-Fi мреже",
+        "value": "Да би се мењале мреже док се ради у позадини, Allamiro Photos мора *увек* имати прецизан приступ локацији како би апликација могла да прочита име Wi-Fi мреже"
+      },
+      "welcome_to_immich": {
+        "upstream": "Добродошли у иммицх",
+        "value": "Добродошли у Allamiro Photos"
+      }
+    },
+    "sr_Latn": {
+      "background_location_permission_content": {
+        "upstream": "Da bi se menjale mreže dok se radi u pozadini, Imih mora *uvek* imati precizan pristup lokaciji kako bi aplikacija mogla da pročita ime Wi-Fi mreže",
+        "value": "Da bi se menjale mreže dok se radi u pozadini, Allamiro Photos mora *uvek* imati precizan pristup lokaciji kako bi aplikacija mogla da pročita ime Wi-Fi mreže"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "Za najpouzdanije pravljenje rezervnih kopija, ugasite bilo koju opciju u optimizacijama koje bi sprečavale Immich sa pravilnim radom.\n\nOvaj postupak varira od uređaja do uređaja, proverite potrebne korake za Vaš uređaj.",
+        "value": "Za najpouzdanije pravljenje rezervnih kopija, ugasite bilo koju opciju u optimizacijama koje bi sprečavale Allamiro Photos da pravilno radi.\n\nOvaj postupak varira od uređaja do uređaja, proverite potrebne korake za Vaš uređaj."
+      },
+      "welcome_to_immich": {
+        "upstream": "Dobrodošli u immich",
+        "value": "Dobrodošli u Allamiro Photos"
+      }
+    },
+    "ta": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "ஒவ்வொரு நெட்வொர்க் கோரிக்கையுடனும் இம்மிச் அனுப்ப வேண்டிய ப்ராக்ஸி தலைப்புகளை வரையறுக்கவும்",
+        "value": "ஒவ்வொரு நெட்வொர்க் கோரிக்கையுடனும் Allamiro Photos அனுப்ப வேண்டிய ப்ராக்ஸி தலைப்புகளை வரையறுக்கவும்"
+      },
+      "asset_offline_description": {
+        "upstream": "இந்த வெளிப்புற சொத்து இனி வட்டில் காணப்படவில்லை. உதவிக்கு உங்கள் இம்மிச் நிர்வாகியை தொடர்பு கொள்ளவும்.",
+        "value": "இந்த வெளிப்புற சொத்து இனி வட்டில் காணப்படவில்லை. உதவிக்கு உங்கள் Allamiro Photos நிர்வாகியை தொடர்பு கொள்ளவும்."
+      },
+      "background_location_permission_content": {
+        "upstream": "பின்னணியில் இயங்கும் போது நெட்வொர்க்குகளை மாற்ற, இம்மிச் *எப்போதும்* துல்லியமான இருப்பிட அணுகலைக் கொண்டிருக்க வேண்டும், எனவே பயன்பாடு வைஃபை நெட்வொர்க்கின் பெயரைப் படிக்க முடியும்",
+        "value": "பின்னணியில் இயங்கும் போது நெட்வொர்க்குகளை மாற்ற, Allamiro Photos *எப்போதும்* துல்லியமான இருப்பிட அணுகலைக் கொண்டிருக்க வேண்டும், எனவே பயன்பாடு வைஃபை நெட்வொர்க்கின் பெயரைப் படிக்க முடியும்"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "சிறந்த பின்னணி காப்புப்பிரதி அனுபவத்திற்கு, இம்மிச்சிற்கான பின்னணி செயல்பாட்டைக் கட்டுப்படுத்தும் எந்த பேட்டரி மேம்படுத்தல்களையும் முடக்கவும். \n\nஇது சாதனம் சார்ந்ததாக இருப்பதால், உங்கள் சாதன உற்பத்தியாளருக்கு தேவையான தகவல்களைத் தேடுங்கள்.",
+        "value": "சிறந்த பின்னணி காப்புப்பிரதி அனுபவத்திற்கு, Allamiro Photos-க்கான பின்னணி செயல்பாட்டைக் கட்டுப்படுத்தும் எந்த பேட்டரி மேம்படுத்தல்களையும் முடக்கவும். \n\nஇது சாதனம் சார்ந்ததாக இருப்பதால், உங்கள் சாதன உற்பத்தியாளருக்கு தேவையான தகவல்களைத் தேடுங்கள்."
+      },
+      "cleanup_confirm_description": {
+        "upstream": "இம்மிச் {count} சொத்துக்களை ({date} க்கு முன் உருவாக்கப்பட்டது) பாதுகாப்பாக சர்வரில் காப்புப் பிரதி எடுத்துள்ளார். இந்தச் சாதனத்திலிருந்து உள்ளக நகல்களை அகற்றவா?",
+        "value": "Allamiro Photos {count} சொத்துக்களை ({date} க்கு முன் உருவாக்கப்பட்டது) பாதுகாப்பாக சர்வரில் காப்புப் பிரதி எடுத்துள்ளார். இந்தச் சாதனத்திலிருந்து உள்ளக நகல்களை அகற்றவா?"
+      },
+      "cleanup_step4_summary": {
+        "upstream": "உங்கள் உள்ளக சாதனத்திலிருந்து அகற்ற {count} சொத்துக்கள் ({date}க்கு முன் உருவாக்கப்பட்டது). இம்மிச் பயன்பாட்டிலிருந்து படங்களை அணுக முடியும்.",
+        "value": "உங்கள் உள்ளக சாதனத்திலிருந்து அகற்ற {count} சொத்துக்கள் ({date}க்கு முன் உருவாக்கப்பட்டது). Allamiro Photos பயன்பாட்டிலிருந்து படங்களை அணுக முடியும்."
+      },
+      "delete_dialog_alert": {
+        "upstream": "இந்த உருப்படிகள் இம்மிச்சிலிருந்தும் உங்கள் சாதனத்திலிருந்தும் நிரந்தரமாக நீக்கப்படும்",
+        "value": "இந்த உருப்படிகள் Allamiro Photos-இலிருந்தும் உங்கள் சாதனத்திலிருந்தும் நிரந்தரமாக நீக்கப்படும்"
+      },
+      "delete_dialog_alert_local": {
+        "upstream": "இந்த உருப்படிகள் உங்கள் சாதனத்திலிருந்து நிரந்தரமாக அகற்றப்படும், ஆனால் இன்னும் இம்மிச் சேவையகத்தில் கிடைக்கும்",
+        "value": "இந்த உருப்படிகள் உங்கள் சாதனத்திலிருந்து நிரந்தரமாக அகற்றப்படும், ஆனால் இன்னும் Allamiro Photos சேவையகத்தில் கிடைக்கும்"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "சில உருப்படிகள் இம்மிச் வரை ஆதரிக்கப்படவில்லை, மேலும் அவை உங்கள் சாதனத்திலிருந்து நிரந்தரமாக அகற்றப்படும்",
+        "value": "சில உருப்படிகள் Allamiro Photos வரை ஆதரிக்கப்படவில்லை, மேலும் அவை உங்கள் சாதனத்திலிருந்து நிரந்தரமாக அகற்றப்படும்"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "நீங்கள் குப்பைகளை வெறுமை செய்ய விரும்புகிறீர்களா? இது குப்பையில் உள்ள அனைத்து சொத்துக்களையும் நிரந்தரமாக இம்மிச்சிலிருந்து அகற்றும்.\n இந்த செயலை நீங்கள் செயல்தவிர்க்க முடியாது!",
+        "value": "நீங்கள் குப்பைகளை வெறுமை செய்ய விரும்புகிறீர்களா? இது குப்பையில் உள்ள அனைத்து சொத்துக்களையும் நிரந்தரமாக Allamiro Photos-இலிருந்து அகற்றும்.\n இந்த செயலை நீங்கள் செயல்தவிர்க்க முடியாது!"
+      },
+      "immich_logo": {
+        "upstream": "இம்மிச் லோகோ",
+        "value": "Allamiro Photos லோகோ"
+      },
+      "location_permission_content": {
+        "upstream": "ஆட்டோ-ச்விட்சிங் அம்சத்தைப் பயன்படுத்த, இம்மிக்கு துல்லியமான இருப்பிட இசைவு தேவை, எனவே இது தற்போதைய வைஃபை நெட்வொர்க்கின் பெயரைப் படிக்க முடியும்",
+        "value": "ஆட்டோ-ச்விட்சிங் அம்சத்தைப் பயன்படுத்த, Allamiro Photos-க்கு துல்லியமான இருப்பிட இசைவு தேவை, எனவே இது தற்போதைய வைஃபை நெட்வொர்க்கின் பெயரைப் படிக்க முடியும்"
+      },
+      "maintenance_description": {
+        "upstream": "இம்மிச் <link>பராமரிப்பு பயன்முறையில்</link> வைக்கப்பட்டுள்ளது.",
+        "value": "Allamiro Photos <link>பராமரிப்பு பயன்முறையில்</link> வைக்கப்பட்டுள்ளது."
+      },
+      "manage_media_access_subtitle": {
+        "upstream": "இம்மிக் செயலி மீடியா கோப்புகளை நிர்வகிக்கவும் நகர்த்தவும் அனுமதிக்கவும்.",
+        "value": "Allamiro Photos செயலி மீடியா கோப்புகளை நிர்வகிக்கவும் நகர்த்தவும் அனுமதிக்கவும்."
+      },
+      "reset_sqlite_done": {
+        "upstream": "ஆப்ச் தரவு அழிக்கப்பட்டது. இம்மிச்சை மறுதொடக்கம் செய்து மீண்டும் உள்நுழையவும்.",
+        "value": "ஆப்ச் தரவு அழிக்கப்பட்டது. Allamiro Photos-ஐ மறுதொடக்கம் செய்து மீண்டும் உள்நுழையவும்."
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "உங்கள் புகைப்படங்களையும் வீடியோக்களையும் இம்மிச்சில் தேர்ந்தெடுக்கப்பட்ட ஆல்பங்களுக்கு உருவாக்கி பதிவேற்றவும்",
+        "value": "உங்கள் புகைப்படங்களையும் வீடியோக்களையும் Allamiro Photos-இல் தேர்ந்தெடுக்கப்பட்ட ஆல்பங்களுக்கு உருவாக்கி பதிவேற்றவும்"
+      },
+      "upload_to_immich": {
+        "upstream": "இம்மிச்சிற்கு பதிவேற்று ({count})",
+        "value": "Allamiro Photos-க்கு பதிவேற்று ({count})"
+      },
+      "welcome_to_immich": {
+        "upstream": "இம்மிச்சிற்கு வருக",
+        "value": "Allamiro Photos-க்கு வருக"
+      }
+    },
+    "te": {
+      "empty_trash_confirmation": {
+        "upstream": "మీరు ఖచ్చితంగా ట్రాష్‌ను ఖాళీ చేయాలనుకుంటున్నారా? ఇది ట్రాష్‌లోని అన్ని ఆస్తులను ఇమ్మిచ్ నుండి శాశ్వతంగా తొలగిస్తుంది.\nమీరు ఈ చర్యను రద్దు చేయలేరు!",
+        "value": "మీరు ఖచ్చితంగా ట్రాష్‌ను ఖాళీ చేయాలనుకుంటున్నారా? ఇది ట్రాష్‌లోని అన్ని ఆస్తులను Allamiro Photos నుండి శాశ్వతంగా తొలగిస్తుంది.\nమీరు ఈ చర్యను రద్దు చేయలేరు!"
+      },
+      "immich_logo": {
+        "upstream": "ఇమ్మిచ్ లోగో",
+        "value": "Allamiro Photos లోగో"
+      }
+    },
+    "th": {
+      "welcome_to_immich": {
+        "upstream": "ยินดีต้อนรับสู่ immich",
+        "value": "ยินดีต้อนรับสู่ Allamiro Photos"
+      }
+    },
+    "tr": {
+      "advanced_settings_proxy_headers_subtitle": {
+        "upstream": "Immich'in her ağ isteğiyle birlikte göndermesi gereken proxy header'ları tanımlayın",
+        "value": "Allamiro Photos'un her ağ isteğiyle birlikte göndermesi gereken proxy header'ları tanımlayın"
+      },
+      "background_location_permission_content": {
+        "upstream": "Arka planda çalışırken ağ değiştirmek için Immich'in *her zaman* tam konum erişimine sahip olması gerekir, böylece uygulama Wi-Fi ağının adını okuyabilir",
+        "value": "Arka planda çalışırken ağ değiştirmek için Allamiro Photos'un *her zaman* tam konum erişimine sahip olması gerekir, böylece uygulama Wi-Fi ağının adını okuyabilir"
+      },
+      "backup_controller_page_background_battery_info_message": {
+        "upstream": "En iyi arka plan yedekleme deneyimi için lütfen Immich'in arka plan etkinliğini kısıtlayabilecek tüm pil optimizasyonlarını devre dışı bırakın.\n\nBu ayarın yeri cihaz modeline göre değişiklik gösterdiğinden cihazınızda nerede olduğunu lütfen araştırın.",
+        "value": "En iyi arka plan yedekleme deneyimi için lütfen Allamiro Photos'un arka plan etkinliğini kısıtlayabilecek tüm pil optimizasyonlarını devre dışı bırakın.\n\nBu ayarın yeri cihaz modeline göre değişiklik gösterdiğinden cihazınızda nerede olduğunu lütfen araştırın."
+      },
+      "delete_dialog_alert": {
+        "upstream": "Bu öğeler cihazınızdan ve Immich'ten kalıcı olarak silinecektir",
+        "value": "Bu öğeler cihazınızdan ve Allamiro Photos'tan kalıcı olarak silinecektir"
+      },
+      "delete_dialog_alert_local_non_backed_up": {
+        "upstream": "Bazı öğeler Immich'e yedeklenmemiş ve cihazınızdan kalıcı olarak silinecek",
+        "value": "Bazı öğeler Allamiro Photos'a yedeklenmemiş ve cihazınızdan kalıcı olarak silinecek"
+      },
+      "empty_trash_confirmation": {
+        "upstream": "Çöp kutusunu boşaltmak istediğinizden emin misiniz? Bu işlem, çöp kutusundaki tüm varlıkları Immich'ten kalıcı olarak silecektir.\nBu işlemi geri alamazsınız!",
+        "value": "Çöp kutusunu boşaltmak istediğinizden emin misiniz? Bu işlem, çöp kutusundaki tüm varlıkları Allamiro Photos'tan kalıcı olarak silecektir.\nBu işlemi geri alamazsınız!"
+      },
+      "location_permission_content": {
+        "upstream": "Otomatik geçiş özelliğinin çalışabilmesi için Immich'in mevcut Wi-Fi ağının adını bilmesi, bunu sağlamak için de tam konum iznine ihtiyacı vardır",
+        "value": "Otomatik geçiş özelliğinin çalışabilmesi için Allamiro Photos'un mevcut Wi-Fi ağının adını bilmesi, bunu sağlamak için de tam konum iznine ihtiyacı vardır"
+      },
+      "open_in_immich_body": {
+        "upstream": "Immich'i Android'de galeri olarak ayarlayarak diğer uygulamalardan fotoğrafları doğrudan açabilirsiniz.",
+        "value": "Allamiro Photos'u Android'de galeri olarak ayarlayarak diğer uygulamalardan fotoğrafları doğrudan açabilirsiniz."
+      },
+      "recently_added_description": {
+        "upstream": "Ögelerinize Immich'e yüklemeye göre sıralanmış olarak göz atın",
+        "value": "Ögelerinize Allamiro Photos'a yüklemeye göre sıralanmış olarak göz atın"
+      },
+      "reset_sqlite_done": {
+        "upstream": "Uygulama verileri silindi. Lütfen Immich'i yeniden başlatın ve tekrar giriş yapın.",
+        "value": "Uygulama verileri silindi. Lütfen Allamiro Photos'u yeniden başlatın ve tekrar giriş yapın."
+      },
+      "search_type_description": {
+        "upstream": "Immich'in aramanızı nasıl yorumlayacağını seçin: görsel içeriğe, dosya ayrıntılarına veya gömülü metne göre.",
+        "value": "Allamiro Photos'un aramanızı nasıl yorumlayacağını seçin: görsel içeriğe, dosya ayrıntılarına veya gömülü metne göre."
+      },
+      "sync_upload_album_setting_subtitle": {
+        "upstream": "Fotoğraflarınızı ve videolarınızı oluşturun ve Immich'te seçtiğiniz albümlere yükleyin",
+        "value": "Fotoğraflarınızı ve videolarınızı oluşturun ve Allamiro Photos'ta seçtiğiniz albümlere yükleyin"
+      },
+      "upload_to_immich": {
+        "upstream": "Immich'e Yükle ({count})",
+        "value": "Allamiro Photos'a Yükle ({count})"
+      },
+      "welcome_to_immich": {
+        "upstream": "Immich'e hoş geldiniz",
+        "value": "Allamiro Photos'a hoş geldiniz"
+      }
+    },
+    "uk": {
+      "reset_sqlite_done": {
+        "upstream": "Дані було очищено. Будь ласка, перезапустіть застосунок і знову увійдіть у свій обліковий запис.",
+        "value": "Дані було очищено. Будь ласка, перезапустіть застосунок і знову увійдіть у свій обліковий запис."
+      }
+    },
+    "vi": {
+      "manage_media_access_subtitle": {
+        "upstream": "Cho phép ứng dụng [Immich] quản lý và di chuyển tệp.",
+        "value": "Cho phép ứng dụng Allamiro Photos quản lý và di chuyển tệp."
+      }
+    },
+    "zh_Hans": {
+      "empty_trash_confirmation": {
+        "upstream": "确定要清空回收站吗？此操作将永久删除回收站中的所有照片/视频。\n该操作无法撤销！",
+        "value": "确定要清空回收站吗？此操作将永久删除回收站中的所有照片/视频。\n该操作无法撤销！"
+      }
+    }
+  },
+  "suffixSeparators": {
+    "bn": ["-"],
+    "da": ["-"],
+    "de": ["-"],
+    "et": ["'"],
+    "eu": ["-"],
+    "gsw": ["-"],
+    "ml": ["-"],
+    "mn": ["-"],
+    "nb_NO": ["-"],
+    "nl": ["-"],
+    "sr_Cyrl": ["-"],
+    "sr_Latn": ["-"],
+    "sv": ["-"]
+  },
+  "token": "Immich"
+}
