@@ -712,12 +712,19 @@ describe(DatabaseBackupService.name, () => {
         databasePassword: 'last',
       },
       {
+        name: 'only a password and no host',
+        dbUrl: 'postgresql://:secret@/immich',
+        args: ['postgresql:///immich', '--clean', '--if-exists'],
+        databasePassword: 'secret',
+        databaseUsername: 'postgres',
+      },
+      {
         name: 'a host named like the empty host placeholder',
         dbUrl: 'postgresql://mypg:mypwd@immich-empty-host:1234/myimmich',
         args: ['postgresql://mypg@immich-empty-host:1234/myimmich', '--clean', '--if-exists'],
         databasePassword: 'mypwd',
       },
-    ])('using URL with $name', ({ dbUrl, args, databasePassword }) => {
+    ])('using URL with $name', ({ dbUrl, args, databasePassword, databaseUsername = 'mypg' }) => {
       beforeEach(() => {
         const configMock = {
           getEnv: () => ({ database: { config: { connectionType: 'url', url: dbUrl }, skipMigrations: false } }),
@@ -743,7 +750,7 @@ describe(DatabaseBackupService.name, () => {
         await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchObject({
           args,
           databasePassword,
-          databaseUsername: 'mypg',
+          databaseUsername,
         });
       });
     });

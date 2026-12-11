@@ -156,10 +156,7 @@ export class DatabaseBackupService {
         parsedUrl.password = '';
         parsedUrl.searchParams.delete('password');
 
-        url =
-          parsableUrl === databaseConfig.url
-            ? parsedUrl.href
-            : parsedUrl.href.replace(`@${EMPTY_HOST_PLACEHOLDER}/`, '@/');
+        url = parsableUrl === databaseConfig.url ? parsedUrl.href : removeEmptyHostPlaceholder(parsedUrl.href);
       }
 
       // assume typical values if we can't parse URL or not present
@@ -535,6 +532,13 @@ function toParsableDatabaseUrl(url: string) {
     (_match, authority: string) => `${authority}${EMPTY_HOST_PLACEHOLDER}/`,
   );
   return URL.canParse(urlWithPlaceholderHost) ? urlWithPlaceholderHost : undefined;
+}
+
+function removeEmptyHostPlaceholder(url: string) {
+  return url.replace(
+    new RegExp(`^(postgres(?:ql)?://(?:[^/]*@)?)${EMPTY_HOST_PLACEHOLDER}/`),
+    (_match, authority: string) => `${authority}/`,
+  );
 }
 
 const SQL_DROP_CONNECTIONS = `
