@@ -42,16 +42,28 @@ Select photos in an album and move them to another album in one step, in the web
 
 ## Quick start
 
-Pick a fork release `vX.Y.Z-fork.N` from [Releases](https://github.com/allamiro/immich/releases) and put its tag on the server image in upstream's `docker-compose.yml`:
+Start from upstream's [`docker-compose.yml` and `.env`](https://docs.immich.app/install/docker-compose) and change two lines. Back up your database first.
+
+In `docker-compose.yml`, the server image:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:vX.Y.Z-fork.N
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.2
 ```
 
-The image used to be called `ghcr.io/allamiro/immich-server-allamiro`. That name gets the same images until 9 June 2027 and no updates after that date, so switch to the new name.
+In `.env`, the upstream release that fork release is built on:
 
-In `.env`, set `IMMICH_VERSION=vX.Y.Z`, the upstream release of that fork release, so that the machine-learning container runs the same version. Keep everything else. Back up your database before you switch.
+```dotenv
+IMMICH_VERSION=v3.4.2
+```
+
+Both are needed because only the server comes from this fork: the machine-learning container is upstream's image, and it must run the same upstream version.
+
+- To always follow the newest fork release, use `:latest` instead, and change `IMMICH_VERSION` when the release notes name a new upstream base.
+- `:edge` is for testing on a separate test server only. It follows upstream development, does not match the `IMMICH_VERSION` above, and may change the database so that a release can no longer open it.
+- The old image name `ghcr.io/allamiro/immich-server-allamiro` gets the same images until 9 June 2027 only. Switch to the name above.
+
+[All releases](https://github.com/allamiro/immich/releases)
 
 ## Links
 

@@ -550,6 +550,10 @@ export class ThumbnailConfig extends BaseConfig {
 }
 
 export class H264Config extends BaseConfig {
+  getVideoCodec(): string {
+    return 'libx264';
+  }
+
   getEncoderOptions(): string[] {
     const out = this.getOutputThreadOptions();
     if (this.tune.strictGop) {
@@ -563,6 +567,10 @@ export class H264Config extends BaseConfig {
 }
 
 export class HEVCConfig extends BaseConfig {
+  getVideoCodec(): string {
+    return 'libx265';
+  }
+
   getEncoderOptions(): string[] {
     const out: string[] = this.getOutputThreadOptions();
     const params: string[] = [];
@@ -580,6 +588,10 @@ export class HEVCConfig extends BaseConfig {
 }
 
 export class VP9Config extends BaseConfig {
+  getVideoCodec(): string {
+    return 'libvpx-vp9';
+  }
+
   getPresetOptions() {
     const speed = Math.min(this.getPresetIndex(), 5); // values over 5 require realtime mode, which is its own can of worms since it overrides -crf and -threads
     if (speed >= 0) {
