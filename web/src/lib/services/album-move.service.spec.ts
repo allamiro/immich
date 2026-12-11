@@ -9,7 +9,7 @@ import { modalManager, toastManager } from '@immich/ui';
 import { init, register, waitLocale, type MessageFormatter } from 'svelte-i18n';
 import { afterEach, beforeAll, beforeEach, describe, expect, vi, type MockInstance } from 'vitest';
 
-const sourceAlbum = factory.album({ albumName: 'Holiday' });
+const sourceAlbum = factory.album({ albumName: 'Holiday', assetCount: 10 });
 const targetAlbum = factory.album({ albumName: 'Trip' });
 const assetIds = ['asset-1', 'asset-2', 'asset-3'];
 
@@ -26,6 +26,7 @@ describe('moveAssetsToAlbum', () => {
   let primary: MockInstance<typeof toastManager.primary>;
   let danger: MockInstance<typeof toastManager.danger>;
   let warning: MockInstance<typeof toastManager.warning>;
+  let showDialog: MockInstance<typeof modalManager.showDialog>;
 
   const answer = (...results: unknown[]) => {
     for (const result of results) {
@@ -45,6 +46,7 @@ describe('moveAssetsToAlbum', () => {
     primary = vi.spyOn(toastManager, 'primary');
     danger = vi.spyOn(toastManager, 'danger');
     warning = vi.spyOn(toastManager, 'warning');
+    showDialog = vi.spyOn(modalManager, 'showDialog');
   });
 
   afterEach(() => {
@@ -62,6 +64,7 @@ describe('moveAssetsToAlbum', () => {
     await settle();
 
     expect(moved).toBe(true);
+    expect(showDialog).not.toHaveBeenCalled();
     expect(show).toHaveBeenCalledExactlyOnceWith(AlbumPickerModal, {
       title: 'Move to album',
       excludedAlbumIds: [sourceAlbum.id],
@@ -295,5 +298,102 @@ describe('moveAssetsToAlbum', () => {
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
     expect(logger.error).toHaveBeenCalledWith(/handleError/);
     expect(danger).toHaveBeenCalledTimes(1);
+  });
+  describe('when the selection does not fit the album', () => {
+    const confirm = (confirmed: boolean) =>
+      showDialog.mockReturnValueOnce(Promise.resolve(confirmed) as ReturnType<typeof modalManager.showDialog>);
+
+    test('moves nothing and names both counts when more assets are selected than the album has', async ({ api }) => {
+      const album = factory.album({ albumName: 'Holiday', assetCount: 2 });
+
+      const moved = await moveAssetsToAlbum($t, album, assetIds);
+
+      expect(moved).toBe(false);
+      expect(warning).toHaveBeenCalledExactlyOnceWith({
+        title: 'Nothing was moved',
+        description: '3 assets are selected, but this album has 2. Clear the selection and select the assets again.',
+      });
+      expect(showDialog).not.toHaveBeenCalled();
+      expect(show).not.toHaveBeenCalled();
+      expect(api.searchAssets.calls).toHaveLength(0);
+      expect(api.moveAssetsToAlbum.calls).toHaveLength(0);
+    });
+
+    test('names a large selection with grouped digits', async () => {
+      const album = factory.album({ albumName: 'Holiday', assetCount: 1248 });
+      const ids = Array.from({ length: 4120 }, (_, index) => `asset-${index}`);
+
+      await expect(moveAssetsToAlbum($t, album, ids)).resolves.toBe(false);
+
+      expect(warning).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          description:
+            '4,120 assets are selected, but this album has 1,248. Clear the selection and select the assets again.',
+        }),
+      );
+    });
+
+    test('asks again with the exact number when every asset of the album is selected', async ({ api }) => {
+      const album = factory.album({ albumName: 'Holiday', assetCount: 3 });
+      confirm(false);
+
+      const moved = await moveAssetsToAlbum($t, album, assetIds);
+
+      expect(moved).toBe(false);
+      expect(showDialog).toHaveBeenCalledExactlyOnceWith({
+        title: 'Move all 3 assets out of Holiday?',
+        prompt: 'Every asset in this album is selected. Moving them leaves Holiday empty.',
+        confirmText: 'Move 3 assets',
+      });
+      expect(show).not.toHaveBeenCalled();
+      expect(warning).not.toHaveBeenCalled();
+      expect(api.moveAssetsToAlbum.calls).toHaveLength(0);
+    });
+
+    test('moves the whole album after the second confirmation', async ({ api, settle }) => {
+      const album = factory.album({ albumName: 'Holiday', assetCount: 2 });
+      const ids = ['asset-1', 'asset-2'];
+      confirm(true);
+      answer([targetAlbum]);
+      api.on({
+        searchAssets: () => searchResult([]),
+        moveAssetsToAlbum: () => ({ json: ids.map((id) => succeeded(id)) }),
+      });
+
+      const moved = await moveAssetsToAlbum($t, album, ids);
+      await settle();
+
+      expect(moved).toBe(true);
+      expect(showDialog).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ title: 'Move all 2 assets out of Holiday?', confirmText: 'Move 2 assets' }),
+      );
+      expect(show).toHaveBeenCalledExactlyOnceWith(AlbumPickerModal, expect.anything());
+      expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+        params: { id: album.id },
+        body: { targetAlbumId: targetAlbum.id, assetIds: ids },
+      });
+    });
+
+    test('does not ask again when the only asset of the album is selected', async () => {
+      const album = factory.album({ albumName: 'Holiday', assetCount: 1 });
+      answer(undefined);
+
+      await expect(moveAssetsToAlbum($t, album, ['asset-1'])).resolves.toBe(false);
+
+      expect(showDialog).not.toHaveBeenCalled();
+      expect(warning).not.toHaveBeenCalled();
+      expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    test('does not ask again when one asset of the album is left out', async () => {
+      const album = factory.album({ albumName: 'Holiday', assetCount: 4 });
+      answer(undefined);
+
+      await expect(moveAssetsToAlbum($t, album, assetIds)).resolves.toBe(false);
+
+      expect(showDialog).not.toHaveBeenCalled();
+      expect(warning).not.toHaveBeenCalled();
+      expect(show).toHaveBeenCalledTimes(1);
+    });
   });
 });
