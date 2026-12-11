@@ -1,6 +1,6 @@
 import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { BulkIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
-import { AlbumUserRole, Permission } from 'src/enum.js';
+import { AlbumUserRole, AssetVisibility, Permission } from 'src/enum.js';
 import { Resource } from 'src/resource-paths.js';
 import { AlbumMoveService } from 'src/services/album-move.service.js';
 import { AlbumFactory } from 'test/factories/album.factory.js';
@@ -16,6 +16,7 @@ describe(AlbumMoveService.name, () => {
 
   beforeEach(() => {
     ({ sut, mocks } = newTestService(AlbumMoveService));
+    mocks.asset.getByIds.mockResolvedValue([]);
   });
 
   describe('moveAssets', () => {
@@ -234,6 +235,51 @@ describe(AlbumMoveService.name, () => {
 
       await expect(
         sut.moveAssets(AuthFactory.create(user), source.id, { targetAlbumId: target.id, assetIds: [asset.id] }),
+      ).resolves.toEqual([{ success: false, id: asset.id, error: BulkIdErrorReason.NO_PERMISSION }]);
+
+      expect(mocks.album.moveAssetIds).not.toHaveBeenCalled();
+    });
+
+    it('should skip locked assets, like adding them to an album does', async () => {
+      const owner = UserFactory.create();
+      const source = AlbumFactory.from().owner(owner).build();
+      const target = AlbumFactory.from().owner(owner).build();
+      const lockedAsset = AssetFactory.create({ visibility: AssetVisibility.Locked });
+      const [timelineAsset, hiddenAsset] = [
+        AssetFactory.create({ visibility: AssetVisibility.Timeline }),
+        AssetFactory.create({ visibility: AssetVisibility.Hidden }),
+      ];
+      const assetIds = [lockedAsset.id, timelineAsset.id, hiddenAsset.id];
+      mocks.access.album.checkOwnerAccess.mockImplementation((_, albumIds) => Promise.resolve(albumIds));
+      mocks.access.asset.checkAlbumAccess.mockResolvedValue(new Set(assetIds));
+      mocks.album.getById.mockResolvedValueOnce(getForAlbum(source)).mockResolvedValueOnce(getForAlbum(target));
+      mocks.album.getAssetIds.mockResolvedValueOnce(new Set(assetIds)).mockResolvedValueOnce(new Set());
+      mocks.asset.getByIds.mockResolvedValue([lockedAsset, timelineAsset, hiddenAsset]);
+
+      await expect(
+        sut.moveAssets(AuthFactory.create(owner), source.id, { targetAlbumId: target.id, assetIds }),
+      ).resolves.toEqual([
+        { success: false, id: lockedAsset.id, error: BulkIdErrorReason.NO_PERMISSION },
+        { success: true, id: timelineAsset.id },
+        { success: true, id: hiddenAsset.id },
+      ]);
+
+      expect(mocks.asset.getByIds).toHaveBeenCalledExactlyOnceWith(assetIds);
+      expect(mocks.album.moveAssetIds).toHaveBeenCalledWith(source.id, target.id, [timelineAsset.id, hiddenAsset.id]);
+    });
+
+    it('should not take a locked asset out of the source album when it is already in the target album', async () => {
+      const owner = UserFactory.create();
+      const source = AlbumFactory.from().owner(owner).build();
+      const target = AlbumFactory.from().owner(owner).build();
+      const asset = AssetFactory.create({ visibility: AssetVisibility.Locked });
+      mocks.access.album.checkOwnerAccess.mockImplementation((_, albumIds) => Promise.resolve(albumIds));
+      mocks.album.getById.mockResolvedValueOnce(getForAlbum(source)).mockResolvedValueOnce(getForAlbum(target));
+      mocks.album.getAssetIds.mockResolvedValue(new Set([asset.id]));
+      mocks.asset.getByIds.mockResolvedValue([asset]);
+
+      await expect(
+        sut.moveAssets(AuthFactory.create(owner), source.id, { targetAlbumId: target.id, assetIds: [asset.id] }),
       ).resolves.toEqual([{ success: false, id: asset.id, error: BulkIdErrorReason.NO_PERMISSION }]);
 
       expect(mocks.album.moveAssetIds).not.toHaveBeenCalled();
