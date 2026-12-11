@@ -139,18 +139,18 @@ class CleanupNotifier extends StateNotifier<CleanupState> {
     }
   }
 
-  Future<int> deleteAssets() async {
+  Future<CleanupResult> deleteAssets() async {
     if (state.assetsToDelete.isEmpty) {
-      return 0;
+      return const CleanupResult(deletedCount: 0, unconfirmedCount: 0);
     }
 
     state = state.copyWith(isDeleting: true);
     try {
-      final deletedCount = await _cleanupService.deleteLocalAssets(state.assetsToDelete.map((a) => a.id).toList());
+      final result = await _cleanupService.deleteBackedUpLocalAssets(state.assetsToDelete);
 
       state = state.copyWith(assetsToDelete: [], isDeleting: false);
 
-      return deletedCount;
+      return result;
     } catch (e) {
       state = state.copyWith(isDeleting: false);
       rethrow;
