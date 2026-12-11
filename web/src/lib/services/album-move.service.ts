@@ -1,7 +1,11 @@
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
 import AlbumPickerModal from '#lib/modals/AlbumPickerModal.svelte';
 import AssetMoveDuplicatesModal from '#lib/modals/AssetMoveDuplicatesModal.svelte';
-import { getAssetIdsAlreadyInAlbum, moveAssetsToAlbumMutation } from '#lib/queries/album-move.query.ts';
+import {
+  getAssetIdsAlreadyInAlbum,
+  moveAssetsToAlbumMutation,
+  moveTimelineAssetsToAlbumMutation,
+} from '#lib/queries/album-move.query.ts';
 import { executeMutation } from '#lib/queries/client.ts';
 import { isAlbumOwner } from '#lib/services/album.service.ts';
 import { handleError } from '#lib/utils/handle-error.ts';
@@ -112,3 +116,30 @@ export const getMoveToAlbumAction = ($t: MessageFormatter, album?: AlbumResponse
     },
   };
 };
+
+export const moveTimelineAssetsToAlbum = async ($t: MessageFormatter, assetIds: string[]): Promise<boolean> => {
+  const albums = (await modalManager.show(AlbumPickerModal, { title: $t('move_to_album'), multiple: false })) as
+    AlbumResponseDto[] | undefined;
+  const album = albums?.[0];
+  if (!album) {
+    return false;
+  }
+
+  const results = await executeMutation(
+    () => moveTimelineAssetsToAlbumMutation(album.albumName),
+    [{ id: album.id, albumMoveFromTimelineDto: { assetIds } }],
+  );
+  return results?.some(({ success }) => success) ?? false;
+};
+
+export const getTimelineMoveToAlbumAction = ($t: MessageFormatter): ActionItem => ({
+  title: $t('move_to_album'),
+  icon: mdiTransferRight,
+  $if: () => assetMultiSelectManager.isAllUserOwned,
+  onAction: async () => {
+    const assetIds = assetMultiSelectManager.assets.map((asset) => asset.id);
+    if (await moveTimelineAssetsToAlbum($t, assetIds)) {
+      assetMultiSelectManager.clear();
+    }
+  },
+});

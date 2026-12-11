@@ -18,6 +18,7 @@
   import { createQuery } from '#lib/queries/client.ts';
   import { searchMemoriesQuery } from '#lib/queries/memory.query.ts';
   import { Route } from '#lib/route.ts';
+  import { getTimelineMoveToAlbumAction } from '#lib/services/album-move.service.ts';
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
   import { getStackBulkActions } from '#lib/services/stack.service.ts';
   import { getAssetMediaUrl, memoryLaneTitle } from '#lib/utils.ts';
@@ -100,6 +101,7 @@
     <ActionButton action={Actions.CreateSharedLink} />
     <SelectAllAction {timelineManager} assetInteraction={assetMultiSelectManager} />
     <ActionButton action={Actions.AddToAlbum} />
+    <ActionButton action={getTimelineMoveToAlbumAction($t)} />
 
     {#if assetMultiSelectManager.isAllUserOwned}
       <ActionButton action={Actions.Favorite} />
