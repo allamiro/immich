@@ -97,3 +97,32 @@ test('a Shift keyup the page never received does not turn the next pick into a r
 
   await expectSelected(app, [newest[0], oldest[0]], [newest[1], ...middle, oldest[1], outside]);
 });
+
+test('clearing the selection while a shift-clicked day range loads keeps it cleared', async ({ page, data, app }) => {
+  const newest = factory.asset({ fileCreatedAt: '2026-06-20T12:00:00.000Z' });
+  const slowMonth = factory.asset({ fileCreatedAt: '2026-03-15T12:00:00.000Z' });
+  const oldestDay = [
+    factory.asset({ fileCreatedAt: '2025-12-10T14:00:00.000Z' }),
+    factory.asset({ fileCreatedAt: '2025-12-10T12:00:00.000Z' }),
+  ];
+  data.addAssets([newest, slowMonth, ...oldestDay]);
+  const album = factory.album({ albumName: 'Holiday' });
+  data.addAlbums(album).addToAlbum(album.id, [newest, slowMonth, ...oldestDay]);
+  const { promise: released, resolve: release } = Promise.withResolvers<void>();
+  await page.route(/\/api\/timeline\/bucket\?.*timeBucket=2026-03-01/, async (route) => {
+    await released;
+    await route.fallback();
+  });
+  await page.goto(Route.viewAlbum({ id: album.id }));
+
+  await app.timeline.select(newest);
+  await page.keyboard.down('Shift');
+  await app.timeline.selectDay(oldestDay[0]);
+  await page.keyboard.up('Shift');
+  await app.timeline.selectionBar.closeButton.click();
+  await expect(app.timeline.selected).toHaveCount(0);
+  release();
+
+  await expect(app.timeline.thumbnail(slowMonth)).toBeVisible();
+  await expect(app.timeline.selected).toHaveCount(0);
+});
