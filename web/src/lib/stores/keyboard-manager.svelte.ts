@@ -11,7 +11,11 @@ class KeyboardManager {
     // eslint-disable-next-line unicorn/no-unnecessary-global-this
     globalThis.addEventListener('keydown', this.#update);
     // eslint-disable-next-line unicorn/no-unnecessary-global-this
-    globalThis.addEventListener('keyup', this.#update);
+    globalThis.addEventListener('keyup', this.#release);
+    // eslint-disable-next-line unicorn/no-unnecessary-global-this
+    globalThis.addEventListener('pointermove', this.#update);
+    // eslint-disable-next-line unicorn/no-unnecessary-global-this
+    globalThis.addEventListener('pointerdown', this.#update);
     // eslint-disable-next-line unicorn/no-unnecessary-global-this
     globalThis.addEventListener('blur', this.#clear);
   }
@@ -32,11 +36,18 @@ class KeyboardManager {
     return this.#alt;
   }
 
-  #update = (event: KeyboardEvent) => {
+  #update = (event: KeyboardEvent | PointerEvent) => {
     this.#shift = event.shiftKey;
     this.#ctrl = event.ctrlKey;
     this.#meta = event.metaKey;
     this.#alt = event.altKey;
+  };
+
+  #release = (event: KeyboardEvent) => {
+    this.#shift = event.shiftKey && event.key !== 'Shift';
+    this.#ctrl = event.ctrlKey && event.key !== 'Control';
+    this.#meta = event.metaKey && event.key !== 'Meta';
+    this.#alt = event.altKey && event.key !== 'Alt';
   };
 
   #clear = () => {
