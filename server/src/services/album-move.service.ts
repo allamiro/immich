@@ -1,13 +1,16 @@
 import { BadRequestException, ForbiddenException, Injectable } from '@nestjs/common';
-import { AlbumMoveAssetsDto } from 'src/dtos/album-move.dto.js';
+import { AlbumMoveAssetsDto, AlbumMoveFromTimelineDto } from 'src/dtos/album-move.dto.js';
 import { BulkIdErrorReason, BulkIdResponseDto } from 'src/dtos/asset-ids.response.dto.js';
+import { mapAsset } from 'src/dtos/asset-response.dto.js';
 import { AuthDto } from 'src/dtos/auth.dto.js';
-import { Permission } from 'src/enum.js';
+import { AssetVisibility, Permission } from 'src/enum.js';
 import { BaseService } from 'src/services/base.service.js';
 import { isGranted } from 'src/utils/access.js';
 import { findOrFail } from 'src/utils/misc.js';
 
 const getUserIds = (album: { albumUsers: { user: { id: string } }[] }) => album.albumUsers.map(({ user }) => user.id);
+
+const TIMELINE_MOVABLE_VISIBILITIES = new Set([AssetVisibility.Timeline, AssetVisibility.Archive]);
 
 @Injectable()
 export class AlbumMoveService extends BaseService {
@@ -80,6 +83,83 @@ export class AlbumMoveService extends BaseService {
 
     const sourceUserIds = getUserIds(sourceAlbum);
     await this.eventRepository.emit('AlbumUpdate', { id, userIds: sourceUserIds, recipientIds: [] });
+
+    return results;
+  }
+
+  async moveTimelineAssets(auth: AuthDto, id: string, dto: AlbumMoveFromTimelineDto): Promise<BulkIdResponseDto[]> {
+    if (auth.apiKey && !isGranted({ requested: [Permission.AssetUpdate], current: auth.apiKey.permissions })) {
+      throw new ForbiddenException(`Missing required permission: ${Permission.AssetUpdate}`);
+    }
+
+    await this.requireAccess({ auth, permission: Permission.AlbumAssetCreate, ids: [id] });
+    const album = await this.findOrFail(id, auth.user.id);
+
+    const { assetIds } = dto;
+    const shareableAssetIds = await this.checkAccess({ auth, permission: Permission.AssetShare, ids: assetIds });
+    const updatableAssetIds = await this.checkAccess({ auth, permission: Permission.AssetUpdate, ids: assetIds });
+    const assets = await this.assetRepository.getByIds(assetIds);
+    const visibleAssets = new Map(
+      assets
+        .filter((asset) => asset.ownerId === auth.user.id || shareableAssetIds.has(asset.id))
+        .map((asset) => [asset.id, asset]),
+    );
+
+    const results: BulkIdResponseDto[] = [];
+    const seenAssetIds = new Set<string>();
+    for (const assetId of assetIds) {
+      if (seenAssetIds.has(assetId)) {
+        results.push({ id: assetId, success: false, error: BulkIdErrorReason.DUPLICATE });
+        continue;
+      }
+      seenAssetIds.add(assetId);
+
+      const asset = visibleAssets.get(assetId);
+      if (!asset || asset.deletedAt) {
+        results.push({ id: assetId, success: false, error: BulkIdErrorReason.NOT_FOUND });
+        continue;
+      }
+
+      const canMove =
+        shareableAssetIds.has(assetId) &&
+        updatableAssetIds.has(assetId) &&
+        TIMELINE_MOVABLE_VISIBILITIES.has(asset.visibility);
+      if (!canMove) {
+        results.push({ id: assetId, success: false, error: BulkIdErrorReason.NO_PERMISSION });
+        continue;
+      }
+
+      results.push({ id: assetId, success: true });
+    }
+
+    const movedIds = results.filter(({ success }) => success).map(({ id }) => id);
+    if (movedIds.length === 0) {
+      return results;
+    }
+
+    const albumAssetIds = await this.albumRepository.getAssetIds(id, movedIds);
+    await this.albumRepository.addAssetIdsAndArchive(id, movedIds);
+
+    const firstNewAssetId = movedIds.find((assetId) => !albumAssetIds.has(assetId));
+    if (firstNewAssetId) {
+      await this.albumRepository.update(
+        id,
+        {
+          id,
+          updatedAt: new Date(),
+          albumThumbnailAssetId: album.albumThumbnailAssetId ?? firstNewAssetId,
+        },
+        auth.user.id,
+      );
+
+      const userIds = getUserIds(album);
+      const recipientIds = userIds.filter((userId) => userId !== auth.user.id);
+      await this.eventRepository.emit('AlbumUpdate', { id, userIds, recipientIds });
+    }
+
+    for (const asset of await this.assetRepository.getByIds(movedIds)) {
+      this.websocketRepository.clientSend('on_asset_update', auth.user.id, mapAsset(asset, { auth }));
+    }
 
     return results;
   }

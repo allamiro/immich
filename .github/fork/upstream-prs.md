@@ -16,6 +16,7 @@ A pull request whose head is based on commits the line already has is merged as 
 | `upstream PR 27965` | fix(web): preserve face bounding boxes during face reassignment            | `a977e560900e5e9c825039dc9db8c2339db73297` | 2026-12-10 | merge `c065ec2df`; fork fixes `109a8e9ea` (Escape clears the highlight), `9675bb7ba` (focus on another card keeps it)                                  |
 | `upstream PR 30212` | fix(mobile): correct circular scroll thumb in RTL                          | `74d00d06c500d91f6e5bc330019d6119b28dc689` | 2026-12-10 | merge `ec1b00260`                                                                                                                                      |
 | `upstream PR 33908` | fix(web): center partial panorama on the center of content                 | `2b9061481a7a1e8cd86f936d2cd88548f3c0c1c0` | 2026-12-10 | cherry-picks `7e859a48b` (conflict: the line's OCR call), `b0a9c4929`; fork fix `06e33c97b` treats a null XMP initial view as missing                  |
+| `upstream PR 30757` | fix(server): hide database password from backup process arguments          | `7064c27a4c65940cc97e14e88b60658ded602b01` | 2026-12-11 | cherry-pick `b783583a8`; fork fixes `ae8113736`, `12ef58ab4` (socket URLs), `e340a6dd6`, `14b6b67f7`, `ffb6d3e42` (query parameters)                   |
 
 ## Dropping an entry
 

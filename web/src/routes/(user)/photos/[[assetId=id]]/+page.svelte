@@ -22,6 +22,7 @@
   import { memoryManager } from '#lib/managers/memory-manager.svelte.ts';
   import { TimelineManager } from '#lib/managers/timeline-manager/timeline-manager.svelte.ts';
   import { Route } from '#lib/route.ts';
+  import { getTimelineMoveToAlbumAction } from '#lib/services/album-move.service.ts';
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
   import { getStackBulkActions } from '#lib/services/stack.service.ts';
   import { getAssetMediaUrl, memoryLaneTitle } from '#lib/utils.ts';
@@ -120,6 +121,7 @@
     <ActionButton action={Actions.CreateSharedLink} />
     <SelectAllAssets {timelineManager} assetInteraction={assetMultiSelectManager} />
     <ActionButton action={Actions.AddToAlbum} />
+    <ActionButton action={getTimelineMoveToAlbumAction($t)} />
 
     {#if assetMultiSelectManager.isAllUserOwned}
       <FavoriteAction
