@@ -968,6 +968,10 @@ export type AlbumMoveAssetsDto = {
     /** Target album ID */
     targetAlbumId: string;
 };
+export type AlbumMoveFromTimelineDto = {
+    /** Asset IDs */
+    assetIds: string[];
+};
 export type MapMarkerResponseDto = {
     /** City name */
     city: string | null;
@@ -4613,6 +4617,22 @@ export function moveAssetsToAlbum({ id, albumMoveAssetsDto }: {
         ...opts,
         method: "PUT",
         body: albumMoveAssetsDto
+    })));
+}
+/**
+ * Move timeline assets to an album
+ */
+export function moveTimelineAssetsToAlbum({ id, albumMoveFromTimelineDto }: {
+    id: string;
+    albumMoveFromTimelineDto: AlbumMoveFromTimelineDto;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: BulkIdResponseDto[];
+    }>(`/albums/${encodeURIComponent(id)}/assets/move-from-timeline`, oazapfts.json({
+        ...opts,
+        method: "PUT",
+        body: albumMoveFromTimelineDto
     })));
 }
 /**
