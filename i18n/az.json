@@ -168,6 +168,25 @@
     "machine_learning_facial_recognition_description": "Şəkillərdəki üzləri aşkarla, tanı və qruplaşdır",
     "machine_learning_facial_recognition_model": "Üz tanıma modeli"
   },
+  "assets_added_to_album_skipped_count": "Alboma {added, plural, one {# resurs} other {# resurs}} əlavə edildi. {skipped, plural, one {# resurs} other {# resurs}} artıq orada idi.",
+  "assets_already_in_album_nothing_changed_count": "{count, plural, one {Resurs} other {Bütün # resurs}} artıq orada idi, ona görə heç nə dəyişmədi.",
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# resurs} other {# resurs}} alboma köçürülə bilmədi",
+  "assets_moved_to_album_count": "{count, plural, one {# resurs} other {# resurs}} alboma köçürüldü",
+  "assets_moved_to_album_skipped_count": "Alboma {moved, plural, one {# resurs} other {# resurs}} köçürüldü. Artıq orada olan {skipped} {skipped, plural, one {resurs} other {resurs}} ötürüldü.",
+  "assets_removed_already_in_album_count": "Bu albomdan {count, plural, one {# resurs} other {# resurs}} silindi. {count, plural, one {O} other {Onlar}} hələ də {album} albomundadır.",
+  "assets_skipped_already_in_album_count": "Artıq orada olan {count, plural, one {# resurs} other {# resurs}} ötürüldü.",
   "discord": "Discord",
+  "errors": {
+    "error_moving_assets_to_album": "Resursları alboma köçürərkən xəta baş verdi"
+  },
+  "move_to_album": "Alboma köçür",
+  "move_to_album_duplicates_all_description": "{count, plural, one {Onu bu albomdan sil və ya hər iki albomda saxla.} other {Onları bu albomdan sil və ya hər iki albomda saxla.}}",
+  "move_to_album_duplicates_all_title": "{count, plural, one {Bu resurs} other {Bütün # resurs}} artıq {album} albomundadır",
+  "move_to_album_duplicates_keep_both": "Hər ikisində saxla",
+  "move_to_album_duplicates_move_all": "Hamısını köçür",
+  "move_to_album_duplicates_remove": "Sil",
+  "move_to_album_duplicates_skip": "{count, plural, one {Onu ötür} other {Bunları ötür}}",
+  "move_to_album_duplicates_some_description": "{count, plural, one {“Hamısını köçür” onu bu albomdan da çıxarır. “Onu ötür” onu hər iki albomda saxlayır.} other {“Hamısını köçür” onları bu albomdan da çıxarır. “Bunları ötür” onları hər iki albomda saxlayır.}}",
+  "move_to_album_duplicates_some_title": "{count, plural, one {# resurs} other {# resurs}} artıq {album} albomundadır",
   "timeline": "Zaman şkalası"
 }

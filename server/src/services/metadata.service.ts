@@ -421,7 +421,7 @@ export class MetadataService extends BaseService {
   async handleQueueSidecar({ force }: JobOf<JobName.SidecarQueueAll>): Promise<JobStatus> {
     for await (const assets of batched(this.assetJobRepository.streamForSidecar(force))) {
       await this.jobRepository.queueAll(
-        assets.map((asset) => ({ name: JobName.SidecarCheck, data: { id: asset.id } })),
+        assets.map((asset) => ({ name: JobName.SidecarCheck, data: { id: asset.id, force } })),
       );
     }
 
@@ -528,7 +528,7 @@ export class MetadataService extends BaseService {
       await this.assetRepository.upsertFile({ assetId: id, type: AssetFileType.Sidecar, path: sidecarPath });
     }
 
-    await this.assetRepository.unlockProperties(asset.id, lockedProperties);
+    await this.assetRepository.unlockProperties(asset.id, pick(asset.exifInfo, lockedProperties));
 
     return JobStatus.Success;
   }
