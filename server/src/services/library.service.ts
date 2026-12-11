@@ -208,16 +208,31 @@ export class LibraryService extends BaseService {
     let _resolve: () => void;
     const ready$ = new Promise<void>((resolve) => (_resolve = resolve));
 
-    const handler = async (event: string, path: string) => {
-      if (matcher.includes(path)) {
-        this.logger.debug(`File ${event} event received for ${path} in library ${library.id}`);
-        await this.jobRepository.queue({
-          name: JobName.LibrarySyncFiles,
-          data: { libraryId: library.id, paths: [path] },
-        });
-      } else {
-        this.logger.verbose(`Ignoring file ${event} event for ${path} in library ${library.id}`);
+    const queueImport = (path: string) =>
+      this.jobRepository.queue({
+        name: JobName.LibrarySyncFiles,
+        data: { libraryId: library.id, paths: [path] },
+      });
+
+    const creationHandler = async (path: string) => {
+      if (!matcher.includes(path)) {
+        this.logger.verbose(`Ignoring file add event for ${path} in library ${library.id}`);
+        return;
       }
+
+      this.logger.debug(`File add event received for ${path} in library ${library.id}`);
+      await queueImport(path);
+    };
+
+    const modificationHandler = async (path: string) => {
+      if (!matcher.includes(path)) {
+        this.logger.verbose(`Ignoring file change event for ${path} in library ${library.id}`);
+        return;
+      }
+
+      this.logger.debug(`File change event received for ${path} in library ${library.id}`);
+      const asset = await this.assetRepository.getByLibraryIdAndOriginalPath(library.id, path);
+      await (asset ? this.queuePostSyncJobs([asset.id]) : queueImport(path));
     };
 
     const deletionHandler = async (path: string) => {
@@ -242,10 +257,10 @@ export class LibraryService extends BaseService {
       {
         onReady: () => _resolve(),
         onAdd: (path) => {
-          return handlePromiseError(handler('add', path), this.logger);
+          return handlePromiseError(creationHandler(path), this.logger);
         },
         onChange: (path) => {
-          return handlePromiseError(handler('change', path), this.logger);
+          return handlePromiseError(modificationHandler(path), this.logger);
         },
         onUnlink: (path) => {
           return handlePromiseError(deletionHandler(path), this.logger);
