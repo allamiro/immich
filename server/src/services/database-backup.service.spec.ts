@@ -670,7 +670,7 @@ describe(DatabaseBackupService.name, () => {
 
       it('should remove the password from the socket URL', async () => {
         await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchObject({
-          args: ['postgresql://mypg@/myimmich?host=%2Fvar%2Frun%2Fpostgresql', '--clean', '--if-exists'],
+          args: ['postgresql://mypg@/myimmich?host=/var/run/postgresql', '--clean', '--if-exists'],
           databasePassword: 'my/pwd',
           databaseUsername: 'mypg',
         });
@@ -702,6 +702,16 @@ describe(DatabaseBackupService.name, () => {
         args: ['postgresql:///immich', '--clean', '--if-exists'],
         databasePassword: 'secret',
         databaseUsername: 'postgres',
+      },
+      {
+        name: 'escaped query parameters',
+        dbUrl: 'postgresql://mypg:secret@/myimmich?host=/var/run/postgresql&options=-c%20statement_timeout%3D0',
+        args: [
+          'postgresql://mypg@/myimmich?host=/var/run/postgresql&options=-c%20statement_timeout%3D0',
+          '--clean',
+          '--if-exists',
+        ],
+        databasePassword: 'secret',
       },
       {
         name: 'a host named like the empty host placeholder',
