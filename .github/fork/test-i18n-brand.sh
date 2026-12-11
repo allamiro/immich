@@ -101,11 +101,12 @@ check 'the repository overlay fits the repository translations' 0 'name Allamiro
 
 plugin() {
   local name=$1 expected=$2 id=$3 code=$4 result
-  result=$(cd "${root}/web" && node --input-type=module -e '
+  result=$(printf '%s' "$code" | (cd "${root}/web" && node --input-type=module -e '
+    const { readFileSync } = await import("node:fs");
     const { forkI18nBrand } = await import("#lib/fork/i18n-brand/vite-plugin.ts");
-    const result = forkI18nBrand().transform(process.argv[2], process.argv[1]);
+    const result = forkI18nBrand().transform(readFileSync(0, "utf8"), process.argv[1]);
     console.log(result === null ? "ignored" : JSON.parse(result.code).welcome_to_immich);
-  ' "$id" "$code" 2>&1)
+  ' "$id") 2>&1)
   if [[ "$result" == "$expected" ]]; then
     echo "ok   ${name}"
   else
