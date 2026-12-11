@@ -9,8 +9,8 @@ import 'package:immich_mobile/widgets/common/app_bar_dialog/app_bar_dialog.dart'
 import 'package:mocktail/mocktail.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../../service.mocks.dart';
-import '../../../unit/presentation/presentation_context.dart';
+import '../../service.mocks.dart';
+import 'presentation_context.dart';
 
 class TestAuthNotifier extends AuthNotifier {
   TestAuthNotifier(Ref ref)
