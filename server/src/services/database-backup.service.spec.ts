@@ -224,7 +224,7 @@ describe(DatabaseBackupService.name, () => {
       const args = call[1] as string[];
       expect(args).toMatchInlineSnapshot(`
         [
-          "postgresql://postgres:pwd@host:5432/immich?sslmode=require",
+          "postgresql://postgres@host:5432/immich?sslmode=require",
           "--clean",
           "--if-exists",
         ]
@@ -235,6 +235,40 @@ describe(DatabaseBackupService.name, () => {
       await expect(sut.createDatabaseBackup('', AbortSignal.abort())).rejects.toThrow('The operation was aborted');
       expect(mocks.storage.unlink).toHaveBeenCalled();
       expect(mocks.storage.rename).not.toHaveBeenCalled();
+    });
+
+    it('should pass the DB_URL password via PGPASSWORD instead of the process arguments', async () => {
+      // the password would otherwise be readable by anyone able to list processes
+      const dbUrl = 'postgresql://postgres:p%40ssword@host:5432/immich';
+      const configMock = {
+        getEnv: () =>
+          mockEnvData({ database: { config: { connectionType: 'url', url: dbUrl }, skipMigrations: false } }),
+        getWorker: () => ImmichWorker.Api,
+        isDev: () => false,
+      } as unknown as any;
+
+      sut = new DatabaseBackupService(
+        mocks.logger as never,
+        mocks.storage as never,
+        configMock as never,
+        mocks.systemMetadata as never,
+        mocks.process,
+        mocks.database as never,
+        mocks.user as never,
+        mocks.cron as never,
+        mocks.job as never,
+        void 0 as never,
+      );
+
+      mocks.database.getPostgresVersion.mockResolvedValue('14.10');
+
+      await sut.handleBackupDatabase();
+
+      expect(mocks.process.spawnDuplexStream).toHaveBeenCalledWith(
+        '/usr/lib/postgresql/14/bin/pg_dump',
+        ['postgresql://postgres@host:5432/immich', '--clean', '--if-exists'],
+        { env: { PATH: process.env.PATH, PGPASSWORD: 'p@ssword' } },
+      );
     });
 
     it('should run a database backup successfully', async () => {
@@ -549,7 +583,7 @@ describe(DatabaseBackupService.name, () => {
         await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchInlineSnapshot(`
           {
             "args": [
-              "postgresql://mypg:mypwd@myhost:1234/myimmich?sslmode=require",
+              "postgresql://mypg@myhost:1234/myimmich?sslmode=require",
               "--clean",
               "--if-exists",
             ],
@@ -568,7 +602,7 @@ describe(DatabaseBackupService.name, () => {
           {
             "args": [
               "--dbname",
-              "postgresql://mypg:mypwd@myhost:1234/myimmich?sslmode=require",
+              "postgresql://mypg@myhost:1234/myimmich?sslmode=require",
               "--single-transaction",
               "--set",
               "ON_ERROR_STOP=on",
@@ -582,6 +616,152 @@ describe(DatabaseBackupService.name, () => {
             "databaseVersion": "14.10 (Debian 14.10-1.pgdg120+1)",
           }
         `);
+      });
+    });
+
+    describe('using URL with credentials as parameters', () => {
+      beforeEach(() => {
+        const dbUrl = 'postgresql://myhost:1234/myimmich?user=mypg&password=my%2Fpwd';
+        const configMock = {
+          getEnv: () => ({ database: { config: { connectionType: 'url', url: dbUrl }, skipMigrations: false } }),
+          getWorker: () => ImmichWorker.Api,
+          isDev: () => false,
+        } as unknown as any;
+
+        sut = new DatabaseBackupService(
+          mocks.logger as never,
+          mocks.storage as never,
+          configMock as never,
+          mocks.systemMetadata as never,
+          mocks.process,
+          mocks.database as never,
+          mocks.user as never,
+          mocks.cron as never,
+          mocks.job as never,
+          void 0 as never,
+        );
+      });
+
+      it('should remove the password parameter', async () => {
+        await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchInlineSnapshot(`
+          {
+            "args": [
+              "postgresql://myhost:1234/myimmich?user=mypg",
+              "--clean",
+              "--if-exists",
+            ],
+            "bin": "/usr/lib/postgresql/14/bin/pg_dump",
+            "databaseMajorVersion": 14,
+            "databasePassword": "my/pwd",
+            "databaseUsername": "mypg",
+            "databaseVersion": "14.10 (Debian 14.10-1.pgdg120+1)",
+          }
+        `);
+      });
+    });
+
+    describe('using URL with credentials and an empty host', () => {
+      beforeEach(() => {
+        const dbUrl = 'postgresql://mypg:my%2Fpwd@/myimmich?host=/var/run/postgresql';
+        const configMock = {
+          getEnv: () => ({ database: { config: { connectionType: 'url', url: dbUrl }, skipMigrations: false } }),
+          getWorker: () => ImmichWorker.Api,
+          isDev: () => false,
+        } as unknown as any;
+
+        sut = new DatabaseBackupService(
+          mocks.logger as never,
+          mocks.storage as never,
+          configMock as never,
+          mocks.systemMetadata as never,
+          mocks.process,
+          mocks.database as never,
+          mocks.user as never,
+          mocks.cron as never,
+          mocks.job as never,
+          void 0 as never,
+        );
+      });
+
+      it('should remove the password from the socket URL', async () => {
+        await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchObject({
+          args: ['postgresql://mypg@/myimmich?host=/var/run/postgresql', '--clean', '--if-exists'],
+          databasePassword: 'my/pwd',
+          databaseUsername: 'mypg',
+        });
+      });
+    });
+
+    describe.each([
+      {
+        name: 'a password in both the userinfo and the query',
+        dbUrl: 'postgresql://mypg:old@myhost:1234/myimmich?password=new',
+        args: ['postgresql://mypg@myhost:1234/myimmich', '--clean', '--if-exists'],
+        databasePassword: 'new',
+      },
+      {
+        name: 'a plus sign in the query password',
+        dbUrl: 'postgresql://mypg@myhost:1234/myimmich?password=a+b%2Fc',
+        args: ['postgresql://mypg@myhost:1234/myimmich', '--clean', '--if-exists'],
+        databasePassword: 'a+b/c',
+      },
+      {
+        name: 'a repeated query password',
+        dbUrl: 'postgresql://mypg@myhost:1234/myimmich?password=first&sslmode=require&password=last',
+        args: ['postgresql://mypg@myhost:1234/myimmich?sslmode=require', '--clean', '--if-exists'],
+        databasePassword: 'last',
+      },
+      {
+        name: 'only a password and no host',
+        dbUrl: 'postgresql://:secret@/immich',
+        args: ['postgresql:///immich', '--clean', '--if-exists'],
+        databasePassword: 'secret',
+        databaseUsername: 'postgres',
+      },
+      {
+        name: 'escaped query parameters',
+        dbUrl: 'postgresql://mypg:secret@/myimmich?host=/var/run/postgresql&options=-c%20statement_timeout%3D0',
+        args: [
+          'postgresql://mypg@/myimmich?host=/var/run/postgresql&options=-c%20statement_timeout%3D0',
+          '--clean',
+          '--if-exists',
+        ],
+        databasePassword: 'secret',
+      },
+      {
+        name: 'a host named like the empty host placeholder',
+        dbUrl: 'postgresql://mypg:mypwd@immich-empty-host:1234/myimmich',
+        args: ['postgresql://mypg@immich-empty-host:1234/myimmich', '--clean', '--if-exists'],
+        databasePassword: 'mypwd',
+      },
+    ])('using URL with $name', ({ dbUrl, args, databasePassword, databaseUsername = 'mypg' }) => {
+      beforeEach(() => {
+        const configMock = {
+          getEnv: () => ({ database: { config: { connectionType: 'url', url: dbUrl }, skipMigrations: false } }),
+          getWorker: () => ImmichWorker.Api,
+          isDev: () => false,
+        } as unknown as any;
+
+        sut = new DatabaseBackupService(
+          mocks.logger as never,
+          mocks.storage as never,
+          configMock as never,
+          mocks.systemMetadata as never,
+          mocks.process,
+          mocks.database as never,
+          mocks.user as never,
+          mocks.cron as never,
+          mocks.job as never,
+          void 0 as never,
+        );
+      });
+
+      it('should pass the password libpq would use and keep the rest of the URL', async () => {
+        await expect(sut.buildPostgresLaunchArguments('pg_dump')).resolves.toMatchObject({
+          args,
+          databasePassword,
+          databaseUsername,
+        });
       });
     });
 
