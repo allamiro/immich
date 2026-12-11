@@ -73,7 +73,7 @@ env:
   WEB_MOVE_DIALOG_TESTS: 5
   WEB_ADD_DUPLICATE_TESTS: 9
   WEB_MEDIUM_MOVE_TESTS: 4
-  MOBILE_MOVE_TESTS: 39
+  MOBILE_MOVE_TESTS: 38
   E2E_MOVE_TESTS: 71
 
 jobs:
@@ -415,11 +415,13 @@ jobs:
       - name: Run the move tests
         if: ${{ !cancelled() && steps.codegen.outcome == 'success' }}
         working-directory: mobile
+        env:
+          MOVE_TEST_PATTERN: '(^|[^A-Za-z0-9_])moveAssets|MoveToAlbum'
         run: |
           files=()
           while IFS= read -r file; do
             files+=("$file")
-          done < <(grep --recursive --files-with-matches --extended-regexp 'moveAssets|MoveToAlbum' test --include='*_test.dart' | sort)
+          done < <(grep --recursive --files-with-matches --extended-regexp "$MOVE_TEST_PATTERN" test --include='*_test.dart' | sort)
           if [[ ${#files[@]} -eq 0 ]]; then
             echo "::error::No test under mobile/test mentions moveAssets or MoveToAlbum."
             exit 1
@@ -429,10 +431,10 @@ jobs:
           status=0
           flutter test --no-pub --file-reporter "json:${RUNNER_TEMP}/mobile-move-tests.json" "${files[@]}" || status=1
 
-          read -r total passed < <(jq --slurp --raw-output '
+          read -r total passed < <(jq --slurp --raw-output --arg pattern "$MOVE_TEST_PATTERN" '
             (map(select(.type == "testStart") | {key: (.test.id | tostring), value: .test.name}) | from_entries) as $names
             | [.[] | select(.type == "testDone" and .hidden == false) | {name: $names[.testID | tostring], result, skipped}]
-            | map(select(.name | test("moveAssets|MoveToAlbum")))
+            | map(select(.name | test($pattern)))
             | [length, (map(select(.result == "success" and (.skipped | not))) | length)]
             | @tsv' "${RUNNER_TEMP}/mobile-move-tests.json")
           echo "Move tests: ${total}, passed: ${passed}."
