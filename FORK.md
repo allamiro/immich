@@ -48,6 +48,8 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | `upstream PR 33775` | `1d0ff3e8d` | Mobile: decode big originals one at a time on iOS | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
 | `upstream PR 33830` | `0bdedb2af` | Mobile: wait for the frame before the next big decode | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
 | `upstream PR 33865` | `264db34ec` | Mobile: drop big originals from the image cache | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
+| `upstream PR 32622` | `025ba3cc8` | Server: a shared link created through the API without `allowUpload` no longer allows uploads. The web and mobile forms already sent the value, so only API clients that leave it out see a change | none | 10 December 2026 |
+| `upstream PR 33682` | `2b39051d6` | Server: the debug request log masks session keys, shared link keys, slugs, API keys and OAuth codes in query parameters, and the verbose body log masks more credential fields | none | 10 December 2026 |
 
 The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 
