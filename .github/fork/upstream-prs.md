@@ -16,7 +16,7 @@ These pull requests from `immich-app/immich` are still open upstream. Each was r
 | `upstream PR 27965`                                       | fix(web): preserve face bounding boxes during face reassignment            | `a977e560900e5e9c825039dc9db8c2339db73297` | 2026-12-10       | `d2ae4167a` clears the highlight when Escape closes the face picker; `885b9677e` keeps it when another face card gets focus |
 | `upstream PR 30212`                                       | fix(mobile): correct circular scroll thumb in RTL                          | `74d00d06c500d91f6e5bc330019d6119b28dc689` | 2026-12-10       |                                                                                                                             |
 | `upstream PR 33908`                                       | fix(web): center partial panorama on the center of content                 | `2b9061481a7a1e8cd86f936d2cd88548f3c0c1c0` | 2026-12-10       | `9b0d8ab6a` treats a null XMP initial view as missing                                                                       |
-| `upstream PR 30757`                                       | fix(server): hide database password from backup process arguments          | `7064c27a4c65940cc97e14e88b60658ded602b01` | 2026-12-10       | `6f1b35530`, `4058f3fee` hide a socket URL password; `a7a265121`, `ef748a28b` pass the query password as libpq reads it     |
+| `upstream PR 30757`                                       | fix(server): hide database password from backup process arguments          | `7064c27a4c65940cc97e14e88b60658ded602b01` | 2026-12-10       | `6f1b35530`, `4058f3fee` hide a socket URL password; `a7a265121`, `ef748a28b`, `1c2771903` follow libpq's query rules       |
 
 ## Adding a pull request
 
