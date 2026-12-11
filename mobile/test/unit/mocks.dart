@@ -10,6 +10,7 @@ import 'package:immich_mobile/domain/models/exif.model.dart';
 import 'package:immich_mobile/domain/models/tag.model.dart';
 import 'package:immich_mobile/domain/models/user.model.dart';
 import 'package:immich_mobile/platform/native_sync_api.g.dart';
+import 'package:immich_mobile/services/cleanup.service.dart';
 import 'package:immich_mobile/services/foreground_upload.service.dart';
 import 'package:immich_mobile/utils/option.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
@@ -196,6 +197,12 @@ class ServiceMocks {
 
   void _stubCleanupService() {
     when(cleanup.deleteLocalAssets).thenAnswer((_) async => 0);
+    when(cleanup.deleteBackedUpLocalAssets).thenAnswer(
+      (invocation) async => CleanupResult(
+        deletedCount: (invocation.positionalArguments.first as List<BaseAsset>).length,
+        unconfirmedCount: 0,
+      ),
+    );
   }
 
   void _stubTagApi() {
@@ -228,6 +235,7 @@ void _registerFallbacks() {
   registerFallbackValue(AssetVisibility.timeline);
   registerFallbackValue(const LatLng(0, 0));
   registerFallbackValue(<AssetEdit>[]);
+  registerFallbackValue(<BaseAsset>[]);
   registerFallbackValue(const Option<bool>.none());
   registerFallbackValue(const Option<AssetVisibility>.none());
   registerFallbackValue(const Option<LatLng>.none());
@@ -392,6 +400,9 @@ extension type const RemoteAlbumServiceStub(MockRemoteAlbumService service) impl
 extension type const CleanupServiceStub(MockCleanupService service) implements Stub<MockCleanupService> {
   Future<int> Function() get deleteLocalAssets =>
       () => service.deleteLocalAssets(any());
+
+  Future<CleanupResult> Function() get deleteBackedUpLocalAssets =>
+      () => service.deleteBackedUpLocalAssets(any());
 }
 
 extension type const NativeSyncApiStub(MockNativeSyncApi api) implements Stub<MockNativeSyncApi> {
