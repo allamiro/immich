@@ -10,6 +10,7 @@ import { modalManager, type ActionItem } from '@immich/ui';
 import { mdiCallMerge } from '@mdi/js';
 import type { MessageFormatter } from 'svelte-i18n';
 import { goto } from '$app/navigation';
+import { page } from '$app/state';
 
 const loadAssetIds = async ($t: MessageFormatter, album: AlbumResponseDto) => {
   try {
@@ -29,7 +30,7 @@ const deleteMergedAlbum = async (album: AlbumResponseDto) => {
   return deleted;
 };
 
-export const mergeAlbum = async ($t: MessageFormatter, sourceAlbum: AlbumResponseDto): Promise<boolean> => {
+const runMerge = async ($t: MessageFormatter, sourceAlbum: AlbumResponseDto): Promise<boolean> => {
   const albums = (await modalManager.show(AlbumPickerModal, {
     title: $t('merge_into_another_album'),
     excludedAlbumIds: [sourceAlbum.id],
@@ -68,10 +69,25 @@ export const mergeAlbum = async ($t: MessageFormatter, sourceAlbum: AlbumRespons
 
   const deleted = await deleteMergedAlbum(sourceAlbum);
   notifyAlbumMerged($t, { id: targetAlbum.id, name: names.target }, outcome.movedIds.length);
-  if (deleted) {
+  if (deleted && page.params.albumId === sourceAlbum.id) {
     await goto(Route.viewAlbum({ id: targetAlbum.id }));
   }
   return deleted;
+};
+
+let isMerging = false;
+
+export const mergeAlbum = async ($t: MessageFormatter, sourceAlbum: AlbumResponseDto): Promise<boolean> => {
+  if (isMerging) {
+    return false;
+  }
+
+  isMerging = true;
+  try {
+    return await runMerge($t, sourceAlbum);
+  } finally {
+    isMerging = false;
+  }
 };
 
 export const getMergeAlbumAction = ($t: MessageFormatter, album: AlbumResponseDto, isOwned: boolean): ActionItem => ({

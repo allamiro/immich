@@ -30,6 +30,8 @@ const albumAssets =
 
 const listBody = (cursor?: string) => ({ filter: { albumIds: { any: [sourceAlbum.id] } }, size: 1000, cursor });
 const emptyCheckBody = { filter: { albumIds: { any: [sourceAlbum.id] } }, size: 1 };
+const sourcePath = `/albums/${sourceAlbum.id}`;
+const onSource = { albumId: sourceAlbum.id };
 
 describe('mergeAlbum', () => {
   let $t: MessageFormatter;
@@ -65,6 +67,7 @@ describe('mergeAlbum', () => {
   });
 
   test('moves every asset, deletes the empty source album and opens the target', async ({ api, router, settle }) => {
+    await router.goto(sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
@@ -103,11 +106,12 @@ describe('mergeAlbum', () => {
       { timeout: 5000 },
     );
     expect(warning).not.toHaveBeenCalled();
-    expect(emit).not.toHaveBeenCalledWith('AlbumRemoveAssets', expect.anything());
+    expect(emit).toHaveBeenCalledWith('AlbumRemoveAssets', { assetIds, albumIds: [sourceAlbum.id] });
     expect(router.url.pathname).toBe(`/albums/${targetAlbum.id}`);
   });
 
   test('opens the target album from the success toast', async ({ api, router, settle }) => {
+    await router.goto(sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(['asset-1']),
@@ -117,7 +121,7 @@ describe('mergeAlbum', () => {
 
     await mergeAlbum($t, sourceAlbum);
     await settle();
-    await router.goto('/albums');
+    await router.goto('/albums', {});
 
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
     expect(api.deleteAlbum).toHaveBeenCalled();
@@ -219,7 +223,7 @@ describe('mergeAlbum', () => {
     router,
     settle,
   }) => {
-    await router.goto(`/albums/${sourceAlbum.id}`);
+    await router.goto(sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
@@ -339,7 +343,7 @@ describe('mergeAlbum', () => {
     router,
     settle,
   }) => {
-    await router.goto(`/albums/${sourceAlbum.id}`);
+    await router.goto(sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
@@ -356,6 +360,7 @@ describe('mergeAlbum', () => {
       body: { targetAlbumId: targetAlbum.id, assetIds },
     });
     expect(api.deleteAlbum).toHaveBeenCalledWith({ params: { id: sourceAlbum.id } });
+    expect(emit).toHaveBeenCalledWith('AlbumRemoveAssets', { assetIds, albumIds: [sourceAlbum.id] });
     expect(logger.error).toHaveBeenCalledWith(/handleError/);
     expect(danger).toHaveBeenCalledTimes(1);
     expect(primary).toHaveBeenCalledExactlyOnceWith(
@@ -363,6 +368,87 @@ describe('mergeAlbum', () => {
       { timeout: 5000 },
     );
     expect(router.url.pathname).toBe(`/albums/${sourceAlbum.id}`);
+  });
+
+  test('keeps the source album without an error when the check after the move fails', async ({
+    api,
+    router,
+    settle,
+  }) => {
+    await router.goto(sourcePath, onSource);
+    answer([targetAlbum], true);
+    api.on({
+      searchAssets: ({ body }: { body: MetadataSearchDto }) => (body.size === 1 ? serverError() : searchPage(assetIds)),
+      moveAssetsToAlbum: () => ({ json: assetIds.map((id) => succeeded(id)) }),
+    });
+
+    const merged = await mergeAlbum($t, sourceAlbum);
+    await settle();
+
+    expect(merged).toBe(false);
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: emptyCheckBody });
+    expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: sourceAlbum.id },
+      body: { targetAlbumId: targetAlbum.id, assetIds },
+    });
+    expect(api.deleteAlbum.calls).toHaveLength(0);
+    expect(danger).not.toHaveBeenCalled();
+    expect(primary).not.toHaveBeenCalled();
+    expect(warning).toHaveBeenCalledExactlyOnceWith('3 assets moved to Trip. Holiday was kept.');
+    expect(emit).toHaveBeenCalledWith('AlbumRemoveAssets', { assetIds, albumIds: [sourceAlbum.id] });
+    expect(router.url.pathname).toBe(sourcePath);
+  });
+
+  test('does not start a second merge while one is running', async ({ api, settle }) => {
+    const picker = Promise.withResolvers<undefined>();
+    show.mockReturnValueOnce(picker.promise as ReturnType<typeof modalManager.show>);
+
+    const first = mergeAlbum($t, sourceAlbum);
+    const second = await mergeAlbum($t, sourceAlbum);
+
+    expect(second).toBe(false);
+    expect(show).toHaveBeenCalledTimes(1);
+
+    picker.resolve(undefined);
+    expect(await first).toBe(false);
+    await settle();
+
+    answer(undefined);
+    expect(await mergeAlbum($t, sourceAlbum)).toBe(false);
+    expect(show).toHaveBeenCalledTimes(2);
+    expect(api.moveAssetsToAlbum.calls).toHaveLength(0);
+  });
+
+  test('stays where the user went when they left the source album during the merge', async ({
+    api,
+    router,
+    settle,
+  }) => {
+    await router.goto(sourcePath, onSource);
+    answer([targetAlbum], true);
+    api.on({
+      searchAssets: albumAssets(assetIds),
+      moveAssetsToAlbum: () => {
+        void router.goto('/photos', {});
+        return { json: assetIds.map((id) => succeeded(id)) };
+      },
+      deleteAlbum: () => ({ status: 204 }),
+    });
+
+    const merged = await mergeAlbum($t, sourceAlbum);
+    await settle();
+
+    expect(merged).toBe(true);
+    expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: sourceAlbum.id },
+      body: { targetAlbumId: targetAlbum.id, assetIds },
+    });
+    expect(api.deleteAlbum).toHaveBeenCalledWith({ params: { id: sourceAlbum.id } });
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ description: 'Merged 3 assets into Trip' }),
+      { timeout: 5000 },
+    );
+    expect(router.url.pathname).toBe('/photos');
   });
 
   test('moves nothing when the album assets cannot be listed', async ({ api, logger }) => {

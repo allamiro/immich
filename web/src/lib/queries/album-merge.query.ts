@@ -25,14 +25,25 @@ export const getAlbumAssetIds = async (albumId: string) => {
   return ids;
 };
 
-const isAlbumEmpty = async (albumId: string) => {
-  const { assets } = await searchAlbumAssets(albumId, 1);
-  return assets.items.length === 0;
+type SourceState = 'empty' | 'not-empty' | 'unknown';
+
+const getSourceState = async (albumId: string): Promise<SourceState> => {
+  try {
+    const { assets } = await searchAlbumAssets(albumId, 1);
+    return assets.items.length === 0 ? 'empty' : 'not-empty';
+  } catch {
+    return 'unknown';
+  }
 };
 
 export type AlbumMergeRequest = { sourceAlbumId: string; targetAlbumId: string; assetIds: string[] };
 
-export type AlbumMergeOutcome = { movedIds: string[]; notMovedCount: number; canDeleteSource: boolean };
+export type AlbumMergeOutcome = {
+  movedIds: string[];
+  notMovedCount: number;
+  sourceState: SourceState;
+  canDeleteSource: boolean;
+};
 
 const moveInBatches = async ({ sourceAlbumId, targetAlbumId, assetIds }: AlbumMergeRequest) => {
   const movedIds: string[] = [];
@@ -57,31 +68,45 @@ const moveInBatches = async ({ sourceAlbumId, targetAlbumId, assetIds }: AlbumMe
 export const mergeAlbumAssets = async (request: AlbumMergeRequest): Promise<AlbumMergeOutcome> => {
   const movedIds = await moveInBatches(request);
   const notMovedCount = request.assetIds.length - movedIds.length;
-  const canDeleteSource = notMovedCount === 0 && (await isAlbumEmpty(request.sourceAlbumId));
-  return { movedIds, notMovedCount, canDeleteSource };
+  const sourceState = notMovedCount === 0 ? await getSourceState(request.sourceAlbumId) : 'not-empty';
+  return { movedIds, notMovedCount, sourceState, canDeleteSource: sourceState === 'empty' };
 };
 
 type AlbumNames = { source: string; target: string };
 
-const notifySourceKept = ($t: MessageFormatter, names: AlbumNames, { movedIds, notMovedCount }: AlbumMergeOutcome) => {
-  const title =
-    notMovedCount > 0
-      ? $t('assets_cannot_be_moved_to_album_count', { values: { count: notMovedCount } })
-      : $t('album_merge_source_not_empty', { values: { album: names.source } });
+const getKeptTitle = ($t: MessageFormatter, names: AlbumNames, { notMovedCount, sourceState }: AlbumMergeOutcome) => {
+  if (notMovedCount > 0) {
+    return $t('assets_cannot_be_moved_to_album_count', { values: { count: notMovedCount } });
+  }
+
+  if (sourceState === 'not-empty') {
+    return $t('album_merge_source_not_empty', { values: { album: names.source } });
+  }
+};
+
+const notifySourceKept = ($t: MessageFormatter, names: AlbumNames, outcome: AlbumMergeOutcome) => {
+  const title = getKeptTitle($t, names, outcome);
   const description = $t('album_merge_partial_description', {
-    values: { count: movedIds.length, source: names.source, target: names.target },
+    values: { count: outcome.movedIds.length, source: names.source, target: names.target },
   });
-  toastManager.warning({ title, description });
-  announceAlbumMove(`${title} ${description}`);
+  if (title) {
+    toastManager.warning({ title, description });
+    announceAlbumMove(`${title} ${description}`);
+    return;
+  }
+
+  toastManager.warning(description);
+  announceAlbumMove(description);
 };
 
 export const mergeAlbumAssetsMutation = (names: AlbumNames) =>
   asMutation(mergeAlbumAssets, {
     onSuccess: async (outcome, [{ sourceAlbumId, targetAlbumId }]) => {
+      if (outcome.movedIds.length > 0) {
+        eventManager.emit('AlbumRemoveAssets', { assetIds: outcome.movedIds, albumIds: [sourceAlbumId] });
+      }
+
       if (!outcome.canDeleteSource) {
-        if (outcome.movedIds.length > 0) {
-          eventManager.emit('AlbumRemoveAssets', { assetIds: outcome.movedIds, albumIds: [sourceAlbumId] });
-        }
         notifySourceKept(await getFormatter(), names, outcome);
       }
 
