@@ -12,6 +12,7 @@
   import { QueryParameter } from '#lib/constants.ts';
   import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
   import { searchManager } from '#lib/managers/search-manager.svelte.ts';
+  import { searchResultsOrderManager } from '#lib/managers/search-results-order-manager.svelte.ts';
   import type { TimelineAsset, Viewport } from '#lib/managers/timeline-manager/types.ts';
   import { createInfiniteQuery, createPreloadedQuery, queryClient } from '#lib/queries/client.ts';
   import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
@@ -20,7 +21,7 @@
   import { getTagByIdQuery } from '#lib/queries/tag.query.ts';
   import { Route } from '#lib/route.ts';
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
-  import { lang, locale, searchResultsOrder, toSearchResultsOrder } from '#lib/stores/preferences.store.ts';
+  import { lang, locale } from '#lib/stores/preferences.store.ts';
   import { groupAssetsByLocalDay } from '#lib/utils/asset-day-groups.ts';
   import { parseUtcDate } from '#lib/utils/date-time.ts';
   import { isAlbumsRoute, isPeopleRoute } from '#lib/utils/navigation.ts';
@@ -70,7 +71,7 @@
 
   const isSmartSearch = $derived(('query' in terms || 'queryAssetId' in terms) && config.machineLearning.clip.enabled);
   const searchDto = $derived({ withExif: true, visibility: AssetVisibility.Timeline, ...terms });
-  const resultsOrder = $derived(toSearchResultsOrder($searchResultsOrder));
+  const resultsOrder = $derived(searchResultsOrderManager.order);
   const searchOptions = $derived(
     isSmartSearch
       ? searchSmartQuery({ ...searchDto, language: $lang })
@@ -90,7 +91,7 @@
     if (order === resultsOrder) {
       return;
     }
-    $searchResultsOrder = order;
+    searchResultsOrderManager.order = order;
     scrollYHistory = 0;
     window.scrollTo(0, 0);
   };
