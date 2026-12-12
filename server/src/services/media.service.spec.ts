@@ -1289,6 +1289,7 @@ describe(MediaService.name, () => {
         rawBuffer,
         {
           format: ImageFormat.Jpeg,
+          fit: 'inside',
           quality: 80,
           progressive: false,
           effort: ImageEffort.Medium,
@@ -1339,6 +1340,7 @@ describe(MediaService.name, () => {
         rawBuffer,
         {
           format: ImageFormat.Jpeg,
+          fit: 'inside',
           quality: 80,
           progressive: false,
           effort: ImageEffort.Medium,
@@ -1403,6 +1405,7 @@ describe(MediaService.name, () => {
         rawBuffer,
         {
           format: ImageFormat.Jpeg,
+          fit: 'inside',
           quality: 80,
           progressive: false,
           effort: ImageEffort.Medium,
@@ -2286,7 +2289,7 @@ describe(MediaService.name, () => {
 
   describe('handleVideoConversion', () => {
     let asset: ReturnType<typeof AssetFactory.create> & {
-      videoStream: VideoStreamInfo & { timeBase: number };
+      videoStream: VideoStreamInfo & { timeBase: number; timeBaseNum: number };
       audioStream: AudioStreamInfo | null;
       format: VideoFormat;
     };

@@ -283,6 +283,8 @@ export type AdminConfigNightlyTasksDto = {
     generateMemories: boolean;
     /** Missing thumbnails */
     missingThumbnails: boolean;
+    /** Remove stale uploads */
+    removeStaleUploads: boolean;
     /** Start time (HH:MM) */
     startTime: string;
     /** Sync quota usage */
@@ -427,6 +429,18 @@ export type AdminConfigTrashDto = {
     /** Enabled */
     enabled: boolean;
 };
+export type AdminConfigUploadDto = {
+    /** Lifetime of an incomplete upload in seconds */
+    maxAge: number;
+    /** Maximum content size of a single upload request in bytes */
+    maxAppendSize: number | null;
+    /** Maximum upload size in bytes */
+    maxSize: number | null;
+    /** Minimum content size of a single upload request in bytes */
+    minAppendSize: number | null;
+    /** Minimum size in bytes of an upload that is not sent in one request */
+    minSize: number;
+};
 export type AdminConfigUserDto = {
     /** Delete delay */
     deleteDelay: number;
@@ -454,6 +468,7 @@ export type AdminConfigDto = {
     templates: AdminConfigTemplatesDto;
     theme: AdminConfigThemeDto;
     trash: AdminConfigTrashDto;
+    upload: AdminConfigUploadDto;
     user: AdminConfigUserDto;
 };
 export type AdminConfigFieldSourceDto = {
@@ -1637,7 +1652,7 @@ export type LogoutResponseDto = {
 export type PinCodeResetDto = {
     /** User password (required if PIN code is not provided) */
     password?: string;
-    /** New PIN code (4-6 digits) */
+    /** New PIN code (6 digits) */
     pinCode?: string;
 };
 export type PinCodeSetupDto = {
@@ -1645,17 +1660,17 @@ export type PinCodeSetupDto = {
     pinCode: string;
 };
 export type PinCodeChangeDto = {
-    /** New PIN code (4-6 digits) */
+    /** New PIN code (6 digits) */
     newPinCode: string;
     /** User password (required if PIN code is not provided) */
     password?: string;
-    /** New PIN code (4-6 digits) */
+    /** New PIN code (6 digits) */
     pinCode?: string;
 };
 export type SessionUnlockDto = {
     /** User password (required if PIN code is not provided) */
     password?: string;
-    /** New PIN code (4-6 digits) */
+    /** New PIN code (6 digits) */
     pinCode?: string;
 };
 export type AuthStatusResponseDto = {
@@ -8112,6 +8127,123 @@ export function restoreAssets({ bulkIdsDto }: {
     })));
 }
 /**
+ * Get upload options
+ */
+export function getUploadOptions(opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchText("/uploads", {
+        ...opts,
+        method: "OPTIONS"
+    }));
+}
+/**
+ * Start an upload
+ */
+export function startUpload({ key, reprDigest, slug, uploadComplete, uploadDraftInteropVersion, uploadLength, xImmichAssetData }: {
+    key?: string;
+    reprDigest: string;
+    slug?: string;
+    uploadComplete?: "?0" | "?1";
+    uploadDraftInteropVersion?: number;
+    uploadLength?: number;
+    xImmichAssetData: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: AssetMediaResponseDto;
+    }>(`/uploads${QS.query(QS.explode({
+        key,
+        slug
+    }))}`, {
+        ...opts,
+        method: "POST",
+        headers: oazapfts.mergeHeaders(opts?.headers, {
+            "repr-digest": reprDigest,
+            "upload-complete": uploadComplete,
+            "upload-draft-interop-version": uploadDraftInteropVersion,
+            "upload-length": uploadLength,
+            "x-immich-asset-data": xImmichAssetData
+        })
+    }));
+}
+/**
+ * Cancel an upload
+ */
+export function cancelUpload({ id, key, slug }: {
+    id: string;
+    key?: string;
+    slug?: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchText(`/uploads/${encodeURIComponent(id)}${QS.query(QS.explode({
+        key,
+        slug
+    }))}`, {
+        ...opts,
+        method: "DELETE"
+    }));
+}
+/**
+ * Get upload status
+ */
+export function getUploadStatus({ id, key, slug }: {
+    id: string;
+    key?: string;
+    slug?: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchText(`/uploads/${encodeURIComponent(id)}${QS.query(QS.explode({
+        key,
+        slug
+    }))}`, {
+        ...opts
+    }));
+}
+/**
+ * Resume an upload
+ */
+export function resumeUpload({ id, key, slug, uploadComplete, uploadLength, uploadOffset, body }: {
+    id: string;
+    key?: string;
+    slug?: string;
+    uploadComplete: "?0" | "?1";
+    uploadLength?: number;
+    uploadOffset: number;
+    body?: Blob;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: AssetMediaResponseDto;
+    }>(`/uploads/${encodeURIComponent(id)}${QS.query(QS.explode({
+        key,
+        slug
+    }))}`, {
+        ...opts,
+        method: "PATCH",
+        body,
+        headers: oazapfts.mergeHeaders(opts?.headers, {
+            "upload-complete": uploadComplete,
+            "upload-length": uploadLength,
+            "upload-offset": uploadOffset
+        })
+    }));
+}
+/**
+ * Upload a sidecar
+ */
+export function uploadSidecar({ id, key, slug, body }: {
+    id: string;
+    key?: string;
+    slug?: string;
+    body: Blob;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchText(`/uploads/${encodeURIComponent(id)}/sidecar${QS.query(QS.explode({
+        key,
+        slug
+    }))}`, {
+        ...opts,
+        method: "PUT",
+        body
+    }));
+}
+/**
  * Get all users
  */
 export function searchUsers(opts?: Oazapfts.RequestOpts) {
@@ -8973,6 +9105,8 @@ export enum JobName {
     AssetFileMigration = "AssetFileMigration",
     AssetGenerateThumbnailsQueueAll = "AssetGenerateThumbnailsQueueAll",
     AssetGenerateThumbnails = "AssetGenerateThumbnails",
+    AssetUploadCleanup = "AssetUploadCleanup",
+    AssetUploadCleanupQueueAll = "AssetUploadCleanupQueueAll",
     AuditTableCleanup = "AuditTableCleanup",
     AuthChallengeCleanup = "AuthChallengeCleanup",
     DatabaseBackup = "DatabaseBackup",
@@ -9172,7 +9306,8 @@ export enum ServerFeatureLevel {
     FeatureLevel = 1,
     Passkeys = 2,
     SyncPendingReset = 3,
-    AlbumPinning = 4
+    AlbumPinning = 4,
+    ResumableUploads = 5
 }
 export enum UserMetadataKey {
     Preferences = "preferences",
