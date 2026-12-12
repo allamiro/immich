@@ -498,6 +498,7 @@
                   />
                 {/if}
 
+                <ActionMenuItem action={Actions.Merge} />
                 <ActionMenuItem action={Actions.Delete} />
                 <ActionMenuItem action={Actions.Leave} />
               </ButtonContextMenu>
