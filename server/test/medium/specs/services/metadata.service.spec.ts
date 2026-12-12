@@ -1,8 +1,9 @@
 import { Kysely } from 'kysely';
 import { Stats } from 'node:fs';
-import { mkdtempDisposable, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtempDisposable, rename, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { AssetFileType } from 'src/enum.js';
 import { AssetJobRepository } from 'src/repositories/asset-job.repository.js';
 import { AssetRepository } from 'src/repositories/asset.repository.js';
 import { ConfigRepository } from 'src/repositories/config.repository.js';
@@ -105,6 +106,99 @@ describe(MetadataService.name, () => {
           .select(['rating', 'dateTimeOriginal'])
           .executeTakeFirstOrThrow(),
       ).resolves.toEqual({ rating: 5, dateTimeOriginal: new Date('2024-07-11T10:32:52.000Z') });
+    });
+
+    it('should keep sidecar tags when the storage template moves the files during extraction', async () => {
+      await using tempDir = await mkdtempDisposable(join(tmpdir(), 'immich-sidecar-'));
+      const { sut, ctx } = setup(undefined, { realStorage: true });
+      const originalPath = join(tempDir.path, 'photo.png');
+      const sidecarPath = `${originalPath}.xmp`;
+      const movedPath = join(tempDir.path, 'library', 'photo.png');
+      await mkdir(join(tempDir.path, 'library'));
+      await writeFile(originalPath, newRandomImage());
+      const metadata = ctx.get(MetadataRepository);
+      await metadata.writeTags(sidecarPath, { TagsList: ['tag-a'] });
+      const { user } = await ctx.newUser();
+      const { asset } = await ctx.newAsset({ originalPath, ownerId: user.id });
+      await ctx.newAssetFile({ assetId: asset.id, type: AssetFileType.Sidecar, path: sidecarPath });
+      await ctx.newExif({ assetId: asset.id, tags: ['tag-a'] });
+      ctx.getMock(EventRepository).emit.mockResolvedValue();
+
+      const storage = ctx.get(StorageRepository);
+      const stat = storage.stat.bind(storage);
+      const statDone = Promise.withResolvers<void>();
+      vi.spyOn(storage, 'stat').mockImplementationOnce(async (path) => {
+        const stats = await stat(path);
+        statDone.resolve();
+        return stats;
+      });
+      const readTags = metadata.readTags.bind(metadata);
+      let originalRead: Promise<unknown> = Promise.resolve();
+      vi.spyOn(metadata, 'readTags').mockImplementation(async (path) => {
+        if (path === originalPath) {
+          originalRead = readTags(path);
+          return originalRead as ReturnType<typeof readTags>;
+        }
+        if (path === sidecarPath) {
+          await Promise.all([originalRead, statDone.promise]);
+          await rename(originalPath, movedPath);
+          await ctx.get(AssetRepository).update({ id: asset.id, originalPath: movedPath });
+          await rename(sidecarPath, `${movedPath}.xmp`);
+          await ctx
+            .get(AssetRepository)
+            .upsertFile({ assetId: asset.id, type: AssetFileType.Sidecar, path: `${movedPath}.xmp` });
+        }
+        return readTags(path);
+      });
+
+      await sut.handleMetadataExtraction({ id: asset.id });
+
+      await expect(
+        ctx.database.selectFrom('asset_exif').where('assetId', '=', asset.id).select('tags').executeTakeFirstOrThrow(),
+      ).resolves.toEqual({ tags: ['tag-a'] });
+      await expect(
+        ctx.database
+          .selectFrom('tag_asset')
+          .innerJoin('tag', 'tag.id', 'tag_asset.tagId')
+          .where('tag_asset.assetId', '=', asset.id)
+          .select('tag.value')
+          .execute(),
+      ).resolves.toEqual([{ value: 'tag-a' }]);
+    });
+  });
+
+  describe('handleSidecarWrite', () => {
+    it('should keep tags locked when they change while the sidecar is written', async () => {
+      await using tempDir = await mkdtempDisposable(join(tmpdir(), 'immich-sidecar-'));
+      const { sut, ctx } = setup(undefined, { realStorage: true });
+      const originalPath = join(tempDir.path, 'photo.png');
+      await writeFile(originalPath, newRandomImage());
+      const { user } = await ctx.newUser();
+      const { asset } = await ctx.newAsset({ originalPath, ownerId: user.id });
+      await ctx.newExif({ assetId: asset.id, tags: ['tag-a'], lockedProperties: ['tags'] });
+      const metadata = ctx.get(MetadataRepository);
+      const writeTags = metadata.writeTags.bind(metadata);
+      vi.spyOn(metadata, 'writeTags').mockImplementationOnce(async (path, tags) => {
+        await ctx.database
+          .updateTable('asset_exif')
+          .set({ tags: ['tag-a', 'tag-b'] })
+          .where('assetId', '=', asset.id)
+          .execute();
+        await writeTags(path, tags);
+      });
+      const getLockedProperties = () =>
+        ctx.database
+          .selectFrom('asset_exif')
+          .select('lockedProperties')
+          .where('assetId', '=', asset.id)
+          .executeTakeFirstOrThrow();
+
+      await sut.handleSidecarWrite({ id: asset.id });
+      await expect(getLockedProperties()).resolves.toEqual({ lockedProperties: ['tags'] });
+
+      await sut.handleSidecarWrite({ id: asset.id });
+      await expect(getLockedProperties()).resolves.toEqual({ lockedProperties: null });
+      await expect(metadata.readTags(`${originalPath}.xmp`)).resolves.toMatchObject({ TagsList: ['tag-a', 'tag-b'] });
     });
   });
 

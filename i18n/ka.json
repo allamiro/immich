@@ -160,6 +160,8 @@
   "asset_uploaded": "ატვირთულია",
   "asset_uploading": "მიმდინარეობს ატვირთვა…",
   "assets": "ობიექტები",
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# ობიექტის} other {# ობიექტის}} ალბომში გადატანა ვერ მოხერხდა",
+  "assets_moved_to_album_count": "{count, plural, one {# ობიექტი} other {# ობიექტი}} გადატანილია ალბომში",
   "back": "უკან",
   "backup": "მარქაფი",
   "backup_controller_page_background_battery_info_ok": "დიახ",
@@ -225,6 +227,9 @@
   "enabled": "ჩართულია",
   "enqueued": "რიგში ჩასმულია",
   "error": "შეცდომა",
+  "errors": {
+    "error_moving_assets_to_album": "შეცდომა ობიექტების ალბომში გადატანისას"
+  },
   "exif": "Exif",
   "expand": "გამოშლა",
   "expired": "ვადაამოწურულია",
@@ -304,6 +309,7 @@
   "more": "მეტი",
   "motion": "მოძრავი",
   "move": "გადატანა",
+  "move_to_album": "გადაიტანე ალბომში",
   "name": "სახელი",
   "navigate": "ნავიგაცია",
   "networking_settings": "ქსელი",

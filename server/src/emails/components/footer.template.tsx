@@ -29,7 +29,8 @@ export const ImmichFooter = () => (
     </Row>
 
     <Text className="text-center text-sm text-immich-footer">
-      <Link href="https://immich.app">Immich</Link> project is available under GNU AGPL v3 license.
+      Allamiro Photos is an unofficial fork of <Link href="https://immich.app">Immich</Link>. It is not affiliated with
+      or endorsed by FUTO or the Immich team. Available under the GNU Affero General Public License v3.
     </Text>
   </>
 );

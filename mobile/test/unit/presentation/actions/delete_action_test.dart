@@ -10,7 +10,9 @@ import 'package:immich_mobile/domain/services/store.service.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/presentation/actions/action.widget.dart';
 import 'package:immich_mobile/presentation/actions/delete.action.dart';
+import 'package:immich_mobile/providers/infrastructure/toast.provider.dart';
 import 'package:immich_mobile/providers/server_info.provider.dart';
+import 'package:immich_mobile/services/cleanup.service.dart';
 import 'package:immich_mobile/widgets/common/confirm_dialog.dart';
 import 'package:immich_ui/immich_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -381,7 +383,32 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      verify(() => cleanupService.deleteLocalAssets([backedUp.id])).called(1);
+      verify(() => cleanupService.deleteBackedUpLocalAssets([backedUp])).called(1);
+      verifyNever(() => cleanupService.deleteLocalAssets(any()));
+    });
+
+    testWidgets('keeps a device copy the server cannot confirm', (tester) async {
+      final asset = owned(localId: 'local-deleted-on-server');
+      when(
+        () => cleanupService.deleteBackedUpLocalAssets(any()),
+      ).thenAnswer((_) async => const CleanupResult(deletedCount: 0, unconfirmedCount: 1));
+
+      await tester.pumpTestAction(
+        context,
+        const CleanupLocalAction(source: .timeline),
+        overrides: [
+          ...context.selected({asset}),
+          toastServiceProvider.overrideWithValue(context.service.toast),
+        ],
+      );
+      await tester.pumpAndSettle();
+
+      verify(() => cleanupService.deleteBackedUpLocalAssets([asset])).called(1);
+      verifyNever(() => cleanupService.deleteLocalAssets(any()));
+      verify(
+        () => context.service.toast.error(StaticTranslations.instance.cleanup_kept_unconfirmed_assets(count: 1)),
+      ).called(1);
+      verifyNever(() => context.service.toast.success(any()));
     });
 
     testWidgets('is hidden when no backed up assets are selected', (tester) async {
@@ -408,7 +435,7 @@ void main() {
       expect(find.text(StaticTranslations.instance.delete_dialog_alert_local), findsOneWidget);
       await respondToDialog(tester, confirm: true);
 
-      verify(() => cleanupService.deleteLocalAssets([asset.id])).called(1);
+      verify(() => cleanupService.deleteBackedUpLocalAssets([asset])).called(1);
       debugDefaultTargetPlatformOverride = null;
     });
   });

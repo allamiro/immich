@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
+import 'package:immich_mobile/constants/constants.dart';
 import 'package:immich_mobile/constants/enums.dart';
 import 'package:immich_mobile/data/db/main/database.dart';
 import 'package:immich_mobile/data/db/main/table/remote/album.drift.dart';
@@ -23,6 +25,10 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
 
   Drift get _db => attachedDatabase;
 
+  Expression<bool> get _isShownInAlbum =>
+      _db.remoteAssetEntity.deletedAt.isNull() &
+      _db.remoteAssetEntity.visibility.isIn([AssetVisibility.timeline.index, AssetVisibility.archive.index]);
+
   Future<List<RemoteAlbum>> getAll({Set<SortRemoteAlbumsBy> sortBy = const {SortRemoteAlbumsBy.updatedAt}}) {
     // Count non-trashed assets via the joined asset table. Filtering trashed assets in the
     // join condition (instead of the where clause) keeps albums whose assets are all trashed
@@ -37,8 +43,7 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
       ),
       leftOuterJoin(
         _db.remoteAssetEntity,
-        _db.remoteAssetEntity.id.equalsExp(_db.remoteAlbumAssetEntity.assetId) &
-            _db.remoteAssetEntity.deletedAt.isNull(),
+        _db.remoteAssetEntity.id.equalsExp(_db.remoteAlbumAssetEntity.assetId) & _isShownInAlbum,
         useColumns: false,
       ),
       leftOuterJoin(
@@ -97,8 +102,7 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
             ),
             leftOuterJoin(
               _db.remoteAssetEntity,
-              _db.remoteAssetEntity.id.equalsExp(_db.remoteAlbumAssetEntity.assetId) &
-                  _db.remoteAssetEntity.deletedAt.isNull(),
+              _db.remoteAssetEntity.id.equalsExp(_db.remoteAlbumAssetEntity.assetId) & _isShownInAlbum,
               useColumns: false,
             ),
             leftOuterJoin(
@@ -246,6 +250,44 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
 
       await targetAlbum.write(RemoteAlbumEntityCompanion(thumbnailAssetId: Value(assetIds.first)));
     });
+  }
+
+  Future<void> moveTimelineAssets(String albumId, List<String> assetIds) async {
+    if (assetIds.isEmpty) {
+      return;
+    }
+
+    final albumAssets = assetIds.map(
+      (assetId) => RemoteAlbumAssetEntityCompanion(albumId: Value(albumId), assetId: Value(assetId)),
+    );
+    const archived = RemoteAssetEntityCompanion(visibility: Value(AssetVisibility.archive));
+
+    await _db.transaction(() async {
+      await _db.batch((batch) {
+        batch.insertAll(_db.remoteAlbumAssetEntity, albumAssets, mode: InsertMode.insertOrIgnore);
+        for (final assetId in assetIds) {
+          batch.update(_db.remoteAssetEntity, archived, where: (row) => row.id.equals(assetId));
+        }
+      });
+
+      final album = _db.update(_db.remoteAlbumEntity)
+        ..where((row) => row.id.equals(albumId) & row.thumbnailAssetId.isNull());
+
+      await album.write(RemoteAlbumEntityCompanion(thumbnailAssetId: Value(assetIds.first)));
+    });
+  }
+
+  Future<Set<String>> getAssetIdsInAlbum(String albumId, Iterable<String> assetIds) async {
+    final found = <String>{};
+    for (final slice in assetIds.toSet().slices(kDriftMaxChunk)) {
+      final query = _db.remoteAlbumAssetEntity.selectOnly()
+        ..addColumns([_db.remoteAlbumAssetEntity.assetId])
+        ..where(_db.remoteAlbumAssetEntity.albumId.equals(albumId) & _db.remoteAlbumAssetEntity.assetId.isIn(slice));
+
+      final rows = await query.get();
+      found.addAll(rows.map((row) => row.read(_db.remoteAlbumAssetEntity.assetId)!));
+    }
+    return found;
   }
 
   Stream<(DateTime, DateTime)> watchDateRange(String albumId) {
@@ -561,8 +603,7 @@ class RemoteAlbumRepository extends DatabaseAccessor<Drift> with $RemoteAlbumRep
             ),
             leftOuterJoin(
               _db.remoteAssetEntity,
-              _db.remoteAssetEntity.id.equalsExp(_db.remoteAlbumAssetEntity.assetId) &
-                  _db.remoteAssetEntity.deletedAt.isNull(),
+              _db.remoteAssetEntity.id.equalsExp(_db.remoteAlbumAssetEntity.assetId) & _isShownInAlbum,
               useColumns: false,
             ),
             leftOuterJoin(

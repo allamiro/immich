@@ -1,1 +1,21 @@
-{}
+{
+  "assets_added_to_album_skipped_count": "{added, plural, one {Dodana je # stavka} few {Dodane su # stavke} other {Dodano je # stavki}} u album. {skipped, plural, one {# je već bila tamo} few {# su već bile tamo} other {# ih je već bilo tamo}}.",
+  "assets_already_in_album_nothing_changed_count": "{count, plural, =1 {Stavka je već bila tamo} one {# stavka je već bila tamo} few {Sve # stavke su već bile tamo} other {Svih # stavki je već bilo tamo}}, pa se ništa nije promijenilo.",
+  "assets_cannot_be_moved_to_album_count": "Nije moguće premjestiti {count, plural, one {# stavku} few {# stavke} other {# stavki}} u album",
+  "assets_moved_to_album_count": "{count, plural, one {Premještena # stavka} few {Premještene # stavke} other {Premješteno # stavki}} u album",
+  "assets_moved_to_album_skipped_count": "{moved, plural, one {Premještena je # stavka} few {Premještene su # stavke} other {Premješteno je # stavki}} u album. {skipped, plural, one {Preskočena je {skipped} stavka koja je već bila tamo} few {Preskočene su {skipped} stavke koje su već bile tamo} other {Preskočeno je {skipped} stavki koje su već bile tamo}}.",
+  "assets_removed_already_in_album_count": "{count, plural, one {Uklonjena je # stavka} few {Uklonjene su # stavke} other {Uklonjeno je # stavki}} iz ovog albuma. {count, plural, =1 {I dalje je} other {I dalje su}} u albumu {album}.",
+  "assets_skipped_already_in_album_count": "{count, plural, one {Preskočena je # stavka koja je već bila tamo.} few {Preskočene su # stavke koje su već bile tamo.} other {Preskočeno je # stavki koje su već bile tamo.}}",
+  "errors": {
+    "error_moving_assets_to_album": "Greška pri premještanju stavki u album"
+  },
+  "move_to_album": "Premjesti u album",
+  "move_to_album_duplicates_all_description": "{count, plural, =1 {Uklonite je iz ovog albuma ili je zadržite u oba albuma.} other {Uklonite ih iz ovog albuma ili ih zadržite u oba albuma.}}",
+  "move_to_album_duplicates_all_title": "{count, plural, =1 {Ova stavka je već} one {# stavka je već} few {Sve # stavke su već} other {Svih # stavki je već}} u albumu {album}",
+  "move_to_album_duplicates_keep_both": "Zadrži u oba",
+  "move_to_album_duplicates_move_all": "Premjesti sve",
+  "move_to_album_duplicates_remove": "Ukloni",
+  "move_to_album_duplicates_skip": "{count, plural, =1 {Preskoči je} other {Preskoči ih}}",
+  "move_to_album_duplicates_some_description": "{count, plural, =1 {„Premjesti sve“ je uklanja i iz ovog albuma. „Preskoči je“ je ostavlja u oba albuma.} other {„Premjesti sve“ ih uklanja i iz ovog albuma. „Preskoči ih“ ih ostavlja u oba albuma.}}",
+  "move_to_album_duplicates_some_title": "{count, plural, one {# stavka je već} few {# stavke su već} other {# stavki je već}} u albumu {album}"
+}

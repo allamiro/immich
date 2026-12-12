@@ -10,7 +10,7 @@ run-name: ${{ (inputs.copy-release || inputs.ref) && format('Fork Build Image of
 #
 # Two runner acquisitions in sequence: the native amd64 and arm64 builds in parallel, then one
 # publish job. Each job runs .github/fork/resolve.sh, which derives tags, labels and the release
-# rules from the ref alone, so no job outputs are passed and a gate fails before anything is pushed.
+# rules from the ref alone, so the build jobs need no outputs and a gate fails before anything is pushed.
 # The publish job pushes only the release or branch tag and the commit tag, checks the published
 # image, and moves latest, edge or main only after every check passed. A newer run for the same ref
 # cancels older builds but never a publish job that has started.
@@ -172,6 +172,8 @@ jobs:
       packages: write
       id-token: write
       attestations: write
+    outputs:
+      latest-release: ${{ steps.source.outputs.latest == 'true' && steps.source.outputs.source-ref || '' }}
     steps:
       - name: Checkout source metadata
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -475,16 +477,9 @@ jobs:
           UPSTREAM_BASE_COMMIT: ${{ steps.source.outputs.upstream-base-commit }}
           SOURCE_COMMIT: ${{ steps.source.outputs.source-commit }}
         run: |
-          changes=unknown
-          if comparison=$(gh api "repos/${REPOSITORY}/compare/${UPSTREAM_BASE_COMMIT}...${SOURCE_COMMIT}" \
-            --jq '{count: (.files | length), files: [.files[].filename]}'); then
-            # The compare API lists at most 300 files.
-            if [[ $(jq .count <<< "$comparison") -lt 300 ]]; then
-              changes=$(jq -r '.files[] | select(startswith("server/src/schema/migrations/"))' <<< "$comparison")
-            fi
-          fi
-          if [[ "$changes" == unknown ]]; then
-            echo "::warning::Could not list the files that differ from upstream ${BASE}; the notes say so."
+          if ! changes=$(tools/.github/fork/migration-changes.sh); then
+            changes=unknown
+            echo "::warning::Could not list the migrations that differ from upstream ${BASE}; the notes say so."
           fi
           delimiter="FORK_EOF_$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')"
           {
@@ -533,6 +528,60 @@ jobs:
           fi
           gh release view "$TAG" --repo "$REPOSITORY" --json url,isPrerelease,name \
             --jq '"\(.name): \(.url) (prerelease: \(.isPrerelease))"'
+
+  quick-start:
+    name: Point the quick start at the release
+    needs: publish
+    if: ${{ needs.publish.outputs.latest-release != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ${{ github.workflow }}-publish-${{ inputs.ref || github.ref_name }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: true
+
+      - name: Commit the release to the quick start
+        env:
+          TAG: ${{ needs.publish.outputs.latest-release }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          allowed=(.github/README.md FORK.md)
+          if [[ ! -f .github/fork/quick-start.sh ]]; then
+            echo "::error::${DEFAULT_BRANCH} has no .github/fork/quick-start.sh, so the quick start still names the previous release."
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin "+refs/heads/${DEFAULT_BRANCH}:refs/remotes/origin/${DEFAULT_BRANCH}"
+            git reset --quiet --hard "origin/${DEFAULT_BRANCH}"
+            bash .github/fork/quick-start.sh "$TAG" "${allowed[@]}"
+            if git diff --quiet; then
+              echo "The quick start on ${DEFAULT_BRANCH} already points at ${TAG} or a newer release." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git commit --quiet --all --message "docs(fork): point the quick start at ${TAG}"
+            unexpected=$(git diff --name-only "origin/${DEFAULT_BRANCH}" HEAD | grep -vxF -e "${allowed[0]}" -e "${allowed[1]}" || true)
+            if [[ -n "$unexpected" ]]; then
+              echo "::error::Refusing to push: the commit changes files other than ${allowed[*]}: ${unexpected//$'\n'/, }"
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/${DEFAULT_BRANCH}"; then
+              echo "Pushed $(git rev-parse --short HEAD) to ${DEFAULT_BRANCH}: the quick start points at ${TAG}." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "::warning::Push attempt ${attempt} was rejected; reading ${DEFAULT_BRANCH} again."
+            sleep $((attempt * 10))
+          done
+          echo "::error::Could not push the quick start change to ${DEFAULT_BRANCH} after 3 attempts."
+          exit 1
 
   copy-release:
     name: Copy a release to the new image name

@@ -164,6 +164,10 @@ class TimelineRepository extends DatabaseAccessor<Drift> with $TimelineRepositor
         .get();
   }
 
+  Expression<bool> get _isShownInRemoteAlbum =>
+      _db.remoteAssetEntity.deletedAt.isNull() &
+      _db.remoteAssetEntity.visibility.isIn([AssetVisibility.timeline.index, AssetVisibility.archive.index]);
+
   TimelineQuery remoteAlbum(String albumId, GroupAssetsBy groupBy) => (
     bucketSource: () => _watchRemoteAlbumBucket(albumId, groupBy: groupBy),
     assetSource: (offset, count) =>
@@ -174,7 +178,15 @@ class TimelineRepository extends DatabaseAccessor<Drift> with $TimelineRepositor
   Stream<List<Bucket>> _watchRemoteAlbumBucket(String albumId, {GroupAssetsBy groupBy = GroupAssetsBy.day}) {
     if (groupBy == GroupAssetsBy.none) {
       return _db.remoteAlbumAssetEntity
-          .count(where: (row) => row.albumId.equals(albumId))
+          .count(
+            where: (row) =>
+                row.albumId.equals(albumId) &
+                row.assetId.isInQuery(
+                  _db.remoteAssetEntity.selectOnly()
+                    ..addColumns([_db.remoteAssetEntity.id])
+                    ..where(_isShownInRemoteAlbum),
+                ),
+          )
           .map(_generateBuckets)
           .watch()
           .map((results) => results.isNotEmpty ? results.first : const <Bucket>[])
@@ -202,7 +214,7 @@ class TimelineRepository extends DatabaseAccessor<Drift> with $TimelineRepositor
                 useColumns: false,
               ),
             ])
-            ..where(_db.remoteAssetEntity.deletedAt.isNull() & _db.remoteAlbumAssetEntity.albumId.equals(albumId))
+            ..where(_isShownInRemoteAlbum & _db.remoteAlbumAssetEntity.albumId.equals(albumId))
             ..groupBy([dateExp]);
 
           if (isAscending) {
@@ -251,7 +263,7 @@ class TimelineRepository extends DatabaseAccessor<Drift> with $TimelineRepositor
         _db.remoteAlbumAssetEntity.assetId.equalsExp(_db.remoteAssetEntity.id),
         useColumns: false,
       ),
-    ])..where(_db.remoteAssetEntity.deletedAt.isNull() & _db.remoteAlbumAssetEntity.albumId.equals(albumId));
+    ])..where(_isShownInRemoteAlbum & _db.remoteAlbumAssetEntity.albumId.equals(albumId));
 
     query.orderBy(
       _assetDateOrder(groupBy, ascending: isAscending).map((order) => order(_db.remoteAssetEntity)).toList(),

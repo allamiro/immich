@@ -1,7 +1,17 @@
 import { BeforeUpdateTrigger, Column, ColumnOptions } from '@immich/sql-tools';
-import { SetMetadata, applyDecorators } from '@nestjs/common';
+import {
+  CallHandler,
+  ExecutionContext,
+  HttpException,
+  HttpStatus,
+  SetMetadata,
+  UseInterceptors,
+  applyDecorators,
+} from '@nestjs/common';
 import { ApiOperation, ApiOperationOptions, ApiTags } from '@nestjs/swagger';
+import { urlencoded } from 'body-parser';
 import { chunk, flatten } from 'lodash-es';
+import type { TransactionHandle } from 'src/database.js';
 import { ApiCustomExtension, ApiTag, ImmichWorker, JobName, MetadataKey, QueueName } from 'src/enum.js';
 import { EmitEvent } from 'src/repositories/event.repository.js';
 import { immich_uuid_v7, updated_at } from 'src/schema/functions.js';
@@ -124,6 +134,7 @@ export const DummyValue = {
   TIME_BUCKET: '2024-01-01T00:00:00.000Z',
   BOOLEAN: true,
   VECTOR: JSON.stringify(Array.from({ length: 512 }, () => 0)),
+  TRANSACTION: {} as Pick<TransactionHandle, 'unwrap'>,
 };
 
 export const GENERATE_SQL_KEY = 'generate-sql-key';
@@ -158,6 +169,22 @@ export type JobConfig = {
 export const OnJob = (config: JobConfig) => SetMetadata(MetadataKey.JobConfig, config);
 
 type EndpointOptions = ApiOperationOptions & { history?: HistoryBuilder };
+
+const formBodyParser = urlencoded({ limit: '10mb' });
+
+export const FormBody = () =>
+  UseInterceptors({
+    intercept: async (context: ExecutionContext, next: CallHandler) => {
+      const http = context.switchToHttp();
+      await new Promise<void>((resolve, reject) =>
+        formBodyParser(http.getRequest(), http.getResponse(), (error?: Error & { status?: number }) =>
+          error ? reject(new HttpException(error.message, error.status ?? HttpStatus.BAD_REQUEST)) : resolve(),
+        ),
+      );
+      return next.handle();
+    },
+  });
+
 export const Endpoint = ({ history, ...options }: EndpointOptions) => {
   const decorators: MethodDecorator[] = [];
   const extensions = history?.getExtensions() ?? {};

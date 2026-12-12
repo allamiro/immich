@@ -1,6 +1,6 @@
 import { Stats } from 'node:fs';
 import { SystemConfig, defaults } from 'src/dtos/config.dto.js';
-import { AssetPathType, AssetType, JobStatus } from 'src/enum.js';
+import { AssetFileType, AssetPathType, AssetType, JobStatus } from 'src/enum.js';
 import { StorageTemplateService } from 'src/services/storage-template.service.js';
 import { AlbumFactory } from 'test/factories/album.factory.js';
 import { AssetFactory } from 'test/factories/asset.factory.js';
@@ -589,6 +589,129 @@ describe(StorageTemplateService.name, () => {
         expect(mocks.asset.update).not.toHaveBeenCalled();
       },
     );
+
+    it('should finish an interrupted move when the old path is gone and the file is at the recorded new path', async () => {
+      const user = UserFactory.create();
+      const asset = AssetFactory.from({ fileCreatedAt: new Date('2022-06-19T23:41:36.910Z') })
+        .owner(user)
+        .exif({ fileSizeInByte: 5000 })
+        .build();
+      const recordedNewPath = `/data/library/${user.id}/2022/2022-06-19/${asset.originalFileName}`;
+      const newPath = recordedNewPath.replace('.jpg', '+1.jpg');
+      const missingFile = Object.assign(new Error(`ENOENT: no such file or directory, stat '${asset.originalPath}'`), {
+        code: 'ENOENT',
+      });
+
+      mocks.user.get.mockResolvedValue(user);
+      mocks.assetJob.getForStorageTemplateJob.mockResolvedValue(getForStorageTemplate(asset));
+      mocks.storage.checkFileExists.mockImplementation((path) => Promise.resolve(path === recordedNewPath));
+      mocks.storage.stat.mockImplementation((path) =>
+        path === recordedNewPath ? Promise.resolve({ size: 5000 } as Stats) : Promise.reject(missingFile),
+      );
+      mocks.crypto.hashFile.mockResolvedValue(asset.checksum);
+      mocks.move.getByEntity.mockResolvedValue({
+        id: '123',
+        entityId: asset.id,
+        pathType: AssetPathType.Original,
+        oldPath: asset.originalPath,
+        newPath: recordedNewPath,
+      });
+      mocks.move.update.mockResolvedValue({
+        id: '123',
+        entityId: asset.id,
+        pathType: AssetPathType.Original,
+        oldPath: recordedNewPath,
+        newPath,
+      });
+
+      await expect(sut.handleMigrationSingle({ id: asset.id })).resolves.toBe(JobStatus.Success);
+
+      expect(mocks.storage.stat).not.toHaveBeenCalledWith(asset.originalPath);
+      expect(mocks.crypto.hashFile).toHaveBeenCalledWith(recordedNewPath);
+      expect(mocks.move.update).toHaveBeenCalledWith('123', { id: '123', oldPath: recordedNewPath, newPath });
+      expect(mocks.storage.rename).toHaveBeenCalledWith(recordedNewPath, newPath);
+      expect(mocks.storage.unlink).not.toHaveBeenCalled();
+      expect(mocks.asset.update).toHaveBeenCalledWith({ id: asset.id, originalPath: newPath });
+      expect(mocks.move.delete).toHaveBeenCalledWith('123');
+    });
+
+    it('should finish an interrupted sidecar move when the old path is gone and the file is at the recorded new path', async () => {
+      const user = UserFactory.create();
+      const originalPath = `/data/library/${user.id}/2022/2022-06-19/IMG_123.jpg`;
+      const oldSidecarPath = `/data/upload/${user.id}/IMG_123.jpg.xmp`;
+      const newSidecarPath = `${originalPath}.xmp`;
+      const asset = AssetFactory.from({
+        fileCreatedAt: new Date('2022-06-19T23:41:36.910Z'),
+        originalFileName: 'IMG_123.jpg',
+        originalPath,
+      })
+        .owner(user)
+        .exif()
+        .file({ type: AssetFileType.Sidecar, path: oldSidecarPath })
+        .build();
+      const missingFile = Object.assign(new Error(`ENOENT: no such file or directory, stat '${oldSidecarPath}'`), {
+        code: 'ENOENT',
+      });
+
+      mocks.user.get.mockResolvedValue(user);
+      mocks.assetJob.getForStorageTemplateJob.mockResolvedValue(getForStorageTemplate(asset));
+      mocks.storage.checkFileExists.mockImplementation((path) => Promise.resolve(path === newSidecarPath));
+      mocks.storage.stat.mockImplementation((path) =>
+        path === newSidecarPath ? Promise.resolve({ size: 100 } as Stats) : Promise.reject(missingFile),
+      );
+      mocks.move.getByEntity.mockResolvedValue({
+        id: '456',
+        entityId: asset.id,
+        pathType: AssetFileType.Sidecar,
+        oldPath: oldSidecarPath,
+        newPath: newSidecarPath,
+      });
+      mocks.move.update.mockResolvedValue({
+        id: '456',
+        entityId: asset.id,
+        pathType: AssetFileType.Sidecar,
+        oldPath: newSidecarPath,
+        newPath: newSidecarPath,
+      });
+
+      await expect(sut.handleMigrationSingle({ id: asset.id })).resolves.toBe(JobStatus.Success);
+
+      expect(mocks.move.getByEntity).toHaveBeenCalledWith(asset.id, AssetFileType.Sidecar);
+      expect(mocks.storage.rename).not.toHaveBeenCalled();
+      expect(mocks.storage.unlink).not.toHaveBeenCalled();
+      expect(mocks.asset.upsertFile).toHaveBeenCalledWith({
+        assetId: asset.id,
+        type: AssetFileType.Sidecar,
+        path: newSidecarPath,
+      });
+      expect(mocks.move.delete).toHaveBeenCalledWith('456');
+    });
+
+    it('should leave an interrupted move alone when the file exists at neither path', async () => {
+      const user = UserFactory.create();
+      const asset = AssetFactory.from({ fileCreatedAt: new Date('2022-06-19T23:41:36.910Z') })
+        .owner(user)
+        .exif()
+        .build();
+
+      mocks.user.get.mockResolvedValue(user);
+      mocks.assetJob.getForStorageTemplateJob.mockResolvedValue(getForStorageTemplate(asset));
+      mocks.storage.checkFileExists.mockResolvedValue(false);
+      mocks.move.getByEntity.mockResolvedValue({
+        id: '123',
+        entityId: asset.id,
+        pathType: AssetPathType.Original,
+        oldPath: asset.originalPath,
+        newPath: `/data/library/${user.id}/2022/2022-06-19/${asset.originalFileName}`,
+      });
+
+      await expect(sut.handleMigrationSingle({ id: asset.id })).resolves.toBe(JobStatus.Success);
+
+      expect(mocks.move.update).not.toHaveBeenCalled();
+      expect(mocks.storage.rename).not.toHaveBeenCalled();
+      expect(mocks.asset.update).not.toHaveBeenCalled();
+      expect(mocks.move.delete).not.toHaveBeenCalled();
+    });
   });
 
   describe('handle template migration', () => {
@@ -751,10 +874,6 @@ describe(StorageTemplateService.name, () => {
         oldPath,
         newPath,
       });
-      mocks.storage.stat.mockResolvedValueOnce({
-        atime: new Date(),
-        mtime: new Date(),
-      } as Stats);
       mocks.storage.stat.mockResolvedValueOnce({
         size: 5000,
       } as Stats);

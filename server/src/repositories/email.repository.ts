@@ -6,6 +6,7 @@ import { AlbumInviteEmail } from 'src/emails/album-invite.email.js';
 import { AlbumUpdateEmail } from 'src/emails/album-update.email.js';
 import { TestEmail } from 'src/emails/test.email.js';
 import { WelcomeEmail } from 'src/emails/welcome.email.js';
+import { attachEmailLogo } from 'src/fork/brand/email-logo.js';
 import { LoggingRepository } from 'src/repositories/logging.repository.js';
 import type { EmailImageAttachment } from 'src/types.js';
 
@@ -124,14 +125,18 @@ export class EmailRepository {
     this.logger.debug(`Sending email to ${to} with subject: ${subject}`);
     const transport = this.createTransport(smtp);
 
-    const attachments = imageAttachments?.map((attachment) => ({
-      filename: attachment.filename,
-      path: attachment.path,
-      cid: attachment.cid,
-    }));
+    const branded = attachEmailLogo(html);
+    const attachments = [
+      ...branded.attachments,
+      ...(imageAttachments ?? []).map((attachment) => ({
+        filename: attachment.filename,
+        path: attachment.path,
+        cid: attachment.cid,
+      })),
+    ];
 
     try {
-      return transport.sendMail({ to, from, subject, html, text, attachments });
+      return transport.sendMail({ to, from, subject, html: branded.html, text, attachments });
     } finally {
       transport.close();
     }

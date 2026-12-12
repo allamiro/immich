@@ -21,5 +21,11 @@
   "admin": {
     "create_job": "Жұмысты бастау"
   },
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# элементті} other {# элементті}} альбомға жылжыту мүмкін болмады",
+  "assets_moved_to_album_count": "{count, plural, one {# элемент} other {# элемент}} альбомға жылжытылды",
+  "errors": {
+    "error_moving_assets_to_album": "Элементтерді альбомға жылжыту кезінде қате шықты"
+  },
+  "move_to_album": "альбомға жылжыту",
   "zoom_image": "суретті үлкейту"
 }

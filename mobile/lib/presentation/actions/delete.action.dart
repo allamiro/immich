@@ -163,10 +163,10 @@ class DeleteAction extends AssetActionBuilder {
   }
 }
 
-final _cleanupStateProvider = Provider.family.autoDispose<List<String>?, ActionSource>((ref, source) {
+final _cleanupStateProvider = Provider.family.autoDispose<List<BaseAsset>?, ActionSource>((ref, source) {
   final assets = ref.watch(assetsActionProvider(source));
-  final assetIds = assets.backedUp().map((asset) => asset.localId).nonNulls.toList(growable: false);
-  return assetIds.isEmpty ? null : assetIds;
+  final backedUpAssets = assets.backedUp().where((asset) => asset.localId != null).toList(growable: false);
+  return backedUpAssets.isEmpty ? null : backedUpAssets;
 }, dependencies: [assetsActionProvider]);
 
 class CleanupLocalAction extends AssetActionBuilder {
@@ -187,22 +187,33 @@ class CleanupLocalAction extends AssetActionBuilder {
   }
 
   Future<void> _cleanup(BuildContext context, WidgetRef ref) async {
-    final assetIds = ref.read(_cleanupStateProvider(source));
-    if (assetIds == null) {
+    final assets = ref.read(_cleanupStateProvider(source));
+    if (assets == null) {
       return;
     }
 
+    final cleanupService = ref.read(cleanupServiceProvider);
     final toastService = ref.read(toastServiceProvider);
     final clearSelection = ref.read(clearSelectionProvider(source));
 
     try {
-      final count = await _cleanupLocalAssets(context, ref, assetIds);
-      if (count <= 0 || !context.mounted) {
+      if (!await _allowsDeletion(context, ref, requestCustomPrompt: true, isLocalOnly: false)) {
         return;
       }
 
-      toastService.success(context.t.cleanup_deleted_assets(count: count));
-      clearSelection();
+      final result = await cleanupService.deleteBackedUpLocalAssets(assets);
+      if (!context.mounted) {
+        return;
+      }
+
+      if (result.deletedCount > 0) {
+        toastService.success(context.t.cleanup_deleted_assets(count: result.deletedCount));
+        clearSelection();
+      }
+
+      if (result.unconfirmedCount > 0) {
+        toastService.error(context.t.cleanup_kept_unconfirmed_assets(count: result.unconfirmedCount));
+      }
     } catch (error, stack) {
       handleError(error, stack: stack, description: "Failed to remove the device copies");
     }

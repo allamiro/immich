@@ -1,3 +1,4 @@
+import { productName } from '#lib/fork/brand/brand.ts';
 import { languageManager } from '#lib/managers/language-manager.svelte.ts';
 import { readPreloadedQuery } from '#lib/queries/client.ts';
 import { getServerConfigQuery } from '#lib/queries/server-info.query.ts';
@@ -35,7 +36,7 @@ export const load = (async ({ fetch, url }) => {
   return {
     error,
     meta: {
-      title: 'Immich',
+      title: productName,
     },
   };
 }) satisfies LayoutLoad;

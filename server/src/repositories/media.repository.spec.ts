@@ -68,6 +68,15 @@ describe(MediaRepository.name, () => {
     sut = new MediaRepository(automock(LoggingRepository, { args: [, { getEnv: () => ({}) }], strict: false }));
   });
 
+  describe('constructor', () => {
+    it('should disable the libvips operation cache so decoded images are released after each job', () => {
+      // eslint-disable-next-line import-x/no-named-as-default-member
+      const { memory, files, items } = sharp.cache();
+
+      expect({ memory: memory.max, files: files.max, items: items.max }).toEqual({ memory: 0, files: 0, items: 0 });
+    });
+  });
+
   describe('edit (single actions)', () => {
     it('should apply crop edit correctly', async () => {
       const result = sut['edit'](

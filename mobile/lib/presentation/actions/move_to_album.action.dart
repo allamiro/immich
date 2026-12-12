@@ -6,6 +6,7 @@ import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/presentation/actions/action.dart';
 import 'package:immich_mobile/presentation/widgets/album/album_selector.widget.dart';
+import 'package:immich_mobile/presentation/widgets/album/move_duplicates_dialog.widget.dart';
 import 'package:immich_mobile/presentation/widgets/bottom_sheet/base_bottom_sheet.widget.dart';
 import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/toast.provider.dart';
@@ -77,29 +78,76 @@ class MoveToAlbumAction extends AssetActionBuilder {
 
     final translations = context.t;
     final albumNotifier = ref.read(remoteAlbumProvider.notifier);
+    final albumService = ref.read(remoteAlbumServiceProvider);
     final toastService = ref.read(toastServiceProvider);
     final clearSelection = ref.read(clearSelectionProvider(source));
+
+    final Set<String> duplicateIds;
+    try {
+      duplicateIds = await albumService.getAssetIdsInAlbum(albumId: targetAlbum.id, assetIds: assetIds);
+    } catch (_) {
+      toastService.error(translations.errors.error_moving_assets_to_album);
+      return;
+    }
+
+    var idsToMove = assetIds;
+    if (duplicateIds.isNotEmpty) {
+      if (!context.mounted) {
+        return;
+      }
+
+      final choice = await showMoveDuplicatesDialog(
+        context,
+        albumName: targetAlbum.name,
+        duplicateCount: duplicateIds.length,
+        totalCount: assetIds.length,
+      );
+      if (choice == null || !context.mounted) {
+        return;
+      }
+
+      if (choice == MoveDuplicatesChoice.skip) {
+        idsToMove = assetIds.where((id) => !duplicateIds.contains(id)).toList(growable: false);
+      }
+    }
 
     final List<String> movedIds;
     try {
       movedIds = await albumNotifier.moveAssets(
         sourceAlbumId: albumId,
         targetAlbumId: targetAlbum.id,
-        assetIds: assetIds,
+        assetIds: idsToMove,
       );
     } catch (_) {
       toastService.error(translations.errors.error_moving_assets_to_album);
       return;
     }
 
-    final notMovedCount = assetIds.length - movedIds.length;
-    final movedMessage = translations.assets_moved_to_album_count(count: movedIds.length);
+    final notMovedCount = idsToMove.length - movedIds.length;
+    final skippedCount = assetIds.length - idsToMove.length;
     final notMovedMessage = translations.assets_cannot_be_moved_to_album_count(count: notMovedCount);
 
     if (movedIds.isEmpty) {
-      toastService.error(notMovedMessage);
+      toastService.error(
+        skippedCount > 0
+            ? '$notMovedMessage\n${translations.assets_skipped_already_in_album_count(count: skippedCount)}'
+            : notMovedMessage,
+      );
       return;
     }
+
+    final removedCount = movedIds.where(duplicateIds.contains).length;
+    final addedCount = movedIds.length - removedCount;
+    final removedMessage = translations.assets_removed_already_in_album_count(
+      count: removedCount,
+      album: targetAlbum.name,
+    );
+    final movedMessage = switch ((addedCount, removedCount, skippedCount)) {
+      (0, _, _) => removedMessage,
+      (_, > 0, _) => '${translations.assets_moved_to_album_count(count: addedCount)}\n$removedMessage',
+      (_, _, > 0) => translations.assets_moved_to_album_skipped_count(moved: addedCount, skipped: skippedCount),
+      _ => translations.assets_moved_to_album_count(count: addedCount),
+    };
 
     clearSelection();
     toastService.success(notMovedCount > 0 ? '$movedMessage\n$notMovedMessage' : movedMessage);

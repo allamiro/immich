@@ -157,6 +157,8 @@
   "archive_size_description": "Татах үеийн архивын хэмжээг тохируулах (GiB-аар)",
   "asset_added_to_album": "Цомогт нэмсэн",
   "asset_adding_to_album": "Цомогт нэмж байна…",
+  "assets_cannot_be_moved_to_album_count": "{count, plural, one {# зүйлийг} other {# зүйлийг}} цомог руу зөөж чадсангүй",
+  "assets_moved_to_album_count": "{count, plural, one {# зүйл} other {# зүйл}} цомог руу зөөгдлөө",
   "buy": "Immich худалдаж авах",
   "camera": "Камер",
   "camera_brand": "Камерын бренд",
@@ -173,6 +175,7 @@
   "clear_all": "Бүгдийг цэвэрлэх",
   "empty_trash": "Хогийн сав хоослох",
   "errors": {
+    "error_moving_assets_to_album": "Зүйлсийг цомог руу зөөхөд алдаа гарлаа",
     "unable_to_empty_trash": "Хогийн савыг хоослож чадсангүй",
     "unable_to_restore_trash": "Хогийн савнаас сэргэж чадсангүй"
   },
@@ -182,6 +185,7 @@
   "folders": "Хавтаснууд",
   "invite_people": "Хүмүүс урих",
   "library": "Сан",
+  "move_to_album": "Цомог руу зөөх",
   "no_assets_message": "Энд дарж анхны зургаа оруулна уу",
   "no_explore_results_message": "Илүү олон зураг оруулсаны дараа хайлт ашиглах боломжтой болно.",
   "notification_permission_list_tile_content": "Мэдэгдэл харуулахын тулд эрх өгнө үү.",

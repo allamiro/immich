@@ -5,7 +5,6 @@ import { authManager } from '#lib/managers/auth-manager.svelte.ts';
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
 import type { TimelineAsset } from '#lib/managers/timeline-manager/types.ts';
 import AssetAddToAlbumModal from '#lib/modals/AssetAddToAlbumModal.svelte';
-import AssetMoveToAlbumModal from '#lib/modals/AssetMoveToAlbumModal.svelte';
 import AssetTagModal from '#lib/modals/AssetTagModal.svelte';
 import ProfileImageCropperModal from '#lib/modals/ProfileImageCropperModal.svelte';
 import SharedLinkCreateModal from '#lib/modals/SharedLinkCreateModal.svelte';
@@ -13,6 +12,7 @@ import { removeAssetFromAlbumMutation } from '#lib/queries/album.query.ts';
 import { executeMutation, readPreloadedQuery } from '#lib/queries/client.ts';
 import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
 import { Route } from '#lib/route.ts';
+import { getMoveToAlbumAction } from '#lib/services/album-move.service.ts';
 import { SlideshowState, slideshowStore } from '#lib/stores/slideshow.store.ts';
 import { downloadUrl, getAssetMediaUrl, getSharedLink, sleep } from '#lib/utils.ts';
 import type { OnFavorite } from '#lib/utils/actions.ts';
@@ -61,7 +61,6 @@ import {
   mdiShareVariantOutline,
   mdiTagMultipleOutline,
   mdiTagPlusOutline,
-  mdiTransferRight,
   mdiTune,
 } from '@mdi/js';
 import { t, type MessageFormatter } from 'svelte-i18n';
@@ -102,17 +101,6 @@ export const getAssetBulkActions = ($t: MessageFormatter, album?: AlbumResponseD
     title: $t('share'),
     icon: mdiShareVariantOutline,
     onAction: () => modalManager.show(SharedLinkCreateModal, { assetIds }),
-  };
-
-  const MoveToAlbum: ActionItem = {
-    title: $t('move_to_album'),
-    icon: mdiTransferRight,
-    $if: () => !!album && (isAlbumOwner || assetMultiSelectManager.isAllUserOwned),
-    onAction: async () => {
-      if (await modalManager.show(AssetMoveToAlbumModal, { assetIds, sourceAlbum: album! })) {
-        assetMultiSelectManager.clear();
-      }
-    },
   };
 
   const RemoveFromAlbum: ActionItem = {
@@ -176,7 +164,7 @@ export const getAssetBulkActions = ($t: MessageFormatter, album?: AlbumResponseD
     AddToAlbum,
     Archive,
     CreateSharedLink,
-    MoveToAlbum,
+    MoveToAlbum: getMoveToAlbumAction($t, album),
     RemoveFromAlbum,
     Tag,
     Unarchive,

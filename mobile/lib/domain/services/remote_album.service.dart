@@ -181,6 +181,10 @@ class RemoteAlbumService {
     return (added: album.added.length, failed: album.failed.length);
   }
 
+  Future<Set<String>> getAssetIdsInAlbum({required String albumId, required List<String> assetIds}) {
+    return _repository.getAssetIdsInAlbum(albumId, assetIds);
+  }
+
   Future<List<String>> moveAssets({
     required String sourceAlbumId,
     required String targetAlbumId,
@@ -190,6 +194,16 @@ class RemoteAlbumService {
 
     if (result.moved.isNotEmpty) {
       await _repository.moveAssets(sourceAlbumId, targetAlbumId, result.moved);
+    }
+
+    return result.moved;
+  }
+
+  Future<List<String>> moveTimelineAssets({required String albumId, required List<String> assetIds}) async {
+    final result = await _albumApiRepository.moveTimelineAssets(albumId, assetIds);
+
+    if (result.moved.isNotEmpty) {
+      await _repository.moveTimelineAssets(albumId, result.moved);
     }
 
     return result.moved;
