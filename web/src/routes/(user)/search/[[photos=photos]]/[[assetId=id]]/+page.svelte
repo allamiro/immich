@@ -20,7 +20,7 @@
   import { getTagByIdQuery } from '#lib/queries/tag.query.ts';
   import { Route } from '#lib/route.ts';
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
-  import { lang, locale, searchResultsOrder } from '#lib/stores/preferences.store.ts';
+  import { lang, locale, searchResultsOrder, toSearchResultsOrder } from '#lib/stores/preferences.store.ts';
   import { groupAssetsByLocalDay } from '#lib/utils/asset-day-groups.ts';
   import { parseUtcDate } from '#lib/utils/date-time.ts';
   import { isAlbumsRoute, isPeopleRoute } from '#lib/utils/navigation.ts';
@@ -70,16 +70,15 @@
 
   const isSmartSearch = $derived(('query' in terms || 'queryAssetId' in terms) && config.machineLearning.clip.enabled);
   const searchDto = $derived({ withExif: true, visibility: AssetVisibility.Timeline, ...terms });
+  const resultsOrder = $derived(toSearchResultsOrder($searchResultsOrder));
   const searchOptions = $derived(
     isSmartSearch
       ? searchSmartQuery({ ...searchDto, language: $lang })
-      : searchAssetsQuery({ ...searchDto, order: $searchResultsOrder }),
+      : searchAssetsQuery({ ...searchDto, order: resultsOrder }),
   );
   const resultsQuery = createInfiniteQuery(() => searchOptions);
   const searchResultAssets = $derived(resultsQuery.data?.pages.flatMap(({ assets }) => assets.items) ?? []);
-  const dayGroups = $derived(
-    isSmartSearch ? undefined : groupAssetsByLocalDay(searchResultAssets, $searchResultsOrder),
-  );
+  const dayGroups = $derived(isSmartSearch ? undefined : groupAssetsByLocalDay(searchResultAssets, resultsOrder));
   const displayedAssets = $derived(dayGroups ? dayGroups.flatMap(({ assets }) => assets) : searchResultAssets);
 
   const orderOptions = $derived([
@@ -88,7 +87,7 @@
   ]);
 
   const setResultsOrder = (order: AssetOrder) => {
-    if (order === $searchResultsOrder) {
+    if (order === resultsOrder) {
       return;
     }
     $searchResultsOrder = order;
@@ -331,7 +330,7 @@
 >
   <section id="search-content">
     <h1 class="sr-only">{$t('search')}</h1>
-    {#if searchResultAssets.length > 0}
+    {#if !isSmartSearch || searchResultAssets.length > 0}
       <div class="flex min-h-11 items-center justify-end pb-2">
         {#if isSmartSearch}
           <Text size="small" color="muted">{$t('sorted_by_relevance')}</Text>
@@ -340,13 +339,15 @@
             <Select
               class="flex-row items-center gap-3 whitespace-nowrap"
               size="medium"
-              value={$searchResultsOrder}
+              value={resultsOrder}
               options={orderOptions}
               onChange={setResultsOrder}
             />
           </Field>
         {/if}
       </div>
+    {/if}
+    {#if searchResultAssets.length > 0}
       <div bind:this={galleryElement}>
         <GalleryViewer
           assets={displayedAssets}
