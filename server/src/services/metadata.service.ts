@@ -39,6 +39,7 @@ import { Tasks } from 'src/utils/tasks.js';
 
 const POSTGRES_INT_MAX = 2_147_483_647;
 const POSTGRES_INT_MIN = -2_147_483_648;
+const MAX_FILE_READ_ATTEMPTS = 3;
 
 /** look for a date from these tags (in order) */
 const EXIF_DATE_TAGS: Array<keyof ImmichTags> = [
@@ -227,19 +228,16 @@ export class MetadataService extends BaseService {
 
   @OnJob({ name: JobName.AssetExtractMetadata, queue: QueueName.MetadataExtraction })
   async handleMetadataExtraction(data: JobOf<JobName.AssetExtractMetadata>) {
-    const [{ metadata, reverseGeocoding }, asset] = await Promise.all([
+    const [{ metadata, reverseGeocoding }, read] = await Promise.all([
       this.getConfig({ withCache: true }),
-      this.assetJobRepository.getForMetadataExtraction(data.id),
+      this.readAssetFiles(data.id),
     ]);
 
-    if (!asset) {
+    if (!read) {
       return;
     }
 
-    const [exifResult, stats] = await Promise.all([
-      this.getExifTags(asset),
-      this.storageRepository.stat(asset.originalPath),
-    ]);
+    const { asset, exifResult, stats } = read;
     const { tags: exifTags, audio, video, packets, format } = exifResult;
     this.logger.verbose('Exif Tags', exifTags);
 
@@ -415,6 +413,40 @@ export class MetadataService extends BaseService {
       userId: asset.ownerId,
       source: data.source,
     });
+  }
+
+  private async readAssetFiles(id: string) {
+    for (let attempt = 1; ; attempt++) {
+      const asset = await this.assetJobRepository.getForMetadataExtraction(id);
+      if (!asset) {
+        return;
+      }
+
+      const files = await Promise.all([this.getExifTags(asset), this.storageRepository.stat(asset.originalPath)])
+        .then(([exifResult, stats]) => ({ exifResult, stats }))
+        .catch((error: unknown) => ({ error }));
+
+      if (attempt < MAX_FILE_READ_ATTEMPTS && (await this.hasMovedFiles(asset))) {
+        this.logger.debug(`Files of asset ${id} moved while they were read, reading them again`);
+        continue;
+      }
+
+      if ('error' in files) {
+        throw files.error;
+      }
+
+      return { asset, ...files };
+    }
+  }
+
+  private async hasMovedFiles(asset: { id: string; originalPath: string; files: AssetFile[] }) {
+    const current = await this.assetJobRepository.getForSidecarCheckJob(asset.id);
+    if (!current) {
+      return false;
+    }
+
+    const sidecarPath = (files: AssetFile[]) => getAssetFiles(files).sidecarFile?.path ?? null;
+    return current.originalPath !== asset.originalPath || sidecarPath(current.files) !== sidecarPath(asset.files);
   }
 
   @OnJob({ name: JobName.SidecarQueueAll, queue: QueueName.Sidecar })

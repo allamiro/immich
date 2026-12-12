@@ -1,7 +1,7 @@
 import { Body, Controller, Param, Put } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Endpoint, HistoryBuilder } from 'src/decorators.js';
-import { AlbumMoveAssetsDto } from 'src/dtos/album-move.dto.js';
+import { AlbumMoveAssetsDto, AlbumMoveFromTimelineDto } from 'src/dtos/album-move.dto.js';
 import { BulkIdResponseDto } from 'src/dtos/asset-ids.response.dto.js';
 import type { AuthDto } from 'src/dtos/auth.dto.js';
 import { ApiTag, Permission } from 'src/enum.js';
@@ -28,5 +28,21 @@ export class AlbumMoveController {
     @Body() dto: AlbumMoveAssetsDto,
   ): Promise<BulkIdResponseDto[]> {
     return this.service.moveAssets(auth, id, dto);
+  }
+
+  @Put(':id/assets/move-from-timeline')
+  @Authenticated({ permission: Permission.AlbumAssetCreate })
+  @Endpoint({
+    summary: 'Move timeline assets to an album',
+    description:
+      'Add multiple assets to a specific album by its ID and archive them, so they no longer show in the timeline, in a single transaction. Each asset is moved only when the user may add it to the album and update it. Requires the asset.update permission in addition to albumAsset.create.',
+    history: new HistoryBuilder().added('v3'),
+  })
+  moveTimelineAssetsToAlbum(
+    @Auth() auth: AuthDto,
+    @Param() { id }: UUIDParamDto,
+    @Body() dto: AlbumMoveFromTimelineDto,
+  ): Promise<BulkIdResponseDto[]> {
+    return this.service.moveTimelineAssets(auth, id, dto);
   }
 }

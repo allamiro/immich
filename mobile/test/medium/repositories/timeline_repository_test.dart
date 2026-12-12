@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
+import 'package:immich_mobile/domain/models/timeline.model.dart';
 import 'package:immich_mobile/infrastructure/repositories/timeline.repository.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
@@ -99,6 +100,27 @@ void main() {
         normalEarlier.id,
         normalLater.id,
       ]);
+    });
+
+    test('excludes the hidden motion part of a live photo linked to the album', () async {
+      final user = await ctx.newUser();
+      final album = await ctx.newRemoteAlbum(ownerId: user.id);
+      final motion = await ctx.newRemoteAsset(ownerId: user.id, type: .video, visibility: .hidden);
+      final still = await ctx.newRemoteAsset(ownerId: user.id, livePhotoVideoId: motion.id);
+      final archived = await ctx.newRemoteAsset(ownerId: user.id, visibility: .archive);
+      for (final asset in [still, motion, archived]) {
+        await ctx.newRemoteAlbumAsset(albumId: album.id, assetId: asset.id);
+      }
+
+      for (final groupBy in [GroupAssetsBy.day, GroupAssetsBy.none]) {
+        final query = sut.remoteAlbum(album.id, groupBy);
+
+        final buckets = await query.bucketSource().first;
+        expect(buckets.fold<int>(0, (sum, bucket) => sum + bucket.assetCount), 2);
+
+        final assets = await query.assetSource(0, 10);
+        expect(assets.map((asset) => (asset as RemoteAsset).id), unorderedEquals([still.id, archived.id]));
+      }
     });
   });
 

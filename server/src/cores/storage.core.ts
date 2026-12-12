@@ -220,6 +220,7 @@ export class StorageCore {
 
       if (
         isFileAtNewLocation &&
+        assetInfo &&
         !(await this.verifyNewPathContentsMatchesExpected(move.oldPath, move.newPath, assetInfo))
       ) {
         this.logger.fatal(
@@ -278,9 +279,10 @@ export class StorageCore {
     newPath: string,
     assetInfo?: { sizeInBytes: number; checksum: Buffer },
   ) {
-    const oldStat = await this.storageRepository.stat(oldPath);
     const newStat = await this.storageRepository.stat(newPath);
-    const oldPathSize = assetInfo ? assetInfo.sizeInBytes : oldStat.size;
+    const { size: oldPathSize } = assetInfo
+      ? { size: assetInfo.sizeInBytes }
+      : await this.storageRepository.stat(oldPath);
     const newPathSize = newStat.size;
     this.logger.debug(`File size check: ${newPathSize} === ${oldPathSize}`);
     if (newPathSize !== oldPathSize) {

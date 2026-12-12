@@ -17,6 +17,7 @@ Changes begin on 14 November 2026.
 - **Move to album.** Select assets in an album and move them to another existing or new album in one step. The server adds the assets to the target album and removes them from the source album in a single database transaction, so a failed request moves nothing. The endpoint is `PUT /albums/{id}/assets/move`. It is available in the web app and the mobile app. The feature adds no database migration.
 - **Fork automation** in `.github/workflows/fork-*.yml`: image builds, a scheduled merge of upstream, and regression and mutation tests that check Move to album after every merge.
 - **Carried upstream pull requests** that are approved but not yet merged upstream are listed in [.github/fork/upstream-prs.md](.github/fork/upstream-prs.md). Each is dropped once upstream merges it.
+- **Interrupted storage template moves are finished** (#32, `upstream issue 32305`). If the server stopped after a storage template move renamed a file but before the database got the new path, upstream never finishes the move and the asset keeps pointing at a file that no longer exists. The fork accepts the file at the recorded new path when the old one is gone: an original must match the asset's size, and its checksum when hash verification is on; a sidecar or a generated file has nothing to compare and is accepted as it is. Because the original's own file already occupies its template path, the original then gets the template path with a `+1` suffix, like any other name collision. A move whose file exists at neither path is left alone.
 - **Backported upstream fixes** on this stable line: fixes already merged on upstream `main` but not on upstream `release/v3.4`, listed below.
 
 Everything else is upstream code. The fork merges upstream regularly, and conflicts are tracked as issues in this repository.
@@ -50,6 +51,7 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | `upstream PR 33865` | `264db34ec` | Mobile: drop big originals from the image cache | [#28](https://github.com/allamiro/immich/issues/28) | 10 December 2026 |
 | `upstream PR 32622` | `025ba3cc8` | Server: a shared link created through the API without `allowUpload` no longer allows uploads. The web and mobile forms already sent the value, so only API clients that leave it out see a change | none | 10 December 2026 |
 | `upstream PR 33682` | `2b39051d6` | Server: the debug request log masks session keys, shared link keys, slugs, API keys and OAuth codes in query parameters, and the verbose body log masks more credential fields | none | 10 December 2026 |
+| `upstream PR 32820` | `b1414c7d4` | Server: the mobile sync stream reads every sync type from one database snapshot, so it no longer sends an asset's exif or album link without the asset or album when they change during a sync, which failed the app's sync with a foreign key error | [#36](https://github.com/allamiro/immich/issues/36) | 10 December 2026 |
 
 The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 
@@ -75,7 +77,7 @@ The image contains the server and the bundled web app. The machine-learning cont
 
 No image of this fork is ever tagged with an upstream release name such as `v3.4.1`, and a published `vX.Y.Z-fork.N` tag is never moved to another commit. `latest`, `edge` and `main` move only after the new image passed the build's checks.
 
-Every image names this repository as its source. The About dialog and `/api/server/about` link to this repository, to the workflow run that built the image and to the commit; the build rewrites those lines of `server/Dockerfile` with `.github/fork/rebrand-dockerfile.sh` before building. The image labels say the same: `org.opencontainers.image.title` is "Allamiro Photos (unofficial fork of Immich)" (copies of releases built before the rename keep their old title, see above), `io.github.allamiro.fork.unofficial` is `true`, `io.github.allamiro.fork.base` names the upstream release (or the upstream `main` commit) the build is based on, and `org.opencontainers.image.revision` is the commit.
+Every image names this repository as its source. The About dialog and `/api/server/about` link to this repository, to the workflow run that built the image and to the commit; the build rewrites those lines of `server/Dockerfile` with `.github/fork/rebrand-dockerfile.sh` before building. The version shown there links to this repository's release of that version, `vX.Y.Z-fork.N`; a server whose version has no fork suffix, such as a build of `main`, links to the list of this repository's releases instead. The image labels say the same: `org.opencontainers.image.title` is "Allamiro Photos (unofficial fork of Immich)" (copies of releases built before the rename keep their old title, see above), `io.github.allamiro.fork.unofficial` is `true`, `io.github.allamiro.fork.base` names the upstream release (or the upstream `main` commit) the build is based on, and `org.opencontainers.image.revision` is the commit.
 
 A `vX.Y.Z-fork.N` build uses the same database schema as upstream release `vX.Y.Z`, because the fork adds no migration. An `edge` build follows upstream development, whose migrations only move forward. Use a separate test instance or back up your database before trying it.
 
@@ -112,7 +114,7 @@ To build the image yourself from a checkout, run from the repository root:
 docker build -f server/Dockerfile -t allamiro-photos-server .
 ```
 
-Such a build keeps upstream's links in the About dialog. To point them at this repository, run `.github/fork/rebrand-dockerfile.sh server/Dockerfile allamiro/immich <run id> <commit> allamiro-photos-server` first and do not commit the changed `server/Dockerfile`.
+Such a build keeps upstream's links in the About dialog, except the version, which links to this repository's releases. To point them at this repository, run `.github/fork/rebrand-dockerfile.sh server/Dockerfile allamiro/immich <run id> <commit> allamiro-photos-server` first and do not commit the changed `server/Dockerfile`.
 
 ## Mobile apps
 

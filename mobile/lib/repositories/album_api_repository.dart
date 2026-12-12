@@ -93,6 +93,20 @@ class AlbumApiRepository extends ApiRepository {
     return (moved: moved, failed: failed);
   }
 
+  Future<({List<String> moved, List<String> failed})> moveTimelineAssets(
+    String albumId,
+    Iterable<String> assetIds,
+  ) async {
+    final response = await checkNull(
+      _api.moveTimelineAssetsToAlbum(albumId, AlbumMoveFromTimelineDto(assetIds: assetIds.toList())),
+    );
+
+    return (
+      moved: response.where((dto) => dto.success).map((dto) => dto.id).toList(),
+      failed: response.where((dto) => !dto.success).map((dto) => dto.id).toList(),
+    );
+  }
+
   Future<RemoteAlbum> updateAlbum(
     String albumId,
     UserDto owner, {

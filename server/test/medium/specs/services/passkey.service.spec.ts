@@ -1,4 +1,6 @@
+import { isoCBOR } from '@simplewebauthn/server/helpers';
 import { Kysely } from 'kysely';
+import { KeyObject, createHash, generateKeyPairSync, sign } from 'node:crypto';
 import { AuthChallengeType, SystemMetadataKey } from 'src/enum.js';
 import { AccessRepository } from 'src/repositories/access.repository.js';
 import { AuthChallengeRepository } from 'src/repositories/auth-challenge.repository.js';
@@ -49,6 +51,66 @@ const authenticationResponse = {
   },
 };
 
+const storedCounter = 4;
+const authenticatorCounter = storedCounter + 1;
+
+const newSigningKey = () => {
+  const { privateKey, publicKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
+  const { x, y } = publicKey.export({ format: 'jwk' });
+  const cosePublicKey = isoCBOR.encode(
+    new Map<number, number | Uint8Array>([
+      [1, 2],
+      [3, -7],
+      [-1, 1],
+      [-2, Buffer.from(x!, 'base64url')],
+      [-3, Buffer.from(y!, 'base64url')],
+    ]),
+  );
+  return { privateKey, publicKey: Buffer.from(cosePublicKey) };
+};
+
+const signAuthentication = ({
+  privateKey,
+  credentialId,
+  userId,
+  challenge,
+  rpId,
+}: {
+  privateKey: KeyObject;
+  credentialId: string;
+  userId: string;
+  challenge: string;
+  rpId: string;
+}) => {
+  const clientDataJSON = Buffer.from(JSON.stringify({ type: 'webauthn.get', challenge, origin, crossOrigin: false }));
+  const signCount = Buffer.alloc(4);
+  signCount.writeUInt32BE(authenticatorCounter);
+  const userPresentAndVerified = Buffer.from([0x05]);
+  const authenticatorData = Buffer.concat([
+    createHash('sha256').update(rpId).digest(),
+    userPresentAndVerified,
+    signCount,
+  ]);
+  const signature = sign(
+    'sha256',
+    Buffer.concat([authenticatorData, createHash('sha256').update(clientDataJSON).digest()]),
+    privateKey,
+  );
+
+  return {
+    id: credentialId,
+    rawId: credentialId,
+    type: 'public-key',
+    clientExtensionResults: {},
+    response: {
+      clientDataJSON: clientDataJSON.toString('base64url'),
+      authenticatorData: authenticatorData.toString('base64url'),
+      signature: signature.toString('base64url'),
+      userHandle: Buffer.from(userId).toString('base64url'),
+    },
+  };
+};
+
 // eslint-disable-next-line unicorn/no-unnecessary-parameters
 const setup = (db?: Kysely<DB>) => {
   return newMediumService(PasskeyService, {
@@ -87,7 +149,7 @@ describe.skip(PasskeyService.name, () => {
       await expect(sut.startRegistration(factory.auth({ user, session: {} }), headers)).resolves.toEqual(
         expect.objectContaining({
           challenge: expect.any(String),
-          rp: { id: 'immich.example', name: 'Immich' },
+          rp: { id: 'immich.example', name: 'Allamiro Photos' },
           user: expect.objectContaining({ name: user.email, displayName: user.name }),
           excludeCredentials: [],
           authenticatorSelection: expect.objectContaining({ residentKey: 'required', userVerification: 'required' }),
@@ -195,6 +257,51 @@ describe.skip(PasskeyService.name, () => {
         expect.objectContaining({ usedAt: null }),
       );
       await expect(ctx.get(SessionRepository).getByUserId(user.id)).resolves.toEqual([]);
+    });
+
+    it('should log in with a passkey stored before the relying party name changed', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const { privateKey, publicKey } = newSigningKey();
+      const credentialId = Buffer.from('stored-credential').toString('base64url');
+      await ctx.newPasskey({ userId: user.id, credentialId, publicKey, counter: storedCounter });
+
+      const { challenge, rpId } = await sut.startAuthentication(headers);
+      expect(rpId).toBe('immich.example');
+      const response = signAuthentication({ privateKey, credentialId, userId: user.id, challenge, rpId });
+
+      await expect(sut.finishAuthentication({ response }, headers, mediumFactory.loginDetails())).resolves.toEqual(
+        expect.objectContaining({ userId: user.id, accessToken: expect.any(String) }),
+      );
+
+      await expect(ctx.get(PasskeyRepository).getByCredentialId(credentialId)).resolves.toEqual(
+        expect.objectContaining({ counter: authenticatorCounter, usedAt: expect.any(Date) }),
+      );
+    });
+
+    it('should reject a passkey signed for the relying party name instead of its ID', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const { privateKey, publicKey } = newSigningKey();
+      const credentialId = Buffer.from('other-rp-credential').toString('base64url');
+      await ctx.newPasskey({ userId: user.id, credentialId, publicKey, counter: storedCounter });
+
+      const { challenge } = await sut.startAuthentication(headers);
+      const response = signAuthentication({
+        privateKey,
+        credentialId,
+        userId: user.id,
+        challenge,
+        rpId: 'Allamiro Photos',
+      });
+
+      await expect(sut.finishAuthentication({ response }, headers, mediumFactory.loginDetails())).rejects.toThrow(
+        'Invalid passkey',
+      );
+
+      await expect(ctx.get(PasskeyRepository).getByCredentialId(credentialId)).resolves.toEqual(
+        expect.objectContaining({ counter: storedCounter, usedAt: null }),
+      );
     });
   });
 
