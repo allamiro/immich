@@ -1,10 +1,17 @@
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
-import { invalidateAlbum, invalidateAlbums } from '#lib/queries/album.query.ts';
-import { asMutation } from '#lib/queries/client.ts';
+import { getAlbumInfoQuery, invalidateAlbum, invalidateAlbums } from '#lib/queries/album.query.ts';
+import { asMutation, queryClient } from '#lib/queries/client.ts';
+import { getAllSharedLinksQuery } from '#lib/queries/shared-link.query.ts';
 import { Route } from '#lib/route.ts';
 import { announceAlbumMove } from '#lib/utils/album-move-announcer.ts';
 import { getFormatter } from '#lib/utils/i18n.ts';
-import { moveAssetsToAlbum, moveTimelineAssetsToAlbum, searchAssets } from '@immich/sdk';
+import {
+  deleteAlbumIfEmpty,
+  isHttpError,
+  moveAssetsToAlbum,
+  moveTimelineAssetsToAlbum,
+  searchAssets,
+} from '@immich/sdk';
 import { toastManager } from '@immich/ui';
 import type { MessageFormatter } from 'svelte-i18n';
 import { goto } from '$app/navigation';
@@ -29,6 +36,21 @@ export const getAssetIdsAlreadyInAlbum = async (sourceAlbumId: string, targetAlb
     }
   }
   return found;
+};
+
+const albumAssetIdsPageSize = 1000;
+
+export const getAlbumAssetIds = async (albumId: string) => {
+  const ids: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const { assets } = await searchAssets({
+      metadataSearchDto: { filter: { albumIds: { any: [albumId] } }, size: albumAssetIdsPageSize, cursor },
+    });
+    ids.push(...assets.items.map(({ id }) => id));
+    cursor = assets.nextCursor ?? undefined;
+  } while (cursor);
+  return ids;
 };
 
 export type MoveNotice = { skippedCount?: number; alreadyInAlbum?: { ids: string[]; name: string } };
@@ -170,4 +192,67 @@ export const moveTimelineAssetsToAlbumMutation = (albumName: string) =>
       await onAlbumAssetsChange([id]);
     },
     meta: { error: { toast: 'errors.error_moving_assets_to_album' } },
+  });
+
+export const albumMoveBatchSize = 1000;
+
+export type AlbumAssetsMove = { sourceAlbumId: string; targetAlbumId: string; assetIds: string[] };
+
+const moveAlbumAssetsInBatches = async ({ sourceAlbumId, targetAlbumId, assetIds }: AlbumAssetsMove) => {
+  const movedIds: string[] = [];
+  for (let start = 0; start < assetIds.length; start += albumMoveBatchSize) {
+    const batch = assetIds.slice(start, start + albumMoveBatchSize);
+    try {
+      const results = await moveAssetsToAlbum({
+        id: sourceAlbumId,
+        albumMoveAssetsDto: { targetAlbumId, assetIds: batch },
+      });
+      movedIds.push(...results.filter(({ success }) => success).map(({ id }) => id));
+    } catch (error) {
+      if (movedIds.length === 0) {
+        throw error;
+      }
+      break;
+    }
+  }
+  return movedIds;
+};
+
+export const moveAlbumAssetsInBatchesMutation = () =>
+  asMutation(moveAlbumAssetsInBatches, {
+    onSuccess: async (movedIds, [{ sourceAlbumId, targetAlbumId }]) => {
+      if (movedIds.length > 0) {
+        eventManager.emit('AlbumRemoveAssets', { assetIds: movedIds, albumIds: [sourceAlbumId] });
+      }
+      await onAlbumAssetsChange([sourceAlbumId, targetAlbumId]);
+    },
+    meta: { error: { toast: 'errors.error_moving_assets_to_album' } },
+  });
+
+const albumNotEmptyStatus = 409;
+
+const deleteAlbumWhenEmpty = async (...args: Parameters<typeof deleteAlbumIfEmpty>) => {
+  try {
+    await deleteAlbumIfEmpty(...args);
+    return true;
+  } catch (error) {
+    if (isHttpError(error) && error.status === albumNotEmptyStatus) {
+      return false;
+    }
+    throw error;
+  }
+};
+
+const onAlbumDeleted = (id: string) => {
+  queryClient.removeQueries({ queryKey: getAlbumInfoQuery(id).queryKey });
+  return Promise.all([
+    invalidateAlbums(),
+    queryClient.invalidateQueries({ queryKey: getAllSharedLinksQuery().queryKey, exact: true }),
+  ]);
+};
+
+export const deleteAlbumIfEmptyMutation = () =>
+  asMutation(deleteAlbumWhenEmpty, {
+    onSuccess: (deleted, [{ id }]) => (deleted ? onAlbumDeleted(id) : invalidateAlbum(id)),
+    meta: { error: { toast: 'errors.unable_to_delete_album' } },
   });
