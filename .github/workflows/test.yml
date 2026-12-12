@@ -966,6 +966,8 @@ jobs:
             **/open-api/** **/openapi** **/node_modules/**
   generated-api-up-to-date:
     name: OpenAPI Clients
+    needs: pre-job
+    if: ${{ fromJSON(needs.pre-job.outputs.should_run).server == true || fromJSON(needs.pre-job.outputs.should_run).web == true || fromJSON(needs.pre-job.outputs.should_run).mobile == true || fromJSON(needs.pre-job.outputs.should_run).cli == true }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -1013,6 +1015,8 @@ jobs:
 
   sql-schema-up-to-date:
     name: SQL Schema Checks
+    needs: pre-job
+    if: ${{ fromJSON(needs.pre-job.outputs.should_run).server == true || fromJSON(needs.pre-job.outputs.should_run).web == true || fromJSON(needs.pre-job.outputs.should_run).mobile == true || fromJSON(needs.pre-job.outputs.should_run).cli == true }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
