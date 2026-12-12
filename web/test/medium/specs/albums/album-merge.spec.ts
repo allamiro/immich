@@ -31,12 +31,12 @@ const mergeMenuItem = (page: Page) => page.getByRole('menuitem', { name: 'merge_
 
 test('merges the album into another one, deletes it and opens the target', async ({ page, data, api, app }) => {
   const { assets, source, target } = setup(data);
-  let moved = false;
   api.on({
-    searchAssets: () => albumAssets(moved ? [] : assets),
-    moveAssetsToAlbum: ({ body }) => {
-      moved = true;
-      return { json: body.assetIds.map((id) => ({ id, success: true })) };
+    searchAssets: () => albumAssets(assets),
+    moveAssetsToAlbum: ({ body }) => ({ json: body.assetIds.map((id) => ({ id, success: true })) }),
+    deleteAlbumIfEmpty: ({ params }) => {
+      data.deleteAlbum(params.id);
+      return { status: 204 };
     },
   });
   await page.goto(Route.viewAlbum({ id: source.id }));
@@ -55,12 +55,44 @@ test('merges the album into another one, deletes it and opens the target', async
   await expect(toast(page, 'assets_merged_into_album_count')).toBeVisible();
   await expect(announcer(page)).toHaveText('assets_merged_into_album_count');
   expect(api.searchAssets).toHaveBeenCalledWith({ body: { filter: { albumIds: { any: [source.id] } }, size: 1000 } });
-  expect(api.searchAssets).toHaveBeenCalledWith({ body: { filter: { albumIds: { any: [source.id] } }, size: 1 } });
   expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
     params: { id: source.id },
     body: { targetAlbumId: target.id, assetIds: assets.map(({ id }) => id) },
   });
-  expect(api.deleteAlbum).toHaveBeenCalledWith({ params: { id: source.id } });
+  expect(api.deleteAlbumIfEmpty).toHaveBeenCalledWith({ params: { id: source.id } });
+  expect(api.deleteAlbum).not.toHaveBeenCalled();
+});
+
+test('keeps the album and stays on it when the server finds it is not empty', async ({
+  page,
+  data,
+  api,
+  app,
+  logger,
+}) => {
+  const { assets, source, target } = setup(data);
+  api.on({
+    searchAssets: () => albumAssets(assets),
+    moveAssetsToAlbum: ({ body }) => ({ json: body.assetIds.map((id) => ({ id, success: true })) }),
+    deleteAlbumIfEmpty: () => ({ status: 409, json: { message: 'Album is not empty', statusCode: 409 } }),
+  });
+  await page.goto(Route.viewAlbum({ id: source.id }));
+
+  await openAlbumOptions(page);
+  await mergeMenuItem(page).click();
+  await app.dialog.getByText('Trip', { exact: true }).first().click();
+  await app.dialogButton('merge').click();
+
+  await expect(toast(page, 'album_merge_source_not_empty')).toBeVisible();
+  await expect(toast(page, 'album_merge_partial_description')).toBeVisible();
+  await expect(announcer(page)).toHaveText('album_merge_source_not_empty album_merge_partial_description');
+  await expect(page).toHaveURL(new RegExp(`/albums/${source.id}$`));
+  expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+    params: { id: source.id },
+    body: { targetAlbumId: target.id, assetIds: assets.map(({ id }) => id) },
+  });
+  expect(api.deleteAlbumIfEmpty).toHaveBeenCalledWith({ params: { id: source.id } });
+  expect(logger.error).toHaveBeenCalledWith(/409/);
 });
 
 test('keeps the album and stays on it when an asset could not be moved', async ({ page, data, api, app }) => {
@@ -88,7 +120,7 @@ test('keeps the album and stays on it when an asset could not be moved', async (
     params: { id: source.id },
     body: { targetAlbumId: target.id, assetIds: assets.map(({ id }) => id) },
   });
-  expect(api.deleteAlbum).not.toHaveBeenCalled();
+  expect(api.deleteAlbumIfEmpty).not.toHaveBeenCalled();
 });
 
 test('moves and deletes nothing when the confirmation is cancelled', async ({ page, data, api, app }) => {
@@ -105,7 +137,7 @@ test('moves and deletes nothing when the confirmation is cancelled', async ({ pa
   await expect(page).toHaveURL(new RegExp(`/albums/${source.id}$`));
   expect(api.searchAssets).toHaveBeenCalled();
   expect(api.moveAssetsToAlbum).not.toHaveBeenCalled();
-  expect(api.deleteAlbum).not.toHaveBeenCalled();
+  expect(api.deleteAlbumIfEmpty).not.toHaveBeenCalled();
 });
 
 test('is not offered for an album that is shared', async ({ page, data }) => {
