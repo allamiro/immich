@@ -1574,9 +1574,15 @@ export class MockData {
     return updated;
   }
 
-  searchAssets(dto: Pick<MetadataSearchDto, 'visibility' | 'isFavorite' | 'page' | 'size'>): SearchResponseDto {
+  searchAssets(
+    dto: Pick<MetadataSearchDto, 'visibility' | 'isFavorite' | 'page' | 'size' | 'order'>,
+  ): SearchResponseDto {
     const { page = 1, size = 250 } = dto;
-    const matches = this.timelineAssets({ visibility: dto.visibility, isFavorite: dto.isFavorite ?? undefined });
+    const matches = this.timelineAssets({
+      visibility: dto.visibility,
+      isFavorite: dto.isFavorite ?? undefined,
+      order: dto.order,
+    });
     const items = matches.slice((page - 1) * size, page * size);
     const nextPage = matches.length > page * size ? String(page + 1) : null;
     return {

@@ -1,5 +1,6 @@
 import { defaultLang } from '#lib/constants.ts';
 import { convertBCP47, getPreferredLocale } from '#lib/utils/i18n.ts';
+import { AssetOrder } from '@immich/sdk';
 import { persisted } from 'svelte-persisted-store';
 import { derived } from 'svelte/store';
 import { browser } from '$app/env';
@@ -125,6 +126,10 @@ export enum PlacesGroupBy {
 export const placesViewSettings = persisted<PlacesViewSettings>('places-view-settings', {
   groupBy: PlacesGroupBy.None,
   collapsedGroups: {},
+});
+
+export const searchResultsOrder = persisted<AssetOrder>('search-results-order', AssetOrder.Desc, {
+  storage: 'session',
 });
 
 export const showDeleteModal = persisted<boolean>('delete-confirm-dialog', true, {});

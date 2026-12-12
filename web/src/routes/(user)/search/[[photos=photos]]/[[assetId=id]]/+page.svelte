@@ -20,18 +20,29 @@
   import { getTagByIdQuery } from '#lib/queries/tag.query.ts';
   import { Route } from '#lib/route.ts';
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
-  import { lang, locale } from '#lib/stores/preferences.store.ts';
+  import { lang, locale, searchResultsOrder } from '#lib/stores/preferences.store.ts';
+  import { groupAssetsByLocalDay } from '#lib/utils/asset-day-groups.ts';
   import { parseUtcDate } from '#lib/utils/date-time.ts';
   import { isAlbumsRoute, isPeopleRoute } from '#lib/utils/navigation.ts';
   import { toTimelineAsset } from '#lib/utils/timeline-util.ts';
   import {
+    AssetOrder,
     AssetVisibility,
     type AssetBulkUpdateDto,
     type AssetResponseDto,
     type MetadataSearchDto,
     type SmartSearchDto,
   } from '@immich/sdk';
-  import { ActionButton, CommandPaletteDefaultProvider, Icon, IconButton, LoadingSpinner } from '@immich/ui';
+  import {
+    ActionButton,
+    CommandPaletteDefaultProvider,
+    Field,
+    Icon,
+    IconButton,
+    LoadingSpinner,
+    Select,
+    Text,
+  } from '@immich/ui';
   import { mdiArrowLeft, mdiClose, mdiDotsVertical, mdiImageOffOutline, mdiSelectAll } from '@mdi/js';
   import { onMount, tick } from 'svelte';
   import { t } from 'svelte-i18n';
@@ -42,7 +53,7 @@
   const config = $derived(query.data);
 
   const viewport: Viewport = $state({ width: 0, height: 0 });
-  let searchResultsElement: HTMLElement | undefined = $state();
+  let galleryElement: HTMLElement | undefined = $state();
 
   // The GalleryViewer pushes it's own history state, which causes weird
   // behavior for history.back(). To prevent that we store the previous page
@@ -60,10 +71,30 @@
   const isSmartSearch = $derived(('query' in terms || 'queryAssetId' in terms) && config.machineLearning.clip.enabled);
   const searchDto = $derived({ withExif: true, visibility: AssetVisibility.Timeline, ...terms });
   const searchOptions = $derived(
-    isSmartSearch ? searchSmartQuery({ ...searchDto, language: $lang }) : searchAssetsQuery(searchDto),
+    isSmartSearch
+      ? searchSmartQuery({ ...searchDto, language: $lang })
+      : searchAssetsQuery({ ...searchDto, order: $searchResultsOrder }),
   );
   const resultsQuery = createInfiniteQuery(() => searchOptions);
   const searchResultAssets = $derived(resultsQuery.data?.pages.flatMap(({ assets }) => assets.items) ?? []);
+  const dayGroups = $derived(
+    isSmartSearch ? undefined : groupAssetsByLocalDay(searchResultAssets, $searchResultsOrder),
+  );
+  const displayedAssets = $derived(dayGroups ? dayGroups.flatMap(({ assets }) => assets) : searchResultAssets);
+
+  const orderOptions = $derived([
+    { label: $t('newest_first'), value: AssetOrder.Desc },
+    { label: $t('oldest_first'), value: AssetOrder.Asc },
+  ]);
+
+  const setResultsOrder = (order: AssetOrder) => {
+    if (order === $searchResultsOrder) {
+      return;
+    }
+    $searchResultsOrder = order;
+    scrollYHistory = 0;
+    window.scrollTo(0, 0);
+  };
 
   const loadNextPage = () => {
     if (resultsQuery.hasNextPage && !resultsQuery.isFetchingNextPage) {
@@ -297,21 +328,39 @@
   class={['m-4 mb-12 max-h-screen bg-immich-bg dark:bg-immich-dark-bg', searchTermKeys.length === 0 && 'mt-24']}
   bind:clientHeight={viewport.height}
   bind:clientWidth={viewport.width}
-  bind:this={searchResultsElement}
 >
   <section id="search-content">
+    <h1 class="sr-only">{$t('search')}</h1>
     {#if searchResultAssets.length > 0}
-      <GalleryViewer
-        assets={searchResultAssets}
-        assetInteraction={assetMultiSelectManager}
-        onEndReached={loadNextPage}
-        showArchiveIcon={true}
-        {viewport}
-        onReload={reloadResults}
-        onAssetChange={replaceResult}
-        onAssetRemove={(id) => removeResults([id])}
-        slidingWindowOffset={searchResultsElement.offsetTop}
-      />
+      <div class="flex min-h-11 items-center justify-end pb-2">
+        {#if isSmartSearch}
+          <Text size="small" color="muted">{$t('sorted_by_relevance')}</Text>
+        {:else}
+          <Field label={$t('display_order')} class="w-auto">
+            <Select
+              class="flex-row items-center gap-3 whitespace-nowrap"
+              size="medium"
+              value={$searchResultsOrder}
+              options={orderOptions}
+              onChange={setResultsOrder}
+            />
+          </Field>
+        {/if}
+      </div>
+      <div bind:this={galleryElement}>
+        <GalleryViewer
+          assets={displayedAssets}
+          groups={dayGroups}
+          assetInteraction={assetMultiSelectManager}
+          onEndReached={loadNextPage}
+          showArchiveIcon={true}
+          {viewport}
+          onReload={reloadResults}
+          onAssetChange={replaceResult}
+          onAssetRemove={(id) => removeResults([id])}
+          slidingWindowOffset={galleryElement?.offsetTop ?? 0}
+        />
+      </div>
     {:else if !resultsQuery.isLoading}
       <div class="flex min-h-[calc(66vh-11rem)] w-full place-content-center items-center dark:text-white">
         <div class="flex flex-col content-center items-center text-center">
