@@ -357,6 +357,7 @@ export const createHandlers = (data: MockData): Handlers => {
       data.deleteStacks(body.ids);
       return { status: 204 };
     },
+    stackRawJpegPairs: () => ({ status: 204 }),
 
     getAllAlbums: ({ params = {} }) => ({ json: data.albumList(params.assetId) }),
     createAlbum: ({ body }) => ({ status: 201, json: data.createAlbum(body) }),
