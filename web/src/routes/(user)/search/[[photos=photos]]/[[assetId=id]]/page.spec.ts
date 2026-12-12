@@ -1,11 +1,11 @@
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
 import { searchManager } from '#lib/managers/search-manager.svelte.ts';
+import { searchResultsOrderManager } from '#lib/managers/search-results-order-manager.svelte.ts';
 import { Route } from '#lib/route.ts';
-import { locale, searchResultsOrder } from '#lib/stores/preferences.store.ts';
+import { locale } from '#lib/stores/preferences.store.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
 import { AssetOrder } from '@immich/sdk';
-import { get } from 'svelte/store';
 import { afterEach, beforeEach, describe, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import Page from './+page.svelte';
@@ -70,7 +70,8 @@ describe('results in date order', () => {
 
   afterEach(() => {
     locale.set('default');
-    searchResultsOrder.set(AssetOrder.Desc);
+    sessionStorage.removeItem('search-results-order');
+    searchResultsOrderManager.reset();
   });
 
   test('groups metadata results under day headings, newest first', async ({ data, router, render, settle, api }) => {
@@ -144,12 +145,12 @@ describe('results in date order', () => {
     expect(api.searchAssets.calls.at(-1)?.body).toMatchObject({ order: AssetOrder.Asc });
     await expect.poll(headingTexts).toEqual(['Tue, Jun 1, 2021', 'Sat, Jan 1, 2022']);
     await expect.element(orderSelect()).toHaveTextContent('oldest_first');
-    expect(get(searchResultsOrder)).toBe(AssetOrder.Asc);
-    expect(JSON.parse(sessionStorage.getItem('search-results-order') ?? 'null')).toBe(AssetOrder.Asc);
+    expect(searchResultsOrderManager.order).toBe(AssetOrder.Asc);
+    expect(sessionStorage.getItem('search-results-order')).toBe(AssetOrder.Asc);
   });
 
   test('a saved order is used for the next search', async ({ data, router, render, settle, api }) => {
-    searchResultsOrder.set(AssetOrder.Asc);
+    searchResultsOrderManager.order = AssetOrder.Asc;
     data.addAssets(takenAt('2022-01-01T08:00:00.000Z'));
     await router.goto(Route.search({ isFavorite: true }));
 
@@ -162,7 +163,7 @@ describe('results in date order', () => {
 
   test('smart search keeps relevance order without day headings', async ({ data, router, render, settle, api }) => {
     data.userConfig.machineLearning.enabled = true;
-    searchResultsOrder.set(AssetOrder.Asc);
+    searchResultsOrderManager.order = AssetOrder.Asc;
     data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
     await router.goto(Route.search({ query: 'beach' }));
 
@@ -230,7 +231,8 @@ describe('results in date order', () => {
   });
 
   test('an unknown saved order falls back to newest first', async ({ data, router, render, settle, api }) => {
-    searchResultsOrder.set('sideways' as AssetOrder);
+    sessionStorage.setItem('search-results-order', 'sideways');
+    searchResultsOrderManager.reset();
     data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
     await router.goto(Route.search({ isFavorite: true }));
 
