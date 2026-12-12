@@ -1,12 +1,38 @@
 import { Injectable } from '@nestjs/common';
-import type { ExpressionBuilder, Insertable, Kysely, Updateable } from 'kysely';
+import { sql, type ExpressionBuilder, type Insertable, type Kysely, type Updateable } from 'kysely';
 import { jsonArrayFrom } from 'kysely/helpers/postgres';
 import { InjectKysely } from 'nestjs-kysely';
 import { columns } from 'src/database.js';
 import { DummyValue, GenerateSql } from 'src/decorators.js';
+import { AssetType } from 'src/enum.js';
 import { DB } from 'src/schema/index.js';
 import { StackTable } from 'src/schema/tables/stack.table.js';
 import { asUuid, withDefaultVisibility } from 'src/utils/database.js';
+
+export interface RawJpegCandidateSearch {
+  ownerId: string;
+  baseName: string;
+  capturedAfter: Date;
+  capturedBefore: Date;
+}
+
+export interface RawJpegStackCreate {
+  ownerId: string;
+  primaryAssetId: string;
+  assetIds: string[];
+}
+
+const rawJpegCandidateColumns = [
+  'asset.id',
+  'asset.ownerId',
+  'asset.originalFileName',
+  'asset.originalPath',
+  'asset.libraryId',
+  'asset.visibility',
+  'asset.stackId',
+  'asset.deletedAt',
+  'asset_exif.dateTimeOriginal',
+] as const;
 
 export interface StackSearch {
   ownerId: string;
@@ -167,5 +193,87 @@ export class StackRepository {
   @GenerateSql({ params: [{ sourceId: DummyValue.UUID, targetId: DummyValue.UUID }] })
   merge({ sourceId, targetId }: { sourceId: string; targetId: string }) {
     return this.db.updateTable('asset').set({ stackId: targetId }).where('asset.stackId', '=', sourceId).execute();
+  }
+
+  @GenerateSql({ params: [DummyValue.UUID] })
+  getForRawJpegStack(id: string) {
+    return this.db
+      .selectFrom('asset')
+      .innerJoin('asset_exif', 'asset_exif.assetId', 'asset.id')
+      .select(rawJpegCandidateColumns)
+      .where('asset.id', '=', asUuid(id))
+      .where('asset.type', '=', AssetType.Image)
+      .executeTakeFirst();
+  }
+
+  @GenerateSql({
+    params: [
+      {
+        ownerId: DummyValue.UUID,
+        baseName: DummyValue.STRING,
+        capturedAfter: DummyValue.DATE,
+        capturedBefore: DummyValue.DATE,
+      },
+    ],
+  })
+  getRawJpegCandidates({ ownerId, baseName, capturedAfter, capturedBefore }: RawJpegCandidateSearch) {
+    return this.db
+      .selectFrom('asset')
+      .innerJoin('asset_exif', 'asset_exif.assetId', 'asset.id')
+      .select(rawJpegCandidateColumns)
+      .where('asset.ownerId', '=', asUuid(ownerId))
+      .where('asset.deletedAt', 'is', null)
+      .where('asset.type', '=', AssetType.Image)
+      .where('asset_exif.dateTimeOriginal', '>=', capturedAfter)
+      .where('asset_exif.dateTimeOriginal', '<=', capturedBefore)
+      .where(sql<string>`lower(regexp_replace("asset"."originalFileName", '\\.[^.]*$', ''))`, '=', baseName)
+      .$call(withDefaultVisibility)
+      .execute();
+  }
+
+  @GenerateSql({ params: [DummyValue.UUID], stream: true })
+  streamUnstackedImages(ownerId: string) {
+    return this.db
+      .selectFrom('asset')
+      .select(['asset.id', 'asset.originalFileName'])
+      .where('asset.ownerId', '=', asUuid(ownerId))
+      .where('asset.deletedAt', 'is', null)
+      .where('asset.stackId', 'is', null)
+      .where('asset.type', '=', AssetType.Image)
+      .$call(withDefaultVisibility)
+      .stream();
+  }
+
+  createRawJpegStack({ ownerId, primaryAssetId, assetIds }: RawJpegStackCreate): Promise<string | undefined> {
+    return this.db.transaction().execute(async (tx) => {
+      const unstacked = await tx
+        .selectFrom('asset')
+        .select('asset.id')
+        .where('asset.id', 'in', assetIds)
+        .where('asset.ownerId', '=', ownerId)
+        .where('asset.stackId', 'is', null)
+        .where('asset.deletedAt', 'is', null)
+        .orderBy('asset.id')
+        .forUpdate()
+        .execute();
+
+      if (unstacked.length !== assetIds.length) {
+        return;
+      }
+
+      const stack = await tx
+        .insertInto('stack')
+        .values({ ownerId, primaryAssetId })
+        .returning('id')
+        .executeTakeFirstOrThrow();
+
+      await tx
+        .updateTable('asset')
+        .set({ stackId: stack.id, updatedAt: new Date() })
+        .where('asset.id', 'in', assetIds)
+        .execute();
+
+      return stack.id;
+    });
   }
 }

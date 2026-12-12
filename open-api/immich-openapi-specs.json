@@ -15667,6 +15667,45 @@
         "x-immich-state": "Stable"
       }
     },
+    "/stacks/raw-jpeg": {
+      "post": {
+        "description": "Queue a background job that stacks the authenticated user's RAW and JPEG or HEIC files of the same photo, with the JPEG or HEIC file as the primary asset. A pair has the same file name without extension and capture times at most two seconds apart. Assets that are already in a stack, trashed or in the locked folder are left alone, so running it again never changes existing stacks.",
+        "operationId": "stackRawJpegPairs",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Stack RAW and JPEG pairs",
+        "tags": [
+          "Stacks"
+        ],
+        "x-immich-history": [
+          {
+            "state": "Added",
+            "version": "v4.0.0"
+          },
+          {
+            "state": "Beta",
+            "version": "v4.0.0"
+          }
+        ],
+        "x-immich-permission": "stack.create",
+        "x-immich-state": "Beta"
+      }
+    },
     "/stacks/{id}": {
       "delete": {
         "description": "Delete a specific stack by its ID.",
@@ -24397,6 +24436,8 @@
           "SidecarWrite",
           "SmartSearchQueueAll",
           "SmartSearch",
+          "StackRawJpegQueueAll",
+          "StackRawJpeg",
           "StorageTemplateMigration",
           "StorageTemplateMigrationSingle",
           "TagCleanup",
@@ -31413,6 +31454,27 @@
         },
         "type": "object"
       },
+      "StacksResponse": {
+        "properties": {
+          "autoStackRawJpeg": {
+            "description": "Whether RAW and JPEG or HEIC files of the same photo are stacked automatically",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "autoStackRawJpeg"
+        ],
+        "type": "object"
+      },
+      "StacksUpdate": {
+        "properties": {
+          "autoStackRawJpeg": {
+            "description": "Whether RAW and JPEG or HEIC files of the same photo are stacked automatically",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "StatisticsSearchDto": {
         "properties": {
           "albumIds": {
@@ -36186,6 +36248,9 @@
           "sharedLinks": {
             "$ref": "#/components/schemas/SharedLinksResponse"
           },
+          "stacks": {
+            "$ref": "#/components/schemas/StacksResponse"
+          },
           "tags": {
             "$ref": "#/components/schemas/TagsResponse"
           }
@@ -36203,6 +36268,7 @@
           "ratings",
           "recentlyAdded",
           "sharedLinks",
+          "stacks",
           "tags"
         ],
         "type": "object"
@@ -36247,6 +36313,9 @@
           },
           "sharedLinks": {
             "$ref": "#/components/schemas/SharedLinksUpdate"
+          },
+          "stacks": {
+            "$ref": "#/components/schemas/StacksUpdate"
           },
           "tags": {
             "$ref": "#/components/schemas/TagsUpdate"

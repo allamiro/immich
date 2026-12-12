@@ -1,0 +1,26 @@
+import { Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { Endpoint, HistoryBuilder } from 'src/decorators.js';
+import type { AuthDto } from 'src/dtos/auth.dto.js';
+import { ApiTag, Permission } from 'src/enum.js';
+import { Auth, Authenticated } from 'src/middleware/auth.guard.js';
+import { StackRawJpegService } from 'src/services/stack-raw-jpeg.service.js';
+
+@ApiTags(ApiTag.Stacks)
+@Controller('stacks')
+export class StackRawJpegController {
+  constructor(private service: StackRawJpegService) {}
+
+  @Post('raw-jpeg')
+  @Authenticated({ permission: Permission.StackCreate })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Endpoint({
+    summary: 'Stack RAW and JPEG pairs',
+    description:
+      "Queue a background job that stacks the authenticated user's RAW and JPEG or HEIC files of the same photo, with the JPEG or HEIC file as the primary asset. A pair has the same file name without extension and capture times at most two seconds apart. Assets that are already in a stack, trashed or in the locked folder are left alone, so running it again never changes existing stacks.",
+    history: new HistoryBuilder().added('v4.0.0').beta('v4.0.0'),
+  })
+  stackRawJpegPairs(@Auth() auth: AuthDto): Promise<void> {
+    return this.service.queueForUser(auth);
+  }
+}
