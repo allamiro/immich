@@ -1,8 +1,13 @@
+import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
 import { searchManager } from '#lib/managers/search-manager.svelte.ts';
 import { Route } from '#lib/route.ts';
+import { locale, searchResultsOrder } from '#lib/stores/preferences.store.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
-import { expect } from 'vitest';
+import { AssetOrder } from '@immich/sdk';
+import { get } from 'svelte/store';
+import { afterEach, beforeEach, describe, expect } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import Page from './+page.svelte';
 import { load } from './+page.ts';
 
@@ -15,6 +20,7 @@ test.beforeEach(({ data }) => {
 
 test.afterEach(() => {
   searchManager.reset();
+  assetMultiSelectManager.clear();
 });
 
 test('removing a chip drops the tag and keeps focus in the panel', async ({ router, render, settle, app }) => {
@@ -43,4 +49,167 @@ test('untagged replaces the tags and toggling it off restores none', async ({ ro
 
   await app.search.tags.untaggedButton().click();
   expect([...(searchManager.filter.tagIds ?? [])]).toEqual([]);
+});
+
+describe('results in date order', () => {
+  const takenAt = (localDateTime: string, fileCreatedAt = localDateTime) =>
+    factory.asset({ isFavorite: true, localDateTime, fileCreatedAt });
+
+  const headings = () => page.getByRole('heading', { level: 2 });
+  const headingTexts = () =>
+    headings()
+      .elements()
+      .map((element) => element.textContent?.trim());
+  const orderSelect = () => page.getByRole('button', { name: 'display_order', exact: true });
+  const isBefore = (first: Element, second: Element) =>
+    (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+
+  beforeEach(() => {
+    locale.set('en');
+  });
+
+  afterEach(() => {
+    locale.set('default');
+    searchResultsOrder.set(AssetOrder.Desc);
+  });
+
+  test('groups metadata results under day headings, newest first', async ({ data, router, render, settle, api }) => {
+    data.addAssets([
+      takenAt('2021-06-01T09:00:00.000Z'),
+      takenAt('2022-01-01T08:00:00.000Z'),
+      takenAt('2022-01-01T20:00:00.000Z'),
+    ]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.poll(headingTexts).toEqual(['Sat, Jan 1, 2022', 'Tue, Jun 1, 2021']);
+    await expect.element(page.getByRole('heading', { level: 1, name: 'search' })).toBeInTheDocument();
+    await expect.element(orderSelect()).toHaveTextContent('newest_first');
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ order: AssetOrder.Desc }) });
+  });
+
+  test('each day heading comes right before its own photos', async ({ data, router, render, settle, app }) => {
+    const newer = takenAt('2022-01-01T08:00:00.000Z');
+    const older = takenAt('2021-06-01T09:00:00.000Z');
+    data.addAssets([newer, older]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(2);
+
+    const [newerHeading, olderHeading] = headings().elements();
+    expect(isBefore(newerHeading, app.gallery.thumbnail(newer).element())).toBe(true);
+    expect(isBefore(app.gallery.thumbnail(newer).element(), olderHeading)).toBe(true);
+    expect(isBefore(olderHeading, app.gallery.thumbnail(older).element())).toBe(true);
+  });
+
+  test('groups by the local day the photo was taken', async ({ data, router, render, settle, app }) => {
+    const eveningInLosAngeles = takenAt('2022-03-04T23:30:00.000Z', '2022-03-05T07:30:00.000Z');
+    const nightInBerlin = takenAt('2022-03-05T01:00:00.000Z', '2022-03-05T00:00:00.000Z');
+    data.addAssets([eveningInLosAngeles, nightInBerlin]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.poll(headingTexts).toEqual(['Sat, Mar 5, 2022', 'Fri, Mar 4, 2022']);
+    const [fifthHeading, fourthHeading] = headings().elements();
+    expect(isBefore(fifthHeading, app.gallery.thumbnail(nightInBerlin).element())).toBe(true);
+    expect(isBefore(app.gallery.thumbnail(nightInBerlin).element(), fourthHeading)).toBe(true);
+    expect(isBefore(fourthHeading, app.gallery.thumbnail(eveningInLosAngeles).element())).toBe(true);
+  });
+
+  test('oldest first reloads the results in ascending order and is kept for the session', async ({
+    data,
+    router,
+    render,
+    settle,
+    api,
+  }) => {
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+
+    await orderSelect().click();
+    await page.getByRole('option', { name: 'oldest_first', exact: true }).click();
+    await settle();
+
+    expect(api.searchAssets).toHaveBeenCalledWith({
+      body: expect.objectContaining({ order: AssetOrder.Asc, page: 1 }),
+    });
+    expect(api.searchAssets.calls.at(-1)?.body).toMatchObject({ order: AssetOrder.Asc });
+    await expect.poll(headingTexts).toEqual(['Tue, Jun 1, 2021', 'Sat, Jan 1, 2022']);
+    await expect.element(orderSelect()).toHaveTextContent('oldest_first');
+    expect(get(searchResultsOrder)).toBe(AssetOrder.Asc);
+    expect(JSON.parse(sessionStorage.getItem('search-results-order') ?? 'null')).toBe(AssetOrder.Asc);
+  });
+
+  test('a saved order is used for the next search', async ({ data, router, render, settle, api }) => {
+    searchResultsOrder.set(AssetOrder.Asc);
+    data.addAssets(takenAt('2022-01-01T08:00:00.000Z'));
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ order: AssetOrder.Asc }) });
+    await expect.element(orderSelect()).toHaveTextContent('oldest_first');
+  });
+
+  test('smart search keeps relevance order without day headings', async ({ data, router, render, settle, api }) => {
+    data.userConfig.machineLearning.enabled = true;
+    searchResultsOrder.set(AssetOrder.Asc);
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ query: 'beach' }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.element(page.getByText('sorted_by_relevance')).toBeVisible();
+    expect(headings().elements()).toHaveLength(0);
+    expect(orderSelect().elements()).toHaveLength(0);
+    expect(api.searchSmart).toHaveBeenCalledWith({ body: expect.not.objectContaining({ order: expect.anything() }) });
+  });
+
+  test('shift-click selects a range across days', async ({ data, router, render, settle, app }) => {
+    const first = takenAt('2022-01-02T09:00:00.000Z');
+    const middle = takenAt('2022-01-01T09:00:00.000Z');
+    const last = takenAt('2021-12-31T09:00:00.000Z');
+    const outside = takenAt('2021-12-30T09:00:00.000Z');
+    data.addAssets([first, middle, last, outside]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(4);
+
+    await app.gallery.select(first);
+    await userEvent.keyboard('{Shift>}');
+    await app.gallery.thumbnail(last).click();
+    await userEvent.keyboard('{/Shift}');
+
+    expect(assetMultiSelectManager.assets.map(({ id }) => id).toSorted()).toEqual(
+      [first.id, middle.id, last.id].toSorted(),
+    );
+  });
+
+  test('arrow keys move between photos of different days', async ({ data, router, render, settle, app }) => {
+    const newer = takenAt('2022-01-02T09:00:00.000Z');
+    const older = takenAt('2022-01-01T09:00:00.000Z');
+    data.addAssets([newer, older]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(2);
+
+    (app.gallery.thumbnail(newer).element() as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(app.gallery.thumbnail(older).element());
+
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(app.gallery.thumbnail(newer).element());
+  });
 });

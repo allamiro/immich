@@ -1,4 +1,9 @@
 import { init } from 'svelte-i18n';
+import { locators } from 'vitest/browser';
+
+locators.extend({
+  getByAssetId: (id?: string) => (id ? `[data-asset="${id}"]` : '[data-asset]'),
+});
 
 beforeAll(async () => {
   await init({ fallbackLocale: 'dev' });

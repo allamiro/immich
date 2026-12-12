@@ -2182,6 +2182,7 @@
   "sort_people_by_similarity": "Sort people by similarity",
   "sort_recent": "Most recent photo",
   "sort_title": "Title",
+  "sorted_by_relevance": "Sorted by relevance",
   "source": "Source",
   "stack": "Stack",
   "stack_action_prompt": "{count} stacked",
