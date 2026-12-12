@@ -21,7 +21,7 @@
   import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
   import { Route } from '#lib/route.ts';
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
-  import { lang, locale, searchResultsOrder } from '#lib/stores/preferences.store.ts';
+  import { lang, locale, searchResultsOrder, toSearchResultsOrder } from '#lib/stores/preferences.store.ts';
   import { handlePromiseError } from '#lib/utils.ts';
   import { groupAssetsByLocalDay } from '#lib/utils/asset-day-groups.ts';
   import { parseUtcDate } from '#lib/utils/date-time.ts';
@@ -80,7 +80,8 @@
   let terms = $derived<SearchTerms>(searchQuery ? JSON.parse(searchQuery) : {});
   let searchTermKeys = $derived(getObjectKeys(terms));
   const isSmartSearch = $derived(('query' in terms || 'queryAssetId' in terms) && config.machineLearning.clip.enabled);
-  const dayGroups = $derived(isSmartSearch ? undefined : groupAssetsByLocalDay(searchResultAssets, $searchResultsOrder));
+  const resultsOrder = $derived(toSearchResultsOrder($searchResultsOrder));
+  const dayGroups = $derived(isSmartSearch ? undefined : groupAssetsByLocalDay(searchResultAssets, resultsOrder));
 
   const orderOptions = $derived([
     { label: $t('newest_first'), value: AssetOrder.Desc },
@@ -88,7 +89,7 @@
   ]);
 
   const setResultsOrder = (order: AssetOrder) => {
-    if (order === $searchResultsOrder) {
+    if (order === resultsOrder) {
       return;
     }
     $searchResultsOrder = order;
@@ -166,7 +167,7 @@
     isLoading = true;
     const request = searchRequest;
     const smartSearch = isSmartSearch;
-    const order = $searchResultsOrder;
+    const order = resultsOrder;
 
     const searchDto: SearchTerms = {
       page: nextPage,
@@ -371,7 +372,7 @@
 >
   <section id="search-content">
     <h1 class="sr-only">{$t('search')}</h1>
-    {#if searchResultAssets.length > 0}
+    {#if !isSmartSearch || searchResultAssets.length > 0}
       <div class="flex min-h-11 items-center justify-end pb-2">
         {#if isSmartSearch}
           <Text size="small" color="muted">{$t('sorted_by_relevance')}</Text>
@@ -380,13 +381,15 @@
             <Select
               class="flex-row items-center gap-3 whitespace-nowrap"
               size="medium"
-              value={$searchResultsOrder}
+              value={resultsOrder}
               options={orderOptions}
               onChange={setResultsOrder}
             />
           </Field>
         {/if}
       </div>
+    {/if}
+    {#if searchResultAssets.length > 0}
       <div bind:this={galleryElement}>
         <GalleryViewer
           assets={searchResultAssets}

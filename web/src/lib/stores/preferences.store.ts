@@ -124,8 +124,13 @@ export const placesViewSettings = persisted<PlacesViewSettings>('places-view-set
   collapsedGroups: {},
 });
 
-export const searchResultsOrder = persisted<AssetOrder>('search-results-order', AssetOrder.Desc, {
+export const toSearchResultsOrder = (value: unknown): AssetOrder =>
+  value === AssetOrder.Asc ? AssetOrder.Asc : AssetOrder.Desc;
+
+export const searchResultsOrder = persisted<AssetOrder, unknown>('search-results-order', AssetOrder.Desc, {
   storage: 'session',
+  beforeRead: toSearchResultsOrder,
+  onParseError: () => {},
 });
 
 export const showDeleteModal = persisted<boolean>('delete-confirm-dialog', true, {});

@@ -212,4 +212,98 @@ describe('results in date order', () => {
     await userEvent.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(app.gallery.thumbnail(newer).element());
   });
+
+  test('the order control keeps focus while the new order loads', async ({ data, router, render, settle }) => {
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    const control = orderSelect().element();
+
+    await orderSelect().click();
+    await page.getByRole('option', { name: 'oldest_first', exact: true }).click();
+    await settle();
+
+    expect(orderSelect().element()).toBe(control);
+    expect(document.activeElement).toBe(control);
+    await expect.poll(headingTexts).toEqual(['Tue, Jun 1, 2021', 'Sat, Jan 1, 2022']);
+  });
+
+  test('an unknown saved order falls back to newest first', async ({ data, router, render, settle, api }) => {
+    searchResultsOrder.set('sideways' as AssetOrder);
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ order: AssetOrder.Desc }) });
+    await expect.element(orderSelect()).toHaveTextContent('newest_first');
+    await expect.poll(headingTexts).toEqual(['Sat, Jan 1, 2022', 'Tue, Jun 1, 2021']);
+  });
+
+  test('a day split over several pages gets one heading', async ({ data, router, render, settle, api, app }) => {
+    const sameDay = ['2022-01-01T20:00:00.000Z', '2022-01-01T14:00:00.000Z', '2022-01-01T08:00:00.000Z'].map(
+      (localDateTime) => takenAt(localDateTime),
+    );
+    data.addAssets(sameDay);
+    await router.goto(Route.search({ isFavorite: true, size: 2 }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.poll(() => app.gallery.thumbnails.all()).toHaveLength(3);
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ page: 2 }) });
+    await expect.poll(headingTexts).toEqual(['Sat, Jan 1, 2022']);
+  });
+
+  test('selection and arrow keys follow the local days, not the UTC order', async ({
+    data,
+    router,
+    render,
+    settle,
+    app,
+  }) => {
+    const eveningInLosAngeles = takenAt('2022-03-04T23:30:00.000Z', '2022-03-05T07:30:00.000Z');
+    const nightInBerlin = takenAt('2022-03-05T01:00:00.000Z', '2022-03-05T00:00:00.000Z');
+    const morningInLosAngeles = takenAt('2022-03-04T08:00:00.000Z', '2022-03-04T16:00:00.000Z');
+    const earlier = takenAt('2022-03-01T08:00:00.000Z');
+    data.addAssets([eveningInLosAngeles, nightInBerlin, morningInLosAngeles, earlier]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(3);
+
+    (app.gallery.thumbnail(nightInBerlin).element() as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(app.gallery.thumbnail(eveningInLosAngeles).element());
+
+    await app.gallery.select(nightInBerlin);
+    await userEvent.keyboard('{Shift>}');
+    await app.gallery.thumbnail(morningInLosAngeles).click();
+    await userEvent.keyboard('{/Shift}');
+
+    expect(assetMultiSelectManager.assets.map(({ id }) => id).toSorted()).toEqual(
+      [nightInBerlin.id, eveningInLosAngeles.id, morningInLosAngeles.id].toSorted(),
+    );
+  });
+
+  test('a day heading is not cut off by a narrow photo', async ({ data, router, render, settle }) => {
+    data.addAssets([
+      factory.asset({ isFavorite: true, width: 300, height: 3000, localDateTime: '2021-06-01T09:00:00.000Z' }),
+      factory.asset({ isFavorite: true, width: 300, height: 3000, localDateTime: '2022-01-01T08:00:00.000Z' }),
+    ]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(2);
+
+    for (const heading of headings().elements()) {
+      const title = heading.querySelector('span')!;
+      const text = document.createRange();
+      text.selectNodeContents(title);
+      expect(text.getBoundingClientRect().width).toBeLessThanOrEqual(heading.getBoundingClientRect().width);
+    }
+  });
 });

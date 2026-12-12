@@ -100,7 +100,12 @@
       containerWidth = Math.max(containerWidth, layout.containerWidth);
     }
 
-    return { boxes, sections: placedSections, containerHeight, containerWidth };
+    return {
+      boxes,
+      sections: placedSections,
+      containerHeight,
+      containerWidth: groups ? options.rowWidth : containerWidth,
+    };
   });
 
   const getStyle = (index: number) => {

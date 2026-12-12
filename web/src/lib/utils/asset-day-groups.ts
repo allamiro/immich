@@ -6,30 +6,31 @@ export type AssetGroup = {
   assets: AssetResponseDto[];
 };
 
-type AssetDayGroup = AssetGroup & { sortKey: number };
+type AssetDayGroup = AssetGroup & { day: string };
 
-const toLocalDay = (asset: AssetResponseDto) => {
+const toLocalDayKey = (asset: AssetResponseDto) => asset.localDateTime.slice(0, 10);
+
+const formatLocalDayTitle = (asset: AssetResponseDto) => {
   const { year, month, day } = fromISODateTimeUTCToObject(asset.localDateTime);
-  return { year, month, day };
+  return formatGroupTitle(fromTimelinePlainDate({ year, month, day }));
 };
 
 export const groupAssetsByLocalDay = (assets: AssetResponseDto[], order: AssetOrder): AssetGroup[] => {
-  const groups = new Map<number, AssetDayGroup>();
+  const groups = new Map<string, AssetDayGroup>();
 
   for (const asset of assets) {
-    const localDay = toLocalDay(asset);
-    const sortKey = localDay.year * 10_000 + localDay.month * 100 + localDay.day;
-    let group = groups.get(sortKey);
+    const day = toLocalDayKey(asset);
+    let group = groups.get(day);
     if (!group) {
-      group = { sortKey, title: formatGroupTitle(fromTimelinePlainDate(localDay)), assets: [] };
-      groups.set(sortKey, group);
+      group = { day, title: formatLocalDayTitle(asset), assets: [] };
+      groups.set(day, group);
     }
     group.assets.push(asset);
   }
 
   const direction = order === AssetOrder.Asc ? 1 : -1;
   return [...groups.values()]
-    .sort((a, b) => direction * (a.sortKey - b.sortKey))
+    .sort((a, b) => direction * (a.day < b.day ? -1 : 1))
     .map(({ title, assets }) => ({ title, assets }));
 };
 
