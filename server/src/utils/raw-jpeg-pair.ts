@@ -4,9 +4,21 @@ import { mimeTypes } from 'src/utils/mime-types.js';
 
 export const RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS = 2000;
 
+export const RAW_JPEG_MAX_TIME_ZONE_DIFFERENCE_MS = 26 * 60 * 60 * 1000;
+
+const notCameraRawExtensions = new Set(['.psd', '.cin']);
+
+export const rawJpegRawExtensions = Object.keys(mimeTypes.raw).filter(
+  (extension) => !notCameraRawExtensions.has(extension),
+);
+
+const rawExtensions = new Set(rawJpegRawExtensions);
+
 const displayExtensions = new Set(['.jpg', '.jpeg', '.jpe', '.jfif', '.heic', '.heif', '.hif']);
 
-const pairableVisibilities = new Set<AssetVisibility>([AssetVisibility.Timeline, AssetVisibility.Archive]);
+export const rawJpegPairableVisibilities = [AssetVisibility.Timeline, AssetVisibility.Archive];
+
+const pairableVisibilities = new Set<AssetVisibility>(rawJpegPairableVisibilities);
 
 export type RawJpegCandidate = {
   id: string;
@@ -17,7 +29,10 @@ export type RawJpegCandidate = {
   visibility: AssetVisibility;
   stackId: string | null;
   deletedAt: Date | null;
+  localDateTime: Date;
   dateTimeOriginal: Date | null;
+  make: string | null;
+  model: string | null;
 };
 
 export type RawJpegPair = {
@@ -25,19 +40,32 @@ export type RawJpegPair = {
   assetIds: [string, string];
 };
 
-export const isRawFile = (fileName: string) => mimeTypes.isRaw(fileName);
+const getExtension = (fileName: string) => parse(fileName.normalize('NFC')).ext.toLowerCase();
 
-export const isRawJpegDisplayFile = (fileName: string) => displayExtensions.has(parse(fileName).ext.toLowerCase());
+export const isRawFile = (fileName: string) => rawExtensions.has(getExtension(fileName));
+
+export const isRawJpegDisplayFile = (fileName: string) => displayExtensions.has(getExtension(fileName));
 
 export const isRawJpegPairable = (fileName: string) => isRawFile(fileName) || isRawJpegDisplayFile(fileName);
 
-export const getRawJpegBaseName = (fileName: string) => parse(fileName).name.toLowerCase();
+export const getRawJpegBaseName = (fileName: string) => parse(fileName.normalize('NFC')).name.toLowerCase();
 
 const captureTimeDifference = (a: RawJpegCandidate, b: RawJpegCandidate) =>
-  Math.abs(a.dateTimeOriginal!.getTime() - b.dateTimeOriginal!.getTime());
+  Math.abs(a.localDateTime.getTime() - b.localDateTime.getTime());
 
 const isInSameFolder = (a: RawJpegCandidate, b: RawJpegCandidate) =>
   a.libraryId === b.libraryId && (a.libraryId === null || dirname(a.originalPath) === dirname(b.originalPath));
+
+const normalizeCameraValue = (value: string | null) => value?.trim().toLowerCase() || null;
+
+const isSameCameraValue = (a: string | null, b: string | null) => {
+  const left = normalizeCameraValue(a);
+  const right = normalizeCameraValue(b);
+  return left === null || right === null || left === right;
+};
+
+const isSameCamera = (a: RawJpegCandidate, b: RawJpegCandidate) =>
+  isSameCameraValue(a.make, b.make) && isSameCameraValue(a.model, b.model);
 
 export const findRawJpegPair = (asset: RawJpegCandidate, candidates: RawJpegCandidate[]): RawJpegPair | undefined => {
   if (!asset.dateTimeOriginal) {
@@ -52,6 +80,7 @@ export const findRawJpegPair = (asset: RawJpegCandidate, candidates: RawJpegCand
       candidate.deletedAt === null &&
       pairableVisibilities.has(candidate.visibility) &&
       candidate.dateTimeOriginal !== null &&
+      isInSameFolder(asset, candidate) &&
       getRawJpegBaseName(candidate.originalFileName) === baseName &&
       isRawJpegPairable(candidate.originalFileName) &&
       captureTimeDifference(asset, candidate) <= RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
@@ -74,7 +103,7 @@ export const findRawJpegPair = (asset: RawJpegCandidate, candidates: RawJpegCand
     raw.stackId === null &&
     display.stackId === null &&
     raw.visibility === display.visibility &&
-    isInSameFolder(raw, display) &&
+    isSameCamera(raw, display) &&
     captureTimeDifference(raw, display) <= RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
 
   if (!canStack) {

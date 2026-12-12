@@ -332,8 +332,6 @@ export type JobItem =
   | { name: JobName.UserDeleteCheck; data?: IBaseJob }
   | { name: JobName.UserDelete; data: IEntityJob }
   | { name: JobName.UserSyncUsage; data?: IBaseJob }
-
-  // Stacks
   | { name: JobName.StackRawJpegQueueAll; data: IUserJob }
   | { name: JobName.StackRawJpeg; data: IEntityJob }
 

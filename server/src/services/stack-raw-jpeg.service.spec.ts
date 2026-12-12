@@ -18,7 +18,10 @@ const candidate = (originalFileName: string, overrides: Partial<RawJpegCandidate
   visibility: AssetVisibility.Timeline,
   stackId: null,
   deletedAt: null,
+  localDateTime: capturedAt,
   dateTimeOriginal: capturedAt,
+  make: null,
+  model: null,
   ...overrides,
 });
 
@@ -72,19 +75,36 @@ describe(StackRawJpegService.name, () => {
 
       expect(mocks.job.queue).toHaveBeenCalledWith({ name: JobName.StackRawJpeg, data: { id: 'asset-1' } });
     });
+
+    it.each(['sidecar-write', 'copy', 'edit', undefined] as const)(
+      'does nothing when metadata was read again after %s',
+      async (source) => {
+        mocks.user.getMetadata.mockResolvedValue([
+          { key: UserMetadataKey.Preferences, value: { stacks: { autoStackRawJpeg: true } } },
+        ]);
+
+        await sut.onAssetMetadataExtracted({ assetId: 'asset-1', userId: ownerId, source });
+
+        expect(mocks.user.getMetadata).not.toHaveBeenCalled();
+        expect(mocks.job.queue).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe('handleQueueAll', () => {
     it('queues a check for every unstacked RAW file of the user', async () => {
       const raw = candidate('IMG_0001.CR3');
       const dng = candidate('IMG_0002.dng');
-      mocks.stack.streamUnstackedImages.mockReturnValue(
-        makeStream([raw, candidate('IMG_0001.JPG'), dng, candidate('IMG_0003.HEIC'), candidate('IMG_0004.png')]),
-      );
+      mocks.stack.streamUnstackedImages.mockReturnValue(makeStream([raw, dng]));
 
       await expect(sut.handleQueueAll({ userId: ownerId })).resolves.toBe(JobStatus.Success);
 
-      expect(mocks.stack.streamUnstackedImages).toHaveBeenCalledWith(ownerId);
+      const [, extensions] = mocks.stack.streamUnstackedImages.mock.calls[0];
+      expect(mocks.stack.streamUnstackedImages).toHaveBeenCalledWith(ownerId, expect.any(Array));
+      expect(extensions).toEqual(expect.arrayContaining(['.cr2', '.cr3', '.dng', '.nef', '.arw']));
+      expect(extensions).not.toContain('.psd');
+      expect(extensions).not.toContain('.cin');
+      expect(extensions).not.toContain('.jpg');
       expect(mocks.job.queueAll).toHaveBeenCalledWith([
         { name: JobName.StackRawJpeg, data: { id: raw.id } },
         { name: JobName.StackRawJpeg, data: { id: dng.id } },
@@ -94,8 +114,8 @@ describe(StackRawJpegService.name, () => {
 
   describe('handleStackRawJpeg', () => {
     it('stacks a RAW and JPEG pair with the JPEG as primary', async () => {
-      const raw = candidate('IMG_0001.CR3');
-      const jpeg = candidate('IMG_0001.JPG', { dateTimeOriginal: new Date(capturedAt.getTime() + 1500) });
+      const raw = candidate('IMG_0001.CR3', { localDateTime: new Date('2026-05-01T12:00:00.000Z') });
+      const jpeg = candidate('IMG_0001.JPG', { localDateTime: new Date('2026-05-01T12:00:01.500Z') });
       mocks.stack.getForRawJpegStack.mockResolvedValue(raw);
       mocks.stack.getRawJpegCandidates.mockResolvedValue([raw, jpeg]);
       mocks.stack.createRawJpegStack.mockResolvedValue('stack-1');
@@ -104,9 +124,10 @@ describe(StackRawJpegService.name, () => {
 
       expect(mocks.stack.getRawJpegCandidates).toHaveBeenCalledWith({
         ownerId,
-        baseName: 'img_0001',
-        capturedAfter: new Date('2026-05-01T09:59:58.000Z'),
-        capturedBefore: new Date('2026-05-01T10:00:02.000Z'),
+        createdAfter: new Date('2026-04-30T07:59:58.000Z'),
+        createdBefore: new Date('2026-05-02T12:00:02.000Z'),
+        localAfter: new Date('2026-05-01T11:59:58.000Z'),
+        localBefore: new Date('2026-05-01T12:00:02.000Z'),
       });
       expect(mocks.stack.createRawJpegStack).toHaveBeenCalledWith({
         ownerId,
