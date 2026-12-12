@@ -383,6 +383,29 @@ export class AlbumRepository {
     await this.db.deleteFrom('album').where('id', '=', id).execute();
   }
 
+  @GenerateSql({ params: [DummyValue.UUID] })
+  deleteIfEmpty(id: string): Promise<boolean> {
+    return this.db.transaction().execute(async (tx) => {
+      const album = await tx.selectFrom('album').select('id').where('id', '=', id).forUpdate().executeTakeFirst();
+      if (!album) {
+        return false;
+      }
+
+      const albumAsset = await tx
+        .selectFrom('album_asset')
+        .select('assetId')
+        .where('albumId', '=', id)
+        .limit(1)
+        .executeTakeFirst();
+      if (albumAsset) {
+        return false;
+      }
+
+      await tx.deleteFrom('album').where('id', '=', id).execute();
+      return true;
+    });
+  }
+
   @Chunked({ chunkSize: 30_000 })
   async addAssetIdsToAlbums(values: { albumId: string; assetId: string }[]): Promise<void> {
     if (values.length === 0) {

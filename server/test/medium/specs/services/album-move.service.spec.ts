@@ -1,3 +1,4 @@
+import { BadRequestException, ConflictException } from '@nestjs/common';
 import { Kysely, sql } from 'kysely';
 import { BulkIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
 import { AlbumUserRole, AssetVisibility } from 'src/enum.js';
@@ -37,6 +38,88 @@ beforeAll(async () => {
 });
 
 describe(AlbumMoveService.name, () => {
+  describe('deleteIfEmpty', () => {
+    it('should delete an empty album', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const auth = factory.auth({ user });
+      const { asset } = await ctx.newAsset({ ownerId: user.id });
+      const { album } = await ctx.newAlbum({ ownerId: user.id, albumThumbnailAssetId: asset.id });
+
+      await expect(sut.deleteIfEmpty(auth, album.id)).resolves.toBeUndefined();
+
+      await expect(ctx.get(AlbumRepository).getById(album.id, user.id)).resolves.toBeUndefined();
+      await expect(ctx.get(AssetRepository).getByIds([asset.id])).resolves.toHaveLength(1);
+    });
+
+    it('should keep an album that still has assets', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const auth = factory.auth({ user });
+      const { asset } = await ctx.newAsset({ ownerId: user.id, deletedAt: new Date() });
+      const { album } = await ctx.newAlbum({ ownerId: user.id }, [asset.id]);
+
+      await expect(sut.deleteIfEmpty(auth, album.id)).rejects.toBeInstanceOf(ConflictException);
+
+      await expect(ctx.get(AlbumRepository).getById(album.id, user.id)).resolves.toMatchObject({ id: album.id });
+      await expect(ctx.get(AlbumRepository).getAssetIds(album.id, [asset.id])).resolves.toEqual(new Set([asset.id]));
+    });
+
+    it('should not let a shared user delete the album', async () => {
+      const { sut, ctx } = setup();
+      const { user: owner } = await ctx.newUser();
+      const { user: editor } = await ctx.newUser();
+      const { album } = await ctx.newAlbum({ ownerId: owner.id });
+      await ctx.newAlbumUser({ albumId: album.id, userId: editor.id, role: AlbumUserRole.Editor });
+
+      await expect(sut.deleteIfEmpty(factory.auth({ user: editor }), album.id)).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+
+      await expect(ctx.get(AlbumRepository).getById(album.id, owner.id)).resolves.toMatchObject({ id: album.id });
+    });
+
+    it('should not delete an album of another user', async () => {
+      const { sut, ctx } = setup();
+      const { user: owner } = await ctx.newUser();
+      const { user: other } = await ctx.newUser();
+      const { album } = await ctx.newAlbum({ ownerId: owner.id });
+
+      await expect(sut.deleteIfEmpty(factory.auth({ user: other }), album.id)).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+
+      await expect(ctx.get(AlbumRepository).getById(album.id, owner.id)).resolves.toMatchObject({ id: album.id });
+    });
+
+    it('should keep the album when an asset is added while the deletion waits for the lock', async () => {
+      const database = await getKyselyDB();
+      const { sut, ctx } = setup(database);
+      const { user } = await ctx.newUser();
+      const auth = factory.auth({ user });
+      const { asset } = await ctx.newAsset({ ownerId: user.id });
+      const { album } = await ctx.newAlbum({ ownerId: user.id });
+
+      const isWaitingForLock = async () => {
+        const { rows } = await sql<{ count: number }>`
+          select count(*)::int as "count" from pg_stat_activity
+          where datname = current_database() and wait_event_type = 'Lock' and query ilike '%for update%'
+        `.execute(database);
+        return rows[0].count > 0;
+      };
+
+      let deletion: Promise<void> | undefined;
+      await database.transaction().execute(async (tx) => {
+        await tx.insertInto('album_asset').values({ albumId: album.id, assetId: asset.id }).execute();
+        deletion = sut.deleteIfEmpty(auth, album.id);
+        await vi.waitFor(async () => expect(await isWaitingForLock()).toBe(true), { timeout: 5000, interval: 20 });
+      });
+
+      await expect(deletion).rejects.toBeInstanceOf(ConflictException);
+      await expect(ctx.get(AlbumRepository).getAssetIds(album.id, [asset.id])).resolves.toEqual(new Set([asset.id]));
+    });
+  });
+
   describe('moveAssets', () => {
     it('should move assets from the source album to the target album', async () => {
       const { sut, ctx } = setup();
