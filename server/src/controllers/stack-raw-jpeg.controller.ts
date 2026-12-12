@@ -17,7 +17,7 @@ export class StackRawJpegController {
   @Endpoint({
     summary: 'Stack RAW and JPEG pairs',
     description:
-      "Queue a background job that stacks the authenticated user's RAW and JPEG or HEIC files of the same photo, with the JPEG or HEIC file as the primary asset. A pair has the same file name without extension and capture times at most two seconds apart. Assets that are already in a stack, trashed or in the locked folder are left alone, so running it again never changes existing stacks.",
+      "Queue a background job that stacks the authenticated user's RAW and JPEG or HEIC files of the same photo, with the JPEG or HEIC file as the primary asset. A pair has the same file name without extension, the same camera when both files record one, and local capture times at most two seconds apart. Pairs that were unstacked before are stacked again. Assets that are already in a stack, trashed or in the locked folder are left alone, so existing stacks never change.",
     history: new HistoryBuilder().added('v4.0.0').beta('v4.0.0'),
   })
   stackRawJpegPairs(@Auth() auth: AuthDto): Promise<void> {

@@ -9,10 +9,10 @@ import { batched } from 'src/utils/misc.js';
 import { getPreferences } from 'src/utils/preferences.js';
 import {
   RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS,
+  RAW_JPEG_MAX_TIME_ZONE_DIFFERENCE_MS,
   findRawJpegPair,
-  getRawJpegBaseName,
-  isRawFile,
   isRawJpegPairable,
+  rawJpegRawExtensions,
 } from 'src/utils/raw-jpeg-pair.js';
 
 @Injectable()
@@ -22,7 +22,11 @@ export class StackRawJpegService extends BaseService {
   }
 
   @OnEvent({ name: 'AssetMetadataExtracted' })
-  async onAssetMetadataExtracted({ assetId, userId }: ArgOf<'AssetMetadataExtracted'>) {
+  async onAssetMetadataExtracted({ assetId, userId, source }: ArgOf<'AssetMetadataExtracted'>) {
+    if (source !== 'upload') {
+      return;
+    }
+
     const metadata = await this.userRepository.getMetadata(userId);
     if (!getPreferences(metadata).stacks.autoStackRawJpeg) {
       return;
@@ -33,9 +37,9 @@ export class StackRawJpegService extends BaseService {
 
   @OnJob({ name: JobName.StackRawJpegQueueAll, queue: QueueName.BackgroundTask })
   async handleQueueAll({ userId }: JobOf<JobName.StackRawJpegQueueAll>): Promise<JobStatus> {
-    for await (const assets of batched(this.stackRepository.streamUnstackedImages(userId))) {
-      const raws = assets.filter(({ originalFileName }) => isRawFile(originalFileName));
-      await this.jobRepository.queueAll(raws.map(({ id }) => ({ name: JobName.StackRawJpeg, data: { id } })));
+    const raws = this.stackRepository.streamUnstackedImages(userId, rawJpegRawExtensions);
+    for await (const assets of batched(raws)) {
+      await this.jobRepository.queueAll(assets.map(({ id }) => ({ name: JobName.StackRawJpeg, data: { id } })));
     }
 
     return JobStatus.Success;
@@ -49,11 +53,14 @@ export class StackRawJpegService extends BaseService {
     }
 
     const capturedAt = asset.dateTimeOriginal.getTime();
+    const capturedAtLocal = asset.localDateTime.getTime();
+    const createdWindow = RAW_JPEG_MAX_TIME_ZONE_DIFFERENCE_MS + RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
     const candidates = await this.stackRepository.getRawJpegCandidates({
       ownerId: asset.ownerId,
-      baseName: getRawJpegBaseName(asset.originalFileName),
-      capturedAfter: new Date(capturedAt - RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
-      capturedBefore: new Date(capturedAt + RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
+      createdAfter: new Date(capturedAt - createdWindow),
+      createdBefore: new Date(capturedAt + createdWindow),
+      localAfter: new Date(capturedAtLocal - RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
+      localBefore: new Date(capturedAtLocal + RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
     });
 
     const pair = findRawJpegPair(asset, candidates);

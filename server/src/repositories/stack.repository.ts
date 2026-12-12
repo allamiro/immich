@@ -8,12 +8,14 @@ import { AssetType } from 'src/enum.js';
 import { DB } from 'src/schema/index.js';
 import { StackTable } from 'src/schema/tables/stack.table.js';
 import { asUuid, withDefaultVisibility } from 'src/utils/database.js';
+import { rawJpegPairableVisibilities } from 'src/utils/raw-jpeg-pair.js';
 
 export interface RawJpegCandidateSearch {
   ownerId: string;
-  baseName: string;
-  capturedAfter: Date;
-  capturedBefore: Date;
+  createdAfter: Date;
+  createdBefore: Date;
+  localAfter: Date;
+  localBefore: Date;
 }
 
 export interface RawJpegStackCreate {
@@ -31,7 +33,10 @@ const rawJpegCandidateColumns = [
   'asset.visibility',
   'asset.stackId',
   'asset.deletedAt',
+  'asset.localDateTime',
   'asset_exif.dateTimeOriginal',
+  'asset_exif.make',
+  'asset_exif.model',
 ] as const;
 
 export interface StackSearch {
@@ -210,29 +215,32 @@ export class StackRepository {
     params: [
       {
         ownerId: DummyValue.UUID,
-        baseName: DummyValue.STRING,
-        capturedAfter: DummyValue.DATE,
-        capturedBefore: DummyValue.DATE,
+        createdAfter: DummyValue.DATE,
+        createdBefore: DummyValue.DATE,
+        localAfter: DummyValue.DATE,
+        localBefore: DummyValue.DATE,
       },
     ],
   })
-  getRawJpegCandidates({ ownerId, baseName, capturedAfter, capturedBefore }: RawJpegCandidateSearch) {
+  getRawJpegCandidates({ ownerId, createdAfter, createdBefore, localAfter, localBefore }: RawJpegCandidateSearch) {
     return this.db
       .selectFrom('asset')
       .innerJoin('asset_exif', 'asset_exif.assetId', 'asset.id')
       .select(rawJpegCandidateColumns)
       .where('asset.ownerId', '=', asUuid(ownerId))
+      .where('asset.fileCreatedAt', '>=', createdAfter)
+      .where('asset.fileCreatedAt', '<=', createdBefore)
+      .where('asset.localDateTime', '>=', localAfter)
+      .where('asset.localDateTime', '<=', localBefore)
       .where('asset.deletedAt', 'is', null)
       .where('asset.type', '=', AssetType.Image)
-      .where('asset_exif.dateTimeOriginal', '>=', capturedAfter)
-      .where('asset_exif.dateTimeOriginal', '<=', capturedBefore)
-      .where(sql<string>`lower(regexp_replace("asset"."originalFileName", '\\.[^.]*$', ''))`, '=', baseName)
+      .where('asset_exif.dateTimeOriginal', 'is not', null)
       .$call(withDefaultVisibility)
       .execute();
   }
 
-  @GenerateSql({ params: [DummyValue.UUID], stream: true })
-  streamUnstackedImages(ownerId: string) {
+  @GenerateSql({ params: [DummyValue.UUID, ['.cr2', '.nef']], stream: true })
+  streamUnstackedImages(ownerId: string, extensions: string[]) {
     return this.db
       .selectFrom('asset')
       .select(['asset.id', 'asset.originalFileName'])
@@ -240,6 +248,7 @@ export class StackRepository {
       .where('asset.deletedAt', 'is', null)
       .where('asset.stackId', 'is', null)
       .where('asset.type', '=', AssetType.Image)
+      .where(sql<string>`lower(substring("asset"."originalFileName" from '\\.[^.]*$'))`, 'in', extensions)
       .$call(withDefaultVisibility)
       .stream();
   }
@@ -248,16 +257,18 @@ export class StackRepository {
     return this.db.transaction().execute(async (tx) => {
       const unstacked = await tx
         .selectFrom('asset')
-        .select('asset.id')
+        .select(['asset.id', 'asset.visibility'])
         .where('asset.id', 'in', assetIds)
         .where('asset.ownerId', '=', ownerId)
         .where('asset.stackId', 'is', null)
         .where('asset.deletedAt', 'is', null)
+        .where('asset.visibility', 'in', rawJpegPairableVisibilities)
         .orderBy('asset.id')
         .forUpdate()
         .execute();
 
-      if (unstacked.length !== assetIds.length) {
+      const visibilities = new Set(unstacked.map(({ visibility }) => visibility));
+      if (unstacked.length !== assetIds.length || visibilities.size !== 1) {
         return;
       }
 

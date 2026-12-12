@@ -2,6 +2,7 @@ import { Kysely } from 'kysely';
 import { AssetVisibility, JobName, JobStatus, UserMetadataKey } from 'src/enum.js';
 import { EventRepository } from 'src/repositories/event.repository.js';
 import { JobRepository } from 'src/repositories/job.repository.js';
+import { LibraryRepository } from 'src/repositories/library.repository.js';
 import { LoggingRepository } from 'src/repositories/logging.repository.js';
 import { StackRepository } from 'src/repositories/stack.repository.js';
 import { UserRepository } from 'src/repositories/user.repository.js';
@@ -15,7 +16,7 @@ let defaultDatabase: Kysely<DB>;
 const setup = () => {
   const medium = newMediumService(StackRawJpegService, {
     database: defaultDatabase,
-    real: [StackRepository, UserRepository],
+    real: [LibraryRepository, StackRepository, UserRepository],
     mock: [EventRepository, JobRepository, LoggingRepository],
   });
   medium.ctx.getMock(EventRepository).emit.mockResolvedValue();
@@ -26,24 +27,37 @@ type Context = ReturnType<typeof setup>['ctx'];
 
 const capturedAt = new Date('2026-05-01T10:00:00.000Z');
 
+type PhotoOptions = {
+  dateTimeOriginal?: Date;
+  localDateTime?: Date;
+  make?: string;
+  model?: string;
+  visibility?: AssetVisibility;
+  deletedAt?: Date;
+  libraryId?: string;
+  originalPath?: string;
+};
+
 const newPhoto = async (
   ctx: Context,
   ownerId: string,
   originalFileName: string,
-  {
-    dateTimeOriginal = capturedAt,
-    ...assetOptions
-  }: { dateTimeOriginal?: Date; visibility?: AssetVisibility; deletedAt?: Date } = {},
+  { dateTimeOriginal = capturedAt, localDateTime = dateTimeOriginal, make, model, ...assetOptions }: PhotoOptions = {},
 ) => {
   const { asset } = await ctx.newAsset({
     ownerId,
     originalFileName,
     originalPath: `/data/upload/${ownerId}/${originalFileName}`,
+    fileCreatedAt: dateTimeOriginal,
+    localDateTime,
     ...assetOptions,
   });
-  await ctx.newExif({ assetId: asset.id, dateTimeOriginal });
+  await ctx.newExif({ assetId: asset.id, dateTimeOriginal, make, model });
   return asset;
 };
+
+const newLibrary = (ctx: Context, ownerId: string) =>
+  ctx.get(LibraryRepository).create({ ownerId, name: 'library', importPaths: [], exclusionPatterns: [] });
 
 const getStacks = (ctx: Context, ownerId: string) =>
   ctx.database.selectFrom('stack').select(['id', 'primaryAssetId']).where('ownerId', '=', ownerId).execute();
@@ -173,6 +187,74 @@ describe(StackRawJpegService.name, () => {
       await expect(sut.handleStackRawJpeg({ id: raw.id })).resolves.toBe(JobStatus.Skipped);
       await expect(getStacks(ctx, user.id)).resolves.toEqual([]);
     });
+
+    it('stacks an archived pair but not an archived file with one in the timeline', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const archivedRaw = await newPhoto(ctx, user.id, 'IMG_0020.CR3', { visibility: AssetVisibility.Archive });
+      const archivedJpeg = await newPhoto(ctx, user.id, 'IMG_0020.JPG', { visibility: AssetVisibility.Archive });
+      const mixedRaw = await newPhoto(ctx, user.id, 'IMG_0021.CR3', { visibility: AssetVisibility.Archive });
+      await newPhoto(ctx, user.id, 'IMG_0021.JPG');
+
+      await expect(sut.handleStackRawJpeg({ id: archivedRaw.id })).resolves.toBe(JobStatus.Success);
+      await expect(sut.handleStackRawJpeg({ id: mixedRaw.id })).resolves.toBe(JobStatus.Skipped);
+
+      await expect(getStacks(ctx, user.id)).resolves.toEqual([
+        { id: expect.any(String), primaryAssetId: archivedJpeg.id },
+      ]);
+    });
+
+    it('stacks external library files in the same folder only', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const library = await newLibrary(ctx, user.id);
+      const inLibrary = (originalPath: string) => ({ libraryId: library.id, originalPath });
+      const raw = await newPhoto(ctx, user.id, 'IMG_0022.CR3', inLibrary('/photos/2026/IMG_0022.CR3'));
+      const jpeg = await newPhoto(ctx, user.id, 'IMG_0022.JPG', inLibrary('/photos/2026/IMG_0022.JPG'));
+      await newPhoto(ctx, user.id, 'IMG_0022.JPG', inLibrary('/photos/backup/IMG_0022.JPG'));
+      const lonelyRaw = await newPhoto(ctx, user.id, 'IMG_0023.CR3', inLibrary('/photos/a/IMG_0023.CR3'));
+      await newPhoto(ctx, user.id, 'IMG_0023.JPG', inLibrary('/photos/b/IMG_0023.JPG'));
+      await newPhoto(ctx, user.id, 'IMG_0023.JPG');
+
+      await expect(sut.handleStackRawJpeg({ id: raw.id })).resolves.toBe(JobStatus.Success);
+      await expect(sut.handleStackRawJpeg({ id: lonelyRaw.id })).resolves.toBe(JobStatus.Skipped);
+
+      await expect(getStacks(ctx, user.id)).resolves.toEqual([{ id: expect.any(String), primaryAssetId: jpeg.id }]);
+    });
+
+    it('stacks a pair when only one file has a time zone', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const raw = await newPhoto(ctx, user.id, 'IMG_0024.CR3', {
+        dateTimeOriginal: new Date('2026-05-01T08:00:00Z'),
+        localDateTime: capturedAt,
+      });
+      const jpeg = await newPhoto(ctx, user.id, 'IMG_0024.JPG');
+
+      await expect(sut.handleStackRawJpeg({ id: raw.id })).resolves.toBe(JobStatus.Success);
+      await expect(getStacks(ctx, user.id)).resolves.toEqual([{ id: expect.any(String), primaryAssetId: jpeg.id }]);
+    });
+
+    it('does not stack a Photoshop file with a JPEG', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const psd = await newPhoto(ctx, user.id, 'IMG_0025.psd');
+      const jpeg = await newPhoto(ctx, user.id, 'IMG_0025.jpg');
+
+      await expect(sut.handleStackRawJpeg({ id: psd.id })).resolves.toBe(JobStatus.Skipped);
+      await expect(sut.handleStackRawJpeg({ id: jpeg.id })).resolves.toBe(JobStatus.Skipped);
+      await expect(getStacks(ctx, user.id)).resolves.toEqual([]);
+    });
+
+    it('does not stack files from different cameras', async () => {
+      const { sut, ctx } = setup();
+      const { user } = await ctx.newUser();
+      const raw = await newPhoto(ctx, user.id, 'IMG_0026.CR3', { make: 'Canon', model: 'Canon EOS R6' });
+      await newPhoto(ctx, user.id, 'IMG_0026.JPG', { make: 'Canon', model: 'Canon EOS R5' });
+
+      await expect(sut.handleStackRawJpeg({ id: raw.id })).resolves.toBe(JobStatus.Skipped);
+      await expect(getStacks(ctx, user.id)).resolves.toEqual([]);
+    });
   });
 
   describe('handleQueueAll', () => {
@@ -189,6 +271,7 @@ describe(StackRawJpegService.name, () => {
       await ctx.newStack({ ownerId: user.id }, [stackedJpeg.id, stackedRaw.id]);
       await newPhoto(ctx, user.id, 'IMG_0014.CR3', { visibility: AssetVisibility.Locked });
       await newPhoto(ctx, otherUser.id, 'IMG_0015.CR3');
+      await newPhoto(ctx, user.id, 'IMG_0016.psd');
 
       await expect(sut.handleQueueAll({ userId: user.id })).resolves.toBe(JobStatus.Success);
 
@@ -213,6 +296,22 @@ describe(StackRawJpegService.name, () => {
 
       await sut.onAssetMetadataExtracted({ assetId: 'asset-2', userId: optedIn.id, source: 'upload' });
       expect(job.queue).toHaveBeenCalledWith({ name: JobName.StackRawJpeg, data: { id: 'asset-2' } });
+    });
+
+    it('does not stack a pair again after its metadata is read again', async () => {
+      const { sut, ctx } = setup();
+      const job = ctx.getMock(JobRepository);
+      job.queue.mockResolvedValue();
+      const { user } = await ctx.newUser();
+      await ctx.get(UserRepository).upsertMetadata(user.id, {
+        key: UserMetadataKey.Preferences,
+        value: { stacks: { autoStackRawJpeg: true } },
+      });
+
+      await sut.onAssetMetadataExtracted({ assetId: 'asset-1', userId: user.id, source: 'sidecar-write' });
+      await sut.onAssetMetadataExtracted({ assetId: 'asset-1', userId: user.id });
+
+      expect(job.queue).not.toHaveBeenCalled();
     });
   });
 });

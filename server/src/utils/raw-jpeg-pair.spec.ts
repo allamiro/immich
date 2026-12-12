@@ -20,7 +20,10 @@ const candidate = (originalFileName: string, overrides: Partial<RawJpegCandidate
   visibility: AssetVisibility.Timeline,
   stackId: null,
   deletedAt: null,
+  localDateTime: capturedAt,
   dateTimeOriginal: capturedAt,
+  make: null,
+  model: null,
   ...overrides,
 });
 
@@ -41,15 +44,22 @@ describe('raw jpeg pair', () => {
       },
     );
 
-    it.each(['a.png', 'a.tif', 'a.webp', 'a.mp4', 'a.mov', 'a.xmp', 'a'])('ignores %s', (name) => {
-      expect(isRawFile(name)).toBe(false);
-      expect(isRawJpegDisplayFile(name)).toBe(false);
-    });
+    it.each(['a.png', 'a.tif', 'a.webp', 'a.mp4', 'a.mov', 'a.xmp', 'a.psd', 'a.PSD', 'a.cin', 'a'])(
+      'ignores %s',
+      (name) => {
+        expect(isRawFile(name)).toBe(false);
+        expect(isRawJpegDisplayFile(name)).toBe(false);
+      },
+    );
 
     it('compares names without the last extension and case', () => {
       expect(getRawJpegBaseName('IMG_0001.CR3')).toBe('img_0001');
       expect(getRawJpegBaseName('img_0001.jpg')).toBe('img_0001');
       expect(getRawJpegBaseName('trip.day1.JPG')).toBe('trip.day1');
+    });
+
+    it('compares names in the same Unicode normal form', () => {
+      expect(getRawJpegBaseName('Cafe\u{301}.CR3')).toBe(getRawJpegBaseName('Caf\u{E9}.jpg'));
     });
   });
 
@@ -78,14 +88,14 @@ describe('raw jpeg pair', () => {
 
     it('pairs capture times up to two seconds apart', () => {
       const raw = candidate('DSC_0003.ARW');
-      const jpeg = candidate('DSC_0003.JPG', { dateTimeOriginal: secondsLater(2) });
+      const jpeg = candidate('DSC_0003.JPG', { localDateTime: secondsLater(2) });
 
       expect(findRawJpegPair(raw, [jpeg])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
     });
 
     it('does not pair capture times more than two seconds apart', () => {
       const raw = candidate('DSC_0003.ARW');
-      const jpeg = candidate('DSC_0003.JPG', { dateTimeOriginal: new Date(capturedAt.getTime() + 2001) });
+      const jpeg = candidate('DSC_0003.JPG', { localDateTime: new Date(capturedAt.getTime() + 2001) });
 
       expect(findRawJpegPair(raw, [jpeg])).toBeUndefined();
       expect(findRawJpegPair(jpeg, [raw])).toBeUndefined();
@@ -93,7 +103,7 @@ describe('raw jpeg pair', () => {
 
     it('does not pair the same name taken at a different time', () => {
       const raw = candidate('IMG_0001.CR3');
-      const jpeg = candidate('IMG_0001.JPG', { dateTimeOriginal: new Date('2027-01-01T10:00:00.000Z') });
+      const jpeg = candidate('IMG_0001.JPG', { localDateTime: new Date('2027-01-01T10:00:00.000Z') });
 
       expect(findRawJpegPair(raw, [jpeg])).toBeUndefined();
     });
@@ -206,7 +216,7 @@ describe('raw jpeg pair', () => {
     it('ignores files with the same name taken at another time', () => {
       const raw = candidate('IMG_0001.CR3');
       const jpeg = candidate('IMG_0001.JPG');
-      const olderJpeg = candidate('IMG_0001.JPG', { dateTimeOriginal: new Date('2020-01-01T00:00:00.000Z') });
+      const olderJpeg = candidate('IMG_0001.JPG', { localDateTime: new Date('2020-01-01T00:00:00.000Z') });
 
       expect(findRawJpegPair(raw, [jpeg, olderJpeg])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
     });
@@ -240,6 +250,67 @@ describe('raw jpeg pair', () => {
       const jpeg = candidate('IMG_0001.JPG');
 
       expect(findRawJpegPair(raw, [jpeg])).toBeUndefined();
+    });
+
+    it('ignores files with the same name in another folder of the library', () => {
+      const libraryId = newUuid();
+      const raw = candidate('IMG_0001.CR3', { libraryId, originalPath: '/photos/2026/IMG_0001.CR3' });
+      const jpeg = candidate('IMG_0001.JPG', { libraryId, originalPath: '/photos/2026/IMG_0001.JPG' });
+      const copy = candidate('IMG_0001.JPG', { libraryId, originalPath: '/photos/backup/IMG_0001.JPG' });
+
+      expect(findRawJpegPair(raw, [jpeg, copy])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
+      expect(findRawJpegPair(jpeg, [raw, copy])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
+      expect(findRawJpegPair(copy, [raw, jpeg])).toBeUndefined();
+    });
+
+    it('does not pair a Photoshop file with a JPEG', () => {
+      expect(findRawJpegPair(candidate('IMG_0001.psd'), [candidate('IMG_0001.jpg')])).toBeUndefined();
+    });
+
+    it('pairs files whose names differ only in Unicode normal form', () => {
+      const raw = candidate('Cafe\u{301}.CR3');
+      const jpeg = candidate('Caf\u{E9}.JPG');
+
+      expect(findRawJpegPair(raw, [jpeg])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
+    });
+
+    it('compares the local capture time, so a file without a time zone still pairs', () => {
+      const raw = candidate('IMG_0001.CR3', { dateTimeOriginal: new Date('2026-05-01T08:00:00.000Z') });
+      const jpeg = candidate('IMG_0001.JPG');
+
+      expect(findRawJpegPair(raw, [jpeg])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
+    });
+
+    it('does not pair the same instant with local times more than two seconds apart', () => {
+      const raw = candidate('IMG_0001.CR3', { localDateTime: new Date('2026-05-01T12:00:00.000Z') });
+      const jpeg = candidate('IMG_0001.JPG');
+
+      expect(findRawJpegPair(raw, [jpeg])).toBeUndefined();
+    });
+
+    it('pairs files from the same camera', () => {
+      const raw = candidate('IMG_0001.CR3', { make: 'Canon', model: 'Canon EOS R6' });
+      const jpeg = candidate('IMG_0001.JPG', { make: 'CANON ', model: 'canon eos r6' });
+
+      expect(findRawJpegPair(raw, [jpeg])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
+    });
+
+    it('pairs files when only one of them has the camera', () => {
+      const raw = candidate('IMG_0001.CR3', { make: 'Canon', model: 'Canon EOS R6' });
+      const jpeg = candidate('IMG_0001.JPG');
+
+      expect(findRawJpegPair(raw, [jpeg])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
+    });
+
+    it('does not pair files from different cameras', () => {
+      const raw = candidate('IMG_0001.CR3', { make: 'Canon', model: 'Canon EOS R6' });
+
+      expect(
+        findRawJpegPair(raw, [candidate('IMG_0001.JPG', { make: 'Apple', model: 'Canon EOS R6' })]),
+      ).toBeUndefined();
+      expect(
+        findRawJpegPair(raw, [candidate('IMG_0001.JPG', { make: 'Canon', model: 'Canon EOS R5' })]),
+      ).toBeUndefined();
     });
   });
 });

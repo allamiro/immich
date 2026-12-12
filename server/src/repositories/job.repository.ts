@@ -281,6 +281,9 @@ export class JobRepository {
       case JobName.DatabaseBackup: {
         return { deduplication: { id: JobName.DatabaseBackup } };
       }
+      case JobName.StackRawJpegQueueAll: {
+        return { deduplication: { id: `${JobName.StackRawJpegQueueAll}/${item.data.userId}` } };
+      }
       default: {
         return null;
       }

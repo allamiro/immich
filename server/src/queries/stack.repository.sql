@@ -177,7 +177,10 @@ select
   "asset"."visibility",
   "asset"."stackId",
   "asset"."deletedAt",
-  "asset_exif"."dateTimeOriginal"
+  "asset"."localDateTime",
+  "asset_exif"."dateTimeOriginal",
+  "asset_exif"."make",
+  "asset_exif"."model"
 from
   "asset"
   inner join "asset_exif" on "asset_exif"."assetId" = "asset"."id"
@@ -195,19 +198,22 @@ select
   "asset"."visibility",
   "asset"."stackId",
   "asset"."deletedAt",
-  "asset_exif"."dateTimeOriginal"
+  "asset"."localDateTime",
+  "asset_exif"."dateTimeOriginal",
+  "asset_exif"."make",
+  "asset_exif"."model"
 from
   "asset"
   inner join "asset_exif" on "asset_exif"."assetId" = "asset"."id"
 where
   "asset"."ownerId" = $1::uuid
+  and "asset"."fileCreatedAt" >= $2
+  and "asset"."fileCreatedAt" <= $3
+  and "asset"."localDateTime" >= $4
+  and "asset"."localDateTime" <= $5
   and "asset"."deletedAt" is null
-  and "asset"."type" = $2
-  and "asset_exif"."dateTimeOriginal" >= $3
-  and "asset_exif"."dateTimeOriginal" <= $4
-  and lower(
-    regexp_replace("asset"."originalFileName", '\.[^.]*$', '')
-  ) = $5
+  and "asset"."type" = $6
+  and "asset_exif"."dateTimeOriginal" is not null
   and "asset"."visibility" in ('archive', 'timeline')
 
 -- StackRepository.streamUnstackedImages
@@ -221,4 +227,11 @@ where
   and "asset"."deletedAt" is null
   and "asset"."stackId" is null
   and "asset"."type" = $2
+  and lower(
+    substring(
+      "asset"."originalFileName"
+      from
+        '\.[^.]*$'
+    )
+  ) in ($3, $4)
   and "asset"."visibility" in ('archive', 'timeline')
