@@ -166,3 +166,59 @@ set
   "stackId" = $1
 where
   "asset"."stackId" = $2
+
+-- StackRepository.getForRawJpegStack
+select
+  "asset"."id",
+  "asset"."ownerId",
+  "asset"."originalFileName",
+  "asset"."originalPath",
+  "asset"."libraryId",
+  "asset"."visibility",
+  "asset"."stackId",
+  "asset"."deletedAt",
+  "asset_exif"."dateTimeOriginal"
+from
+  "asset"
+  inner join "asset_exif" on "asset_exif"."assetId" = "asset"."id"
+where
+  "asset"."id" = $1::uuid
+  and "asset"."type" = $2
+
+-- StackRepository.getRawJpegCandidates
+select
+  "asset"."id",
+  "asset"."ownerId",
+  "asset"."originalFileName",
+  "asset"."originalPath",
+  "asset"."libraryId",
+  "asset"."visibility",
+  "asset"."stackId",
+  "asset"."deletedAt",
+  "asset_exif"."dateTimeOriginal"
+from
+  "asset"
+  inner join "asset_exif" on "asset_exif"."assetId" = "asset"."id"
+where
+  "asset"."ownerId" = $1::uuid
+  and "asset"."deletedAt" is null
+  and "asset"."type" = $2
+  and "asset_exif"."dateTimeOriginal" >= $3
+  and "asset_exif"."dateTimeOriginal" <= $4
+  and lower(
+    regexp_replace("asset"."originalFileName", '\.[^.]*$', '')
+  ) = $5
+  and "asset"."visibility" in ('archive', 'timeline')
+
+-- StackRepository.streamUnstackedImages
+select
+  "asset"."id",
+  "asset"."originalFileName"
+from
+  "asset"
+where
+  "asset"."ownerId" = $1::uuid
+  and "asset"."deletedAt" is null
+  and "asset"."stackId" is null
+  and "asset"."type" = $2
+  and "asset"."visibility" in ('archive', 'timeline')

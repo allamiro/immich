@@ -27,6 +27,7 @@ final Map<String, Map<String, Object?>> openApiPatches = {
     'cast': CastResponse(gCastEnabled: false).toJson(),
     'albums': {'defaultAssetOrder': 'desc'},
     'recentlyAdded': RecentlyAddedResponse(sidebarWeb: false).toJson(),
+    'stacks': {'autoStackRawJpeg': false},
   },
   'PublicConfigDto': {
     'map': PublicConfigMapDto(

@@ -1,0 +1,74 @@
+import { Injectable } from '@nestjs/common';
+import { OnEvent, OnJob } from 'src/decorators.js';
+import { AuthDto } from 'src/dtos/auth.dto.js';
+import { JobName, JobStatus, QueueName } from 'src/enum.js';
+import type { ArgOf } from 'src/repositories/event.repository.js';
+import { BaseService } from 'src/services/base.service.js';
+import type { JobOf } from 'src/types.js';
+import { batched } from 'src/utils/misc.js';
+import { getPreferences } from 'src/utils/preferences.js';
+import {
+  RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS,
+  findRawJpegPair,
+  getRawJpegBaseName,
+  isRawFile,
+  isRawJpegPairable,
+} from 'src/utils/raw-jpeg-pair.js';
+
+@Injectable()
+export class StackRawJpegService extends BaseService {
+  async queueForUser(auth: AuthDto): Promise<void> {
+    await this.jobRepository.queue({ name: JobName.StackRawJpegQueueAll, data: { userId: auth.user.id } });
+  }
+
+  @OnEvent({ name: 'AssetMetadataExtracted' })
+  async onAssetMetadataExtracted({ assetId, userId }: ArgOf<'AssetMetadataExtracted'>) {
+    const metadata = await this.userRepository.getMetadata(userId);
+    if (!getPreferences(metadata).stacks.autoStackRawJpeg) {
+      return;
+    }
+
+    await this.jobRepository.queue({ name: JobName.StackRawJpeg, data: { id: assetId } });
+  }
+
+  @OnJob({ name: JobName.StackRawJpegQueueAll, queue: QueueName.BackgroundTask })
+  async handleQueueAll({ userId }: JobOf<JobName.StackRawJpegQueueAll>): Promise<JobStatus> {
+    for await (const assets of batched(this.stackRepository.streamUnstackedImages(userId))) {
+      const raws = assets.filter(({ originalFileName }) => isRawFile(originalFileName));
+      await this.jobRepository.queueAll(raws.map(({ id }) => ({ name: JobName.StackRawJpeg, data: { id } })));
+    }
+
+    return JobStatus.Success;
+  }
+
+  @OnJob({ name: JobName.StackRawJpeg, queue: QueueName.BackgroundTask })
+  async handleStackRawJpeg({ id }: JobOf<JobName.StackRawJpeg>): Promise<JobStatus> {
+    const asset = await this.stackRepository.getForRawJpegStack(id);
+    if (!asset?.dateTimeOriginal || asset.stackId || !isRawJpegPairable(asset.originalFileName)) {
+      return JobStatus.Skipped;
+    }
+
+    const capturedAt = asset.dateTimeOriginal.getTime();
+    const candidates = await this.stackRepository.getRawJpegCandidates({
+      ownerId: asset.ownerId,
+      baseName: getRawJpegBaseName(asset.originalFileName),
+      capturedAfter: new Date(capturedAt - RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
+      capturedBefore: new Date(capturedAt + RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
+    });
+
+    const pair = findRawJpegPair(asset, candidates);
+    if (!pair) {
+      return JobStatus.Skipped;
+    }
+
+    const stackId = await this.stackRepository.createRawJpegStack({ ownerId: asset.ownerId, ...pair });
+    if (!stackId) {
+      return JobStatus.Skipped;
+    }
+
+    this.logger.debug(`Stacked RAW and JPEG pair ${pair.assetIds.join(', ')} as stack ${stackId}`);
+    await this.eventRepository.emit('StackCreate', { stackId, userId: asset.ownerId });
+
+    return JobStatus.Success;
+  }
+}
