@@ -19,8 +19,20 @@ const setup = (data: MockData, sourceOverrides: Partial<AlbumResponseDto> = {}) 
 };
 
 const albumAssets = (assets: AssetResponseDto[]) => ({
-  json: { assets: { count: assets.length, items: assets, nextPage: null, nextCursor: null } },
+  json: {
+    albums: { total: 0, count: 0, items: [], facets: [] },
+    assets: {
+      total: assets.length,
+      count: assets.length,
+      items: assets,
+      facets: [],
+      nextPage: null,
+      nextCursor: null,
+    },
+  },
 });
+
+const dialogButton = (page: Page, name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true });
 
 const announcer = (page: Page) => page.locator(`#${albumMoveAnnouncerId}`);
 const toast = (page: Page, key: string) =>
@@ -48,8 +60,8 @@ test('merges the album into another one, deletes it and opens the target', async
   await app.dialog.getByText('Trip', { exact: true }).first().click();
 
   await expect(app.dialog.getByText('album_merge_confirm_title', { exact: true })).toBeVisible();
-  await expect(app.dialogButton('cancel')).toBeFocused();
-  await app.dialogButton('merge').click();
+  await expect(dialogButton(page, 'cancel')).toBeFocused();
+  await dialogButton(page, 'merge').click();
 
   await expect(page).toHaveURL(new RegExp(`/albums/${target.id}$`));
   await expect(toast(page, 'assets_merged_into_album_count')).toBeVisible();
@@ -81,7 +93,7 @@ test('keeps the album and stays on it when the server finds it is not empty', as
   await openAlbumOptions(page);
   await mergeMenuItem(page).click();
   await app.dialog.getByText('Trip', { exact: true }).first().click();
-  await app.dialogButton('merge').click();
+  await dialogButton(page, 'merge').click();
 
   await expect(toast(page, 'album_merge_source_not_empty')).toBeVisible();
   await expect(toast(page, 'album_merge_partial_description')).toBeVisible();
@@ -110,7 +122,7 @@ test('keeps the album and stays on it when an asset could not be moved', async (
   await openAlbumOptions(page);
   await mergeMenuItem(page).click();
   await app.dialog.getByText('Trip', { exact: true }).first().click();
-  await app.dialogButton('merge').click();
+  await dialogButton(page, 'merge').click();
 
   await expect(toast(page, 'assets_cannot_be_moved_to_album_count')).toBeVisible();
   await expect(toast(page, 'album_merge_partial_description')).toBeVisible();
@@ -131,7 +143,7 @@ test('moves and deletes nothing when the confirmation is cancelled', async ({ pa
   await openAlbumOptions(page);
   await mergeMenuItem(page).click();
   await app.dialog.getByText('Trip', { exact: true }).first().click();
-  await app.dialogButton('cancel').click();
+  await dialogButton(page, 'cancel').click();
 
   await expect(app.dialog).toBeHidden();
   await expect(page).toHaveURL(new RegExp(`/albums/${source.id}$`));

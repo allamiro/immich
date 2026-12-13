@@ -5,6 +5,8 @@ import { getMergeAlbumAction, mergeAlbum } from '#lib/services/album-merge.servi
 import { getFormatter } from '#lib/utils/i18n.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
+import { resetPage, setPage } from '#test/unit/mocks/app-state.svelte.ts';
+import type { MockRouter } from '#test/unit/mocks/router.ts';
 import { BulkIdErrorReason, type BulkIdResponseDto, type MetadataSearchDto } from '@immich/sdk';
 import { modalManager, toastManager } from '@immich/ui';
 import { init, register, waitLocale, type MessageFormatter } from 'svelte-i18n';
@@ -18,7 +20,15 @@ const succeeded = (id: string): BulkIdResponseDto => ({ id, success: true });
 const failed = (id: string): BulkIdResponseDto => ({ id, success: false, error: BulkIdErrorReason.NoPermission });
 const searchPage = (ids: string[], nextCursor: string | null = null) => ({
   json: {
-    assets: { count: ids.length, items: ids.map((id) => factory.asset({ id })), nextPage: null, nextCursor },
+    albums: { total: 0, count: 0, items: [], facets: [] },
+    assets: {
+      total: ids.length,
+      count: ids.length,
+      items: ids.map((id) => factory.asset({ id })),
+      facets: [],
+      nextPage: null,
+      nextCursor,
+    },
   },
 });
 const serverError = () => ({ status: 500, json: { message: 'Server error', statusCode: 500 } });
@@ -29,6 +39,11 @@ const albumAssets = (ids: string[]) => () => searchPage(ids);
 const listBody = (cursor?: string) => ({ filter: { albumIds: { any: [sourceAlbum.id] } }, size: 1000, cursor });
 const sourcePath = `/albums/${sourceAlbum.id}`;
 const onSource = { albumId: sourceAlbum.id };
+
+const visit = async (router: MockRouter, path: string, params: Record<string, string>) => {
+  await router.goto(path, params);
+  setPage({ url: router.url, params });
+};
 
 describe('mergeAlbum', () => {
   let $t: MessageFormatter;
@@ -61,10 +76,11 @@ describe('mergeAlbum', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    resetPage();
   });
 
   test('moves every asset, deletes the empty source album and opens the target', async ({ api, router, settle }) => {
-    await router.goto(sourcePath, onSource);
+    await visit(router, sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
@@ -107,7 +123,7 @@ describe('mergeAlbum', () => {
   });
 
   test('opens the target album from the success toast', async ({ api, router, settle }) => {
-    await router.goto(sourcePath, onSource);
+    await visit(router, sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(['asset-1']),
@@ -117,7 +133,7 @@ describe('mergeAlbum', () => {
 
     await mergeAlbum($t, sourceAlbum);
     await settle();
-    await router.goto('/albums', {});
+    await visit(router, '/albums', {});
 
     expect(api.moveAssetsToAlbum).toHaveBeenCalled();
     expect(api.deleteAlbumIfEmpty).toHaveBeenCalled();
@@ -215,7 +231,7 @@ describe('mergeAlbum', () => {
     router,
     settle,
   }) => {
-    await router.goto(sourcePath, onSource);
+    await visit(router, sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
@@ -314,7 +330,7 @@ describe('mergeAlbum', () => {
     router,
     settle,
   }) => {
-    await router.goto(sourcePath, onSource);
+    await visit(router, sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
@@ -347,7 +363,7 @@ describe('mergeAlbum', () => {
     router,
     settle,
   }) => {
-    await router.goto(sourcePath, onSource);
+    await visit(router, sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
@@ -422,12 +438,12 @@ describe('mergeAlbum', () => {
     router,
     settle,
   }) => {
-    await router.goto(sourcePath, onSource);
+    await visit(router, sourcePath, onSource);
     answer([targetAlbum], true);
     api.on({
       searchAssets: albumAssets(assetIds),
       moveAssetsToAlbum: () => {
-        void router.goto('/photos', {});
+        void visit(router, '/photos', {});
         return { json: assetIds.map((id) => succeeded(id)) };
       },
       deleteAlbumIfEmpty: () => ({ status: 204 }),
