@@ -28,7 +28,6 @@ const rawJpegCandidateColumns = [
   'asset.id',
   'asset.ownerId',
   'asset.originalFileName',
-  'asset.originalPath',
   'asset.libraryId',
   'asset.visibility',
   'asset.stackId',
@@ -228,6 +227,7 @@ export class StackRepository {
       .innerJoin('asset_exif', 'asset_exif.assetId', 'asset.id')
       .select(rawJpegCandidateColumns)
       .where('asset.ownerId', '=', asUuid(ownerId))
+      .where('asset.libraryId', 'is', null)
       .where('asset.fileCreatedAt', '>=', createdAfter)
       .where('asset.fileCreatedAt', '<=', createdBefore)
       .where('asset.localDateTime', '>=', localAfter)
@@ -245,6 +245,7 @@ export class StackRepository {
       .selectFrom('asset')
       .select(['asset.id', 'asset.originalFileName'])
       .where('asset.ownerId', '=', asUuid(ownerId))
+      .where('asset.libraryId', 'is', null)
       .where('asset.deletedAt', 'is', null)
       .where('asset.stackId', 'is', null)
       .where('asset.type', '=', AssetType.Image)
@@ -260,6 +261,7 @@ export class StackRepository {
         .select(['asset.id', 'asset.visibility'])
         .where('asset.id', 'in', assetIds)
         .where('asset.ownerId', '=', ownerId)
+        .where('asset.libraryId', 'is', null)
         .where('asset.stackId', 'is', null)
         .where('asset.deletedAt', 'is', null)
         .where('asset.visibility', 'in', rawJpegPairableVisibilities)

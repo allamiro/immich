@@ -1,5 +1,6 @@
 import { Kysely } from 'kysely';
 import { AssetVisibility } from 'src/enum.js';
+import { LibraryRepository } from 'src/repositories/library.repository.js';
 import { LoggingRepository } from 'src/repositories/logging.repository.js';
 import { StackRepository } from 'src/repositories/stack.repository.js';
 import { DB } from 'src/schema/index.js';
@@ -23,7 +24,12 @@ type Context = ReturnType<typeof setup>['ctx'];
 const newPair = async (
   ctx: Context,
   ownerId: string,
-  options: { jpegVisibility?: AssetVisibility; rawVisibility?: AssetVisibility; jpegDeletedAt?: Date } = {},
+  options: {
+    jpegVisibility?: AssetVisibility;
+    rawVisibility?: AssetVisibility;
+    jpegDeletedAt?: Date;
+    rawLibraryId?: string;
+  } = {},
 ) => {
   const { asset: jpeg } = await ctx.newAsset({
     ownerId,
@@ -35,6 +41,7 @@ const newPair = async (
     ownerId,
     originalFileName: 'IMG_0001.CR3',
     visibility: options.rawVisibility,
+    libraryId: options.rawLibraryId,
   });
   return { jpeg, raw, create: { ownerId, primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] } };
 };
@@ -112,6 +119,20 @@ describe(StackRepository.name, () => {
 
       await expect(getStacks(ctx, user.id)).resolves.toEqual([]);
       await expect(getStacks(ctx, otherUser.id)).resolves.toEqual([]);
+      await expect(getStackIds(ctx, [jpeg.id, raw.id])).resolves.toEqual([null, null]);
+    });
+
+    it('does nothing when one file belongs to an external library', async () => {
+      const { ctx, sut } = setup();
+      const { user } = await ctx.newUser();
+      const library = await ctx
+        .get(LibraryRepository)
+        .create({ ownerId: user.id, name: 'library', importPaths: [], exclusionPatterns: [] });
+      const { jpeg, raw, create } = await newPair(ctx, user.id, { rawLibraryId: library.id });
+
+      await expect(sut.createRawJpegStack(create)).resolves.toBeUndefined();
+
+      await expect(getStacks(ctx, user.id)).resolves.toEqual([]);
       await expect(getStackIds(ctx, [jpeg.id, raw.id])).resolves.toEqual([null, null]);
     });
 

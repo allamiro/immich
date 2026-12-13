@@ -15,7 +15,6 @@ const candidate = (originalFileName: string, overrides: Partial<RawJpegCandidate
   id: newUuid(),
   ownerId,
   originalFileName,
-  originalPath: `/data/upload/${ownerId}/${newUuid()}${originalFileName.slice(originalFileName.lastIndexOf('.'))}`,
   libraryId: null,
   visibility: AssetVisibility.Timeline,
   stackId: null,
@@ -229,38 +228,46 @@ describe('raw jpeg pair', () => {
       expect(findRawJpegPair(raw, [jpeg, video])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
     });
 
-    it('pairs external library files in the same folder', () => {
+    it('never pairs external library files', () => {
       const libraryId = newUuid();
-      const raw = candidate('IMG_0001.CR3', { libraryId, originalPath: '/photos/2026/IMG_0001.CR3' });
-      const jpeg = candidate('IMG_0001.JPG', { libraryId, originalPath: '/photos/2026/IMG_0001.JPG' });
-
-      expect(findRawJpegPair(raw, [jpeg])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
-    });
-
-    it('does not pair external library files in different folders', () => {
-      const libraryId = newUuid();
-      const raw = candidate('IMG_0001.CR3', { libraryId, originalPath: '/photos/camera-a/IMG_0001.CR3' });
-      const jpeg = candidate('IMG_0001.JPG', { libraryId, originalPath: '/photos/camera-b/IMG_0001.JPG' });
+      const raw = candidate('IMG_0001.CR3', { libraryId });
+      const jpeg = candidate('IMG_0001.JPG', { libraryId });
+      const uploadedJpeg = candidate('IMG_0002.JPG');
+      const libraryRaw = candidate('IMG_0002.CR3', { libraryId });
 
       expect(findRawJpegPair(raw, [jpeg])).toBeUndefined();
+      expect(findRawJpegPair(jpeg, [raw])).toBeUndefined();
+      expect(findRawJpegPair(uploadedJpeg, [libraryRaw])).toBeUndefined();
+      expect(findRawJpegPair(libraryRaw, [uploadedJpeg])).toBeUndefined();
     });
 
-    it('does not pair an uploaded file with an external library file', () => {
-      const raw = candidate('IMG_0001.CR3', { libraryId: newUuid(), originalPath: '/photos/IMG_0001.CR3' });
-      const jpeg = candidate('IMG_0001.JPG');
+    it('does nothing when the JPEG also matches a second RAW within two seconds of it', () => {
+      const rawA = candidate('IMG_0001.CR3');
+      const jpeg = candidate('IMG_0001.JPG', { localDateTime: secondsLater(1.5) });
+      const rawB = candidate('IMG_0001.CR3', { localDateTime: secondsLater(3) });
 
-      expect(findRawJpegPair(raw, [jpeg])).toBeUndefined();
+      expect(findRawJpegPair(rawA, [jpeg, rawB])).toBeUndefined();
+      expect(findRawJpegPair(jpeg, [rawA, rawB])).toBeUndefined();
+      expect(findRawJpegPair(rawB, [rawA, jpeg])).toBeUndefined();
     });
 
-    it('ignores files with the same name in another folder of the library', () => {
-      const libraryId = newUuid();
-      const raw = candidate('IMG_0001.CR3', { libraryId, originalPath: '/photos/2026/IMG_0001.CR3' });
-      const jpeg = candidate('IMG_0001.JPG', { libraryId, originalPath: '/photos/2026/IMG_0001.JPG' });
-      const copy = candidate('IMG_0001.JPG', { libraryId, originalPath: '/photos/backup/IMG_0001.JPG' });
+    it('does nothing when the RAW also matches a second JPEG within two seconds of it', () => {
+      const jpegA = candidate('IMG_0001.JPG');
+      const raw = candidate('IMG_0001.CR3', { localDateTime: secondsLater(1.5) });
+      const heicB = candidate('IMG_0001.HEIC', { localDateTime: secondsLater(3) });
 
-      expect(findRawJpegPair(raw, [jpeg, copy])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
-      expect(findRawJpegPair(jpeg, [raw, copy])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
-      expect(findRawJpegPair(copy, [raw, jpeg])).toBeUndefined();
+      expect(findRawJpegPair(jpegA, [raw, heicB])).toBeUndefined();
+      expect(findRawJpegPair(raw, [jpegA, heicB])).toBeUndefined();
+      expect(findRawJpegPair(heicB, [jpegA, raw])).toBeUndefined();
+    });
+
+    it('pairs when the other file with the name is more than two seconds from both', () => {
+      const raw = candidate('IMG_0001.CR3');
+      const jpeg = candidate('IMG_0001.JPG', { localDateTime: secondsLater(1) });
+      const laterRaw = candidate('IMG_0001.CR3', { localDateTime: secondsLater(3.5) });
+
+      expect(findRawJpegPair(raw, [jpeg, laterRaw])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
+      expect(findRawJpegPair(jpeg, [raw, laterRaw])).toEqual({ primaryAssetId: jpeg.id, assetIds: [jpeg.id, raw.id] });
     });
 
     it('does not pair a Photoshop file with a JPEG', () => {
