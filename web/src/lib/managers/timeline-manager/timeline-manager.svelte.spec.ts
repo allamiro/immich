@@ -1,5 +1,6 @@
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
 import { getTimelineMonthByDate } from '#lib/managers/timeline-manager/internal/search-support.svelte.ts';
+import { showStackCreatedOnServer } from '#lib/queries/stack.query.ts';
 import { websocketEvents } from '#lib/stores/websocket.ts';
 import { fromISODateTimeUTCToObject, fromTimelinePlainDateTime } from '#lib/utils/timeline-util.ts';
 import { factory } from '#test/unit/factories.ts';
@@ -590,6 +591,61 @@ describe('TimelineManager', () => {
 
       expect(timelineManager.assetCount).toEqual(1);
       expect(timelineManager.months[0].getFirstAsset().isFavorite).toEqual(true);
+    });
+  });
+
+  describe('stacks created on the server', () => {
+    let timelineManager: TimelineManager;
+
+    beforeEach<Context>(async ({ api }) => {
+      timelineManager = new TimelineManager();
+      api.on({ getTimeBuckets: () => ({ json: [] }) });
+
+      await timelineManager.updateViewport({ width: 1588, height: 1000 });
+      await timelineManager.updateOptions({ visibility: AssetVisibility.Timeline, withStacked: true });
+    });
+
+    afterEach(() => {
+      timelineManager.destroy();
+    });
+
+    test('shows the pair as one stack without a reload', async ({ api }) => {
+      const jpeg = deriveLocalDateTimeFromFileCreatedAt(
+        factory.timelineAsset({ visibility: AssetVisibility.Timeline }),
+      );
+      const raw = deriveLocalDateTimeFromFileCreatedAt(factory.timelineAsset({ visibility: AssetVisibility.Timeline }));
+      timelineManager.upsertAssets([jpeg, raw]);
+      const stack = factory.stack({
+        primaryAssetId: jpeg.id,
+        assets: [factory.asset({ id: jpeg.id }), factory.asset({ id: raw.id })],
+      });
+      api.on({
+        getAssetInfo: () => ({
+          json: factory.asset({ id: jpeg.id, stack: { id: stack.id, primaryAssetId: jpeg.id, assetCount: 2 } }),
+        }),
+        getStack: () => ({ json: stack }),
+      });
+
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+
+      expect(timelineManager.assetCount).toEqual(1);
+      await expect(getAssets(timelineManager)).resolves.toEqual([
+        expect.objectContaining({ id: jpeg.id, stack: { id: stack.id, primaryAssetId: jpeg.id, assetCount: 2 } }),
+      ]);
+    });
+
+    test('ignores a stack event without assets', async ({ api }) => {
+      const asset = deriveLocalDateTimeFromFileCreatedAt(
+        factory.timelineAsset({ visibility: AssetVisibility.Timeline }),
+      );
+      timelineManager.upsertAssets([asset]);
+      const getAssetInfo = vi.fn(() => ({ json: factory.asset({ id: asset.id }) }));
+      api.on({ getAssetInfo });
+
+      await showStackCreatedOnServer(undefined);
+
+      expect(getAssetInfo).not.toHaveBeenCalled();
+      expect(timelineManager.assetCount).toEqual(1);
     });
   });
 
