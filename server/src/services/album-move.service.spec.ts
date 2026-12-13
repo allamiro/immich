@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { ASSET_VISIBILITY_DEPENDENT_PATHS } from 'src/constants.js';
 import { BulkIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
 import { AlbumUserRole, AssetVisibility, Permission } from 'src/enum.js';
@@ -18,6 +18,81 @@ describe(AlbumMoveService.name, () => {
   beforeEach(() => {
     ({ sut, mocks } = newTestService(AlbumMoveService));
     mocks.asset.getByIds.mockResolvedValue([]);
+  });
+
+  describe('deleteIfEmpty', () => {
+    it('should delete an empty album of the owner', async () => {
+      const owner = UserFactory.create();
+      const album = AlbumFactory.from().owner(owner).build();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      mocks.album.getById.mockResolvedValue(getForAlbum(album));
+      mocks.album.deleteIfEmpty.mockResolvedValue(true);
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(owner), album.id)).resolves.toBeUndefined();
+
+      expect(mocks.access.album.checkOwnerAccess).toHaveBeenCalledWith(owner.id, new Set([album.id]));
+      expect(mocks.album.deleteIfEmpty).toHaveBeenCalledExactlyOnceWith(album.id);
+      expect(mocks.album.delete).not.toHaveBeenCalled();
+      expectResourceEvents(mocks, {
+        userIds: album.albumUsers.map(({ user }) => user.id),
+        changed: [Resource.albumStatistics()],
+        deleted: [Resource.album(album)],
+      });
+    });
+
+    it('should tell every album user and the shared link owners', async () => {
+      const editor = UserFactory.create();
+      const album = AlbumFactory.from().albumUser({ userId: editor.id }).build();
+      const { user: owner } = album.albumUsers.find(({ role }) => role === AlbumUserRole.Owner)!;
+      const albumWithLink = AlbumFactory.from({ id: album.id }).sharedLink({ userId: editor.id }).build();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      mocks.album.getById.mockResolvedValue(getForAlbum({ ...album, sharedLinks: albumWithLink.sharedLinks }));
+      mocks.album.deleteIfEmpty.mockResolvedValue(true);
+
+      await sut.deleteIfEmpty(AuthFactory.create(owner), album.id);
+
+      expectResourceEvents(
+        mocks,
+        { userIds: [owner.id, editor.id], changed: [Resource.albumStatistics()], deleted: [Resource.album(album)] },
+        { userIds: [editor.id], deleted: [Resource.sharedLink(albumWithLink.sharedLinks[0])] },
+      );
+    });
+
+    it('should keep an album that still has assets', async () => {
+      const owner = UserFactory.create();
+      const album = AlbumFactory.from().owner(owner).build();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      mocks.album.getById.mockResolvedValue(getForAlbum(album));
+      mocks.album.deleteIfEmpty.mockResolvedValue(false);
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(owner), album.id)).rejects.toBeInstanceOf(ConflictException);
+
+      expect(mocks.album.deleteIfEmpty).toHaveBeenCalledExactlyOnceWith(album.id);
+      expect(mocks.resource.send).not.toHaveBeenCalled();
+    });
+
+    it('should not let a shared user delete the album', async () => {
+      const editor = UserFactory.create();
+      const album = AlbumFactory.from().albumUser({ userId: editor.id, role: AlbumUserRole.Editor }).build();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set());
+      mocks.album.getById.mockResolvedValue(getForAlbum(album));
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(editor), album.id)).rejects.toBeInstanceOf(BadRequestException);
+
+      expect(mocks.album.getById).not.toHaveBeenCalled();
+      expect(mocks.album.deleteIfEmpty).not.toHaveBeenCalled();
+      expect(mocks.resource.send).not.toHaveBeenCalled();
+    });
+
+    it('should not delete an album of another user', async () => {
+      const album = AlbumFactory.create();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set());
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(), album.id)).rejects.toBeInstanceOf(BadRequestException);
+
+      expect(mocks.album.deleteIfEmpty).not.toHaveBeenCalled();
+      expect(mocks.resource.send).not.toHaveBeenCalled();
+    });
   });
 
   describe('moveAssets', () => {

@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException, Injectable } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable } from '@nestjs/common';
 import { ASSET_VISIBILITY_DEPENDENT_PATHS } from 'src/constants.js';
 import { AlbumMoveAssetsDto, AlbumMoveFromTimelineDto } from 'src/dtos/album-move.dto.js';
 import { BulkIdErrorReason, BulkIdResponseDto } from 'src/dtos/asset-ids.response.dto.js';
@@ -16,6 +16,28 @@ const TIMELINE_MOVABLE_VISIBILITIES = new Set([AssetVisibility.Timeline, AssetVi
 
 @Injectable()
 export class AlbumMoveService extends BaseService {
+  async deleteIfEmpty(auth: AuthDto, id: string): Promise<void> {
+    await this.requireAccess({ auth, permission: Permission.AlbumDelete, ids: [id] });
+    const album = await this.findOrFail(id, auth.user.id);
+
+    const deleted = await this.albumRepository.deleteIfEmpty(id);
+    if (!deleted) {
+      throw new ConflictException('Album is not empty');
+    }
+
+    this.resourceRepository.send({
+      userIds: getUserIds(album),
+      changed: [Resource.albumStatistics()],
+      deleted: [Resource.album({ id })],
+    });
+    for (const [userId, sharedLinks] of Map.groupBy(album.sharedLinks, ({ userId }) => userId)) {
+      this.resourceRepository.send({
+        userIds: [userId],
+        deleted: sharedLinks.map((link) => Resource.sharedLink(link)),
+      });
+    }
+  }
+
   async moveAssets(auth: AuthDto, id: string, dto: AlbumMoveAssetsDto): Promise<BulkIdResponseDto[]> {
     const { targetAlbumId, assetIds } = dto;
     if (id === targetAlbumId) {

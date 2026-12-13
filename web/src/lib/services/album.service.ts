@@ -14,6 +14,7 @@ import {
 } from '#lib/queries/album.query.ts';
 import { executeMutation } from '#lib/queries/client.ts';
 import { Route } from '#lib/route.ts';
+import { getMergeAlbumAction } from '#lib/services/album-merge.service.ts';
 import { createAlbumAndRedirect } from '#lib/utils/album-utils.ts';
 import { downloadArchive } from '#lib/utils/asset-utils.ts';
 import { openFileUploadDialog } from '#lib/utils/file-uploader.ts';
@@ -126,7 +127,9 @@ export const getAlbumActions = ($t: MessageFormatter, album: AlbumResponseDto) =
     onAction: () => handleToggleAlbumPin(album),
   };
 
-  return { AddUsers, CreateSharedLink, Delete, Download, Edit, Leave, Options, Share, Pin };
+  const Merge = getMergeAlbumAction($t, album, isOwned);
+
+  return { AddUsers, CreateSharedLink, Delete, Download, Edit, Leave, Options, Share, Pin, Merge };
 };
 
 export const getAlbumAssetActions = ($t: MessageFormatter, album: AlbumResponseDto, asset: { id: string }) => {

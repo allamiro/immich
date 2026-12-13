@@ -4844,6 +4844,17 @@ export function moveTimelineAssetsToAlbum({ id, albumMoveFromTimelineDto }: {
     })));
 }
 /**
+ * Delete an album if it is empty
+ */
+export function deleteAlbumIfEmpty({ id }: {
+    id: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchText(`/albums/${encodeURIComponent(id)}/if-empty`, {
+        ...opts,
+        method: "DELETE"
+    }));
+}
+/**
  * Retrieve album map markers
  */
 export function getAlbumMapMarkers({ id, key, slug }: {

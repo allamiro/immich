@@ -92,3 +92,18 @@ export const searchLargeAssetsQuery = () =>
     queryKey: QueryKeys.searchLargeAssets(),
     queryFn: ({ signal }) => searchLargeAssets({ minFileSize: 0 }, { signal }),
   });
+
+const albumAssetIdsPageSize = 1000;
+
+export const getAlbumAssetIds = async (albumId: string) => {
+  const ids: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const { assets } = await searchAssets({
+      metadataSearchDto: { filter: { albumIds: { any: [albumId] } }, size: albumAssetIdsPageSize, cursor },
+    });
+    ids.push(...assets.items.map(({ id }) => id));
+    cursor = assets.nextCursor ?? undefined;
+  } while (cursor);
+  return ids;
+};

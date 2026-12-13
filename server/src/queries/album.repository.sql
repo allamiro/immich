@@ -420,6 +420,17 @@ select
 from
   "album"
 
+-- AlbumRepository.deleteIfEmpty
+begin
+select
+  "id"
+from
+  "album"
+where
+  "id" = $1
+for update
+commit
+
 -- AlbumRepository.getContributorCounts
 select
   "asset"."ownerId" as "userId",
