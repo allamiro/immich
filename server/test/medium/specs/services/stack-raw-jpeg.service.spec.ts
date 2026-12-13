@@ -204,23 +204,41 @@ describe(StackRawJpegService.name, () => {
       ]);
     });
 
-    it('stacks external library files in the same folder only', async () => {
+    it('never stacks files of an external library', async () => {
       const { sut, ctx } = setup();
       const { user } = await ctx.newUser();
       const library = await newLibrary(ctx, user.id);
-      const inLibrary = (originalPath: string) => ({ libraryId: library.id, originalPath });
-      const raw = await newPhoto(ctx, user.id, 'IMG_0022.CR3', inLibrary('/photos/2026/IMG_0022.CR3'));
-      const jpeg = await newPhoto(ctx, user.id, 'IMG_0022.JPG', inLibrary('/photos/2026/IMG_0022.JPG'));
-      await newPhoto(ctx, user.id, 'IMG_0022.JPG', inLibrary('/photos/backup/IMG_0022.JPG'));
-      const lonelyRaw = await newPhoto(ctx, user.id, 'IMG_0023.CR3', inLibrary('/photos/a/IMG_0023.CR3'));
-      await newPhoto(ctx, user.id, 'IMG_0023.JPG', inLibrary('/photos/b/IMG_0023.JPG'));
-      await newPhoto(ctx, user.id, 'IMG_0023.JPG');
+      const libraryRaw = await newPhoto(ctx, user.id, 'IMG_0022.CR3', { libraryId: library.id });
+      const libraryJpeg = await newPhoto(ctx, user.id, 'IMG_0022.JPG', { libraryId: library.id });
+      const uploadedRaw = await newPhoto(ctx, user.id, 'IMG_0023.CR3');
+      await newPhoto(ctx, user.id, 'IMG_0023.JPG', { libraryId: library.id });
 
-      await expect(sut.handleStackRawJpeg({ id: raw.id })).resolves.toBe(JobStatus.Success);
-      await expect(sut.handleStackRawJpeg({ id: lonelyRaw.id })).resolves.toBe(JobStatus.Skipped);
+      for (const asset of [libraryRaw, libraryJpeg, uploadedRaw]) {
+        await expect(sut.handleStackRawJpeg({ id: asset.id })).resolves.toBe(JobStatus.Skipped);
+      }
 
-      await expect(getStacks(ctx, user.id)).resolves.toEqual([{ id: expect.any(String), primaryAssetId: jpeg.id }]);
+      await expect(getStacks(ctx, user.id)).resolves.toEqual([]);
     });
+
+    it.each([
+      { trigger: 'rawA', name: 'IMG_0027' },
+      { trigger: 'jpeg', name: 'IMG_0028' },
+      { trigger: 'rawB', name: 'IMG_0029' },
+    ] as const)(
+      'does nothing from $trigger when the JPEG also matches a second RAW within two seconds',
+      async ({ trigger, name }) => {
+        const { sut, ctx } = setup();
+        const { user } = await ctx.newUser();
+        const assets = {
+          rawA: await newPhoto(ctx, user.id, `${name}.CR3`),
+          jpeg: await newPhoto(ctx, user.id, `${name}.JPG`, { dateTimeOriginal: new Date('2026-05-01T10:00:01.500Z') }),
+          rawB: await newPhoto(ctx, user.id, `${name}.CR3`, { dateTimeOriginal: new Date('2026-05-01T10:00:03Z') }),
+        };
+
+        await expect(sut.handleStackRawJpeg({ id: assets[trigger].id })).resolves.toBe(JobStatus.Skipped);
+        await expect(getStacks(ctx, user.id)).resolves.toEqual([]);
+      },
+    );
 
     it('stacks a pair when only one file has a time zone', async () => {
       const { sut, ctx } = setup();
@@ -272,6 +290,8 @@ describe(StackRawJpegService.name, () => {
       await newPhoto(ctx, user.id, 'IMG_0014.CR3', { visibility: AssetVisibility.Locked });
       await newPhoto(ctx, otherUser.id, 'IMG_0015.CR3');
       await newPhoto(ctx, user.id, 'IMG_0016.psd');
+      const library = await newLibrary(ctx, user.id);
+      await newPhoto(ctx, user.id, 'IMG_0017.CR3', { libraryId: library.id });
 
       await expect(sut.handleQueueAll({ userId: user.id })).resolves.toBe(JobStatus.Success);
 
@@ -291,11 +311,34 @@ describe(StackRawJpegService.name, () => {
         value: { stacks: { autoStackRawJpeg: true } },
       });
 
-      await sut.onAssetMetadataExtracted({ assetId: 'asset-1', userId: optedOut.id, source: 'upload' });
+      const optedOutRaw = await newPhoto(ctx, optedOut.id, 'IMG_0032.CR3');
+      const optedInRaw = await newPhoto(ctx, optedIn.id, 'IMG_0033.CR3');
+
+      await sut.onAssetMetadataExtracted({ assetId: optedOutRaw.id, userId: optedOut.id, source: 'upload' });
       expect(job.queue).not.toHaveBeenCalled();
 
-      await sut.onAssetMetadataExtracted({ assetId: 'asset-2', userId: optedIn.id, source: 'upload' });
-      expect(job.queue).toHaveBeenCalledWith({ name: JobName.StackRawJpeg, data: { id: 'asset-2' } });
+      await sut.onAssetMetadataExtracted({ assetId: optedInRaw.id, userId: optedIn.id, source: 'upload' });
+      expect(job.queue).toHaveBeenCalledWith({ name: JobName.StackRawJpeg, data: { id: optedInRaw.id } });
+    });
+
+    it('ignores files of an external library', async () => {
+      const { sut, ctx } = setup();
+      const job = ctx.getMock(JobRepository);
+      job.queue.mockResolvedValue();
+      const { user } = await ctx.newUser();
+      await ctx.get(UserRepository).upsertMetadata(user.id, {
+        key: UserMetadataKey.Preferences,
+        value: { stacks: { autoStackRawJpeg: true } },
+      });
+      const library = await newLibrary(ctx, user.id);
+      const libraryRaw = await newPhoto(ctx, user.id, 'IMG_0030.CR3', { libraryId: library.id });
+      const uploadedRaw = await newPhoto(ctx, user.id, 'IMG_0031.CR3');
+
+      await sut.onAssetMetadataExtracted({ assetId: libraryRaw.id, userId: user.id, source: 'upload' });
+      expect(job.queue).not.toHaveBeenCalled();
+
+      await sut.onAssetMetadataExtracted({ assetId: uploadedRaw.id, userId: user.id, source: 'upload' });
+      expect(job.queue).toHaveBeenCalledWith({ name: JobName.StackRawJpeg, data: { id: uploadedRaw.id } });
     });
 
     it('does not stack a pair again after its metadata is read again', async () => {

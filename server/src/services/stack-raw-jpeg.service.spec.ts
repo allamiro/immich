@@ -12,7 +12,6 @@ const candidate = (originalFileName: string, overrides: Partial<RawJpegCandidate
   id: newUuid(),
   ownerId,
   originalFileName,
-  originalPath: `/data/upload/${ownerId}/${originalFileName}`,
   libraryId: null,
   visibility: AssetVisibility.Timeline,
   stackId: null,
@@ -69,10 +68,24 @@ describe(StackRawJpegService.name, () => {
       mocks.user.getMetadata.mockResolvedValue([
         { key: UserMetadataKey.Preferences, value: { stacks: { autoStackRawJpeg: true } } },
       ]);
+      mocks.stack.getForRawJpegStack.mockResolvedValue(candidate('IMG_0001.CR3', { id: 'asset-1' }));
 
       await sut.onAssetMetadataExtracted({ assetId: 'asset-1', userId: ownerId, source: 'upload' });
 
       expect(mocks.job.queue).toHaveBeenCalledWith({ name: JobName.StackRawJpeg, data: { id: 'asset-1' } });
+    });
+
+    it('does nothing for a file of an external library', async () => {
+      mocks.user.getMetadata.mockResolvedValue([
+        { key: UserMetadataKey.Preferences, value: { stacks: { autoStackRawJpeg: true } } },
+      ]);
+      mocks.stack.getForRawJpegStack.mockResolvedValue(
+        candidate('IMG_0001.CR3', { id: 'asset-1', libraryId: newUuid() }),
+      );
+
+      await sut.onAssetMetadataExtracted({ assetId: 'asset-1', userId: ownerId, source: 'upload' });
+
+      expect(mocks.job.queue).not.toHaveBeenCalled();
     });
 
     it.each(['sidecar-write', 'copy', 'edit', undefined] as const)(
@@ -123,10 +136,10 @@ describe(StackRawJpegService.name, () => {
 
       expect(mocks.stack.getRawJpegCandidates).toHaveBeenCalledWith({
         ownerId,
-        createdAfter: new Date('2026-04-30T07:59:58.000Z'),
-        createdBefore: new Date('2026-05-02T12:00:02.000Z'),
-        localAfter: new Date('2026-05-01T11:59:58.000Z'),
-        localBefore: new Date('2026-05-01T12:00:02.000Z'),
+        createdAfter: new Date('2026-04-30T07:59:56.000Z'),
+        createdBefore: new Date('2026-05-02T12:00:04.000Z'),
+        localAfter: new Date('2026-05-01T11:59:56.000Z'),
+        localBefore: new Date('2026-05-01T12:00:04.000Z'),
       });
       expect(mocks.stack.createRawJpegStack).toHaveBeenCalledWith({
         ownerId,
@@ -171,6 +184,14 @@ describe(StackRawJpegService.name, () => {
 
     it('skips a file that is neither RAW nor JPEG or HEIC', async () => {
       mocks.stack.getForRawJpegStack.mockResolvedValue(candidate('IMG_0001.PNG'));
+
+      await expect(sut.handleStackRawJpeg({ id: 'asset-1' })).resolves.toBe(JobStatus.Skipped);
+
+      expect(mocks.stack.getRawJpegCandidates).not.toHaveBeenCalled();
+    });
+
+    it('skips a file of an external library without looking for a pair', async () => {
+      mocks.stack.getForRawJpegStack.mockResolvedValue(candidate('IMG_0001.CR3', { libraryId: newUuid() }));
 
       await expect(sut.handleStackRawJpeg({ id: 'asset-1' })).resolves.toBe(JobStatus.Skipped);
 

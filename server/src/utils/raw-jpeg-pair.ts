@@ -1,8 +1,10 @@
-import { dirname, parse } from 'node:path';
+import { parse } from 'node:path';
 import { AssetVisibility } from 'src/enum.js';
 import { mimeTypes } from 'src/utils/mime-types.js';
 
 export const RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS = 2000;
+
+export const RAW_JPEG_CANDIDATE_WINDOW_MS = 2 * RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
 
 export const RAW_JPEG_MAX_TIME_ZONE_DIFFERENCE_MS = 26 * 60 * 60 * 1000;
 
@@ -24,7 +26,6 @@ export type RawJpegCandidate = {
   id: string;
   ownerId: string;
   originalFileName: string;
-  originalPath: string;
   libraryId: string | null;
   visibility: AssetVisibility;
   stackId: string | null;
@@ -53,9 +54,6 @@ export const getRawJpegBaseName = (fileName: string) => parse(fileName.normalize
 const captureTimeDifference = (a: RawJpegCandidate, b: RawJpegCandidate) =>
   Math.abs(a.localDateTime.getTime() - b.localDateTime.getTime());
 
-const isInSameFolder = (a: RawJpegCandidate, b: RawJpegCandidate) =>
-  a.libraryId === b.libraryId && (a.libraryId === null || dirname(a.originalPath) === dirname(b.originalPath));
-
 const normalizeCameraValue = (value: string | null) => value?.trim().toLowerCase() || null;
 
 const isSameCameraValue = (a: string | null, b: string | null) => {
@@ -67,23 +65,21 @@ const isSameCameraValue = (a: string | null, b: string | null) => {
 const isSameCamera = (a: RawJpegCandidate, b: RawJpegCandidate) =>
   isSameCameraValue(a.make, b.make) && isSameCameraValue(a.model, b.model);
 
-export const findRawJpegPair = (asset: RawJpegCandidate, candidates: RawJpegCandidate[]): RawJpegPair | undefined => {
-  if (!asset.dateTimeOriginal) {
-    return;
-  }
+const isUploaded = (asset: RawJpegCandidate) => asset.libraryId === null;
 
-  const baseName = getRawJpegBaseName(asset.originalFileName);
+const getGroup = (center: RawJpegCandidate, assets: RawJpegCandidate[]) => {
+  const baseName = getRawJpegBaseName(center.originalFileName);
   const group = new Map<string, RawJpegCandidate>();
-  for (const candidate of [asset, ...candidates]) {
+  for (const candidate of assets) {
     const belongsToGroup =
-      candidate.ownerId === asset.ownerId &&
+      candidate.ownerId === center.ownerId &&
       candidate.deletedAt === null &&
+      isUploaded(candidate) &&
       pairableVisibilities.has(candidate.visibility) &&
       candidate.dateTimeOriginal !== null &&
-      isInSameFolder(asset, candidate) &&
       getRawJpegBaseName(candidate.originalFileName) === baseName &&
       isRawJpegPairable(candidate.originalFileName) &&
-      captureTimeDifference(asset, candidate) <= RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
+      captureTimeDifference(center, candidate) <= RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
 
     if (belongsToGroup) {
       group.set(candidate.id, candidate);
@@ -97,14 +93,30 @@ export const findRawJpegPair = (asset: RawJpegCandidate, candidates: RawJpegCand
     return;
   }
 
-  const [raw] = raws;
-  const [display] = displays;
+  return { raw: raws[0], display: displays[0] };
+};
+
+export const findRawJpegPair = (asset: RawJpegCandidate, candidates: RawJpegCandidate[]): RawJpegPair | undefined => {
+  if (!asset.dateTimeOriginal || !isUploaded(asset)) {
+    return;
+  }
+
+  const assets = [asset, ...candidates];
+  const group = getGroup(asset, assets);
+  if (!group) {
+    return;
+  }
+
+  const { raw, display } = group;
+  const partner = raw.id === asset.id ? display : raw;
+  const partnerGroup = getGroup(partner, assets);
   const canStack =
+    partnerGroup?.raw.id === raw.id &&
+    partnerGroup.display.id === display.id &&
     raw.stackId === null &&
     display.stackId === null &&
     raw.visibility === display.visibility &&
-    isSameCamera(raw, display) &&
-    captureTimeDifference(raw, display) <= RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
+    isSameCamera(raw, display);
 
   if (!canStack) {
     return;

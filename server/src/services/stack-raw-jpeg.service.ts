@@ -8,7 +8,7 @@ import type { JobOf } from 'src/types.js';
 import { batched } from 'src/utils/misc.js';
 import { getPreferences } from 'src/utils/preferences.js';
 import {
-  RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS,
+  RAW_JPEG_CANDIDATE_WINDOW_MS,
   RAW_JPEG_MAX_TIME_ZONE_DIFFERENCE_MS,
   findRawJpegPair,
   isRawJpegPairable,
@@ -32,6 +32,11 @@ export class StackRawJpegService extends BaseService {
       return;
     }
 
+    const asset = await this.stackRepository.getForRawJpegStack(assetId);
+    if (!asset || asset.libraryId !== null) {
+      return;
+    }
+
     await this.jobRepository.queue({ name: JobName.StackRawJpeg, data: { id: assetId } });
   }
 
@@ -48,19 +53,24 @@ export class StackRawJpegService extends BaseService {
   @OnJob({ name: JobName.StackRawJpeg, queue: QueueName.BackgroundTask })
   async handleStackRawJpeg({ id }: JobOf<JobName.StackRawJpeg>): Promise<JobStatus> {
     const asset = await this.stackRepository.getForRawJpegStack(id);
-    if (!asset?.dateTimeOriginal || asset.stackId || !isRawJpegPairable(asset.originalFileName)) {
+    if (
+      !asset?.dateTimeOriginal ||
+      asset.stackId ||
+      asset.libraryId !== null ||
+      !isRawJpegPairable(asset.originalFileName)
+    ) {
       return JobStatus.Skipped;
     }
 
     const capturedAt = asset.dateTimeOriginal.getTime();
     const capturedAtLocal = asset.localDateTime.getTime();
-    const createdWindow = RAW_JPEG_MAX_TIME_ZONE_DIFFERENCE_MS + RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS;
+    const createdWindow = RAW_JPEG_MAX_TIME_ZONE_DIFFERENCE_MS + RAW_JPEG_CANDIDATE_WINDOW_MS;
     const candidates = await this.stackRepository.getRawJpegCandidates({
       ownerId: asset.ownerId,
       createdAfter: new Date(capturedAt - createdWindow),
       createdBefore: new Date(capturedAt + createdWindow),
-      localAfter: new Date(capturedAtLocal - RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
-      localBefore: new Date(capturedAtLocal + RAW_JPEG_MAX_CAPTURE_TIME_DIFFERENCE_MS),
+      localAfter: new Date(capturedAtLocal - RAW_JPEG_CANDIDATE_WINDOW_MS),
+      localBefore: new Date(capturedAtLocal + RAW_JPEG_CANDIDATE_WINDOW_MS),
     });
 
     const pair = findRawJpegPair(asset, candidates);

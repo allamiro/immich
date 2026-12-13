@@ -172,7 +172,6 @@ select
   "asset"."id",
   "asset"."ownerId",
   "asset"."originalFileName",
-  "asset"."originalPath",
   "asset"."libraryId",
   "asset"."visibility",
   "asset"."stackId",
@@ -193,7 +192,6 @@ select
   "asset"."id",
   "asset"."ownerId",
   "asset"."originalFileName",
-  "asset"."originalPath",
   "asset"."libraryId",
   "asset"."visibility",
   "asset"."stackId",
@@ -207,6 +205,7 @@ from
   inner join "asset_exif" on "asset_exif"."assetId" = "asset"."id"
 where
   "asset"."ownerId" = $1::uuid
+  and "asset"."libraryId" is null
   and "asset"."fileCreatedAt" >= $2
   and "asset"."fileCreatedAt" <= $3
   and "asset"."localDateTime" >= $4
@@ -224,6 +223,7 @@ from
   "asset"
 where
   "asset"."ownerId" = $1::uuid
+  and "asset"."libraryId" is null
   and "asset"."deletedAt" is null
   and "asset"."stackId" is null
   and "asset"."type" = $2
