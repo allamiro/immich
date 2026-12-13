@@ -84,6 +84,7 @@ export class StackRawJpegService extends BaseService {
     }
 
     this.logger.debug(`Stacked RAW and JPEG pair ${pair.assetIds.join(', ')} as stack ${stackId}`);
+    this.websocketRepository.clientSend('on_asset_stack_update', asset.ownerId, pair.assetIds);
     await this.eventRepository.emit('StackCreate', { stackId, userId: asset.ownerId });
 
     return JobStatus.Success;

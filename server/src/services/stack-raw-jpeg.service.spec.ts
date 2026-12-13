@@ -146,6 +146,7 @@ describe(StackRawJpegService.name, () => {
         primaryAssetId: jpeg.id,
         assetIds: [jpeg.id, raw.id],
       });
+      expect(mocks.websocket.clientSend).toHaveBeenCalledWith('on_asset_stack_update', ownerId, [jpeg.id, raw.id]);
       expect(mocks.event.emit).toHaveBeenCalledWith('StackCreate', { stackId: 'stack-1', userId: ownerId });
     });
 
@@ -215,6 +216,7 @@ describe(StackRawJpegService.name, () => {
 
       expect(mocks.stack.createRawJpegStack).not.toHaveBeenCalled();
       expect(mocks.event.emit).not.toHaveBeenCalled();
+      expect(mocks.websocket.clientSend).not.toHaveBeenCalled();
     });
 
     it('does not stack when more than two files share the name and time', async () => {
@@ -236,6 +238,7 @@ describe(StackRawJpegService.name, () => {
       await expect(sut.handleStackRawJpeg({ id: raw.id })).resolves.toBe(JobStatus.Skipped);
 
       expect(mocks.event.emit).not.toHaveBeenCalled();
+      expect(mocks.websocket.clientSend).not.toHaveBeenCalled();
     });
   });
 });

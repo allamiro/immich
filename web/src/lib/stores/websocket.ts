@@ -3,6 +3,7 @@ import { eventManager } from '#lib/managers/event-manager.svelte.ts';
 import { queryClient } from '#lib/queries/client.ts';
 import { getNotificationsQuery } from '#lib/queries/notification.query.ts';
 import { getServerConfigQuery } from '#lib/queries/server-info.query.ts';
+import { showStackCreatedOnServer } from '#lib/queries/stack.query.ts';
 import { searchUsersAdminQuery } from '#lib/queries/user-admin.query.ts';
 import { Route } from '#lib/route.ts';
 import { maintenanceStore } from '#lib/stores/maintenance.store.ts';
@@ -34,7 +35,7 @@ export interface Events {
   on_asset_update: (asset: AssetResponseDto) => void;
   on_asset_hidden: (assetId: string) => void;
   on_asset_restore: (assetIds: string[]) => void;
-  on_asset_stack_update: (assetIds: string[]) => void;
+  on_asset_stack_update: (assetIds?: string[]) => void;
   on_person_thumbnail: (personId: string) => void;
   on_server_version: (serverVersion: ServerVersionResponseDto) => void;
   on_config_update: () => void;
@@ -102,6 +103,7 @@ websocket
   .on('on_asset_delete', (asset) => eventManager.emit('AssetsDelete', [asset]))
   .on('on_asset_trash', (assets) => eventManager.emit('AssetsDelete', assets))
   .on('on_asset_update', (asset) => eventManager.emit('AssetUpdate', asset))
+  .on('on_asset_stack_update', (assetIds) => void showStackCreatedOnServer(assetIds))
   .on('on_person_thumbnail', (id) => eventManager.emit('PersonThumbnailReady', { id }))
   .on('on_notification', () => void queryClient.invalidateQueries({ queryKey: getNotificationsQuery().queryKey }))
   .on('connect_error', (e) => console.log('Websocket Connect Error', e));

@@ -6,6 +6,7 @@ import { LibraryRepository } from 'src/repositories/library.repository.js';
 import { LoggingRepository } from 'src/repositories/logging.repository.js';
 import { StackRepository } from 'src/repositories/stack.repository.js';
 import { UserRepository } from 'src/repositories/user.repository.js';
+import { WebsocketRepository } from 'src/repositories/websocket.repository.js';
 import { DB } from 'src/schema/index.js';
 import { StackRawJpegService } from 'src/services/stack-raw-jpeg.service.js';
 import { newMediumService } from 'test/medium.factory.js';
@@ -17,9 +18,10 @@ const setup = () => {
   const medium = newMediumService(StackRawJpegService, {
     database: defaultDatabase,
     real: [LibraryRepository, StackRepository, UserRepository],
-    mock: [EventRepository, JobRepository, LoggingRepository],
+    mock: [EventRepository, JobRepository, LoggingRepository, WebsocketRepository],
   });
   medium.ctx.getMock(EventRepository).emit.mockResolvedValue();
+  medium.ctx.getMock(WebsocketRepository).clientSend.mockReturnValue();
   return medium;
 };
 
