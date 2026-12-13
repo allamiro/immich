@@ -2225,7 +2225,7 @@
   "stack_raw_jpeg_automatically_description": "Stack a newly uploaded RAW file with the JPEG or HEIC of the same photo, JPEG or HEIC on top. Both need the same file name and camera, and capture times within 2 seconds.",
   "stack_raw_jpeg_existing": "Stack existing pairs",
   "stack_raw_jpeg_library": "Photos already uploaded",
-  "stack_raw_jpeg_library_description": "Stack the RAW and JPEG or HEIC pairs already in your library, including pairs you unstacked before. Existing stacks are not changed.",
+  "stack_raw_jpeg_library_description": "Stack the RAW and JPEG or HEIC pairs you already uploaded, including pairs you unstacked before. Existing stacks and external libraries are not changed.",
   "stack_raw_jpeg_queued": "Stacking RAW and JPEG pairs in the background",
   "stack_selected_photos": "Stack selected photos",
   "stacked_assets_count": "Stacked {count, plural, one {# asset} other {# assets}}",
