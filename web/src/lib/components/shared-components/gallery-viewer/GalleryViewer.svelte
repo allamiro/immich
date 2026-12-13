@@ -11,13 +11,15 @@
   import ShortcutsModal from '#lib/modals/ShortcutsModal.svelte';
   import { Route } from '#lib/route.ts';
   import { keyboardManager } from '#lib/stores/keyboard-manager.svelte.ts';
+  import { mediaQueryManager } from '#lib/stores/media-query-manager.svelte.ts';
   import { showDeleteModal } from '#lib/stores/preferences.store.ts';
   import { handlePromiseError } from '#lib/utils.ts';
   import { deleteAssets } from '#lib/utils/actions.ts';
+  import { toAssetSections, type AssetGroup, type AssetSection } from '#lib/utils/asset-day-groups.ts';
   import { getNextAsset, getPreviousAsset, navigateToAsset } from '#lib/utils/asset-utils.ts';
   import { moveFocus } from '#lib/utils/focus-util.ts';
   import { handleError } from '#lib/utils/handle-error.ts';
-  import { getJustifiedLayoutFromAssets } from '#lib/utils/layout-utils.ts';
+  import { getJustifiedLayoutFromAssets, type CommonPosition } from '#lib/utils/layout-utils.ts';
   import { navigate } from '#lib/utils/navigation.ts';
   import { isTimelineAsset, toTimelineAsset } from '#lib/utils/timeline-util.ts';
   import { TUNABLES } from '#lib/utils/tunables.ts';
@@ -33,6 +35,7 @@
 
   type Props = {
     assets: AssetResponseDto[];
+    groups?: AssetGroup[];
     viewerAssets?: AssetResponseDto[];
     assetInteraction: AssetMultiSelectManager;
     showArchiveIcon?: boolean;
@@ -50,6 +53,7 @@
 
   let {
     assets = $bindable(),
+    groups,
     viewerAssets,
     assetInteraction,
     showArchiveIcon = false,
@@ -67,23 +71,53 @@
 
   const navigationAssets = $derived(viewerAssets ?? assets);
 
-  const geometry = $derived(
-    getJustifiedLayoutFromAssets(assets, {
+  const sections = $derived(toAssetSections(assets, groups));
+
+  const headingHeight = $derived(mediaQueryManager.maxMd ? 32 : 48);
+
+  const geometry = $derived.by(() => {
+    const options = {
       spacing: 2,
       heightTolerance: 0.5,
       rowHeight: Math.floor(viewport.width) < 850 ? 100 : 235,
       rowWidth: Math.floor(viewport.width),
-    }),
-  );
+    };
+    const boxes: CommonPosition[] = [];
+    const placedSections: (AssetSection & { top: number })[] = [];
+    let containerHeight = 0;
+    let containerWidth = 0;
+
+    for (const { title, start, end } of sections) {
+      placedSections.push({ title, start, end, top: containerHeight });
+      if (title !== undefined) {
+        containerHeight += headingHeight;
+      }
+
+      const layout = getJustifiedLayoutFromAssets(assets.slice(start, end), options);
+      for (let index = 0; index < end - start; index++) {
+        const position = layout.getPosition(index);
+        boxes.push({ ...position, top: position.top + containerHeight });
+      }
+      containerHeight += layout.containerHeight;
+      containerWidth = Math.max(containerWidth, layout.containerWidth);
+    }
+
+    return {
+      boxes,
+      sections: placedSections,
+      containerHeight,
+      containerWidth: groups ? options.rowWidth : containerWidth,
+    };
+  });
 
   const getStyle = (index: number) => {
-    return `top: ${geometry.getTop(index)}px; left: ${geometry.getLeft(index)}px; width: ${geometry.getWidth(index)}px; height: ${geometry.getHeight(index)}px;`;
+    const { top, left, width, height } = geometry.boxes[index];
+    return `top: ${top}px; left: ${left}px; width: ${width}px; height: ${height}px;`;
   };
 
-  const isInOrNearViewport = (index: number) => {
+  const isInOrNearViewport = (top: number, height: number) => {
     const window = slidingWindow;
-    const top = geometry.getTop(index);
-    return top + pageHeaderOffset < window.bottom && top + geometry.getHeight(index) > window.top;
+    return top + pageHeaderOffset < window.bottom && top + height > window.top;
   };
 
   let lastAssetMouseEvent: TimelineAsset | null = $state(null);
@@ -344,37 +378,48 @@
     style:height={geometry.containerHeight + 'px'}
     style:width={geometry.containerWidth + 'px'}
   >
-    {#each assets as asset, index (asset.id + '-' + index)}
-      {#if isInOrNearViewport(index)}
-        <div class="absolute" style:overflow="clip" style={getStyle(index)}>
-          {const currentAsset = $derived(toTimelineAsset(asset))}
-          <Thumbnail
-            onClick={() => {
-              if (assetInteraction.selectionActive) {
-                handleSelectAssets(currentAsset);
-                return;
-              }
-              void navigateToAsset(asset);
-            }}
-            onSelect={() => handleSelectAssets(currentAsset)}
-            onPreview={assetInteraction.selectionActive ? () => void navigateToAsset(asset) : undefined}
-            onMouseEvent={({ isMouseOver }) => assetMouseEventHandler(isMouseOver ? currentAsset : null)}
-            {showArchiveIcon}
-            asset={currentAsset}
-            selected={assetInteraction.hasSelectedAsset(currentAsset.id)}
-            selectionCandidate={assetInteraction.hasSelectionCandidate(currentAsset.id)}
-            thumbnailWidth={geometry.getWidth(index)}
-            thumbnailHeight={geometry.getHeight(index)}
-          />
-          {#if showAssetName && !isTimelineAsset(asset)}
-            <div
-              class="absolute bottom-0 w-full overflow-clip bg-slate-50/75 bg-linear-to-t p-1 text-center font-mono text-xs font-semibold text-ellipsis whitespace-pre-wrap dark:bg-slate-800/75"
-            >
-              {asset.originalFileName}
-            </div>
-          {/if}
-        </div>
+    {#each geometry.sections as section (section.start)}
+      {#if section.title !== undefined && isInOrNearViewport(section.top, headingHeight)}
+        <h2
+          class="absolute inset-s-0 flex h-6 w-full place-items-center pt-7 pb-5 text-xs font-medium text-immich-fg max-md:pt-5 max-md:pb-3 md:text-sm dark:text-immich-dark-fg"
+          style:top={section.top + 'px'}
+        >
+          <span class="w-full truncate first-letter:capitalize">{section.title}</span>
+        </h2>
       {/if}
+      {#each assets.slice(section.start, section.end) as asset, offset (asset.id + '-' + (section.start + offset))}
+        {const index = $derived(section.start + offset)}
+        {#if isInOrNearViewport(geometry.boxes[index].top, geometry.boxes[index].height)}
+          <div class="absolute" style:overflow="clip" style={getStyle(index)}>
+            {const currentAsset = $derived(toTimelineAsset(asset))}
+            <Thumbnail
+              onClick={() => {
+                if (assetInteraction.selectionActive) {
+                  handleSelectAssets(currentAsset);
+                  return;
+                }
+                void navigateToAsset(asset);
+              }}
+              onSelect={() => handleSelectAssets(currentAsset)}
+              onPreview={assetInteraction.selectionActive ? () => void navigateToAsset(asset) : undefined}
+              onMouseEvent={({ isMouseOver }) => assetMouseEventHandler(isMouseOver ? currentAsset : null)}
+              {showArchiveIcon}
+              asset={currentAsset}
+              selected={assetInteraction.hasSelectedAsset(currentAsset.id)}
+              selectionCandidate={assetInteraction.hasSelectionCandidate(currentAsset.id)}
+              thumbnailWidth={geometry.boxes[index].width}
+              thumbnailHeight={geometry.boxes[index].height}
+            />
+            {#if showAssetName && !isTimelineAsset(asset)}
+              <div
+                class="absolute bottom-0 w-full overflow-clip bg-slate-50/75 bg-linear-to-t p-1 text-center font-mono text-xs font-semibold text-ellipsis whitespace-pre-wrap dark:bg-slate-800/75"
+              >
+                {asset.originalFileName}
+              </div>
+            {/if}
+          </div>
+        {/if}
+      {/each}
     {/each}
   </div>
 {/if}
