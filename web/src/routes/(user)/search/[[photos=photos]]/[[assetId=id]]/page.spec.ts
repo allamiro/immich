@@ -1,15 +1,17 @@
 import { QueryParameter } from '#lib/constants.ts';
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
 import { searchManager } from '#lib/managers/search-manager.svelte.ts';
+import { searchResultsOrderManager } from '#lib/managers/search-results-order-manager.svelte.ts';
 import { Route } from '#lib/route.ts';
+import { localeSetting } from '#lib/stores/preferences.store.ts';
 import type { App } from '#test/unit/app.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
 import type { MockRouter } from '#test/unit/mocks/router.ts';
-import { AssetVisibility, type AssetResponseDto } from '@immich/sdk';
+import { AssetOrder, AssetVisibility, type AssetResponseDto } from '@immich/sdk';
 import { Settings } from 'luxon';
 import { afterEach, beforeEach, describe, expect } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import Page from './+page.svelte';
 import { load } from './+page.ts';
 
@@ -513,4 +515,263 @@ test('ratings filter sets appropriate filters', async ({ data, router, render, s
   expect(searchManager.filter.rating).toBeNull();
   await none.click();
   expect(searchManager.filter.rating).toBeUndefined();
+});
+
+describe('results in date order', () => {
+  const takenAt = (localDateTime: string, fileCreatedAt = localDateTime) =>
+    factory.asset({ isFavorite: true, localDateTime, fileCreatedAt });
+
+  const headings = () => page.getByRole('heading', { level: 2 });
+  const headingTexts = () =>
+    headings()
+      .elements()
+      .map((element) => element.textContent?.trim());
+  const orderSelect = () => page.getByRole('button', { name: 'display_order', exact: true });
+  const isBefore = (first: Element, second: Element) =>
+    (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+
+  beforeEach(() => {
+    localeSetting.set('en');
+  });
+
+  afterEach(() => {
+    localeSetting.set('default');
+    sessionStorage.removeItem('search-results-order');
+    searchResultsOrderManager.reset();
+  });
+
+  test('groups metadata results under day headings, newest first', async ({ data, router, render, settle, api }) => {
+    data.addAssets([
+      takenAt('2021-06-01T09:00:00.000Z'),
+      takenAt('2022-01-01T08:00:00.000Z'),
+      takenAt('2022-01-01T20:00:00.000Z'),
+    ]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.poll(headingTexts).toEqual(['Sat, Jan 1, 2022', 'Tue, Jun 1, 2021']);
+    await expect.element(page.getByRole('heading', { level: 1, name: 'search' })).toBeInTheDocument();
+    await expect.element(orderSelect()).toHaveTextContent('newest_first');
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ order: AssetOrder.Desc }) });
+  });
+
+  test('each day heading comes right before its own photos', async ({ data, router, render, settle, app }) => {
+    const newer = takenAt('2022-01-01T08:00:00.000Z');
+    const older = takenAt('2021-06-01T09:00:00.000Z');
+    data.addAssets([newer, older]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(2);
+
+    const [newerHeading, olderHeading] = headings().elements();
+    expect(isBefore(newerHeading, app.gallery.thumbnail(newer).element())).toBe(true);
+    expect(isBefore(app.gallery.thumbnail(newer).element(), olderHeading)).toBe(true);
+    expect(isBefore(olderHeading, app.gallery.thumbnail(older).element())).toBe(true);
+  });
+
+  test('groups by the local day the photo was taken', async ({ data, router, render, settle, app }) => {
+    const eveningInLosAngeles = takenAt('2022-03-04T23:30:00.000Z', '2022-03-05T07:30:00.000Z');
+    const nightInBerlin = takenAt('2022-03-05T01:00:00.000Z', '2022-03-05T00:00:00.000Z');
+    data.addAssets([eveningInLosAngeles, nightInBerlin]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.poll(headingTexts).toEqual(['Sat, Mar 5, 2022', 'Fri, Mar 4, 2022']);
+    const [fifthHeading, fourthHeading] = headings().elements();
+    expect(isBefore(fifthHeading, app.gallery.thumbnail(nightInBerlin).element())).toBe(true);
+    expect(isBefore(app.gallery.thumbnail(nightInBerlin).element(), fourthHeading)).toBe(true);
+    expect(isBefore(fourthHeading, app.gallery.thumbnail(eveningInLosAngeles).element())).toBe(true);
+  });
+
+  test('oldest first reloads the results in ascending order and is kept for the session', async ({
+    data,
+    router,
+    render,
+    settle,
+    api,
+  }) => {
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+
+    await orderSelect().click();
+    await page.getByRole('option', { name: 'oldest_first', exact: true }).click();
+    await settle();
+
+    expect(api.searchAssets).toHaveBeenCalledWith({
+      body: expect.objectContaining({ order: AssetOrder.Asc, page: 1 }),
+    });
+    expect(api.searchAssets.calls.at(-1)?.body).toMatchObject({ order: AssetOrder.Asc });
+    await expect.poll(headingTexts).toEqual(['Tue, Jun 1, 2021', 'Sat, Jan 1, 2022']);
+    await expect.element(orderSelect()).toHaveTextContent('oldest_first');
+    expect(searchResultsOrderManager.order).toBe(AssetOrder.Asc);
+    expect(sessionStorage.getItem('search-results-order')).toBe(AssetOrder.Asc);
+  });
+
+  test('a saved order is used for the next search', async ({ data, router, render, settle, api }) => {
+    searchResultsOrderManager.order = AssetOrder.Asc;
+    data.addAssets(takenAt('2022-01-01T08:00:00.000Z'));
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ order: AssetOrder.Asc }) });
+    await expect.element(orderSelect()).toHaveTextContent('oldest_first');
+  });
+
+  test('smart search keeps relevance order without day headings', async ({ data, router, render, settle, api }) => {
+    data.userConfig.machineLearning.enabled = true;
+    searchResultsOrderManager.order = AssetOrder.Asc;
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ query: 'beach' }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.element(page.getByText('sorted_by_relevance')).toBeVisible();
+    expect(headings().elements()).toHaveLength(0);
+    expect(orderSelect().elements()).toHaveLength(0);
+    expect(api.searchSmart).toHaveBeenCalledWith({ body: expect.not.objectContaining({ order: expect.anything() }) });
+  });
+
+  test('shift-click selects a range across days', async ({ data, router, render, settle, app }) => {
+    const first = takenAt('2022-01-02T09:00:00.000Z');
+    const middle = takenAt('2022-01-01T09:00:00.000Z');
+    const last = takenAt('2021-12-31T09:00:00.000Z');
+    const outside = takenAt('2021-12-30T09:00:00.000Z');
+    data.addAssets([first, middle, last, outside]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(4);
+
+    await app.gallery.select(first);
+    await userEvent.keyboard('{Shift>}');
+    await app.gallery.thumbnail(last).click();
+    await userEvent.keyboard('{/Shift}');
+
+    expect(assetMultiSelectManager.assets.map(({ id }) => id).toSorted()).toEqual(
+      [first.id, middle.id, last.id].toSorted(),
+    );
+  });
+
+  test('arrow keys move between photos of different days', async ({ data, router, render, settle, app }) => {
+    const newer = takenAt('2022-01-02T09:00:00.000Z');
+    const older = takenAt('2022-01-01T09:00:00.000Z');
+    data.addAssets([newer, older]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(2);
+
+    (app.gallery.thumbnail(newer).element() as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(app.gallery.thumbnail(older).element());
+
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(app.gallery.thumbnail(newer).element());
+  });
+
+  test('the order control keeps focus while the new order loads', async ({ data, router, render, settle }) => {
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    const control = orderSelect().element();
+
+    await orderSelect().click();
+    await page.getByRole('option', { name: 'oldest_first', exact: true }).click();
+    await settle();
+
+    expect(orderSelect().element()).toBe(control);
+    expect(document.activeElement).toBe(control);
+    await expect.poll(headingTexts).toEqual(['Tue, Jun 1, 2021', 'Sat, Jan 1, 2022']);
+  });
+
+  test('an unknown saved order falls back to newest first', async ({ data, router, render, settle, api }) => {
+    sessionStorage.setItem('search-results-order', 'sideways');
+    searchResultsOrderManager.reset();
+    data.addAssets([takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ order: AssetOrder.Desc }) });
+    await expect.element(orderSelect()).toHaveTextContent('newest_first');
+    await expect.poll(headingTexts).toEqual(['Sat, Jan 1, 2022', 'Tue, Jun 1, 2021']);
+  });
+
+  test('a day split over several pages gets one heading', async ({ data, router, render, settle, api, app }) => {
+    const sameDay = ['2022-01-01T20:00:00.000Z', '2022-01-01T14:00:00.000Z', '2022-01-01T08:00:00.000Z'].map(
+      (localDateTime) => takenAt(localDateTime),
+    );
+    data.addAssets(sameDay);
+    await router.goto(Route.search({ isFavorite: true, size: 2 }));
+
+    await render(Page, load);
+    await settle();
+
+    await expect.poll(() => app.gallery.thumbnails.all()).toHaveLength(3);
+    expect(api.searchAssets).toHaveBeenCalledWith({ body: expect.objectContaining({ page: 2 }) });
+    await expect.poll(headingTexts).toEqual(['Sat, Jan 1, 2022']);
+  });
+
+  test('selection and arrow keys follow the local days, not the UTC order', async ({
+    data,
+    router,
+    render,
+    settle,
+    app,
+  }) => {
+    const eveningInLosAngeles = takenAt('2022-03-04T23:30:00.000Z', '2022-03-05T07:30:00.000Z');
+    const nightInBerlin = takenAt('2022-03-05T01:00:00.000Z', '2022-03-05T00:00:00.000Z');
+    const morningInLosAngeles = takenAt('2022-03-04T08:00:00.000Z', '2022-03-04T16:00:00.000Z');
+    const earlier = takenAt('2022-03-01T08:00:00.000Z');
+    data.addAssets([eveningInLosAngeles, nightInBerlin, morningInLosAngeles, earlier]);
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(3);
+
+    (app.gallery.thumbnail(nightInBerlin).element() as HTMLElement).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(app.gallery.thumbnail(eveningInLosAngeles).element());
+
+    await app.gallery.select(nightInBerlin);
+    await userEvent.keyboard('{Shift>}');
+    await app.gallery.thumbnail(morningInLosAngeles).click();
+    await userEvent.keyboard('{/Shift}');
+
+    expect(assetMultiSelectManager.assets.map(({ id }) => id).toSorted()).toEqual(
+      [nightInBerlin.id, eveningInLosAngeles.id, morningInLosAngeles.id].toSorted(),
+    );
+  });
+
+  test('a day heading is not cut off by a narrow photo', async ({ data, router, render, settle }) => {
+    data.addAssets([
+      factory.asset({ isFavorite: true, width: 300, height: 3000, localDateTime: '2021-06-01T09:00:00.000Z' }),
+      factory.asset({ isFavorite: true, width: 300, height: 3000, localDateTime: '2022-01-01T08:00:00.000Z' }),
+    ]);
+    await router.goto(Route.search({ isFavorite: true }));
+
+    await render(Page, load);
+    await settle();
+    await expect.poll(headingTexts).toHaveLength(2);
+
+    for (const heading of headings().elements()) {
+      const title = heading.querySelector('span')!;
+      const text = document.createRange();
+      text.selectNodeContents(title);
+      expect(text.getBoundingClientRect().width).toBeLessThanOrEqual(heading.getBoundingClientRect().width);
+    }
+  });
 });

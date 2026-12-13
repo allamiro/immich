@@ -18,6 +18,23 @@ describe(AlbumMoveController.name, () => {
     ctx.reset();
   });
 
+  describe('DELETE /albums/:id/if-empty', () => {
+    it('should require a valid album id', async () => {
+      const { status, body } = await request(ctx.getHttpServer()).delete('/albums/invalid/if-empty');
+      expect(status).toEqual(400);
+      expect(body).toEqual(factory.responses.validationError([{ path: ['id'], message: 'Invalid UUID' }]));
+      expect(service.deleteIfEmpty).not.toHaveBeenCalled();
+    });
+
+    it('should respond with no content when the album is deleted', async () => {
+      const id = factory.uuid();
+      service.deleteIfEmpty.mockResolvedValue();
+      const { status } = await request(ctx.getHttpServer()).delete(`/albums/${id}/if-empty`);
+      expect(status).toEqual(204);
+      expect(service.deleteIfEmpty).toHaveBeenCalledWith(undefined, id);
+    });
+  });
+
   describe('PUT /albums/:id/assets/move', () => {
     it('should require a valid target album id', async () => {
       const { status, body } = await request(ctx.getHttpServer())

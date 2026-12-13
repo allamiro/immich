@@ -1,4 +1,4 @@
-import { Body, Controller, Param, Put } from '@nestjs/common';
+import { Body, Controller, Delete, HttpCode, HttpStatus, Param, Put } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Endpoint, HistoryBuilder } from 'src/decorators.js';
 import { AlbumMoveAssetsDto, AlbumMoveFromTimelineDto } from 'src/dtos/album-move.dto.js';
@@ -13,6 +13,19 @@ import { UUIDParamDto } from 'src/validation.js';
 @Controller('albums')
 export class AlbumMoveController {
   constructor(private service: AlbumMoveService) {}
+
+  @Delete(':id/if-empty')
+  @Authenticated({ permission: Permission.AlbumDelete })
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Endpoint({
+    summary: 'Delete an album if it is empty',
+    description:
+      'Delete a specific album by its ID only when it holds no assets. The check and the deletion run in a single transaction that locks the album, so an asset added at the same time keeps the album. Responds with 409 Conflict when the album still holds assets.',
+    history: new HistoryBuilder().added('v3'),
+  })
+  deleteAlbumIfEmpty(@Auth() auth: AuthDto, @Param() { id }: UUIDParamDto): Promise<void> {
+    return this.service.deleteIfEmpty(auth, id);
+  }
 
   @Put(':id/assets/move')
   @Authenticated({ permission: Permission.AlbumAssetDelete })
