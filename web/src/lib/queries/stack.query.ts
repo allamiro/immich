@@ -24,6 +24,7 @@ export const showStackCreatedOnServer = async (assetIds: string[] | undefined) =
     StackCreate: (stack) => (changedMeanwhile ||= touchesPair(stack.assets.map(({ id }) => id))),
     StackUpdate: (stack) => (changedMeanwhile ||= touchesPair(stack.assets.map(({ id }) => id))),
     StackDelete: ({ assets }) => (changedMeanwhile ||= touchesPair(assets.map(({ id }) => id))),
+    AssetsDelete: (ids) => (changedMeanwhile ||= touchesPair(ids)),
   });
 
   try {
