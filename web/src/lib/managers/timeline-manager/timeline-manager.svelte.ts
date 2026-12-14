@@ -439,6 +439,9 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   upsertAssetsFromLiveEvent(liveAssets: TimelineAsset[]) {
+    const assumedStackedIds = liveAssets
+      .filter((asset) => !asset.stack && this.#stacksByAssetId.has(asset.id))
+      .map(({ id }) => id);
     const assets = liveAssets.map((asset) => ({
       ...asset,
       stack: asset.stack ?? this.#stacksByAssetId.get(asset.id) ?? null,
@@ -450,6 +453,9 @@ export class TimelineManager extends VirtualScrollManager {
     const notUpdated = this.#updateAssets(assets.filter((asset) => !this.#isHiddenInStack(asset)));
     const insertable = notUpdated.filter((asset) => this.canInsertAssetFromLiveEvent(asset));
     this.addAssetsUpsertSegments(insertable);
+    if (assumedStackedIds.length > 0) {
+      void this.#confirmRememberedStacks(assumedStackedIds);
+    }
   }
 
   async findTimelineMonthForAsset(asset: AssetDescriptor | AssetResponseDto) {
@@ -689,8 +695,16 @@ export class TimelineManager extends VirtualScrollManager {
     );
   }
 
-  forgetLiveStacks() {
-    this.#stacksByAssetId.clear();
+  async #confirmRememberedStacks(assetIds: string[]) {
+    for (const id of assetIds) {
+      const asset = await getAssetInfo({ ...authManager.params, id }).catch(() => null);
+      const remembered = this.#stacksByAssetId.get(id);
+      if (!asset || !remembered || asset.stack?.id === remembered.id) {
+        continue;
+      }
+      this.#stacksByAssetId.delete(id);
+      this.upsertAssetsFromLiveEvent([toTimelineAsset(asset)]);
+    }
   }
 
   #rememberStack(stack: StackResponseDto) {
