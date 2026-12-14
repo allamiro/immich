@@ -890,6 +890,7 @@ describe('TimelineManager', () => {
       await vi.waitFor(() => expect(answerStack).toBeDefined());
 
       eventManager.emit('AssetsDelete', [raw.id]);
+      timelineManager.removeAssets([raw.id]);
       answerStack?.();
       await announcement;
 
