@@ -189,7 +189,12 @@ export class JobService extends BaseService {
 
         await this.jobRepository.queueAll(jobs);
         if (asset.visibility === AssetVisibility.Timeline || asset.visibility === AssetVisibility.Archive) {
-          this.websocketRepository.clientSend('on_upload_success', asset.ownerId, mapAsset(asset));
+          const stack = asset.stackId ? await this.stackRepository.getById(asset.stackId) : undefined;
+          this.websocketRepository.clientSend(
+            'on_upload_success',
+            asset.ownerId,
+            mapAsset({ ...asset, stack: stack && { ...stack, assetCount: stack.assets.length } }, { withStack: true }),
+          );
           if (asset.exifInfo) {
             const exif = asset.exifInfo;
             this.websocketRepository.clientSend('AssetUploadReadyV2', asset.ownerId, {

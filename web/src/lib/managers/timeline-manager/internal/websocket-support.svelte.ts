@@ -41,6 +41,10 @@ export class WebsocketSupport {
     );
   }
 
+  flushPendingChanges() {
+    this.#processPendingChanges.flush();
+  }
+
   disconnectWebsocketEvents() {
     for (const unsubscribe of this.#unsubscribers) {
       unsubscribe();
