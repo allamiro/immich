@@ -713,6 +713,9 @@ export class TimelineManager extends VirtualScrollManager {
       const stack = asset.stack
         ? await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null)
         : null;
+      if (this.#stacksByAssetId.get(id) !== remembered) {
+        continue;
+      }
       if (stack && this.#options.withStacked) {
         this.#applyStack(stack);
         continue;
