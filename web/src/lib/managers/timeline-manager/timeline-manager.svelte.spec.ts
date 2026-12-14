@@ -924,6 +924,37 @@ describe('TimelineManager', () => {
       ]);
     });
 
+    test('ignores a stack announcement that answers after a local unstack of the pair', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stack } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      let answerStack: (() => void) | undefined;
+      api.on({
+        getStack: () =>
+          new Promise((resolve) => {
+            answerStack = () => resolve({ json: stack });
+          }),
+      });
+      const announcement = showStackCreatedOnServer([jpeg.id, raw.id]);
+      await vi.waitFor(() => expect(answerStack).toBeDefined());
+
+      eventManager.emit('StackDelete', { id: stack.id, assets: [jpeg, raw] });
+      answerStack?.();
+      await announcement;
+
+      expect(timelineManager.assetCount).toEqual(2);
+      expect(await getAssets(timelineManager)).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ id: jpeg.id, stack: null }),
+          expect.objectContaining({ id: raw.id, stack: null }),
+        ]),
+      );
+    });
+
     test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       const { jpeg, raw, stack } = createUploadedPair(api);
