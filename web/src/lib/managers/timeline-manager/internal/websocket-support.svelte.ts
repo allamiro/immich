@@ -38,6 +38,11 @@ export class WebsocketSupport {
         this.#addPendingChanges({ type: 'update', values: [toTimelineAsset(asset)] }),
       ),
       websocketEvents.on('on_asset_delete', (id: string) => this.#addPendingChanges({ type: 'delete', values: [id] })),
+      websocketEvents.on('on_asset_stack_update', (assetIds) => {
+        if (!assetIds?.length) {
+          this.#timelineManager.forgetLiveStacks();
+        }
+      }),
     );
   }
 

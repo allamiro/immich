@@ -606,6 +606,14 @@ describe('TimelineManager', () => {
       }
     };
 
+    const stackUpdate = (assetIds?: string[]) => {
+      for (const [event, listener] of websocketSubscriptions.mock.calls) {
+        if (event === 'on_asset_stack_update') {
+          (listener as (assetIds?: string[]) => void)(assetIds);
+        }
+      }
+    };
+
     beforeEach<Context>(async ({ api }) => {
       websocketSubscriptions = vi.spyOn(websocketEvents, 'on');
       timelineManager = new TimelineManager();
@@ -754,6 +762,41 @@ describe('TimelineManager', () => {
           expect.objectContaining({ id: raw.id, stack: null }),
         ]),
       );
+    });
+
+    test('shows the RAW again when the pair is unstacked on another device', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+      expect(timelineManager.assetCount).toEqual(1);
+
+      stackUpdate();
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(2);
+      await expect(getAssets(timelineManager)).resolves.toEqual(
+        expect.arrayContaining([expect.objectContaining({ id: raw.id, stack: null })]),
+      );
+    });
+
+    test('keeps the RAW hidden when another pair is stacked on the server', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      stackUpdate([factory.asset().id, factory.asset().id]);
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(1);
     });
 
     test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {

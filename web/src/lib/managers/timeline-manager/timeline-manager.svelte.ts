@@ -703,6 +703,10 @@ export class TimelineManager extends VirtualScrollManager {
     );
   }
 
+  forgetLiveStacks() {
+    this.#stacksByAssetId.clear();
+  }
+
   #rememberStack(stack: StackResponseDto) {
     this.#forgetStack(stack.id);
     const summary = { id: stack.id, primaryAssetId: stack.primaryAssetId, assetCount: stack.assets.length };
