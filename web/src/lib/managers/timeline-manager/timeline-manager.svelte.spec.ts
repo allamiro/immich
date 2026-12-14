@@ -871,6 +871,31 @@ describe('TimelineManager', () => {
       );
     });
 
+    test('ignores a stack announcement that answers after a member is deleted', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stack } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      let answerStack: (() => void) | undefined;
+      api.on({
+        getStack: () =>
+          new Promise((resolve) => {
+            answerStack = () => resolve({ json: stack });
+          }),
+      });
+      const announcement = showStackCreatedOnServer([jpeg.id, raw.id]);
+      await vi.waitFor(() => expect(answerStack).toBeDefined());
+
+      eventManager.emit('AssetsDelete', [raw.id]);
+      answerStack?.();
+      await announcement;
+
+      expect(await getAssets(timelineManager)).toEqual([expect.objectContaining({ id: jpeg.id, stack: null })]);
+    });
+
     test('keeps trashed assets removed when the stack check answers late', async ({ api }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       const { jpeg, raw, stack } = createUploadedPair(api);
