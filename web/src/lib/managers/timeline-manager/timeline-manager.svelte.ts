@@ -111,7 +111,7 @@ export class TimelineManager extends VirtualScrollManager {
   #unsubscribes: Array<() => void> = [];
   #stacksByAssetId = new SvelteMap<string, AssetStackResponseDto>();
   #deletedStackIds = new SvelteSet<string>();
-  #localChanges = 0;
+  #assetChangeCounts = new SvelteMap<string, number>();
 
   get showAssetOwners() {
     return userPreferencesManager.showAssetOwners;
@@ -128,19 +128,21 @@ export class TimelineManager extends VirtualScrollManager {
   constructor() {
     super();
 
-    const countLocalChange = () => {
-      this.#localChanges++;
+    const countChanges = (ids: string[]) => {
+      for (const id of ids) {
+        this.#assetChangeCounts.set(id, (this.#assetChangeCounts.get(id) ?? 0) + 1);
+      }
     };
     this.#unsubscribes.push(
       eventManager.on({
-        AssetUpdate: countLocalChange,
-        AssetsDelete: countLocalChange,
-        AssetsArchive: countLocalChange,
-        AssetsUnarchive: countLocalChange,
-        AlbumRemoveAssets: countLocalChange,
-        StackCreate: countLocalChange,
-        StackDelete: countLocalChange,
-        StackUpdate: countLocalChange,
+        AssetUpdate: (asset) => countChanges([asset.id]),
+        AssetsDelete: (ids) => countChanges(ids),
+        AssetsArchive: (ids) => countChanges(ids),
+        AssetsUnarchive: (assets) => countChanges(assets.map(({ id }) => id)),
+        AlbumRemoveAssets: ({ assetIds }) => countChanges(assetIds),
+        StackCreate: (stack) => countChanges(stack.assets.map(({ id }) => id)),
+        StackDelete: ({ assets }) => countChanges(assets.map(({ id }) => id)),
+        StackUpdate: (stack) => countChanges(stack.assets.map(({ id }) => id)),
       }),
       eventManager.on({
         AssetUpdate: (asset: AssetResponseDto) => {
@@ -366,6 +368,7 @@ export class TimelineManager extends VirtualScrollManager {
     this.albumAssets.clear();
     this.#stacksByAssetId.clear();
     this.#deletedStackIds.clear();
+    this.#assetChangeCounts.clear();
     await this.initTask.execute(async () => {
       this.#options = options;
       await this.#initializeTimelineMonths();
@@ -728,21 +731,23 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   async #confirmRememberedStacks(assetIds: string[]) {
-    const localChanges = this.#localChanges;
-    const isSuperseded = (id: string, remembered: AssetStackResponseDto) =>
-      this.#localChanges !== localChanges || this.#stacksByAssetId.get(id) !== remembered;
-    const rememberedStacks = assetIds.map((id) => ({ id, remembered: this.#stacksByAssetId.get(id) }));
-    for (const { id, remembered } of rememberedStacks) {
+    const rememberedStacks = assetIds.map((id) => {
+      const remembered = this.#stacksByAssetId.get(id);
+      const watchedIds = remembered ? [id, ...this.#rememberedMemberIds(remembered.id)] : [id];
+      return { id, remembered, changes: this.#changeCountsOf(watchedIds) };
+    });
+    for (const { id, remembered, changes } of rememberedStacks) {
+      const isSuperseded = () => this.#stacksByAssetId.get(id) !== remembered || this.#hasChangedSince(changes);
       if (!remembered) {
         continue;
       }
       const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id })).catch(() => null);
-      if (!asset || isSuperseded(id, remembered) || isEqual(asset.stack, remembered)) {
+      if (!asset || isSuperseded() || isEqual(asset.stack, remembered)) {
         continue;
       }
       const formerMemberIds = this.#rememberedMemberIds(remembered.id);
       const stack = await this.#fetchStack(remembered.id);
-      if (stack === undefined || isSuperseded(id, remembered) || !this.#options.withStacked) {
+      if (stack === undefined || isSuperseded() || !this.#options.withStacked) {
         continue;
       }
       if (stack) {
@@ -758,7 +763,7 @@ export class TimelineManager extends VirtualScrollManager {
           releasedId === id
             ? asset
             : await queryClient.query(getAssetInfoQuery({ ...authManager.params, id: releasedId })).catch(() => null);
-        if (released && this.#localChanges === localChanges) {
+        if (released && !this.#hasChangedSince(changes)) {
           this.#showReleasedAsset(released);
         }
       }
@@ -771,6 +776,14 @@ export class TimelineManager extends VirtualScrollManager {
     } catch (error) {
       return isHttpError(error) ? null : undefined;
     }
+  }
+
+  #changeCountsOf(assetIds: string[]) {
+    return assetIds.map((assetId) => ({ assetId, count: this.#assetChangeCounts.get(assetId) ?? 0 }));
+  }
+
+  #hasChangedSince(changes: Array<{ assetId: string; count: number }>) {
+    return changes.some(({ assetId, count }) => (this.#assetChangeCounts.get(assetId) ?? 0) !== count);
   }
 
   #rememberedMemberIds(stackId: string) {
