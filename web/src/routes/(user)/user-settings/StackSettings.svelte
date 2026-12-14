@@ -1,30 +1,18 @@
 <script lang="ts">
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
-  import { queryClient } from '#lib/queries/client.ts';
   import { stackRawJpegPairsMutation } from '#lib/queries/stack-raw-jpeg.query.ts';
-  import { handleError } from '#lib/utils/handle-error.ts';
-  import { updateMyPreferences } from '@immich/sdk';
-  import { Button, Field, Switch, Text, toastManager } from '@immich/ui';
+  import { updateMyPreferencesMutation } from '#lib/queries/user.query.ts';
+  import { Button, Field, Switch, Text } from '@immich/ui';
   import { createMutation } from '@tanstack/svelte-query';
   import { t } from 'svelte-i18n';
   import { fade } from 'svelte/transition';
 
   let autoStackRawJpeg = $state(authManager.preferences.stacks?.autoStackRawJpeg ?? false);
 
-  const stackExistingPairs = createMutation(
-    () => stackRawJpegPairsMutation(),
-    () => queryClient,
-  );
+  const updatePreferences = createMutation(() => updateMyPreferencesMutation());
+  const stackExistingPairs = createMutation(() => stackRawJpegPairsMutation());
 
-  const handleSave = async () => {
-    try {
-      const response = await updateMyPreferences({ userPreferencesUpdateDto: { stacks: { autoStackRawJpeg } } });
-      authManager.setPreferences(response);
-      toastManager.primary($t('saved_settings'));
-    } catch (error) {
-      handleError(error, $t('errors.unable_to_update_settings'));
-    }
-  };
+  const handleSave = () => updatePreferences.mutate([{ userPreferencesUpdateDto: { stacks: { autoStackRawJpeg } } }]);
 
   const onsubmit = (event: Event) => {
     event.preventDefault();
