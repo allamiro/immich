@@ -16,6 +16,7 @@
   import { QueryParameter } from '#lib/constants.ts';
   import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
   import { searchManager } from '#lib/managers/search-manager.svelte.ts';
+  import { searchResultsOrderManager } from '#lib/managers/search-results-order-manager.svelte.ts';
   import type { TimelineAsset, Viewport } from '#lib/managers/timeline-manager/types.ts';
   import { createPreloadedQuery } from '#lib/queries/client.ts';
   import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
@@ -23,11 +24,13 @@
   import { getAssetBulkActions } from '#lib/services/asset.service.ts';
   import { lang, locale } from '#lib/stores/preferences.store.ts';
   import { handlePromiseError } from '#lib/utils.ts';
+  import { groupAssetsByLocalDay } from '#lib/utils/asset-day-groups.ts';
   import { parseUtcDate } from '#lib/utils/date-time.ts';
   import { handleError } from '#lib/utils/handle-error.ts';
   import { isAlbumsRoute, isPeopleRoute } from '#lib/utils/navigation.ts';
   import { toTimelineAsset } from '#lib/utils/timeline-util.ts';
   import {
+    AssetOrder,
     AssetVisibility,
     getPerson,
     getTagById,
@@ -38,7 +41,16 @@
     type MetadataSearchDto,
     type SmartSearchDto,
   } from '@immich/sdk';
-  import { ActionButton, CommandPaletteDefaultProvider, Icon, IconButton, LoadingSpinner } from '@immich/ui';
+  import {
+    ActionButton,
+    CommandPaletteDefaultProvider,
+    Field,
+    Icon,
+    IconButton,
+    LoadingSpinner,
+    Select,
+    Text,
+  } from '@immich/ui';
   import { mdiArrowLeft, mdiClose, mdiDotsVertical, mdiImageOffOutline, mdiSelectAll } from '@mdi/js';
   import { onMount, tick, untrack } from 'svelte';
   import { t } from 'svelte-i18n';
@@ -49,7 +61,7 @@
   const config = $derived(query.data);
 
   const viewport: Viewport = $state({ width: 0, height: 0 });
-  let searchResultsElement: HTMLElement | undefined = $state();
+  let galleryElement: HTMLElement | undefined = $state();
 
   // The GalleryViewer pushes it's own history state, which causes weird
   // behavior for history.back(). To prevent that we store the previous page
@@ -62,11 +74,30 @@
   let isLoading = $state(true);
   let scrollY = $state(0);
   let scrollYHistory = 0;
+  let searchRequest = 0;
 
   type SearchTerms = MetadataSearchDto & Pick<SmartSearchDto, 'query' | 'queryAssetId'>;
   let searchQuery = $derived(page.url.searchParams.get(QueryParameter.QUERY));
   let terms = $derived<SearchTerms>(searchQuery ? JSON.parse(searchQuery) : {});
   let searchTermKeys = $derived(getObjectKeys(terms));
+  const isSmartSearch = $derived(('query' in terms || 'queryAssetId' in terms) && config.machineLearning.clip.enabled);
+  const resultsOrder = $derived(searchResultsOrderManager.order);
+  const dayGroups = $derived(isSmartSearch ? undefined : groupAssetsByLocalDay(searchResultAssets, resultsOrder));
+
+  const orderOptions = $derived([
+    { label: $t('newest_first'), value: AssetOrder.Desc },
+    { label: $t('oldest_first'), value: AssetOrder.Asc },
+  ]);
+
+  const setResultsOrder = (order: AssetOrder) => {
+    if (order === resultsOrder) {
+      return;
+    }
+    searchResultsOrderManager.order = order;
+    scrollYHistory = 0;
+    window.scrollTo(0, 0);
+    handlePromiseError(onSearchQueryUpdate());
+  };
 
   $effect(() => {
     // we want this to *only* be reactive on `terms`
@@ -122,6 +153,7 @@
   };
 
   async function onSearchQueryUpdate() {
+    searchRequest++;
     nextPage = 1;
     searchResultAssets = [];
     searchResultAlbums = [];
@@ -134,6 +166,9 @@
       return;
     }
     isLoading = true;
+    const request = searchRequest;
+    const smartSearch = isSmartSearch;
+    const order = resultsOrder;
 
     const searchDto: SearchTerms = {
       page: nextPage,
@@ -142,21 +177,31 @@
     };
 
     try {
-      const { albums, assets } =
-        ('query' in searchDto || 'queryAssetId' in searchDto) && config.machineLearning.clip.enabled
-          ? await searchSmart({
-              smartSearchDto: { visibility: AssetVisibility.Timeline, ...searchDto, language: $lang },
-            })
-          : await searchAssets({ metadataSearchDto: { visibility: AssetVisibility.Timeline, ...searchDto } });
+      const { albums, assets } = smartSearch
+        ? await searchSmart({
+            smartSearchDto: { visibility: AssetVisibility.Timeline, ...searchDto, language: $lang },
+          })
+        : await searchAssets({ metadataSearchDto: { visibility: AssetVisibility.Timeline, ...searchDto, order } });
+
+      if (request !== searchRequest) {
+        return;
+      }
 
       searchResultAlbums.push(...albums.items);
-      searchResultAssets.push(...assets.items);
+      const loadedAssets = [...searchResultAssets, ...assets.items];
+      searchResultAssets = smartSearch
+        ? loadedAssets
+        : groupAssetsByLocalDay(loadedAssets, order).flatMap((group) => group.assets);
 
       nextPage = Number(assets.nextPage) || 0;
     } catch (error) {
-      handleError(error, $t('loading_search_results_failed'));
+      if (request === searchRequest) {
+        handleError(error, $t('loading_search_results_failed'));
+      }
     } finally {
-      isLoading = false;
+      if (request === searchRequest) {
+        isLoading = false;
+      }
     }
   };
 
@@ -325,19 +370,39 @@
   class="m-4 mb-12 max-h-screen bg-immich-bg dark:bg-immich-dark-bg"
   bind:clientHeight={viewport.height}
   bind:clientWidth={viewport.width}
-  bind:this={searchResultsElement}
 >
   <section id="search-content">
+    <h1 class="sr-only">{$t('search')}</h1>
+    {#if !isSmartSearch || searchResultAssets.length > 0}
+      <div class="flex min-h-11 items-center justify-end pb-2">
+        {#if isSmartSearch}
+          <Text size="small" color="muted">{$t('sorted_by_relevance')}</Text>
+        {:else}
+          <Field label={$t('display_order')} class="w-auto">
+            <Select
+              class="flex-row items-center gap-3 whitespace-nowrap"
+              size="medium"
+              value={resultsOrder}
+              options={orderOptions}
+              onChange={setResultsOrder}
+            />
+          </Field>
+        {/if}
+      </div>
+    {/if}
     {#if searchResultAssets.length > 0}
-      <GalleryViewer
-        assets={searchResultAssets}
-        assetInteraction={assetMultiSelectManager}
-        onEndReached={loadNextPage}
-        showArchiveIcon={true}
-        {viewport}
-        onReload={onSearchQueryUpdate}
-        slidingWindowOffset={searchResultsElement.offsetTop}
-      />
+      <div bind:this={galleryElement}>
+        <GalleryViewer
+          bind:assets={searchResultAssets}
+          groups={dayGroups}
+          assetInteraction={assetMultiSelectManager}
+          onEndReached={loadNextPage}
+          showArchiveIcon={true}
+          {viewport}
+          onReload={onSearchQueryUpdate}
+          slidingWindowOffset={galleryElement?.offsetTop ?? 0}
+        />
+      </div>
     {:else if !isLoading}
       <div class="flex min-h-[calc(66vh-11rem)] w-full place-content-center items-center dark:text-white">
         <div class="flex flex-col content-center items-center text-center">

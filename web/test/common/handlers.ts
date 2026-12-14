@@ -148,6 +148,7 @@ export const createHandlers = (data: MockData): Handlers => {
     },
 
     searchAssets: ({ body }) => ({ json: data.searchAssets(body) }),
+    searchSmart: ({ body }) => ({ json: data.searchAssets(body) }),
 
     getAllSharedLinks: () => ({ json: data.sharedLinkList() }),
     getMySharedLink: ({ params = {} }) => {

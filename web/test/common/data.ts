@@ -584,13 +584,17 @@ export class MockData {
   }
 
   searchAssets(dto: MetadataSearchDto): SearchResponseDto {
-    const items = this.timelineAssets({ visibility: dto.visibility, isFavorite: dto.isFavorite ?? undefined }).slice(
-      0,
-      dto.size ?? 250,
-    );
+    const { page = 1, size = 250 } = dto;
+    const matches = this.timelineAssets({
+      visibility: dto.visibility,
+      isFavorite: dto.isFavorite ?? undefined,
+      order: dto.order,
+    });
+    const items = matches.slice((page - 1) * size, page * size);
+    const nextPage = matches.length > page * size ? String(page + 1) : null;
     return {
       albums: { total: 0, count: 0, items: [], facets: [] },
-      assets: { total: items.length, count: items.length, items, facets: [], nextPage: null, nextCursor: null },
+      assets: { total: items.length, count: items.length, items, facets: [], nextPage, nextCursor: null },
     };
   }
 }

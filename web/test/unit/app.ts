@@ -1,4 +1,10 @@
-import { page } from 'vitest/browser';
+import { page, userEvent, type Locator } from 'vitest/browser';
+
+declare module 'vitest/browser' {
+  interface LocatorSelectors {
+    getByAssetId(id?: string): Locator;
+  }
+}
 
 export const createApp = () => {
   const button = (name: string) => page.getByRole('button', { name, exact: true });
@@ -12,6 +18,14 @@ export const createApp = () => {
     sidebar: {
       root: sidebar,
       links: sidebar.getByRole('link'),
+    },
+    gallery: {
+      thumbnails: page.getByAssetId(),
+      thumbnail: (asset: { id: string }) => page.getByAssetId(asset.id),
+      select: async (asset: { id: string }) => {
+        (page.getByAssetId(asset.id).element() as HTMLElement).focus();
+        await userEvent.keyboard('x');
+      },
     },
     search: {
       filters: searchFilters,
