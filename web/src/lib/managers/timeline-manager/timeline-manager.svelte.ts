@@ -15,6 +15,9 @@ import {
 } from '#lib/managers/timeline-manager/internal/search-support.svelte.ts';
 import { WebsocketSupport } from '#lib/managers/timeline-manager/internal/websocket-support.svelte.ts';
 import { userPreferencesManager } from '#lib/managers/user-preferences-manager.svelte.ts';
+import { getAssetInfoQuery } from '#lib/queries/asset.query.ts';
+import { queryClient } from '#lib/queries/client.ts';
+import { getStackQuery } from '#lib/queries/stack.query.ts';
 import { updateStackedAssetInTimeline } from '#lib/utils/actions.ts';
 import { CancellableTask } from '#lib/utils/cancellable-task.ts';
 import {
@@ -30,7 +33,6 @@ import {
   AssetOrderBy,
   AssetVisibility,
   getAssetInfo,
-  getStack,
   getTimeBuckets,
   type AssetResponseDto,
   type AssetStackResponseDto,
@@ -691,12 +693,14 @@ export class TimelineManager extends VirtualScrollManager {
 
   async #confirmRememberedStacks(assetIds: string[]) {
     for (const id of assetIds) {
-      const asset = await getAssetInfo({ ...authManager.params, id }).catch(() => null);
+      const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id })).catch(() => null);
       const remembered = this.#stacksByAssetId.get(id);
       if (!asset || !remembered || isEqual(asset.stack, remembered)) {
         continue;
       }
-      const stack = asset.stack ? await getStack({ id: asset.stack.id }).catch(() => null) : null;
+      const stack = asset.stack
+        ? await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null)
+        : null;
       if (this.#stacksByAssetId.get(id) !== remembered) {
         continue;
       }
