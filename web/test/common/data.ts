@@ -33,6 +33,7 @@ import {
   type UserAdminResponseDto,
   type UserAdminUpdateDto,
   type UserPreferencesResponseDto,
+  type UserPreferencesUpdateDto,
 } from '@immich/sdk';
 
 export type TimelineFilter = {
@@ -105,6 +106,15 @@ export class MockData {
   setPreferences(preferences: UserPreferencesResponseDto) {
     this.preferences = preferences;
     return this;
+  }
+
+  updatePreferences({ avatar: _, ...dto }: UserPreferencesUpdateDto) {
+    const sections: Record<string, object> = { ...this.preferences };
+    for (const [key, value] of Object.entries(dto)) {
+      sections[key] = { ...sections[key], ...value };
+    }
+    this.preferences = sections as UserPreferencesResponseDto;
+    return this.preferences;
   }
 
   getAsset(id: string) {

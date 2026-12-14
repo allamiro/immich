@@ -31,6 +31,7 @@ export const createHandlers = (data: MockData): Handlers => {
     getSupportedMediaTypes: () => ({ json: data.mediaTypes }),
     getMyUser: () => ({ json: data.user }),
     getMyPreferences: () => ({ json: data.getPreferences() }),
+    updateMyPreferences: ({ body }) => ({ json: data.updatePreferences(body) }),
     getNotifications: () => ({ json: data.notifications }),
     searchUsersAdmin: ({ params = {} }) => ({ json: data.userList(params) }),
     createUserAdmin: ({ body }) => ({ status: 201, json: data.createUser(body) }),
