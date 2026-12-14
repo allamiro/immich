@@ -110,6 +110,7 @@ export class TimelineManager extends VirtualScrollManager {
   #unsubscribes: Array<() => void> = [];
   #stacksByAssetId = new SvelteMap<string, AssetStackResponseDto>();
   #deletedStackIds = new SvelteSet<string>();
+  #localChanges = 0;
 
   get showAssetOwners() {
     return userPreferencesManager.showAssetOwners;
@@ -126,7 +127,20 @@ export class TimelineManager extends VirtualScrollManager {
   constructor() {
     super();
 
+    const countLocalChange = () => {
+      this.#localChanges++;
+    };
     this.#unsubscribes.push(
+      eventManager.on({
+        AssetUpdate: countLocalChange,
+        AssetsDelete: countLocalChange,
+        AssetsArchive: countLocalChange,
+        AssetsUnarchive: countLocalChange,
+        AlbumRemoveAssets: countLocalChange,
+        StackCreate: countLocalChange,
+        StackDelete: countLocalChange,
+        StackUpdate: countLocalChange,
+      }),
       eventManager.on({
         AssetUpdate: (asset: AssetResponseDto) => {
           const timelineAsset = toTimelineAsset(asset);
@@ -438,17 +452,15 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   upsertAssetsFromLiveEvent(liveAssets: TimelineAsset[]) {
-    const withLiveStack = liveAssets.map((asset) => ({
-      ...asset,
-      stack: asset.stack && !this.#deletedStackIds.has(asset.stack.id) ? asset.stack : null,
-    }));
-    const assumedStackedIds = withLiveStack
-      .filter((asset) => !asset.stack && this.#stacksByAssetId.has(asset.id))
-      .map(({ id }) => id);
-    const assets = withLiveStack.map((asset) => ({
-      ...asset,
-      stack: asset.stack ?? this.#stacksByAssetId.get(asset.id) ?? null,
-    }));
+    const assumedStackedIds: string[] = [];
+    const assets = liveAssets.map((asset) => {
+      const liveStack = asset.stack && !this.#deletedStackIds.has(asset.stack.id) ? asset.stack : null;
+      const remembered = this.#stacksByAssetId.get(asset.id);
+      if (remembered && !isEqual(liveStack, remembered)) {
+        assumedStackedIds.push(asset.id);
+      }
+      return { ...asset, stack: remembered ?? liveStack };
+    });
     const hiddenInStack = assets.filter((asset) => this.#isHiddenInStack(asset));
     if (hiddenInStack.length > 0) {
       this.removeAssets(hiddenInStack.map(({ id }) => id));
@@ -715,28 +727,42 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   async #confirmRememberedStacks(assetIds: string[]) {
+    const localChanges = this.#localChanges;
+    const isSuperseded = (id: string, remembered: AssetStackResponseDto) =>
+      this.#localChanges !== localChanges || this.#stacksByAssetId.get(id) !== remembered;
     const rememberedStacks = assetIds.map((id) => ({ id, remembered: this.#stacksByAssetId.get(id) }));
     for (const { id, remembered } of rememberedStacks) {
       if (!remembered) {
         continue;
       }
       const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id })).catch(() => null);
-      if (!asset || this.#stacksByAssetId.get(id) !== remembered || isEqual(asset.stack, remembered)) {
+      if (!asset || isSuperseded(id, remembered) || isEqual(asset.stack, remembered)) {
         continue;
       }
       const stack = asset.stack
         ? await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null)
         : null;
-      if (this.#stacksByAssetId.get(id) !== remembered) {
+      if (isSuperseded(id, remembered)) {
         continue;
       }
       if (stack && this.#options.withStacked) {
-        this.#applyStack(stack);
+        this.#applyConfirmedStack(stack);
         continue;
       }
       this.#stacksByAssetId.delete(id);
       this.upsertAssetsFromLiveEvent([toTimelineAsset(asset)]);
     }
+  }
+
+  #applyConfirmedStack(stack: StackResponseDto) {
+    this.#rememberStack(stack);
+    const summary = { id: stack.id, primaryAssetId: stack.primaryAssetId, assetCount: stack.assets.length };
+    const { notUpdated } = this.update([stack.primaryAssetId], (asset) => (asset.stack = summary));
+    const primary = stack.assets.find(({ id }) => id === stack.primaryAssetId);
+    if (primary && [...notUpdated].includes(primary.id)) {
+      this.upsertAssets([{ ...toTimelineAsset(primary), stack: summary }]);
+    }
+    this.removeAssets(stack.assets.filter(({ id }) => id !== stack.primaryAssetId).map(({ id }) => id));
   }
 
   #applyStack(stack: StackResponseDto) {

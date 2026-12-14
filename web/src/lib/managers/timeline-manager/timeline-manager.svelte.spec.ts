@@ -916,6 +916,60 @@ describe('TimelineManager', () => {
       );
     });
 
+    test('keeps a newer favorite change when the stack check answers late', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stack } = createUploadedPair(api);
+      const extra = factory.asset();
+      const grownStack = { id: stack.id, primaryAssetId: jpeg.id, assetCount: 3 };
+
+      uploadSuccess({ ...jpeg, isFavorite: true, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+
+      let answerStack: (() => void) | undefined;
+      api.on({
+        getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: grownStack } }),
+        getStack: () =>
+          new Promise((resolve) => {
+            answerStack = () => resolve({ json: { ...stack, assets: [{ ...jpeg, isFavorite: true }, raw, extra] } });
+          }),
+      });
+      assetUpdate({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+      await vi.waitFor(() => expect(answerStack).toBeDefined());
+
+      timelineManager.update([jpeg.id], (asset) => (asset.isFavorite = false));
+      vi.useRealTimers();
+      answerStack?.();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      expect(await getAssets(timelineManager)).toEqual([
+        expect.objectContaining({ id: jpeg.id, isFavorite: false, stack: grownStack }),
+      ]);
+    });
+
+    test('keeps a local primary change when an upload with the old summary arrives late', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stack, stackSummary } = createUploadedPair(api);
+      const rawPrimary = { id: stack.id, primaryAssetId: raw.id, assetCount: 2 };
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      api.on({
+        getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: rawPrimary } }),
+      });
+      eventManager.emit('StackUpdate', { ...stack, primaryAssetId: raw.id, assets: [raw, jpeg] });
+
+      uploadSuccess({ ...raw, stack: stackSummary });
+      vi.advanceTimersByTime(3000);
+      vi.useRealTimers();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      expect(timelineManager.assetCount).toEqual(1);
+      expect(await getAssets(timelineManager)).toEqual([expect.objectContaining({ id: raw.id, stack: rawPrimary })]);
+    });
+
     test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       const { jpeg, raw, stack } = createUploadedPair(api);
