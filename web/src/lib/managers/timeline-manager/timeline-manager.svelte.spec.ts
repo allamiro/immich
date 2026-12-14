@@ -594,6 +594,103 @@ describe('TimelineManager', () => {
       ]);
     });
 
+    test('keeps the RAW hidden when its upload without a stack arrives after the stack', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stackSummary } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(1);
+      await expect(getAssets(timelineManager)).resolves.toEqual([
+        expect.objectContaining({ id: jpeg.id, stack: stackSummary }),
+      ]);
+    });
+
+    test('keeps the JPEG stacked when its upload without a stack arrives after the stack', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stackSummary } = createUploadedPair(api);
+
+      uploadSuccess({ ...raw, stack: null });
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(1);
+      await expect(getAssets(timelineManager)).resolves.toEqual([
+        expect.objectContaining({ id: jpeg.id, stack: stackSummary }),
+      ]);
+    });
+
+    test('shows the pair as one stack when both uploads arrive without a stack after the stack', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stackSummary } = createUploadedPair(api);
+
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      uploadSuccess({ ...raw, stack: null });
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(1);
+      await expect(getAssets(timelineManager)).resolves.toEqual([
+        expect.objectContaining({ id: jpeg.id, stack: stackSummary }),
+      ]);
+    });
+
+    test('shows both assets when the pair is unstacked after a late upload', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stack } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+      eventManager.emit('StackDelete', { id: stack.id, assets: [jpeg, raw] });
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(2);
+      const assets = await getAssets(timelineManager);
+      expect(assets).toHaveLength(2);
+      expect(assets).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ id: jpeg.id, stack: null }),
+          expect.objectContaining({ id: raw.id, stack: null }),
+        ]),
+      );
+    });
+
+    test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stack } = createUploadedPair(api);
+      const third = factory.asset({ localDateTime: jpeg.localDateTime, fileCreatedAt: jpeg.fileCreatedAt });
+      const threeAssetStack = { ...stack, assets: [jpeg, raw, third] };
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      eventManager.emit('StackCreate', threeAssetStack);
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+      eventManager.emit('StackUpdate', { ...threeAssetStack, assets: [jpeg, third] });
+      eventManager.emit('AssetUpdate', { ...raw, stack: null });
+      uploadSuccess({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(2);
+      await expect(getAssets(timelineManager)).resolves.toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ id: jpeg.id, stack: { id: stack.id, primaryAssetId: jpeg.id, assetCount: 2 } }),
+          expect.objectContaining({ id: raw.id, stack: null }),
+        ]),
+      );
+    });
+
     test('shows a stacked upload on its own in a timeline without stacks', async () => {
       await timelineManager.updateOptions({ visibility: AssetVisibility.Timeline, withStacked: false });
       const raw = factory.asset();
