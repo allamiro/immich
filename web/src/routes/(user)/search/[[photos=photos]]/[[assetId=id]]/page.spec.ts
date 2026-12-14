@@ -5,6 +5,7 @@ import { Route } from '#lib/route.ts';
 import { locale } from '#lib/stores/preferences.store.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
+import { setPage } from '#test/unit/mocks/app-state.svelte.ts';
 import { AssetOrder } from '@immich/sdk';
 import { afterEach, beforeEach, describe, expect } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -307,5 +308,107 @@ describe('results in date order', () => {
       text.selectNodeContents(title);
       expect(text.getBoundingClientRect().width).toBeLessThanOrEqual(heading.getBoundingClientRect().width);
     }
+  });
+
+  test('a photo deleted from the keyboard stays gone when the next page loads', async ({
+    data,
+    router,
+    render,
+    api,
+    app,
+  }) => {
+    const assets = [
+      '2022-01-05T09:00:00.000Z',
+      '2022-01-04T09:00:00.000Z',
+      '2022-01-03T09:00:00.000Z',
+      '2022-01-02T09:00:00.000Z',
+      '2022-01-01T09:00:00.000Z',
+    ].map((localDateTime) => takenAt(localDateTime));
+    data.addAssets(assets);
+    const heldPages: (() => void)[] = [];
+    api.on({
+      searchAssets: async ({ body }) => {
+        if ((body.page ?? 1) > 1) {
+          await new Promise<void>((resolve) => heldPages.push(resolve));
+        }
+        return { json: data.searchAssets(body) };
+      },
+    });
+    await router.goto(Route.search({ isFavorite: true, size: 2 }));
+    await render(Page, load);
+    await expect.poll(() => app.gallery.thumbnails.all()).toHaveLength(2);
+    const [deleted] = assets;
+
+    await app.gallery.select(deleted);
+    await userEvent.keyboard('{Delete}');
+    await expect.element(app.gallery.thumbnail(deleted)).not.toBeInTheDocument();
+    expect(api.deleteAssets).toHaveBeenCalledWith({ body: { ids: [deleted.id], force: false } });
+
+    await expect.poll(() => heldPages.length).toBe(1);
+    heldPages.shift()?.();
+    await expect.poll(() => app.gallery.thumbnails.all()).toHaveLength(3);
+    expect(app.gallery.thumbnail(deleted).elements()).toHaveLength(0);
+  });
+
+  test('a late response for the previous order is ignored', async ({ data, router, render, settle, api, app }) => {
+    const older = takenAt('2021-06-01T09:00:00.000Z');
+    const newer = takenAt('2022-01-01T08:00:00.000Z');
+    data.addAssets([older, newer]);
+    const heldResponses: (() => void)[] = [];
+    api.on({
+      searchAssets: async ({ body }) => {
+        if (body.order === AssetOrder.Desc) {
+          await new Promise<void>((resolve) => heldResponses.push(resolve));
+        }
+        return { json: data.searchAssets(body) };
+      },
+    });
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await expect.poll(() => heldResponses.length).toBe(1);
+
+    await orderSelect().click();
+    await page.getByRole('option', { name: 'oldest_first', exact: true }).click();
+    await expect.poll(headingTexts).toEqual(['Tue, Jun 1, 2021', 'Sat, Jan 1, 2022']);
+    heldResponses.shift()?.();
+    await settle();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    expect(headingTexts()).toEqual(['Tue, Jun 1, 2021', 'Sat, Jan 1, 2022']);
+    expect(app.gallery.thumbnails.all()).toHaveLength(2);
+  });
+
+  test('a late response for the previous search terms is ignored', async ({
+    data,
+    router,
+    render,
+    settle,
+    api,
+    app,
+  }) => {
+    const favorites = [takenAt('2021-06-01T09:00:00.000Z'), takenAt('2022-01-01T08:00:00.000Z')];
+    const other = factory.asset({ isFavorite: false, localDateTime: '2022-02-01T08:00:00.000Z' });
+    data.addAssets([...favorites, other]);
+    const heldResponses: (() => void)[] = [];
+    api.on({
+      searchAssets: async ({ body }) => {
+        if (body.isFavorite) {
+          await new Promise<void>((resolve) => heldResponses.push(resolve));
+        }
+        return { json: data.searchAssets(body) };
+      },
+    });
+    await router.goto(Route.search({ isFavorite: true }));
+    await render(Page, load);
+    await expect.poll(() => heldResponses.length).toBe(1);
+
+    setPage({ url: new URL(Route.search({ isFavorite: false }), router.url) });
+    await expect.poll(() => app.gallery.thumbnails.all()).toHaveLength(1);
+    heldResponses.shift()?.();
+    await settle();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    expect(app.gallery.thumbnails.all()).toHaveLength(1);
+    expect(app.gallery.thumbnail(other).elements()).toHaveLength(1);
   });
 });

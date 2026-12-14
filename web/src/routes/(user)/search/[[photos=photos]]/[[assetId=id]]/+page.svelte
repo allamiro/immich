@@ -393,7 +393,7 @@
     {#if searchResultAssets.length > 0}
       <div bind:this={galleryElement}>
         <GalleryViewer
-          assets={searchResultAssets}
+          bind:assets={searchResultAssets}
           groups={dayGroups}
           assetInteraction={assetMultiSelectManager}
           onEndReached={loadNextPage}
