@@ -18,14 +18,27 @@ export const showStackCreatedOnServer = async (assetIds: string[] | undefined) =
     return;
   }
 
-  const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id: assetId })).catch(() => null);
-  if (!asset?.stack) {
-    return;
-  }
+  let changedMeanwhile = false;
+  const touchesPair = (ids: string[]) => ids.some((id) => assetIds?.includes(id));
+  const unsubscribe = eventManager.on({
+    StackCreate: (stack) => (changedMeanwhile ||= touchesPair(stack.assets.map(({ id }) => id))),
+    StackUpdate: (stack) => (changedMeanwhile ||= touchesPair(stack.assets.map(({ id }) => id))),
+    StackDelete: ({ assets }) => (changedMeanwhile ||= touchesPair(assets.map(({ id }) => id))),
+    AssetsDelete: (ids) => (changedMeanwhile ||= touchesPair(ids)),
+  });
 
-  const stack = await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null);
-  if (stack) {
-    eventManager.emit('StackCreate', stack);
+  try {
+    const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id: assetId })).catch(() => null);
+    if (!asset?.stack || changedMeanwhile) {
+      return;
+    }
+
+    const stack = await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null);
+    if (stack && !changedMeanwhile) {
+      eventManager.emit('StackCreate', stack);
+    }
+  } finally {
+    unsubscribe();
   }
 };
 
