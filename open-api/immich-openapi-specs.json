@@ -15288,11 +15288,11 @@
         ],
         "x-immich-history": [
           {
-            "version": "v4.0.0",
+            "version": "v3",
             "state": "Added"
           },
           {
-            "version": "v4.0.0",
+            "version": "v3",
             "state": "Beta"
           }
         ],
