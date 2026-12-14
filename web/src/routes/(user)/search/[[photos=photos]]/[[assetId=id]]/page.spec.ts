@@ -329,7 +329,9 @@ describe('results in date order', () => {
     api.on({
       searchAssets: async ({ body }) => {
         if ((body.page ?? 1) > 1) {
-          await new Promise<void>((resolve) => heldPages.push(resolve));
+          await new Promise<void>((resolve) => {
+            heldPages.push(resolve);
+          });
         }
         return { json: data.searchAssets(body) };
       },
@@ -358,7 +360,9 @@ describe('results in date order', () => {
     api.on({
       searchAssets: async ({ body }) => {
         if (body.order === AssetOrder.Desc) {
-          await new Promise<void>((resolve) => heldResponses.push(resolve));
+          await new Promise<void>((resolve) => {
+            heldResponses.push(resolve);
+          });
         }
         return { json: data.searchAssets(body) };
       },
@@ -393,7 +397,9 @@ describe('results in date order', () => {
     api.on({
       searchAssets: async ({ body }) => {
         if (body.isFavorite) {
-          await new Promise<void>((resolve) => heldResponses.push(resolve));
+          await new Promise<void>((resolve) => {
+            heldResponses.push(resolve);
+          });
         }
         return { json: data.searchAssets(body) };
       },
