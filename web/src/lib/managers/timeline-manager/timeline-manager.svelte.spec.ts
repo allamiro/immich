@@ -887,6 +887,43 @@ describe('TimelineManager', () => {
       );
     });
 
+    test('keeps a local re-stack when the asset check of a remote unstack answers late', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+
+      let answerAsset: (() => void) | undefined;
+      api.on({
+        getAssetInfo: ({ params }) =>
+          new Promise((resolve) => {
+            answerAsset = () => resolve({ json: { ...(params.id === raw.id ? raw : jpeg), stack: null } });
+          }),
+      });
+      assetUpdate({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+      await vi.waitFor(() => expect(answerAsset).toBeDefined());
+
+      const restacked = factory.stack({
+        primaryAssetId: jpeg.id,
+        assets: [factory.asset({ id: jpeg.id }), factory.asset({ id: raw.id })],
+      });
+      eventManager.emit('StackCreate', restacked);
+      vi.useRealTimers();
+      answerAsset?.();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      expect(timelineManager.assetCount).toEqual(1);
+      expect(await getAssets(timelineManager)).toEqual([
+        expect.objectContaining({
+          id: jpeg.id,
+          stack: { id: restacked.id, primaryAssetId: jpeg.id, assetCount: 2 },
+        }),
+      ]);
+    });
+
     test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       const { jpeg, raw, stack } = createUploadedPair(api);

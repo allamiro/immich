@@ -704,10 +704,13 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   async #confirmRememberedStacks(assetIds: string[]) {
-    for (const id of assetIds) {
+    const rememberedStacks = assetIds.map((id) => ({ id, remembered: this.#stacksByAssetId.get(id) }));
+    for (const { id, remembered } of rememberedStacks) {
+      if (!remembered) {
+        continue;
+      }
       const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id })).catch(() => null);
-      const remembered = this.#stacksByAssetId.get(id);
-      if (!asset || !remembered || isEqual(asset.stack, remembered)) {
+      if (!asset || this.#stacksByAssetId.get(id) !== remembered || isEqual(asset.stack, remembered)) {
         continue;
       }
       const stack = asset.stack
