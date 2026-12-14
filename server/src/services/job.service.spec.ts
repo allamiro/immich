@@ -2,6 +2,7 @@ import { AssetType, ImmichWorker, JobName, JobStatus, QueueName } from 'src/enum
 import { JobService } from 'src/services/job.service.js';
 import type { JobItem } from 'src/types.js';
 import { AssetFactory } from 'test/factories/asset.factory.js';
+import { StackFactory } from 'test/factories/stack.factory.js';
 import { newUuid } from 'test/small.factory.js';
 import { ServiceMocks, newTestService } from 'test/utils.js';
 
@@ -114,6 +115,48 @@ describe(JobService.name, () => {
 
       expect(mocks.job.queue).not.toHaveBeenCalled();
       expect(mocks.job.queueAll).not.toHaveBeenCalled();
+    });
+
+    it('should send an uploaded asset without a stack when it is not stacked', async () => {
+      const asset = AssetFactory.create();
+      mocks.asset.getByIdsWithAllRelationsButStacks.mockResolvedValue([asset as any]);
+      mocks.job.run.mockResolvedValue(JobStatus.Success);
+
+      await sut.onJobRun(QueueName.ThumbnailGeneration, {
+        name: JobName.AssetGenerateThumbnails,
+        data: { id: asset.id, source: 'upload' },
+      });
+
+      expect(mocks.stack.getById).not.toHaveBeenCalled();
+      expect(mocks.websocket.clientSend).toHaveBeenCalledWith(
+        'on_upload_success',
+        asset.ownerId,
+        expect.objectContaining({ id: asset.id, stack: null }),
+      );
+    });
+
+    it('should send the stack of an uploaded asset that is already stacked', async () => {
+      const stackId = newUuid();
+      const stack = StackFactory.from({ id: stackId }).primaryAsset({ stackId }).asset({ stackId }).build();
+      const [primaryAsset, otherAsset] = stack.assets;
+      mocks.asset.getByIdsWithAllRelationsButStacks.mockResolvedValue([otherAsset as any]);
+      mocks.stack.getById.mockResolvedValue(stack as any);
+      mocks.job.run.mockResolvedValue(JobStatus.Success);
+
+      await sut.onJobRun(QueueName.ThumbnailGeneration, {
+        name: JobName.AssetGenerateThumbnails,
+        data: { id: otherAsset.id, source: 'upload' },
+      });
+
+      expect(mocks.stack.getById).toHaveBeenCalledWith(stack.id);
+      expect(mocks.websocket.clientSend).toHaveBeenCalledWith(
+        'on_upload_success',
+        otherAsset.ownerId,
+        expect.objectContaining({
+          id: otherAsset.id,
+          stack: { id: stack.id, primaryAssetId: primaryAsset.id, assetCount: 2 },
+        }),
+      );
     });
 
     const tests: Array<{ item: JobItem; jobs: JobName[]; stub?: any }> = [

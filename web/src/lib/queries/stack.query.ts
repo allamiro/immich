@@ -1,4 +1,6 @@
+import { authManager } from '#lib/managers/auth-manager.svelte.ts';
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
+import { getAssetInfoQuery } from '#lib/queries/asset.query.ts';
 import { asMutation, queryClient } from '#lib/queries/client.ts';
 import { QueryKeys } from '#lib/queries/query-keys.ts';
 import { createStack, deleteStacks, getStack, removeAssetFromStack, updateStack } from '@immich/sdk';
@@ -9,6 +11,23 @@ export const getStackQuery = (id: string) =>
     queryKey: QueryKeys.stack({ id }),
     queryFn: ({ signal }) => getStack({ id }, { signal }),
   });
+
+export const showStackCreatedOnServer = async (assetIds: string[] | undefined) => {
+  const [assetId] = assetIds ?? [];
+  if (!assetId) {
+    return;
+  }
+
+  const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id: assetId })).catch(() => null);
+  if (!asset?.stack) {
+    return;
+  }
+
+  const stack = await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null);
+  if (stack) {
+    eventManager.emit('StackCreate', stack);
+  }
+};
 
 export const createStackMutation = () =>
   asMutation(createStack, {

@@ -820,6 +820,10 @@ export type SharedLinksResponse = {
     /** Whether shared links appear in web sidebar */
     sidebarWeb: boolean;
 };
+export type StacksResponse = {
+    /** Whether RAW and JPEG or HEIC files of the same photo are stacked automatically */
+    autoStackRawJpeg: boolean;
+};
 export type TagsResponse = {
     /** Whether tags are enabled */
     enabled: boolean;
@@ -839,6 +843,7 @@ export type UserPreferencesResponseDto = {
     ratings: RatingsResponse;
     recentlyAdded: RecentlyAddedResponse;
     sharedLinks: SharedLinksResponse;
+    stacks: StacksResponse;
     tags: TagsResponse;
 };
 export type AlbumsUpdate = {
@@ -922,6 +927,10 @@ export type SharedLinksUpdate = {
     /** Whether shared links appear in web sidebar */
     sidebarWeb?: boolean;
 };
+export type StacksUpdate = {
+    /** Whether RAW and JPEG or HEIC files of the same photo are stacked automatically */
+    autoStackRawJpeg?: boolean;
+};
 export type TagsUpdate = {
     /** Whether tags are enabled */
     enabled?: boolean;
@@ -942,6 +951,7 @@ export type UserPreferencesUpdateDto = {
     ratings?: RatingsUpdate;
     recentlyAdded?: RecentlyAddedUpdate;
     sharedLinks?: SharedLinksUpdate;
+    stacks?: StacksUpdate;
     tags?: TagsUpdate;
 };
 export type SessionResponseDto = {
@@ -7653,6 +7663,15 @@ export function createStack({ stackCreateDto }: {
     })));
 }
 /**
+ * Stack RAW and JPEG pairs
+ */
+export function stackRawJpegPairs(opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchText("/stacks/raw-jpeg", {
+        ...opts,
+        method: "POST"
+    }));
+}
+/**
  * Delete a stack
  */
 export function deleteStack({ id }: {
@@ -9158,6 +9177,8 @@ export enum JobName {
     SidecarWrite = "SidecarWrite",
     SmartSearchQueueAll = "SmartSearchQueueAll",
     SmartSearch = "SmartSearch",
+    StackRawJpegQueueAll = "StackRawJpegQueueAll",
+    StackRawJpeg = "StackRawJpeg",
     StorageTemplateMigration = "StorageTemplateMigration",
     StorageTemplateMigrationSingle = "StorageTemplateMigrationSingle",
     TagCleanup = "TagCleanup",

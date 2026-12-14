@@ -5,6 +5,7 @@ import { queryClient } from '#lib/queries/client.ts';
 import { getMaintenanceStatusQuery } from '#lib/queries/maintenance.query.ts';
 import { updateCachedPerson } from '#lib/queries/person.query.ts';
 import { QueryKeys } from '#lib/queries/query-keys.ts';
+import { showStackCreatedOnServer } from '#lib/queries/stack.query.ts';
 import { Route } from '#lib/route.ts';
 import { createEventEmitter } from '#lib/utils/eventemitter.ts';
 import {
@@ -34,7 +35,7 @@ export interface Events {
   on_asset_update: (asset: AssetResponseDto) => void;
   on_asset_hidden: (assetId: string) => void;
   on_asset_restore: (assetIds: string[]) => void;
-  on_asset_stack_update: (assetIds: string[]) => void;
+  on_asset_stack_update: (assetIds?: string[]) => void;
   on_person_thumbnail: (personId: string) => void;
   on_server_version: (serverVersion: ServerVersionResponseDto) => void;
   on_config_update: () => void;
@@ -113,6 +114,7 @@ websocket
   .on('on_asset_delete', (asset) => eventManager.emit('AssetsDelete', [asset]))
   .on('on_asset_trash', (assets) => eventManager.emit('AssetsDelete', assets))
   .on('on_asset_update', (asset) => eventManager.emit('AssetUpdate', asset))
+  .on('on_asset_stack_update', (assetIds) => void showStackCreatedOnServer(assetIds))
   .on('on_person_thumbnail', (id) => {
     updateCachedPerson(id, (person) => ({ ...person, updatedAt: new Date().toISOString() }));
     eventManager.emit('PersonThumbnailReady', { id });

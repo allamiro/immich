@@ -129,6 +129,16 @@ const RecentlyAddedUpdateSchema = z
   .optional()
   .meta({ id: 'RecentlyAddedUpdate' });
 
+const StacksUpdateSchema = z
+  .object({
+    autoStackRawJpeg: z
+      .boolean()
+      .optional()
+      .describe('Whether RAW and JPEG or HEIC files of the same photo are stacked automatically'),
+  })
+  .optional()
+  .meta({ id: 'StacksUpdate' });
+
 const AlbumsResponseSchema = z
   .object({
     defaultAssetOrder: AssetOrderSchema,
@@ -226,6 +236,14 @@ const RecentlyAddedResponseSchema = z
   })
   .meta({ id: 'RecentlyAddedResponse' });
 
+const StacksResponseSchema = z
+  .object({
+    autoStackRawJpeg: z
+      .boolean()
+      .describe('Whether RAW and JPEG or HEIC files of the same photo are stacked automatically'),
+  })
+  .meta({ id: 'StacksResponse' });
+
 export class UserPreferencesUpdateDto extends createZodDto({
   albums: AlbumsUpdateSchema,
   avatar: AvatarUpdateSchema,
@@ -241,6 +259,7 @@ export class UserPreferencesUpdateDto extends createZodDto({
   sharedLinks: SharedLinksUpdateSchema,
   tags: TagsUpdateSchema,
   recentlyAdded: RecentlyAddedUpdateSchema,
+  stacks: StacksUpdateSchema,
 }) {}
 
 export class UserPreferencesResponseDto extends createZodDto({
@@ -257,6 +276,7 @@ export class UserPreferencesResponseDto extends createZodDto({
   purchase: PurchaseResponseSchema,
   cast: CastResponseSchema,
   recentlyAdded: RecentlyAddedResponseSchema,
+  stacks: StacksResponseSchema,
 }) {}
 
 export const mapPreferences = (preferences: UserPreferences): UserPreferencesResponseDto => {

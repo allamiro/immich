@@ -9,6 +9,7 @@
     mdiAccountOutline,
     mdiApi,
     mdiBellOutline,
+    mdiCameraBurst,
     mdiCogOutline,
     mdiDevices,
     mdiDownload,
@@ -31,6 +32,7 @@
   import OAuthSettings from './OAuthSettings.svelte';
   import PinCodeSettings from './PinCodeSettings.svelte';
   import SharingSettings from './SharingSettings.svelte';
+  import StackSettings from './StackSettings.svelte';
   import UserApiKeyList from './UserApiKeyList.svelte';
   import UserPasskeyList from './UserPasskeyList.svelte';
   import UserProfileSettings from './UserProfileSettings.svelte';
@@ -94,6 +96,15 @@
   subtitle={$t('features_setting_description')}
 >
   <FeatureSettings />
+</SettingAccordion>
+
+<SettingAccordion
+  icon={mdiCameraBurst}
+  key="stack-settings"
+  title={$t('stacks_settings')}
+  subtitle={$t('stacks_settings_description')}
+>
+  <StackSettings />
 </SettingAccordion>
 
 <SettingAccordion

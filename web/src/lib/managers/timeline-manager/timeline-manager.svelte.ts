@@ -155,6 +155,7 @@ export class TimelineManager extends VirtualScrollManager {
         },
         StackCreate: (stack) => {
           if (this.#options.withStacked) {
+            this.#websocketSupport?.flushPendingChanges();
             updateStackedAssetInTimeline(this, stack);
           }
         },
@@ -438,7 +439,11 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   upsertAssetsFromLiveEvent(assets: TimelineAsset[]) {
-    const notUpdated = this.#updateAssets(assets);
+    const hiddenInStack = assets.filter((asset) => this.#isHiddenInStack(asset));
+    if (hiddenInStack.length > 0) {
+      this.removeAssets(hiddenInStack.map(({ id }) => id));
+    }
+    const notUpdated = this.#updateAssets(assets.filter((asset) => !this.#isHiddenInStack(asset)));
     const insertable = notUpdated.filter((asset) => this.canInsertAssetFromLiveEvent(asset));
     this.addAssetsUpsertSegments(insertable);
   }
@@ -678,6 +683,10 @@ export class TimelineManager extends VirtualScrollManager {
       (this.#options.tagId && asset.tags && !asset.tags.includes(this.#options.tagId)) ||
       (this.#options.assetFilter !== undefined && !this.#options.assetFilter.has(asset.id))
     );
+  }
+
+  #isHiddenInStack(asset: TimelineAsset) {
+    return !!this.#options.withStacked && !!asset.stack && asset.stack.primaryAssetId !== asset.id;
   }
 
   canInsertAssetFromLiveEvent(asset: TimelineAsset) {
