@@ -19,7 +19,7 @@ export class WebsocketSupport {
       this.#timelineManager.upsertAssetsFromLiveEvent(update);
     }
     if (remove.length > 0) {
-      this.#timelineManager.removeAssets(remove);
+      this.#timelineManager.removeDeletedAssets(remove);
     }
     this.#pendingChanges = [];
   }, 2500);
