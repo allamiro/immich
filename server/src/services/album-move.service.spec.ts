@@ -1,4 +1,4 @@
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
 import { BulkIdErrorReason } from 'src/dtos/asset-ids.response.dto.js';
 import { AlbumUserRole, AssetVisibility, Permission } from 'src/enum.js';
 import { AlbumMoveService } from 'src/services/album-move.service.js';
@@ -15,6 +15,52 @@ describe(AlbumMoveService.name, () => {
 
   beforeEach(() => {
     ({ sut, mocks } = newTestService(AlbumMoveService));
+  });
+
+  describe('deleteIfEmpty', () => {
+    it('should delete an empty album of the owner', async () => {
+      const owner = UserFactory.create();
+      const album = AlbumFactory.from().owner(owner).build();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      mocks.album.deleteIfEmpty.mockResolvedValue(true);
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(owner), album.id)).resolves.toBeUndefined();
+
+      expect(mocks.access.album.checkOwnerAccess).toHaveBeenCalledWith(owner.id, new Set([album.id]));
+      expect(mocks.album.deleteIfEmpty).toHaveBeenCalledExactlyOnceWith(album.id);
+      expect(mocks.album.delete).not.toHaveBeenCalled();
+    });
+
+    it('should keep an album that still has assets', async () => {
+      const owner = UserFactory.create();
+      const album = AlbumFactory.from().owner(owner).build();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set([album.id]));
+      mocks.album.deleteIfEmpty.mockResolvedValue(false);
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(owner), album.id)).rejects.toBeInstanceOf(ConflictException);
+
+      expect(mocks.album.deleteIfEmpty).toHaveBeenCalledExactlyOnceWith(album.id);
+      expect(mocks.album.delete).not.toHaveBeenCalled();
+    });
+
+    it('should not let a shared user delete the album', async () => {
+      const editor = UserFactory.create();
+      const album = AlbumFactory.from().albumUser({ userId: editor.id, role: AlbumUserRole.Editor }).build();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set());
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(editor), album.id)).rejects.toBeInstanceOf(BadRequestException);
+
+      expect(mocks.album.deleteIfEmpty).not.toHaveBeenCalled();
+    });
+
+    it('should not delete an album of another user', async () => {
+      const album = AlbumFactory.create();
+      mocks.access.album.checkOwnerAccess.mockResolvedValue(new Set());
+
+      await expect(sut.deleteIfEmpty(AuthFactory.create(), album.id)).rejects.toBeInstanceOf(BadRequestException);
+
+      expect(mocks.album.deleteIfEmpty).not.toHaveBeenCalled();
+    });
   });
 
   describe('moveAssets', () => {

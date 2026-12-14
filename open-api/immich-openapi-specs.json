@@ -2901,6 +2901,51 @@
         "x-immich-permission": "albumAsset.create"
       }
     },
+    "/albums/{id}/if-empty": {
+      "delete": {
+        "description": "Delete a specific album by its ID only when it holds no assets. The check and the deletion run in a single transaction that locks the album, so an asset added at the same time keeps the album. Responds with 409 Conflict when the album still holds assets.",
+        "operationId": "deleteAlbumIfEmpty",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Delete an album if it is empty",
+        "tags": [
+          "Albums"
+        ],
+        "x-immich-history": [
+          {
+            "version": "v3",
+            "state": "Added"
+          }
+        ],
+        "x-immich-permission": "album.delete"
+      }
+    },
     "/albums/{id}/map-markers": {
       "get": {
         "description": "Retrieve map marker information for a specific album by its ID.",
