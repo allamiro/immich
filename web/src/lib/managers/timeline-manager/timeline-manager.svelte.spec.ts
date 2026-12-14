@@ -1038,6 +1038,51 @@ describe('TimelineManager', () => {
       expect(await getAssets(timelineManager)).toEqual([expect.objectContaining({ id: jpeg.id, stack: stackSummary })]);
     });
 
+    test('does not insert a confirmed primary that is outside an album timeline', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      await timelineManager.updateOptions({ albumId: 'album-id', withStacked: true });
+      const { jpeg, raw, stack } = createUploadedPair(api);
+
+      timelineManager.upsertAssets([toTimelineAsset({ ...jpeg, stack: null })]);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      expect(timelineManager.assetCount).toEqual(1);
+
+      const rawPrimary = { id: stack.id, primaryAssetId: raw.id, assetCount: 2 };
+      api.on({
+        getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: rawPrimary } }),
+        getStack: () => ({ json: { ...stack, primaryAssetId: raw.id } }),
+      });
+      stackUpdate();
+      assetUpdate({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      await vi.waitFor(() => expect(timelineManager.assetCount).toEqual(0));
+      vi.useRealTimers();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      expect(timelineManager.assetCount).toEqual(0);
+    });
+
+    test('ignores a deleted stack learned from the server in a late upload', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stackSummary } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      api.on({
+        getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: null } }),
+        getStack: () => ({ status: 400, json: { message: 'Not found or no stack.read access' } }),
+      });
+      assetUpdate({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+      await vi.waitFor(() => expect(timelineManager.assetCount).toEqual(2));
+
+      uploadSuccess({ ...raw, stack: stackSummary });
+      vi.advanceTimersByTime(3000);
+
+      expect(timelineManager.assetCount).toEqual(2);
+    });
+
     test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       const { jpeg, raw, stack } = createUploadedPair(api);
