@@ -34,6 +34,7 @@ import {
   AssetVisibility,
   getAssetInfo,
   getTimeBuckets,
+  isHttpError,
   type AssetResponseDto,
   type AssetStackResponseDto,
   type StackResponseDto,
@@ -739,19 +740,47 @@ export class TimelineManager extends VirtualScrollManager {
       if (!asset || isSuperseded(id, remembered) || isEqual(asset.stack, remembered)) {
         continue;
       }
-      const stack = asset.stack
-        ? await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null)
-        : null;
-      if (isSuperseded(id, remembered)) {
+      const formerMemberIds = this.#rememberedMemberIds(remembered.id);
+      const stack = await this.#fetchStack(remembered.id);
+      if (stack === undefined || isSuperseded(id, remembered) || !this.#options.withStacked) {
         continue;
       }
-      if (stack && this.#options.withStacked) {
+      if (stack) {
         this.#applyConfirmedStack(stack);
-        continue;
+      } else {
+        this.#forgetStack(remembered.id);
       }
-      this.#stacksByAssetId.delete(id);
-      this.upsertAssetsFromLiveEvent([toTimelineAsset(asset)]);
+      const releasedIds = formerMemberIds.filter(
+        (memberId) => !stack?.assets.some((stackAsset) => stackAsset.id === memberId),
+      );
+      for (const releasedId of releasedIds) {
+        const released =
+          releasedId === id
+            ? asset
+            : await queryClient.query(getAssetInfoQuery({ ...authManager.params, id: releasedId })).catch(() => null);
+        if (released && this.#localChanges === localChanges) {
+          this.#showReleasedAsset(released);
+        }
+      }
     }
+  }
+
+  async #fetchStack(id: string) {
+    try {
+      return await queryClient.query({ ...getStackQuery(id), staleTime: 0 });
+    } catch (error) {
+      return isHttpError(error) ? null : undefined;
+    }
+  }
+
+  #rememberedMemberIds(stackId: string) {
+    return [...this.#stacksByAssetId].filter(([, stack]) => stack.id === stackId).map(([assetId]) => assetId);
+  }
+
+  #showReleasedAsset(asset: AssetResponseDto) {
+    const timelineAsset = toTimelineAsset(asset);
+    this.update([asset.id], (existing) => (existing.stack = timelineAsset.stack ?? null));
+    this.upsertAssetsFromLiveEvent([timelineAsset]);
   }
 
   #applyConfirmedStack(stack: StackResponseDto) {
