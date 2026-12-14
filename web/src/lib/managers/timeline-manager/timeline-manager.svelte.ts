@@ -30,6 +30,7 @@ import {
   AssetOrderBy,
   AssetVisibility,
   getAssetInfo,
+  getStack,
   getTimeBuckets,
   type AssetResponseDto,
   type AssetStackResponseDto,
@@ -169,14 +170,7 @@ export class TimelineManager extends VirtualScrollManager {
             return;
           }
           this.#websocketSupport?.flushPendingChanges();
-          this.#rememberStack(stack);
-          // unstack and re-stack
-          this.update(
-            stack.assets.map((asset) => asset.id),
-            (asset) => (asset.stack = null),
-          );
-          this.upsertAssets(stack.assets.map((asset) => toTimelineAsset(asset)));
-          updateStackedAssetInTimeline(this, stack);
+          this.#applyStack(stack);
         },
       }),
     );
@@ -699,12 +693,27 @@ export class TimelineManager extends VirtualScrollManager {
     for (const id of assetIds) {
       const asset = await getAssetInfo({ ...authManager.params, id }).catch(() => null);
       const remembered = this.#stacksByAssetId.get(id);
-      if (!asset || !remembered || asset.stack?.id === remembered.id) {
+      if (!asset || !remembered || isEqual(asset.stack, remembered)) {
+        continue;
+      }
+      const stack = asset.stack ? await getStack({ id: asset.stack.id }).catch(() => null) : null;
+      if (stack && this.#options.withStacked) {
+        this.#applyStack(stack);
         continue;
       }
       this.#stacksByAssetId.delete(id);
       this.upsertAssetsFromLiveEvent([toTimelineAsset(asset)]);
     }
+  }
+
+  #applyStack(stack: StackResponseDto) {
+    this.#rememberStack(stack);
+    this.update(
+      stack.assets.map((asset) => asset.id),
+      (asset) => (asset.stack = null),
+    );
+    this.upsertAssets(stack.assets.map((asset) => toTimelineAsset(asset)));
+    updateStackedAssetInTimeline(this, stack);
   }
 
   #rememberStack(stack: StackResponseDto) {

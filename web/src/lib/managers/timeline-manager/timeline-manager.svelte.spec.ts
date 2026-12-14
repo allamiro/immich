@@ -738,6 +738,30 @@ describe('TimelineManager', () => {
       ]);
     });
 
+    test('shows the new primary when the primary is changed on another device', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stack } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      expect(timelineManager.assetCount).toEqual(1);
+
+      const rawPrimary = { id: stack.id, primaryAssetId: raw.id, assetCount: 2 };
+      api.on({
+        getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: rawPrimary } }),
+        getStack: () => ({ json: { ...stack, primaryAssetId: raw.id } }),
+      });
+      stackUpdate();
+      assetUpdate({ ...raw, isFavorite: true, stack: null });
+      vi.advanceTimersByTime(3000);
+
+      await vi.waitFor(async () =>
+        expect(await getAssets(timelineManager)).toEqual([expect.objectContaining({ id: raw.id, stack: rawPrimary })]),
+      );
+      expect(timelineManager.assetCount).toEqual(1);
+    });
+
     test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       const { jpeg, raw, stack } = createUploadedPair(api);
