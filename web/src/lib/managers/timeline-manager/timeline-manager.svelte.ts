@@ -28,9 +28,16 @@ import {
   type TimelineDateTime,
   type TimelineYearMonth,
 } from '#lib/utils/timeline-util.ts';
-import { AssetOrder, AssetOrderBy, AssetVisibility, type AssetResponseDto } from '@immich/sdk';
+import {
+  AssetOrder,
+  AssetOrderBy,
+  AssetVisibility,
+  type AssetResponseDto,
+  type AssetStackResponseDto,
+  type StackResponseDto,
+} from '@immich/sdk';
 import { clamp, isEqual } from 'lodash-es';
-import { SvelteDate, SvelteSet } from 'svelte/reactivity';
+import { SvelteDate, SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { isMismatched, updateObject } from './internal/utils.svelte';
 import { TimelineDay } from './timeline-day.svelte';
 import { TimelineMonth } from './timeline-month.svelte';
@@ -99,6 +106,7 @@ export class TimelineManager extends VirtualScrollManager {
   #updatingViewportProximities = false;
   #scrollableElement: HTMLElement | undefined = $state();
   #unsubscribes: Array<() => void> = [];
+  #stacksByAssetId = new SvelteMap<string, AssetStackResponseDto>();
 
   get showAssetOwners() {
     return userPreferencesManager.showAssetOwners;
@@ -156,13 +164,16 @@ export class TimelineManager extends VirtualScrollManager {
         StackCreate: (stack) => {
           if (this.#options.withStacked) {
             this.#websocketSupport?.flushPendingChanges();
+            this.#rememberStack(stack);
             updateStackedAssetInTimeline(this, stack);
           }
         },
-        StackDelete: ({ assets }) => {
+        StackDelete: ({ id, assets }) => {
           if (!this.#options.withStacked) {
             return;
           }
+          this.#websocketSupport?.flushPendingChanges();
+          this.#forgetStack(id);
           this.update(
             assets.map((asset) => asset.id),
             (asset) => (asset.stack = null),
@@ -173,6 +184,8 @@ export class TimelineManager extends VirtualScrollManager {
           if (!this.#options.withStacked) {
             return;
           }
+          this.#websocketSupport?.flushPendingChanges();
+          this.#rememberStack(stack);
           // unstack and re-stack
           this.update(
             stack.assets.map((asset) => asset.id),
@@ -351,6 +364,7 @@ export class TimelineManager extends VirtualScrollManager {
     this.isInitialized = false;
     this.months = [];
     this.albumAssets.clear();
+    this.#stacksByAssetId.clear();
     await this.initTask.execute(async () => {
       this.#options = options;
       await this.#initializeTimelineMonths();
@@ -438,7 +452,11 @@ export class TimelineManager extends VirtualScrollManager {
     this.addAssetsUpsertSegments([...notExcluded]);
   }
 
-  upsertAssetsFromLiveEvent(assets: TimelineAsset[]) {
+  upsertAssetsFromLiveEvent(liveAssets: TimelineAsset[]) {
+    const assets = liveAssets.map((asset) => ({
+      ...asset,
+      stack: asset.stack ?? this.#stacksByAssetId.get(asset.id) ?? null,
+    }));
     const hiddenInStack = assets.filter((asset) => this.#isHiddenInStack(asset));
     if (hiddenInStack.length > 0) {
       this.removeAssets(hiddenInStack.map(({ id }) => id));
@@ -683,6 +701,22 @@ export class TimelineManager extends VirtualScrollManager {
       (this.#options.tagId && asset.tags && !asset.tags.includes(this.#options.tagId)) ||
       (this.#options.assetFilter !== undefined && !this.#options.assetFilter.has(asset.id))
     );
+  }
+
+  #rememberStack(stack: StackResponseDto) {
+    this.#forgetStack(stack.id);
+    const summary = { id: stack.id, primaryAssetId: stack.primaryAssetId, assetCount: stack.assets.length };
+    for (const asset of stack.assets) {
+      this.#stacksByAssetId.set(asset.id, summary);
+    }
+  }
+
+  #forgetStack(stackId: string) {
+    for (const [assetId, stack] of this.#stacksByAssetId) {
+      if (stack.id === stackId) {
+        this.#stacksByAssetId.delete(assetId);
+      }
+    }
   }
 
   #isHiddenInStack(asset: TimelineAsset) {
