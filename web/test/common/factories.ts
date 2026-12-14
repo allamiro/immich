@@ -45,6 +45,7 @@ const preferences = (overrides: Partial<UserPreferencesResponseDto> = {}): UserP
   sharedLinks: { enabled: true, sidebarWeb: false },
   tags: { enabled: false, sidebarWeb: false },
   recentlyAdded: { sidebarWeb: false },
+  stacks: { autoStackRawJpeg: false },
   ...overrides,
 });
 const memories = (assets: AssetResponseDto[], years: MemoryYearSpec[], seed = 42): MemoryResponseDto[] => {

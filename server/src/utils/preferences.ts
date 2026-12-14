@@ -55,6 +55,9 @@ const getDefaultPreferences = (): UserPreferences => {
     recentlyAdded: {
       sidebarWeb: false,
     },
+    stacks: {
+      autoStackRawJpeg: false,
+    },
   };
 };
 

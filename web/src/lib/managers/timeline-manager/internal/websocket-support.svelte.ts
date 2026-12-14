@@ -19,7 +19,7 @@ export class WebsocketSupport {
       this.#timelineManager.upsertAssetsFromLiveEvent(update);
     }
     if (remove.length > 0) {
-      this.#timelineManager.removeAssets(remove);
+      this.#timelineManager.removeDeletedAssets(remove);
     }
     this.#pendingChanges = [];
   }, 2500);
@@ -39,6 +39,10 @@ export class WebsocketSupport {
       ),
       websocketEvents.on('on_asset_delete', (id: string) => this.#addPendingChanges({ type: 'delete', values: [id] })),
     );
+  }
+
+  flushPendingChanges() {
+    this.#processPendingChanges.flush();
   }
 
   disconnectWebsocketEvents() {

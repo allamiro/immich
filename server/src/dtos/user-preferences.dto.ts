@@ -107,6 +107,16 @@ const RecentlyAddedUpdateSchema = z
   .optional()
   .meta({ id: 'RecentlyAddedUpdate' });
 
+const StacksUpdateSchema = z
+  .object({
+    autoStackRawJpeg: z
+      .boolean()
+      .optional()
+      .describe('Whether RAW and JPEG or HEIC files of the same photo are stacked automatically'),
+  })
+  .optional()
+  .meta({ id: 'StacksUpdate' });
+
 const UserPreferencesUpdateSchema = z
   .object({
     albums: AlbumsUpdateSchema,
@@ -122,6 +132,7 @@ const UserPreferencesUpdateSchema = z
     sharedLinks: SharedLinksUpdateSchema,
     tags: TagsUpdateSchema,
     recentlyAdded: RecentlyAddedUpdateSchema,
+    stacks: StacksUpdateSchema,
   })
   .meta({ id: 'UserPreferencesUpdateDto' });
 
@@ -209,6 +220,14 @@ const RecentlyAddedResponseSchema = z
   })
   .meta({ id: 'RecentlyAddedResponse' });
 
+const StacksResponseSchema = z
+  .object({
+    autoStackRawJpeg: z
+      .boolean()
+      .describe('Whether RAW and JPEG or HEIC files of the same photo are stacked automatically'),
+  })
+  .meta({ id: 'StacksResponse' });
+
 const UserPreferencesResponseSchema = z
   .object({
     albums: AlbumsResponseSchema,
@@ -223,6 +242,7 @@ const UserPreferencesResponseSchema = z
     purchase: PurchaseResponseSchema,
     cast: CastResponseSchema,
     recentlyAdded: RecentlyAddedResponseSchema,
+    stacks: StacksResponseSchema,
   })
   .meta({ id: 'UserPreferencesResponseDto' });
 

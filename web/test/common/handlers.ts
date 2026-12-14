@@ -31,6 +31,7 @@ export const createHandlers = (data: MockData): Handlers => {
     getSupportedMediaTypes: () => ({ json: data.mediaTypes }),
     getMyUser: () => ({ json: data.user }),
     getMyPreferences: () => ({ json: data.getPreferences() }),
+    updateMyPreferences: ({ body }) => ({ json: data.updatePreferences(body) }),
     getNotifications: () => ({ json: data.notifications }),
     searchUsersAdmin: ({ params = {} }) => ({ json: data.userList(params) }),
     createUserAdmin: ({ body }) => ({ status: 201, json: data.createUser(body) }),
@@ -107,6 +108,7 @@ export const createHandlers = (data: MockData): Handlers => {
       const stack = data.getStack(params.id);
       return stack ? { json: stack } : notFound;
     },
+    stackRawJpegPairs: () => ({ status: 204 }),
 
     getAllAlbums: ({ params = {} }) => ({ json: data.albumList(params.assetId) }),
     createAlbum: ({ body }) => ({ status: 201, json: data.createAlbum(body) }),

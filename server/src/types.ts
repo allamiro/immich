@@ -232,6 +232,10 @@ export interface IEntityJob extends IBaseJob {
   notify?: boolean;
 }
 
+export interface IUserJob {
+  userId: string;
+}
+
 export interface IAssetDeleteJob extends IEntityJob {
   deleteOnDisk: boolean;
 }
@@ -358,6 +362,8 @@ export type JobItem =
   | { name: JobName.UserDeleteCheck; data?: IBaseJob }
   | { name: JobName.UserDelete; data: IEntityJob }
   | { name: JobName.UserSyncUsage; data?: IBaseJob }
+  | { name: JobName.StackRawJpegQueueAll; data: IUserJob }
+  | { name: JobName.StackRawJpeg; data: IEntityJob }
 
   // Storage Template
   | { name: JobName.StorageTemplateMigration; data?: IBaseJob }
@@ -606,6 +612,9 @@ export type UserPreferences = {
   };
   recentlyAdded: {
     sidebarWeb: boolean;
+  };
+  stacks: {
+    autoStackRawJpeg: boolean;
   };
 };
 

@@ -189,7 +189,16 @@ export class JobService extends BaseService {
 
         await this.jobRepository.queueAll(jobs);
         if (asset.visibility === AssetVisibility.Timeline || asset.visibility === AssetVisibility.Archive) {
-          this.websocketRepository.clientSend('on_upload_success', asset.ownerId, mapAsset(asset));
+          const { stackId } = (await this.assetRepository.getById(asset.id)) ?? asset;
+          const stack = stackId ? await this.stackRepository.getById(stackId) : undefined;
+          this.websocketRepository.clientSend(
+            'on_upload_success',
+            asset.ownerId,
+            mapAsset(
+              { ...asset, stackId, stack: stack && { ...stack, assetCount: stack.assets.length } },
+              { withStack: true },
+            ),
+          );
           if (asset.exifInfo) {
             const exif = asset.exifInfo;
             this.websocketRepository.clientSend('AssetUploadReadyV2', asset.ownerId, {
@@ -210,7 +219,7 @@ export class JobService extends BaseService {
                 isFavorite: asset.isFavorite,
                 visibility: asset.visibility,
                 livePhotoVideoId: asset.livePhotoVideoId,
-                stackId: asset.stackId,
+                stackId,
                 libraryId: asset.libraryId,
                 width: asset.width,
                 height: asset.height,

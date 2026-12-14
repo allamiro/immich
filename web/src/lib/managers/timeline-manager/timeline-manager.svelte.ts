@@ -15,6 +15,9 @@ import {
 } from '#lib/managers/timeline-manager/internal/search-support.svelte.ts';
 import { WebsocketSupport } from '#lib/managers/timeline-manager/internal/websocket-support.svelte.ts';
 import { userPreferencesManager } from '#lib/managers/user-preferences-manager.svelte.ts';
+import { getAssetInfoQuery } from '#lib/queries/asset.query.ts';
+import { queryClient } from '#lib/queries/client.ts';
+import { getStackQuery } from '#lib/queries/stack.query.ts';
 import { updateStackedAssetInTimeline } from '#lib/utils/actions.ts';
 import { CancellableTask } from '#lib/utils/cancellable-task.ts';
 import {
@@ -31,10 +34,13 @@ import {
   AssetVisibility,
   getAssetInfo,
   getTimeBuckets,
+  isHttpError,
   type AssetResponseDto,
+  type AssetStackResponseDto,
+  type StackResponseDto,
 } from '@immich/sdk';
 import { clamp, isEqual } from 'lodash-es';
-import { SvelteDate, SvelteSet } from 'svelte/reactivity';
+import { SvelteDate, SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { isMismatched, updateObject } from './internal/utils.svelte';
 import { TimelineDay } from './timeline-day.svelte';
 import { TimelineMonth } from './timeline-month.svelte';
@@ -103,6 +109,9 @@ export class TimelineManager extends VirtualScrollManager {
   #updatingViewportProximities = false;
   #scrollableElement: HTMLElement | undefined = $state();
   #unsubscribes: Array<() => void> = [];
+  #stacksByAssetId = new SvelteMap<string, AssetStackResponseDto>();
+  #deletedStackIds = new SvelteSet<string>();
+  #assetChangeCounts = new SvelteMap<string, number>();
 
   get showAssetOwners() {
     return userPreferencesManager.showAssetOwners;
@@ -119,7 +128,22 @@ export class TimelineManager extends VirtualScrollManager {
   constructor() {
     super();
 
+    const countChanges = (ids: string[]) => {
+      for (const id of ids) {
+        this.#assetChangeCounts.set(id, (this.#assetChangeCounts.get(id) ?? 0) + 1);
+      }
+    };
     this.#unsubscribes.push(
+      eventManager.on({
+        AssetUpdate: (asset) => countChanges([asset.id]),
+        AssetsDelete: (ids) => countChanges(ids),
+        AssetsArchive: (ids) => countChanges(ids),
+        AssetsUnarchive: (assets) => countChanges(assets.map(({ id }) => id)),
+        AlbumRemoveAssets: ({ assetIds }) => countChanges(assetIds),
+        StackCreate: (stack) => countChanges(stack.assets.map(({ id }) => id)),
+        StackDelete: ({ assets }) => countChanges(assets.map(({ id }) => id)),
+        StackUpdate: (stack) => countChanges(stack.assets.map(({ id }) => id)),
+      }),
       eventManager.on({
         AssetUpdate: (asset: AssetResponseDto) => {
           const timelineAsset = toTimelineAsset(asset);
@@ -144,13 +168,18 @@ export class TimelineManager extends VirtualScrollManager {
         },
         StackCreate: (stack) => {
           if (this.#options.withStacked) {
+            this.#websocketSupport?.flushPendingChanges();
+            this.#rememberStack(stack);
             updateStackedAssetInTimeline(this, stack);
           }
         },
-        StackDelete: ({ assets }) => {
+        StackDelete: ({ id, assets }) => {
           if (!this.#options.withStacked) {
             return;
           }
+          this.#websocketSupport?.flushPendingChanges();
+          this.#deletedStackIds.add(id);
+          this.#forgetStack(id);
           this.update(
             assets.map((asset) => asset.id),
             (asset) => (asset.stack = null),
@@ -161,13 +190,8 @@ export class TimelineManager extends VirtualScrollManager {
           if (!this.#options.withStacked) {
             return;
           }
-          // unstack and re-stack
-          this.update(
-            stack.assets.map((asset) => asset.id),
-            (asset) => (asset.stack = null),
-          );
-          this.upsertAssets(stack.assets.map((asset) => toTimelineAsset(asset)));
-          updateStackedAssetInTimeline(this, stack);
+          this.#websocketSupport?.flushPendingChanges();
+          this.#applyStack(stack);
         },
       }),
     );
@@ -342,6 +366,9 @@ export class TimelineManager extends VirtualScrollManager {
     this.isInitialized = false;
     this.months = [];
     this.albumAssets.clear();
+    this.#stacksByAssetId.clear();
+    this.#deletedStackIds.clear();
+    this.#assetChangeCounts.clear();
     await this.initTask.execute(async () => {
       this.#options = options;
       await this.#initializeTimelineMonths();
@@ -428,10 +455,26 @@ export class TimelineManager extends VirtualScrollManager {
     this.addAssetsUpsertSegments([...notExcluded]);
   }
 
-  upsertAssetsFromLiveEvent(assets: TimelineAsset[]) {
-    const notUpdated = this.#updateAssets(assets);
+  upsertAssetsFromLiveEvent(liveAssets: TimelineAsset[]) {
+    const assumedStackedIds: string[] = [];
+    const assets = liveAssets.map((asset) => {
+      const liveStack = asset.stack && !this.#deletedStackIds.has(asset.stack.id) ? asset.stack : null;
+      const remembered = this.#stacksByAssetId.get(asset.id);
+      if (remembered && !isEqual(liveStack, remembered)) {
+        assumedStackedIds.push(asset.id);
+      }
+      return { ...asset, stack: remembered ?? liveStack };
+    });
+    const hiddenInStack = assets.filter((asset) => this.#isHiddenInStack(asset));
+    if (hiddenInStack.length > 0) {
+      this.removeAssets(hiddenInStack.map(({ id }) => id));
+    }
+    const notUpdated = this.#updateAssets(assets.filter((asset) => !this.#isHiddenInStack(asset)));
     const insertable = notUpdated.filter((asset) => this.canInsertAssetFromLiveEvent(asset));
     this.addAssetsUpsertSegments(insertable);
+    if (assumedStackedIds.length > 0) {
+      void this.#confirmRememberedStacks(assumedStackedIds);
+    }
   }
 
   async findTimelineMonthForAsset(asset: AssetDescriptor | AssetResponseDto) {
@@ -521,6 +564,12 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   removeAssets(ids: string[]) {
+    for (const id of ids) {
+      const stack = this.#stacksByAssetId.get(id);
+      if (stack?.primaryAssetId === id) {
+        this.#forgetStack(stack.id);
+      }
+    }
     // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const result = this.#runAssetCallback(new Set(ids), () => ({ remove: true }));
     return [...result.notUpdated];
@@ -669,6 +718,125 @@ export class TimelineManager extends VirtualScrollManager {
       (this.#options.tagId && asset.tags && !asset.tags.includes(this.#options.tagId)) ||
       (this.#options.assetFilter !== undefined && !this.#options.assetFilter.has(asset.id))
     );
+  }
+
+  removeDeletedAssets(assetIds: string[]) {
+    for (const id of assetIds) {
+      const stack = this.#stacksByAssetId.get(id);
+      if (stack) {
+        this.#forgetStack(stack.id);
+      }
+    }
+    this.removeAssets(assetIds);
+  }
+
+  async #confirmRememberedStacks(assetIds: string[]) {
+    const rememberedStacks = assetIds.map((id) => {
+      const remembered = this.#stacksByAssetId.get(id);
+      const watchedIds = remembered ? [id, ...this.#rememberedMemberIds(remembered.id)] : [id];
+      return { id, remembered, changes: this.#changeCountsOf(watchedIds) };
+    });
+    for (const { id, remembered, changes } of rememberedStacks) {
+      const isSuperseded = () => this.#stacksByAssetId.get(id) !== remembered || this.#hasChangedSince(changes);
+      if (!remembered) {
+        continue;
+      }
+      const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id })).catch(() => null);
+      if (!asset || isSuperseded() || isEqual(asset.stack, remembered)) {
+        continue;
+      }
+      const formerMemberIds = this.#rememberedMemberIds(remembered.id);
+      const stack = await this.#fetchStack(remembered.id);
+      if (stack === undefined || isSuperseded() || !this.#options.withStacked) {
+        continue;
+      }
+      if (stack) {
+        this.#applyConfirmedStack(stack);
+      } else {
+        this.#deletedStackIds.add(remembered.id);
+        this.#forgetStack(remembered.id);
+      }
+      const releasedIds = formerMemberIds.filter(
+        (memberId) => !stack?.assets.some((stackAsset) => stackAsset.id === memberId),
+      );
+      for (const releasedId of releasedIds) {
+        const released =
+          releasedId === id
+            ? asset
+            : await queryClient.query(getAssetInfoQuery({ ...authManager.params, id: releasedId })).catch(() => null);
+        if (released && !this.#hasChangedSince(changes)) {
+          this.#showReleasedAsset(released);
+        }
+      }
+    }
+  }
+
+  async #fetchStack(id: string) {
+    try {
+      return await queryClient.query({ ...getStackQuery(id), staleTime: 0 });
+    } catch (error) {
+      return isHttpError(error) && error.status < 500 ? null : undefined;
+    }
+  }
+
+  #changeCountsOf(assetIds: string[]) {
+    return assetIds.map((assetId) => ({ assetId, count: this.#assetChangeCounts.get(assetId) ?? 0 }));
+  }
+
+  #hasChangedSince(changes: Array<{ assetId: string; count: number }>) {
+    return changes.some(({ assetId, count }) => (this.#assetChangeCounts.get(assetId) ?? 0) !== count);
+  }
+
+  #rememberedMemberIds(stackId: string) {
+    return [...this.#stacksByAssetId].filter(([, stack]) => stack.id === stackId).map(([assetId]) => assetId);
+  }
+
+  #showReleasedAsset(asset: AssetResponseDto) {
+    const timelineAsset = toTimelineAsset(asset);
+    this.update([asset.id], (existing) => (existing.stack = timelineAsset.stack ?? null));
+    this.upsertAssetsFromLiveEvent([timelineAsset]);
+  }
+
+  #applyConfirmedStack(stack: StackResponseDto) {
+    this.#rememberStack(stack);
+    const summary = { id: stack.id, primaryAssetId: stack.primaryAssetId, assetCount: stack.assets.length };
+    const { notUpdated } = this.update([stack.primaryAssetId], (asset) => (asset.stack = summary));
+    const primary = stack.assets.find(({ id }) => id === stack.primaryAssetId);
+    const primaryAsset = primary && { ...toTimelineAsset(primary), stack: summary };
+    if (primaryAsset && [...notUpdated].includes(primaryAsset.id) && this.canInsertAssetFromLiveEvent(primaryAsset)) {
+      this.upsertAssets([primaryAsset]);
+    }
+    this.removeAssets(stack.assets.filter(({ id }) => id !== stack.primaryAssetId).map(({ id }) => id));
+  }
+
+  #applyStack(stack: StackResponseDto) {
+    this.#rememberStack(stack);
+    this.update(
+      stack.assets.map((asset) => asset.id),
+      (asset) => (asset.stack = null),
+    );
+    this.upsertAssets(stack.assets.map((asset) => toTimelineAsset(asset)));
+    updateStackedAssetInTimeline(this, stack);
+  }
+
+  #rememberStack(stack: StackResponseDto) {
+    this.#forgetStack(stack.id);
+    const summary = { id: stack.id, primaryAssetId: stack.primaryAssetId, assetCount: stack.assets.length };
+    for (const asset of stack.assets) {
+      this.#stacksByAssetId.set(asset.id, summary);
+    }
+  }
+
+  #forgetStack(stackId: string) {
+    for (const [assetId, stack] of this.#stacksByAssetId) {
+      if (stack.id === stackId) {
+        this.#stacksByAssetId.delete(assetId);
+      }
+    }
+  }
+
+  #isHiddenInStack(asset: TimelineAsset) {
+    return !!this.#options.withStacked && !!asset.stack && asset.stack.primaryAssetId !== asset.id;
   }
 
   canInsertAssetFromLiveEvent(asset: TimelineAsset) {

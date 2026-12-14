@@ -953,6 +953,9 @@ export enum JobName {
   SmartSearchQueueAll = 'SmartSearchQueueAll',
   SmartSearch = 'SmartSearch',
 
+  StackRawJpegQueueAll = 'StackRawJpegQueueAll',
+  StackRawJpeg = 'StackRawJpeg',
+
   StorageTemplateMigration = 'StorageTemplateMigration',
   StorageTemplateMigrationSingle = 'StorageTemplateMigrationSingle',
 

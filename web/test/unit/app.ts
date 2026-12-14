@@ -15,6 +15,7 @@ export const createApp = () => {
   const tagsSection = () => page.getByTestId('search-tags-section');
 
   return {
+    toast: (text: string | RegExp) => page.getByText(text, { exact: true }),
     sidebar: {
       root: sidebar,
       links: sidebar.getByRole('link'),
@@ -66,6 +67,9 @@ export const createApp = () => {
     },
     settings: {
       manageOauthAccountLink: page.getByRole('link', { name: 'manage_oauth_account', exact: true }),
+      section: (title: string) => page.getByRole('button', { name: new RegExp(`^${title}`) }),
+      switch: (label: string) => main.getByRole('switch', { name: label, exact: true }),
+      saveButton: button('save'),
     },
     people: {
       manage: {
