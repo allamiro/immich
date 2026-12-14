@@ -886,7 +886,7 @@ describe('TimelineManager', () => {
       vi.advanceTimersByTime(3000);
       await vi.waitFor(() => expect(answerStack).toBeDefined());
 
-      eventManager.emit('AssetsDelete', [jpeg.id, raw.id]);
+      timelineManager.removeAssets([jpeg.id]);
       vi.useRealTimers();
       answerStack?.();
       await new Promise((resolve) => setTimeout(resolve, 300));

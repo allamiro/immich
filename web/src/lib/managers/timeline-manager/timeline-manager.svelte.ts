@@ -548,6 +548,12 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   removeAssets(ids: string[]) {
+    for (const id of ids) {
+      const stack = this.#stacksByAssetId.get(id);
+      if (stack?.primaryAssetId === id) {
+        this.#forgetStack(stack.id);
+      }
+    }
     // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const result = this.#runAssetCallback(new Set(ids), () => ({ remove: true }));
     return [...result.notUpdated];
