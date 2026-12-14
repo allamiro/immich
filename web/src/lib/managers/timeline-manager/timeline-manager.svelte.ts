@@ -697,6 +697,9 @@ export class TimelineManager extends VirtualScrollManager {
         continue;
       }
       const stack = asset.stack ? await getStack({ id: asset.stack.id }).catch(() => null) : null;
+      if (this.#stacksByAssetId.get(id) !== remembered) {
+        continue;
+      }
       if (stack && this.#options.withStacked) {
         this.#applyStack(stack);
         continue;
