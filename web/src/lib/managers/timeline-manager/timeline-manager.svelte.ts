@@ -781,7 +781,7 @@ export class TimelineManager extends VirtualScrollManager {
     try {
       return await queryClient.query({ ...getStackQuery(id), staleTime: 0 });
     } catch (error) {
-      return isHttpError(error) ? null : undefined;
+      return isHttpError(error) && error.status < 500 ? null : undefined;
     }
   }
 

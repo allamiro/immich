@@ -1110,6 +1110,31 @@ describe('TimelineManager', () => {
       );
     });
 
+    test('keeps the stack when the stack check fails on the server', async ({ api }) => {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+      const { jpeg, raw, stackSummary } = createUploadedPair(api);
+
+      uploadSuccess({ ...jpeg, stack: null });
+      vi.advanceTimersByTime(3000);
+      await showStackCreatedOnServer([jpeg.id, raw.id]);
+      const requested: string[] = [];
+      api.on({
+        getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: null } }),
+        getStack: () => {
+          requested.push('stack');
+          return { status: 503, json: { message: 'Service Unavailable' } };
+        },
+      });
+      assetUpdate({ ...raw, stack: null });
+      vi.advanceTimersByTime(3000);
+      await vi.waitFor(() => expect(requested).toEqual(['stack']));
+      vi.useRealTimers();
+      await new Promise((resolve) => setTimeout(resolve, 300));
+
+      expect(timelineManager.assetCount).toEqual(1);
+      expect(await getAssets(timelineManager)).toEqual([expect.objectContaining({ id: jpeg.id, stack: stackSummary })]);
+    });
+
     test('shows the removed asset when it is taken out of the stack after a late upload', async ({ api }) => {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
       const { jpeg, raw, stack } = createUploadedPair(api);
