@@ -792,13 +792,19 @@ describe('TimelineManager', () => {
       expect(timelineManager.assetCount).toEqual(1);
 
       stackUpdate();
-      api.on({ getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: null } }) });
+      api.on({
+        getAssetInfo: ({ params }) => ({ json: { ...(params.id === raw.id ? raw : jpeg), stack: null } }),
+        getStack: () => ({ status: 400, json: { message: 'Not found or no stack.read access' } }),
+      });
       assetUpdate({ ...raw, stack: null });
       vi.advanceTimersByTime(3000);
 
       await vi.waitFor(() => expect(timelineManager.assetCount).toEqual(2));
       await expect(getAssets(timelineManager)).resolves.toEqual(
-        expect.arrayContaining([expect.objectContaining({ id: raw.id, stack: null })]),
+        expect.arrayContaining([
+          expect.objectContaining({ id: jpeg.id, stack: null }),
+          expect.objectContaining({ id: raw.id, stack: null }),
+        ]),
       );
     });
 
