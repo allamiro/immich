@@ -108,6 +108,7 @@ export class TimelineManager extends VirtualScrollManager {
   #scrollableElement: HTMLElement | undefined = $state();
   #unsubscribes: Array<() => void> = [];
   #stacksByAssetId = new SvelteMap<string, AssetStackResponseDto>();
+  #deletedStackIds = new SvelteSet<string>();
 
   get showAssetOwners() {
     return userPreferencesManager.showAssetOwners;
@@ -148,7 +149,7 @@ export class TimelineManager extends VirtualScrollManager {
             asset.isFavorite = isFavorite;
           });
         },
-        AssetsDelete: (assetIds) => this.removeAssets(assetIds),
+        AssetsDelete: (assetIds) => this.removeDeletedAssets(assetIds),
         AssetsArchive: (assetIds) => this.update(assetIds, (asset) => (asset.visibility = AssetVisibility.Archive)),
         AssetsUnarchive: (assets) => {
           if (this.#options.visibility === AssetVisibility.Archive) {
@@ -174,6 +175,7 @@ export class TimelineManager extends VirtualScrollManager {
             return;
           }
           this.#websocketSupport?.flushPendingChanges();
+          this.#deletedStackIds.add(id);
           this.#forgetStack(id);
           this.update(
             assets.map((asset) => asset.id),
@@ -359,6 +361,7 @@ export class TimelineManager extends VirtualScrollManager {
     this.months = [];
     this.albumAssets.clear();
     this.#stacksByAssetId.clear();
+    this.#deletedStackIds.clear();
     await this.initTask.execute(async () => {
       this.#options = options;
       await this.#initializeTimelineMonths();
@@ -447,10 +450,14 @@ export class TimelineManager extends VirtualScrollManager {
   }
 
   upsertAssetsFromLiveEvent(liveAssets: TimelineAsset[]) {
-    const assumedStackedIds = liveAssets
+    const withLiveStack = liveAssets.map((asset) => ({
+      ...asset,
+      stack: asset.stack && !this.#deletedStackIds.has(asset.stack.id) ? asset.stack : null,
+    }));
+    const assumedStackedIds = withLiveStack
       .filter((asset) => !asset.stack && this.#stacksByAssetId.has(asset.id))
       .map(({ id }) => id);
-    const assets = liveAssets.map((asset) => ({
+    const assets = withLiveStack.map((asset) => ({
       ...asset,
       stack: asset.stack ?? this.#stacksByAssetId.get(asset.id) ?? null,
     }));
@@ -701,6 +708,16 @@ export class TimelineManager extends VirtualScrollManager {
       (this.#options.tagId && asset.tags && !asset.tags.includes(this.#options.tagId)) ||
       (this.#options.assetFilter !== undefined && !this.#options.assetFilter.has(asset.id))
     );
+  }
+
+  removeDeletedAssets(assetIds: string[]) {
+    for (const id of assetIds) {
+      const stack = this.#stacksByAssetId.get(id);
+      if (stack) {
+        this.#forgetStack(stack.id);
+      }
+    }
+    this.removeAssets(assetIds);
   }
 
   async #confirmRememberedStacks(assetIds: string[]) {
