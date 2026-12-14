@@ -760,6 +760,7 @@ export class TimelineManager extends VirtualScrollManager {
       if (stack) {
         this.#applyConfirmedStack(stack);
       } else {
+        this.#deletedStackIds.add(remembered.id);
         this.#forgetStack(remembered.id);
       }
       const releasedIds = formerMemberIds.filter(
@@ -808,8 +809,9 @@ export class TimelineManager extends VirtualScrollManager {
     const summary = { id: stack.id, primaryAssetId: stack.primaryAssetId, assetCount: stack.assets.length };
     const { notUpdated } = this.update([stack.primaryAssetId], (asset) => (asset.stack = summary));
     const primary = stack.assets.find(({ id }) => id === stack.primaryAssetId);
-    if (primary && [...notUpdated].includes(primary.id)) {
-      this.upsertAssets([{ ...toTimelineAsset(primary), stack: summary }]);
+    const primaryAsset = primary && { ...toTimelineAsset(primary), stack: summary };
+    if (primaryAsset && [...notUpdated].includes(primaryAsset.id) && this.canInsertAssetFromLiveEvent(primaryAsset)) {
+      this.upsertAssets([primaryAsset]);
     }
     this.removeAssets(stack.assets.filter(({ id }) => id !== stack.primaryAssetId).map(({ id }) => id));
   }
