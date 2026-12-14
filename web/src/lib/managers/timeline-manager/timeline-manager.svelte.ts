@@ -16,6 +16,7 @@ import {
 import { WebsocketSupport } from '#lib/managers/timeline-manager/internal/websocket-support.svelte.ts';
 import { userPreferencesManager } from '#lib/managers/user-preferences-manager.svelte.ts';
 import { getAssetInfoQuery } from '#lib/queries/asset.query.ts';
+import { getStackQuery } from '#lib/queries/stack.query.ts';
 import { queryClient } from '#lib/queries/client.ts';
 import { getTimeBucketsQuery } from '#lib/queries/timeline.query.ts';
 import { updateStackedAssetInTimeline } from '#lib/utils/actions.ts';
@@ -185,14 +186,7 @@ export class TimelineManager extends VirtualScrollManager {
             return;
           }
           this.#websocketSupport?.flushPendingChanges();
-          this.#rememberStack(stack);
-          // unstack and re-stack
-          this.update(
-            stack.assets.map((asset) => asset.id),
-            (asset) => (asset.stack = null),
-          );
-          this.upsertAssets(stack.assets.map((asset) => toTimelineAsset(asset)));
-          updateStackedAssetInTimeline(this, stack);
+          this.#applyStack(stack);
         },
       }),
     );
@@ -713,12 +707,29 @@ export class TimelineManager extends VirtualScrollManager {
     for (const id of assetIds) {
       const asset = await queryClient.query(getAssetInfoQuery({ ...authManager.params, id })).catch(() => null);
       const remembered = this.#stacksByAssetId.get(id);
-      if (!asset || !remembered || asset.stack?.id === remembered.id) {
+      if (!asset || !remembered || isEqual(asset.stack, remembered)) {
+        continue;
+      }
+      const stack = asset.stack
+        ? await queryClient.query({ ...getStackQuery(asset.stack.id), staleTime: 0 }).catch(() => null)
+        : null;
+      if (stack && this.#options.withStacked) {
+        this.#applyStack(stack);
         continue;
       }
       this.#stacksByAssetId.delete(id);
       this.upsertAssetsFromLiveEvent([toTimelineAsset(asset)]);
     }
+  }
+
+  #applyStack(stack: StackResponseDto) {
+    this.#rememberStack(stack);
+    this.update(
+      stack.assets.map((asset) => asset.id),
+      (asset) => (asset.stack = null),
+    );
+    this.upsertAssets(stack.assets.map((asset) => toTimelineAsset(asset)));
+    updateStackedAssetInTimeline(this, stack);
   }
 
   #rememberStack(stack: StackResponseDto) {
