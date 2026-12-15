@@ -154,6 +154,7 @@ export const getViewerMoveToAlbumAction = (
   $t: MessageFormatter,
   asset: AssetResponseDto,
   album?: AlbumResponseDto,
+  getShownAsset: () => AssetResponseDto = () => asset,
 ): ActionItem => {
   const ownsAsset = authManager.authenticated && authManager.user.id === asset.ownerId;
   const canMoveFromAlbum = () => !!album && authManager.authenticated && (isAlbumOwner(album) || ownsAsset);
@@ -170,7 +171,8 @@ export const getViewerMoveToAlbumAction = (
         return;
       }
 
-      if (await moveTimelineAssetsToAlbum($t, [asset.id])) {
+      const hasMoved = await moveTimelineAssetsToAlbum($t, [asset.id]);
+      if (hasMoved && getShownAsset().id === asset.id) {
         assetViewerManager.emit('AssetLeave', { asset, reason: 'archive' });
       }
     },
