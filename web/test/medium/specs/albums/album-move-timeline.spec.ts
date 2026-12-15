@@ -306,6 +306,41 @@ test('closes the viewer after moving the only photo', async ({ page, data, api, 
   });
 });
 
+test('stays on another photo when a move finishes after its viewer was closed', async ({ page, data, api, app }) => {
+  const { assets, album } = setup(data);
+  const [moved, other] = assets;
+  const answer = Promise.withResolvers<void>();
+  api.on({
+    moveTimelineAssetsToAlbum: async ({ params, body }) => {
+      await answer.promise;
+      archiveOnServer(data, params.id, body.assetIds);
+      return { json: body.assetIds.map((id) => ({ id, success: true })) };
+    },
+  });
+  await page.goto(Route.photos());
+  await openInViewer(app, moved);
+  await openViewerMove(page, app);
+  await app.dialog.getByText('Trip', { exact: true }).first().click();
+  await expect(app.dialog).toBeHidden();
+
+  await app.viewer.backButton.click();
+  await openInViewer(app, other);
+  answer.resolve();
+
+  await expect(toast(page, 'assets_moved_to_album_archived_title')).toBeVisible();
+  await expect(app.timeline.thumbnail(moved)).toHaveCount(0);
+  const leavesOtherPhoto = page.waitForURL((url) => !url.pathname.endsWith(other.id), { timeout: 1000 });
+  await expect(leavesOtherPhoto).rejects.toThrow();
+  await app.viewer.waitForAsset(other);
+  expect(api.moveTimelineAssetsToAlbum).toHaveBeenCalledWith({
+    params: { id: album.id },
+    body: { assetIds: [moved.id] },
+  });
+
+  await app.viewer.backButton.click();
+  await expect(app.timeline.thumbnail(other)).toBeVisible();
+});
+
 test('keeps the photo open when the viewer move is cancelled or refused', async ({ page, data, api, app }) => {
   const { assets, album } = setup(data);
   const [asset] = assets;

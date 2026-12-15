@@ -124,6 +124,10 @@
 
   const onAssetLeave = async ({ asset }: { asset: AssetResponseDto }) => {
     timelineManager.update([asset.id], (timelineAsset) => (timelineAsset.visibility = AssetVisibility.Archive));
+    if (assetCursor.current.id !== asset.id) {
+      return;
+    }
+
     if ((await navigateToAsset(assetCursor?.nextAsset)) || (await navigateToAsset(assetCursor?.previousAsset))) {
       return;
     }
