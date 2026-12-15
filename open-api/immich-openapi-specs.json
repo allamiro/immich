@@ -2464,8 +2464,8 @@
         ],
         "x-immich-history": [
           {
-            "state": "Added",
-            "version": "v3"
+            "version": "v3",
+            "state": "Added"
           }
         ],
         "x-immich-permission": "album.read"
@@ -20476,10 +20476,8 @@
           },
           "country": {
             "description": "Country that holds more than half of the album assets that have a country. Null when no country holds more than half of them.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "nullable": true,
+            "type": "string"
           },
           "countryCount": {
             "description": "Number of distinct countries among the album assets. An album without any asset that has a country is left out of the response.",
