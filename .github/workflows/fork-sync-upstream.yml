@@ -1228,7 +1228,7 @@ jobs:
     if: ${{ needs.sync.outputs.gate-ref != '' }}
     permissions:
       contents: read
-    uses: ./.github/workflows/fork-regression.yml
+    uses: $/.github/workflows/fork-regression.yml
     with:
       ref: ${{ needs.sync.outputs.gate-ref }}
 
@@ -1238,7 +1238,7 @@ jobs:
     if: ${{ needs.sync.outputs.gate-ref != '' }}
     permissions:
       contents: read
-    uses: ./.github/workflows/fork-mutation-test.yml
+    uses: $/.github/workflows/fork-mutation-test.yml
     with:
       ref: ${{ needs.sync.outputs.gate-ref }}
       target: all
