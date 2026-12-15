@@ -32,9 +32,11 @@ const openInViewer = async (app: App, asset: AssetResponseDto) => {
   await app.viewer.waitForAsset(asset);
 };
 
-const openViewerMove = async (app: App) => {
+const menuItem = (page: Page, name: string) => page.getByRole('menuitem', { name, exact: true });
+
+const openViewerMove = async (page: Page, app: App) => {
   await app.viewer.moreButton.click();
-  await app.viewer.menuItem('move_to_album').click();
+  await menuItem(page, 'move_to_album').click();
   await expect(app.dialog.getByText('move_to_album', { exact: true })).toBeVisible();
 };
 
@@ -239,14 +241,14 @@ test('offers Move to album in the viewer menu on Photos, not in archive or favor
   await page.goto(Route.favorites());
   await openInViewer(app, favorite);
   await app.viewer.moreButton.click();
-  await expect(app.viewer.menuItem('add_to_album')).toBeVisible();
-  await expect(app.viewer.menuItem('move_to_album')).toHaveCount(0);
+  await expect(menuItem(page, 'add_to_album')).toBeVisible();
+  await expect(menuItem(page, 'move_to_album')).toHaveCount(0);
 
   await page.goto(Route.archive());
   await openInViewer(app, archived);
   await app.viewer.moreButton.click();
-  await expect(app.viewer.menuItem('add_to_album')).toBeVisible();
-  await expect(app.viewer.menuItem('move_to_album')).toHaveCount(0);
+  await expect(menuItem(page, 'add_to_album')).toBeVisible();
+  await expect(menuItem(page, 'move_to_album')).toHaveCount(0);
 });
 
 test('moves the open photo from the viewer and goes on to the next one', async ({ page, data, api, app }) => {
@@ -261,7 +263,7 @@ test('moves the open photo from the viewer and goes on to the next one', async (
   await page.goto(Route.photos());
   await openInViewer(app, asset);
 
-  await openViewerMove(app);
+  await openViewerMove(page, app);
   await app.dialog.getByText('Trip', { exact: true }).first().click();
 
   await expect(toast(page, 'assets_moved_to_album_archived_title')).toBeVisible();
@@ -292,7 +294,7 @@ test('closes the viewer after moving the only photo', async ({ page, data, api, 
   await page.goto(Route.photos());
   await openInViewer(app, asset);
 
-  await openViewerMove(app);
+  await openViewerMove(page, app);
   await app.dialog.getByText('Trip', { exact: true }).first().click();
 
   await expect(toast(page, 'assets_moved_to_album_archived_title')).toBeVisible();
@@ -315,14 +317,14 @@ test('keeps the photo open when the viewer move is cancelled or refused', async 
   await page.goto(Route.photos());
   await openInViewer(app, asset);
 
-  await openViewerMove(app);
+  await openViewerMove(page, app);
   await page.keyboard.press('Escape');
   await expect(app.dialog).toBeHidden();
   await app.viewer.waitForAsset(asset);
   await expect(page).toHaveURL(Route.viewAsset({ id: asset.id }));
   expect(api.moveTimelineAssetsToAlbum).not.toHaveBeenCalled();
 
-  await openViewerMove(app);
+  await openViewerMove(page, app);
   await app.dialog.getByText('Trip', { exact: true }).first().click();
 
   await expect(toast(page, 'assets_cannot_be_moved_to_album_count')).toBeVisible();

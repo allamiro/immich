@@ -35,6 +35,7 @@ const inBoth = (duplicates: AssetResponseDto[]) => ({
 });
 
 const dialogButton = (page: Page, name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true });
+const moveMenuItem = (page: Page) => page.getByRole('menuitem', { name: 'move_to_album', exact: true });
 
 const moveToTrip = async (page: Page, assets: AssetResponseDto[]) => {
   for (const asset of assets) {
@@ -170,7 +171,7 @@ test('moves the open photo to another album from the viewer and goes on to the n
   const names = menuItems.map((name) => name.trim());
   const addToAlbum = names.indexOf('add_to_album');
   expect(names.slice(addToAlbum, addToAlbum + 3)).toEqual(['add_to_album', 'move_to_album', 'remove_from_album']);
-  await app.viewer.menuItem('move_to_album').click();
+  await moveMenuItem(page).click();
   await expect(app.dialog.getByText('move_to_album', { exact: true })).toBeVisible();
   await expect(app.dialog.getByText('Holiday', { exact: true })).toHaveCount(0);
   await app.dialog.getByText('Trip', { exact: true }).first().click();
@@ -200,7 +201,7 @@ test('keeps the photo open in the album when the viewer move is cancelled', asyn
   await app.viewer.waitForAsset(asset);
 
   await app.viewer.moreButton.click();
-  await app.viewer.menuItem('move_to_album').click();
+  await moveMenuItem(page).click();
   await expect(app.dialog.getByText('move_to_album', { exact: true })).toBeVisible();
   await page.keyboard.press('Escape');
 

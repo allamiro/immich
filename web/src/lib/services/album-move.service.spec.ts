@@ -4,6 +4,7 @@ import { authManager } from '#lib/managers/auth-manager.svelte.ts';
 import { eventManager } from '#lib/managers/event-manager.svelte.ts';
 import AlbumPickerModal from '#lib/modals/AlbumPickerModal.svelte';
 import AssetMoveDuplicatesModal from '#lib/modals/AssetMoveDuplicatesModal.svelte';
+import { queryClient } from '#lib/queries/client.ts';
 import {
   getTimelineMoveToAlbumAction,
   getViewerMoveToAlbumAction,
@@ -14,7 +15,13 @@ import { getFormatter } from '#lib/utils/i18n.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
 import { setPage } from '#test/unit/mocks/app-state.svelte.ts';
-import { AssetVisibility, BulkIdErrorReason, type AssetResponseDto, type BulkIdResponseDto } from '@immich/sdk';
+import {
+  AlbumUserRole,
+  AssetVisibility,
+  BulkIdErrorReason,
+  type AssetResponseDto,
+  type BulkIdResponseDto,
+} from '@immich/sdk';
 import { modalManager, toastManager, type ActionItem } from '@immich/ui';
 import { mdiTransferRight } from '@mdi/js';
 import { init, register, waitLocale, type MessageFormatter } from 'svelte-i18n';
@@ -505,12 +512,18 @@ describe('getViewerMoveToAlbumAction', () => {
   const ownAlbum = factory.album({
     albumName: 'Holiday',
     assetCount: 4,
-    albumUsers: factory.albumUsers({ owner: user, editors: [partner] }),
+    albumUsers: [
+      { role: AlbumUserRole.Owner, user },
+      { role: AlbumUserRole.Editor, user: partner },
+    ],
   });
   const partnerAlbum = factory.album({
     albumName: 'Shared',
     assetCount: 4,
-    albumUsers: factory.albumUsers({ owner: partner, editors: [user] }),
+    albumUsers: [
+      { role: AlbumUserRole.Owner, user: partner },
+      { role: AlbumUserRole.Editor, user },
+    ],
   });
   let $t: MessageFormatter;
   let show: MockInstance<typeof modalManager.show>;
