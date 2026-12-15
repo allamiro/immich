@@ -22,6 +22,7 @@ import {
   LogLevel,
   QueueName,
 } from 'src/enum.js';
+import { forkReleasesApiUrl } from 'src/fork/version/fork-release.js';
 import type { VectorExtension } from 'src/types.js';
 import { applyCspHashes } from 'src/utils/helmet.js';
 
@@ -348,7 +349,7 @@ const getEnv = (): EnvData => {
     licensePublicKey: isProd ? productionKeys : stagingKeys,
 
     versionCheck: {
-      url: isProd ? 'https://version.immich.cloud/version' : 'https://version.dev.immich.cloud/version',
+      url: forkReleasesApiUrl,
     },
 
     network: {
