@@ -45,6 +45,7 @@ on:
       - 'web/src/lib/managers/timeline-manager/timeline-range-selection.spec.ts'
       - 'web/src/lib/modals/AlbumPickerModal.svelte'
       - 'web/src/lib/components/asset-viewer/AlbumListItem.svelte'
+      - 'web/src/lib/components/asset-viewer/AssetViewerNavBar.svelte'
       - 'web/src/routes/(user)/albums/**'
       - 'mobile/lib/**/*album*'
       - 'mobile/lib/presentation/widgets/album/move_duplicates_dialog.widget.dart'
@@ -97,6 +98,7 @@ env:
   WEB_TIMELINE_MOVE_TESTS: 8
   WEB_TIMELINE_MOVE_FLOW_TESTS: 5
   WEB_TIMELINE_MOVE_ACTION_TESTS: 3
+  WEB_VIEWER_MOVE_ACTION_TESTS: 12
   WEB_MEDIUM_MOVE_TESTS: 19
   WEB_I18N_BRAND_TESTS: 40
   MOBILE_MOVE_TESTS: 39
@@ -304,6 +306,7 @@ jobs:
         src/lib/utils/album-move-announcer.ts
         src/lib/modals/AlbumPickerModal.svelte
         src/lib/components/asset-viewer/AlbumListItem.svelte
+        src/lib/components/asset-viewer/AssetViewerNavBar.svelte
         src/routes/(user)/albums/[albumId=id]/[[photos=photos]]/[[assetId=id]]/+page.svelte
         src/routes/(user)/photos/[[assetId=id]]/+page.svelte
     steps:
@@ -377,6 +380,7 @@ jobs:
           .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbumMutation "$WEB_TIMELINE_MOVE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbum "$WEB_TIMELINE_MOVE_FLOW_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" getTimelineMoveToAlbumAction "$WEB_TIMELINE_MOVE_ACTION_TESTS" || status=1
+          .github/fork/assert-vitest-tests.sh "$report" getViewerMoveToAlbumAction "$WEB_VIEWER_MOVE_ACTION_TESTS" || status=1
           exit "$status"
 
       - name: Build the web app and install Chromium
