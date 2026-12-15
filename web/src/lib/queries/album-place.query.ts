@@ -1,7 +1,7 @@
 import { albumsQueryKey } from '#lib/queries/album.query.ts';
 import { queryClient } from '#lib/queries/client.ts';
 import { getAlbumPlaces } from '@immich/sdk';
-import { queryOptions } from '@tanstack/svelte-query';
+import { queryOptions, type QueryCacheNotifyEvent, type QueryKey } from '@tanstack/svelte-query';
 import { isEqual } from 'lodash-es';
 
 export const albumPlacesQueryKey = [...albumsQueryKey, 'statistics', 'places'];
@@ -13,23 +13,32 @@ export const getAlbumPlacesQuery = () =>
     staleTime: 0,
   });
 
-const isAlbumPlacesRefreshPending = () => {
-  const state = queryClient.getQueryState(albumPlacesQueryKey);
-  return !state || state.isInvalidated || state.fetchStatus === 'fetching';
-};
+const isInvalidationOf = (event: QueryCacheNotifyEvent, queryKey: QueryKey) =>
+  event.type === 'updated' && event.action.type === 'invalidate' && isEqual(event.query.queryKey, queryKey);
 
-const refreshAlbumPlaces = () => {
-  if (!isAlbumPlacesRefreshPending()) {
-    void queryClient.invalidateQueries({ queryKey: albumPlacesQueryKey, exact: true });
-  }
-};
+export const refreshAlbumPlacesWithAlbums = () => {
+  let isCollectingInvalidations = false;
+  let werePlacesInvalidated = false;
 
-export const refreshAlbumPlacesWithAlbums = () =>
-  queryClient.getQueryCache().subscribe((event) => {
-    const isAlbumListInvalidated =
-      event.type === 'updated' && event.action.type === 'invalidate' && isEqual(event.query.queryKey, albumsQueryKey);
+  const refreshPlacesLeftBehind = () => {
+    const arePlacesLeftBehind = !werePlacesInvalidated;
+    isCollectingInvalidations = false;
+    werePlacesInvalidated = false;
+    if (arePlacesLeftBehind) {
+      void queryClient.invalidateQueries({ queryKey: albumPlacesQueryKey, exact: true });
+    }
+  };
 
-    if (isAlbumListInvalidated) {
-      setTimeout(refreshAlbumPlaces, 0);
+  return queryClient.getQueryCache().subscribe((event) => {
+    const places = isInvalidationOf(event, albumPlacesQueryKey);
+    if (!places && !isInvalidationOf(event, albumsQueryKey)) {
+      return;
+    }
+
+    werePlacesInvalidated ||= places;
+    if (!isCollectingInvalidations) {
+      isCollectingInvalidations = true;
+      queueMicrotask(refreshPlacesLeftBehind);
     }
   });
+};
