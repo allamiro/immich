@@ -21255,7 +21255,6 @@
         "properties": {
           "darkStyle": {
             "description": "Dark map style URL",
-            "format": "uri",
             "type": "string"
           },
           "enabled": {
@@ -21264,7 +21263,6 @@
           },
           "lightStyle": {
             "description": "Light map style URL",
-            "format": "uri",
             "type": "string"
           }
         },
@@ -28788,7 +28786,6 @@
         "properties": {
           "darkStyle": {
             "description": "Dark map style URL",
-            "format": "uri",
             "type": "string"
           },
           "enabled": {
@@ -28797,7 +28794,6 @@
           },
           "lightStyle": {
             "description": "Light map style URL",
-            "format": "uri",
             "type": "string"
           }
         },
@@ -36861,7 +36857,6 @@
         "properties": {
           "darkStyle": {
             "description": "Dark map style URL",
-            "format": "uri",
             "type": "string"
           },
           "enabled": {
@@ -36870,7 +36865,6 @@
           },
           "lightStyle": {
             "description": "Light map style URL",
-            "format": "uri",
             "type": "string"
           }
         },
