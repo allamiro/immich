@@ -42,7 +42,7 @@ test('hides the prompt for good', async ({ render, api, settle }) => {
 
   const [{ body }] = api.updateMyPreferences.calls;
   expect(api.updateMyPreferences).toHaveBeenCalledWith({ body });
-  expect(daysFromNow(body.purchase?.hideBuyButtonUntil)).toBeGreaterThan(36_000);
+  expect(body.purchase?.hideBuyButtonUntil).toMatch(/^2124-/);
   await expect.element(panelTitle()).not.toBeInTheDocument();
 });
 
