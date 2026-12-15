@@ -1,20 +1,26 @@
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
+import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
 import { authManager } from '#lib/managers/auth-manager.svelte.ts';
+import { eventManager } from '#lib/managers/event-manager.svelte.ts';
 import AlbumPickerModal from '#lib/modals/AlbumPickerModal.svelte';
 import AssetMoveDuplicatesModal from '#lib/modals/AssetMoveDuplicatesModal.svelte';
 import { queryClient } from '#lib/queries/client.ts';
 import {
   getTimelineMoveToAlbumAction,
+  getViewerMoveToAlbumAction,
   moveAssetsToAlbum,
   moveTimelineAssetsToAlbum,
 } from '#lib/services/album-move.service.ts';
 import { getFormatter } from '#lib/utils/i18n.ts';
 import { factory } from '#test/unit/factories.ts';
 import { test } from '#test/unit/fixtures.ts';
-import { BulkIdErrorReason, type BulkIdResponseDto } from '@immich/sdk';
+import { setPage } from '#test/unit/mocks/app-state.svelte.ts';
+import { AssetVisibility, BulkIdErrorReason, type AssetResponseDto, type BulkIdResponseDto } from '@immich/sdk';
 import { modalManager, toastManager, type ActionItem } from '@immich/ui';
+import { mdiTransferRight } from '@mdi/js';
 import { init, register, waitLocale, type MessageFormatter } from 'svelte-i18n';
-import { afterEach, beforeAll, beforeEach, describe, expect, vi, type MockInstance } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, vi, type Mock, type MockInstance } from 'vitest';
+import type { RouteId } from '$app/types';
 
 const sourceAlbum = factory.album({ albumName: 'Holiday', assetCount: 10 });
 const targetAlbum = factory.album({ albumName: 'Trip' });
@@ -582,5 +588,279 @@ describe('getTimelineMoveToAlbumAction', () => {
 
     expect(api.moveTimelineAssetsToAlbum.calls).toHaveLength(0);
     expect(assetMultiSelectManager.selectionActive).toBe(true);
+  });
+});
+
+describe('getViewerMoveToAlbumAction', () => {
+  const user = factory.user();
+  const partner = factory.user();
+  const photosRoute: RouteId = '/(user)/photos/[[assetId=id]]';
+  const ownAlbum = factory.album({
+    albumName: 'Holiday',
+    assetCount: 4,
+    albumUsers: factory.albumUsers({ owner: user, editors: [partner] }),
+  });
+  const partnerAlbum = factory.album({
+    albumName: 'Shared',
+    assetCount: 4,
+    albumUsers: factory.albumUsers({ owner: partner, editors: [user] }),
+  });
+  let $t: MessageFormatter;
+  let show: MockInstance<typeof modalManager.show>;
+  let primary: MockInstance<typeof toastManager.primary>;
+  let onAssetLeave: Mock<(event: { asset: AssetResponseDto; reason: string }) => void>;
+  let onAlbumRemoveAssets: Mock<(event: { assetIds: string[]; albumIds: string[] }) => void>;
+  let unsubscribes: Array<() => void>;
+
+  const signIn = () => {
+    authManager.setUser(user);
+    authManager.setPreferences(factory.preferences());
+  };
+  const openOn = (id: RouteId | null) => setPage({ route: { id } });
+  const answer = (result: unknown) => {
+    show.mockReturnValueOnce(Promise.resolve(result) as ReturnType<typeof modalManager.show>);
+  };
+  const runAction = (action: ActionItem) => action.onAction?.({ action, event: new MouseEvent('click') });
+
+  beforeAll(async () => {
+    await init({ fallbackLocale: 'en-US' });
+    register('en-US', () => import('#i18n/en.json'));
+    await waitLocale('en-US');
+    $t = await getFormatter();
+  });
+
+  beforeEach(() => {
+    show = vi.spyOn(modalManager, 'show');
+    primary = vi.spyOn(toastManager, 'primary');
+    onAssetLeave = vi.fn<(event: { asset: AssetResponseDto; reason: string }) => void>();
+    onAlbumRemoveAssets = vi.fn<(event: { assetIds: string[]; albumIds: string[] }) => void>();
+    unsubscribes = [
+      assetViewerManager.on({ AssetLeave: onAssetLeave }),
+      eventManager.on({ AlbumRemoveAssets: onAlbumRemoveAssets }),
+    ];
+  });
+
+  afterEach(() => {
+    for (const unsubscribe of unsubscribes) {
+      unsubscribe();
+    }
+    queryClient.clear();
+    vi.restoreAllMocks();
+  });
+
+  test("is offered on Photos for the user's own asset, with the feature's name and icon", () => {
+    signIn();
+    openOn(photosRoute);
+
+    const action = getViewerMoveToAlbumAction($t, factory.asset({ ownerId: user.id }));
+
+    expect(action.title).toBe('Move to album');
+    expect(action.icon).toBe(mdiTransferRight);
+    expect(action.$if?.()).toBe(true);
+  });
+
+  test("is not offered on Photos for a partner's asset", () => {
+    signIn();
+    openOn(photosRoute);
+
+    expect(getViewerMoveToAlbumAction($t, factory.asset({ ownerId: partner.id })).$if?.()).toBe(false);
+  });
+
+  test('is not offered on Photos for an asset that is archived, locked or in the trash', () => {
+    signIn();
+    openOn(photosRoute);
+    const notOnTimeline = [
+      factory.asset({ ownerId: user.id, visibility: AssetVisibility.Archive }),
+      factory.asset({ ownerId: user.id, visibility: AssetVisibility.Locked }),
+      factory.asset({ ownerId: user.id, isTrashed: true }),
+    ];
+
+    expect(notOnTimeline.map((asset) => getViewerMoveToAlbumAction($t, asset).$if?.())).toEqual([false, false, false]);
+  });
+
+  test("is not offered for the user's own asset outside Photos and albums", () => {
+    signIn();
+    const asset = factory.asset({ ownerId: user.id });
+    const otherRoutes: Array<RouteId | null> = [
+      null,
+      '/(user)/favorites/[[photos=photos]]/[[assetId=id]]',
+      '/(user)/archive/[[photos=photos]]/[[assetId=id]]',
+      '/(user)/search/[[photos=photos]]/[[assetId=id]]',
+      '/(user)/people/[personId]/[[photos=photos]]/[[assetId=id]]',
+      '/(user)/partners/[userId]/[[photos=photos]]/[[assetId=id]]',
+    ];
+
+    const offered = otherRoutes.map((routeId) => {
+      openOn(routeId);
+      return getViewerMoveToAlbumAction($t, asset).$if?.();
+    });
+
+    expect(offered).toEqual(otherRoutes.map(() => false));
+  });
+
+  test('is offered in an album to its owner and to the owner of the asset, not to another member', () => {
+    signIn();
+    openOn('/(user)/albums/[albumId=id]/[[photos=photos]]/[[assetId=id]]');
+    const own = factory.asset({ ownerId: user.id });
+    const foreign = factory.asset({ ownerId: partner.id });
+
+    expect(getViewerMoveToAlbumAction($t, foreign, ownAlbum).$if?.()).toBe(true);
+    expect(getViewerMoveToAlbumAction($t, own, partnerAlbum).$if?.()).toBe(true);
+    expect(getViewerMoveToAlbumAction($t, foreign, partnerAlbum).$if?.()).toBe(false);
+  });
+
+  test('is not offered to a visitor who is not signed in', () => {
+    openOn(photosRoute);
+    const asset = factory.asset({ ownerId: user.id });
+
+    expect(getViewerMoveToAlbumAction($t, asset).$if?.()).toBe(false);
+    expect(getViewerMoveToAlbumAction($t, asset, ownAlbum).$if?.()).toBe(false);
+  });
+
+  test('moves the open asset from Photos, archives it and tells the viewer it left', async ({ api, settle }) => {
+    signIn();
+    openOn(photosRoute);
+    const asset = factory.asset({ ownerId: user.id });
+    answer([targetAlbum]);
+    api.on({ moveTimelineAssetsToAlbum: ({ body }) => ({ json: body.assetIds.map((id) => succeeded(id)) }) });
+
+    await runAction(getViewerMoveToAlbumAction($t, asset));
+    await settle();
+
+    expect(show).toHaveBeenCalledExactlyOnceWith(AlbumPickerModal, { title: 'Move to album', multiple: false });
+    expect(api.moveTimelineAssetsToAlbum.calls).toHaveLength(1);
+    expect(api.moveTimelineAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: targetAlbum.id },
+      body: { assetIds: [asset.id] },
+    });
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        title: 'Moved to Trip',
+        description: "Moved 1 asset to Trip. It's archived, so Photos no longer shows it.",
+      }),
+      { timeout: 5000 },
+    );
+    expect(onAssetLeave).toHaveBeenCalledExactlyOnceWith({ asset, reason: 'archive' });
+  });
+
+  test('leaves the viewer alone when it shows another asset by the time the move is done', async ({ api, settle }) => {
+    signIn();
+    openOn(photosRoute);
+    const asset = factory.asset({ ownerId: user.id });
+    const shownAsset = factory.asset({ ownerId: user.id });
+    answer([targetAlbum]);
+    api.on({ moveTimelineAssetsToAlbum: ({ body }) => ({ json: body.assetIds.map((id) => succeeded(id)) }) });
+
+    await runAction(getViewerMoveToAlbumAction($t, asset, undefined, () => shownAsset));
+    await settle();
+
+    expect(api.moveTimelineAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: targetAlbum.id },
+      body: { assetIds: [asset.id] },
+    });
+    expect(onAssetLeave).not.toHaveBeenCalled();
+  });
+
+  test('keeps the viewer on the asset when the picker is closed on Photos', async ({ api }) => {
+    signIn();
+    openOn(photosRoute);
+    answer(undefined);
+
+    await runAction(getViewerMoveToAlbumAction($t, factory.asset({ ownerId: user.id })));
+
+    expect(api.moveTimelineAssetsToAlbum.calls).toHaveLength(0);
+    expect(onAssetLeave).not.toHaveBeenCalled();
+  });
+
+  test('keeps the viewer on the asset when the server moved nothing on Photos', async ({ api, settle }) => {
+    signIn();
+    openOn(photosRoute);
+    const asset = factory.asset({ ownerId: user.id });
+    answer([targetAlbum]);
+    api.on({
+      moveTimelineAssetsToAlbum: () => ({
+        json: [{ id: asset.id, success: false, error: BulkIdErrorReason.NoPermission }],
+      }),
+    });
+
+    await runAction(getViewerMoveToAlbumAction($t, asset));
+    await settle();
+
+    expect(api.moveTimelineAssetsToAlbum).toHaveBeenCalled();
+    expect(primary).not.toHaveBeenCalled();
+    expect(onAssetLeave).not.toHaveBeenCalled();
+  });
+
+  test('moves the open asset out of the album it is viewed in, the way Remove from album leaves it', async ({
+    api,
+    settle,
+  }) => {
+    signIn();
+    const asset = factory.asset({ ownerId: user.id });
+    answer([targetAlbum]);
+    api.on({
+      searchAssets: () => searchResult([]),
+      moveAssetsToAlbum: ({ body }) => ({ json: body.assetIds.map((id) => succeeded(id)) }),
+    });
+
+    await runAction(getViewerMoveToAlbumAction($t, asset, ownAlbum));
+    await settle();
+
+    expect(show).toHaveBeenCalledExactlyOnceWith(AlbumPickerModal, {
+      title: 'Move to album',
+      excludedAlbumIds: [ownAlbum.id],
+      multiple: false,
+    });
+    expect(api.searchAssets).toHaveBeenCalledWith({
+      body: {
+        filter: { albumIds: { all: [ownAlbum.id, targetAlbum.id] }, or: [{ id: { eq: asset.id } }] },
+        size: 1000,
+      },
+    });
+    expect(api.moveAssetsToAlbum.calls).toHaveLength(1);
+    expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: ownAlbum.id },
+      body: { targetAlbumId: targetAlbum.id, assetIds: [asset.id] },
+    });
+    expect(api.moveTimelineAssetsToAlbum.calls).toHaveLength(0);
+    expect(primary).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ description: 'Moved 1 asset to the album' }),
+      { timeout: 5000 },
+    );
+    expect(onAlbumRemoveAssets).toHaveBeenCalledExactlyOnceWith({ assetIds: [asset.id], albumIds: [ownAlbum.id] });
+    expect(onAssetLeave).not.toHaveBeenCalled();
+  });
+
+  test('asks about the open asset when the other album already has it', async ({ api, settle }) => {
+    signIn();
+    const asset = factory.asset({ ownerId: user.id });
+    answer([targetAlbum]);
+    answer(undefined);
+    api.on({ searchAssets: () => searchResult([asset.id]) });
+
+    await runAction(getViewerMoveToAlbumAction($t, asset, ownAlbum));
+    await settle();
+
+    expect(api.searchAssets).toHaveBeenCalled();
+    expect(show).toHaveBeenLastCalledWith(AssetMoveDuplicatesModal, {
+      albumName: 'Trip',
+      duplicateCount: 1,
+      totalCount: 1,
+    });
+    expect(api.moveAssetsToAlbum.calls).toHaveLength(0);
+    expect(onAlbumRemoveAssets).not.toHaveBeenCalled();
+    expect(onAssetLeave).not.toHaveBeenCalled();
+  });
+
+  test('keeps the viewer on the asset when the picker is closed in an album', async ({ api }) => {
+    signIn();
+    answer(undefined);
+
+    await runAction(getViewerMoveToAlbumAction($t, factory.asset({ ownerId: user.id }), ownAlbum));
+
+    expect(api.searchAssets.calls).toHaveLength(0);
+    expect(api.moveAssetsToAlbum.calls).toHaveLength(0);
+    expect(onAlbumRemoveAssets).not.toHaveBeenCalled();
+    expect(onAssetLeave).not.toHaveBeenCalled();
   });
 });
