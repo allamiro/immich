@@ -9,6 +9,7 @@ on:
       - 'i18n/**'
       - 'web/package.json'
       - 'web/src/lib/fork/i18n-brand/**'
+      - 'web/static/fork/map/**'
   push:
     branches: [main]
     paths:
@@ -18,6 +19,7 @@ on:
       - 'i18n/**'
       - 'web/package.json'
       - 'web/src/lib/fork/i18n-brand/**'
+      - 'web/static/fork/map/**'
 
 permissions: {}
 
@@ -50,6 +52,7 @@ jobs:
             .github
             i18n
             web/src/lib/fork/i18n-brand
+            web/static/fork/map
 
       - name: Set up mise
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
