@@ -2,6 +2,7 @@
   import { getPagesProvider, getSettingsProvider } from '#lib/commands.ts';
   import OnEvents from '#lib/components/OnEvents.svelte';
   import { documentTitle } from '#lib/fork/brand/brand.ts';
+  import { reloadOnceServerIsInMode } from '#lib/fork/maintenance/server-mode.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { eventManager } from '#lib/managers/event-manager.svelte.ts';
   import ServerRestartingModal from '#lib/modals/ServerRestartingModal.svelte';
@@ -194,6 +195,7 @@
 
     if (maintenanceShouldRedirect(isRestarting.isMaintenanceMode, location)) {
       modalManager.show(ServerRestartingModal, {}).catch((error) => console.error('Error [ServerRestartBox]:', error));
+      void reloadOnceServerIsInMode(isRestarting.isMaintenanceMode);
     }
   });
 
