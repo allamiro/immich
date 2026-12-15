@@ -1,4 +1,6 @@
 import { assetMultiSelectManager } from '#lib/managers/asset-multi-select-manager.svelte.ts';
+import { assetViewerManager } from '#lib/managers/asset-viewer-manager.svelte.ts';
+import { authManager } from '#lib/managers/auth-manager.svelte.ts';
 import AlbumPickerModal from '#lib/modals/AlbumPickerModal.svelte';
 import AssetMoveDuplicatesModal from '#lib/modals/AssetMoveDuplicatesModal.svelte';
 import {
@@ -9,10 +11,12 @@ import {
 import { executeMutation } from '#lib/queries/client.ts';
 import { isAlbumOwner } from '#lib/services/album.service.ts';
 import { handleError } from '#lib/utils/handle-error.ts';
-import type { AlbumResponseDto } from '@immich/sdk';
+import { AssetVisibility, type AlbumResponseDto, type AssetResponseDto } from '@immich/sdk';
 import { modalManager, type ActionItem } from '@immich/ui';
 import { mdiTransferRight } from '@mdi/js';
 import type { MessageFormatter } from 'svelte-i18n';
+import { page } from '$app/state';
+import type { RouteId } from '$app/types';
 
 type MoveDuplicatesChoice = 'all' | 'skip';
 
@@ -117,3 +121,34 @@ export const getTimelineMoveToAlbumAction = ($t: MessageFormatter): ActionItem =
     }
   },
 });
+
+const photosRouteId: RouteId = '/(user)/photos/[[assetId=id]]';
+
+export const getViewerMoveToAlbumAction = (
+  $t: MessageFormatter,
+  asset: AssetResponseDto,
+  album?: AlbumResponseDto,
+  getShownAsset: () => AssetResponseDto = () => asset,
+): ActionItem => {
+  const ownsAsset = authManager.authenticated && authManager.user.id === asset.ownerId;
+  const canMoveFromAlbum = () => !!album && authManager.authenticated && (isAlbumOwner(album) || ownsAsset);
+  const canMoveFromPhotos = () =>
+    ownsAsset && page.route.id === photosRouteId && asset.visibility === AssetVisibility.Timeline && !asset.isTrashed;
+
+  return {
+    title: $t('move_to_album'),
+    icon: mdiTransferRight,
+    $if: () => canMoveFromAlbum() || canMoveFromPhotos(),
+    onAction: async () => {
+      if (album) {
+        await moveAssetsToAlbum($t, album, [asset.id]);
+        return;
+      }
+
+      const hasMoved = await moveTimelineAssetsToAlbum($t, [asset.id]);
+      if (hasMoved && getShownAsset().id === asset.id) {
+        assetViewerManager.emit('AssetLeave', { asset, reason: 'archive' });
+      }
+    },
+  };
+};

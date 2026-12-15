@@ -31,6 +31,7 @@ export type Events = {
   ZoomChange: [ZoomImageWheelState];
   Copy: [];
   FaceEditModeChange: [boolean];
+  AssetLeave: [{ asset: AssetResponseDto; reason: 'archive' }];
 };
 
 class AssetViewerManager extends BaseEventManager<Events> {
