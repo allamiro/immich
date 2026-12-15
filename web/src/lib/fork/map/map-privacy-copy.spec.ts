@@ -38,7 +38,7 @@ describe('map privacy wording', () => {
     await expect.element(page.getByText(externalTileServiceNotice, { exact: true })).not.toBeInTheDocument();
     await expect.element(page.getByText('admin.map_fork_style_description', { exact: true }).first()).toBeVisible();
     await expect
-      .element(page.getByRole('textbox', { name: 'admin.map_light_style' }))
+      .element(page.elementLocator(document.querySelector('input[name="admin.map_light_style"]')!))
       .toHaveValue('/fork/map/light.json');
   });
 });
