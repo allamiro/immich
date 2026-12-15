@@ -109,6 +109,7 @@
 
       <ButtonContextMenu icon={mdiDotsVertical} title={$t('menu')}>
         <DownloadAction menuItem />
+        <ActionMenuItem action={Actions.AddToAlbum} />
         <ActionMenuItem action={getTimelineMoveToAlbumAction($t)} />
         <ActionMenuItem action={StackActions.Stack} />
         <ActionMenuItem action={StackActions.Unstack} />

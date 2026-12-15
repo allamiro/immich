@@ -29,6 +29,11 @@ const archiveOnServer = (data: MockData, albumId: string, assetIds: string[]) =>
   data.updateAssets({ ids: assetIds, visibility: AssetVisibility.Archive });
 };
 
+const menuItemNames = async (page: Page) => {
+  const names = await page.getByRole('menuitem').allInnerTexts();
+  return names.map((name) => name.trim());
+};
+
 const moveToTrip = async (page: Page, app: App, assets: AssetResponseDto[]) => {
   for (const asset of assets) {
     await app.timeline.select(asset);
@@ -192,4 +197,21 @@ test('gives the album list the height of a phone screen when moving', async ({ p
   await app.timeline.selectionBar.addToAlbumButton.click();
   await expect(app.dialog.getByText('Album 19', { exact: true }).first()).toBeAttached();
   await expect.poll(listHeight).toBeLessThanOrEqual(400);
+});
+
+test('adds the selection to an album by name from the Photos menu', async ({ page, data, api, app }) => {
+  const { assets, album } = setup(data);
+  await page.goto(Route.photos());
+  await app.timeline.select(assets[0]);
+
+  await page.getByLabel('menu', { exact: true }).click();
+  const names = await menuItemNames(page);
+  expect(names.slice(0, 3)).toEqual(['download', 'add_to_album', 'move_to_album']);
+  await page.getByRole('menuitem', { name: 'add_to_album', exact: true }).click();
+  await expect(app.timeline.albumPicker.title).toBeVisible();
+  await app.dialog.getByText('Trip', { exact: true }).first().click();
+
+  await expect(app.toast('assets_added_to_album_count')).toBeVisible();
+  await expect(app.timeline.thumbnail(assets[0])).toBeVisible();
+  expect(api.addAssetsToAlbum).toHaveBeenCalledWith({ params: { id: album.id }, body: { ids: [assets[0].id] } });
 });
