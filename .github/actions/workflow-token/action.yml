@@ -1,0 +1,53 @@
+name: 'Workflow token'
+description: 'Create an app token when app credentials are set, otherwise give the workflow token'
+inputs:
+  client-id:
+    description: 'The GitHub App Client ID'
+    required: false
+  private-key:
+    description: 'The GitHub App private key (PEM format)'
+    required: false
+  permission-contents:
+    description: "Access level for repository contents. 'read' or 'write'."
+    required: false
+  permission-pull-requests:
+    description: "Access level for pull requests. 'read' or 'write'."
+    required: false
+  permission-issues:
+    description: "Access level for issues. 'read' or 'write'."
+    required: false
+  permission-actions:
+    description: "Access level for GitHub Actions. 'read' or 'write'."
+    required: false
+  permission-workflows:
+    description: "Access level for workflows. 'read' or 'write'."
+    required: false
+  permission-discussions:
+    description: "Access level for discussions. 'read' or 'write'."
+    required: false
+  permission-packages:
+    description: "Access level for packages. 'read' or 'write'."
+    required: false
+
+outputs:
+  token:
+    description: 'The app token, or the workflow token when no app credentials are set'
+    value: ${{ steps.app-token.outputs.token || github.token }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Create an app token
+      id: app-token
+      if: ${{ inputs.client-id != '' && inputs.private-key != '' }}
+      uses: immich-app/devtools/actions/create-workflow-token@2760f037fd3707bb91b16e4c41dc62b8c512393e # create-workflow-token-action-v3.1.0
+      with:
+        client-id: ${{ inputs.client-id }}
+        private-key: ${{ inputs.private-key }}
+        permission-contents: ${{ inputs.permission-contents }}
+        permission-pull-requests: ${{ inputs.permission-pull-requests }}
+        permission-issues: ${{ inputs.permission-issues }}
+        permission-actions: ${{ inputs.permission-actions }}
+        permission-workflows: ${{ inputs.permission-workflows }}
+        permission-discussions: ${{ inputs.permission-discussions }}
+        permission-packages: ${{ inputs.permission-packages }}
