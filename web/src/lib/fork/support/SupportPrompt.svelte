@@ -2,8 +2,9 @@
   import Portal from '#lib/elements/Portal.svelte';
   import { productName } from '#lib/fork/brand/brand.ts';
   import { supportUrl } from '#lib/fork/support/support.ts';
-  import { createMutation } from '#lib/queries/client.ts';
-  import { updateMyPreferencesMutation } from '#lib/queries/user.query.ts';
+  import { authManager } from '#lib/managers/auth-manager.svelte.ts';
+  import { handleError } from '#lib/utils/handle-error.ts';
+  import { updateMyPreferences } from '@immich/sdk';
   import { Button, Icon, IconButton, Logo } from '@immich/ui';
   import { mdiClose, mdiOpenInNew } from '@mdi/js';
   import { t } from 'svelte-i18n';
@@ -14,16 +15,12 @@
   let hoverPanel = $state(false);
   let hoverLink = $state(false);
 
-  const updatePreferences = createMutation(() =>
-    updateMyPreferencesMutation({ error: { toast: 'errors.error_hiding_buy_button' } }),
-  );
-
   const onLinkHover = () => {
     showPanel = true;
     hoverLink = true;
   };
 
-  const hidePrompt = (always: boolean) => {
+  const hidePrompt = async (always: boolean) => {
     const hideBuyButtonUntil = new SvelteDate();
 
     if (always) {
@@ -32,10 +29,15 @@
       hideBuyButtonUntil.setDate(hideBuyButtonUntil.getDate() + 30);
     }
 
-    updatePreferences.mutate(
-      [{ userPreferencesUpdateDto: { purchase: { hideBuyButtonUntil: hideBuyButtonUntil.toISOString() } } }],
-      { onSuccess: () => (showPanel = false) },
-    );
+    try {
+      const preferences = await updateMyPreferences({
+        userPreferencesUpdateDto: { purchase: { hideBuyButtonUntil: hideBuyButtonUntil.toISOString() } },
+      });
+      authManager.setPreferences(preferences);
+      showPanel = false;
+    } catch (error) {
+      handleError(error, $t('errors.error_hiding_buy_button'));
+    }
   };
 
   $effect(() => {
