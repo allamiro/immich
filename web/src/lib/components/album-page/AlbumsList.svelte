@@ -2,6 +2,8 @@
   import AlbumCardGroup from '#lib/components/album-page/AlbumCardGroup.svelte';
   import AlbumsTable from '#lib/components/album-page/AlbumsTable.svelte';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
+  import { getAlbumPlacesQuery, refreshAlbumPlacesWithAlbums } from '#lib/queries/album-place.query.ts';
+  import { queryClient } from '#lib/queries/client.ts';
   import { handleDeleteAlbum, isAlbumOwner } from '#lib/services/album.service.ts';
   import {
     AlbumFilter,
@@ -12,6 +14,7 @@
     locale,
     type AlbumViewSettings,
   } from '#lib/stores/preferences.store.ts';
+  import { getDisplayedAlbumGroupOption, groupAlbumsByPlace } from '#lib/utils/album-place.ts';
   import {
     getSelectedAlbumGroupOption,
     sortAlbums,
@@ -20,6 +23,7 @@
   } from '#lib/utils/album-utils.ts';
   import { normalizeSearchString } from '#lib/utils/string-utils.ts';
   import { type AlbumResponseDto } from '@immich/sdk';
+  import { createQuery } from '@tanstack/svelte-query';
   import { groupBy } from 'lodash-es';
   import { onMount, type Snippet } from 'svelte';
   import { t } from 'svelte-i18n';
@@ -116,6 +120,11 @@
         albums,
       }));
     },
+
+    [AlbumGroupBy.Place]: (order, albums): AlbumGroup[] => {
+      const labels = { severalPlaces: $t('several_places'), noLocation: $t('no_location') };
+      return groupAlbumsByPlace(albums, albumPlaces.data ?? [], { order, locale: $locale, labels });
+    },
   };
 
   let albums = $derived.by(() => {
@@ -143,7 +152,16 @@
       : albums,
   );
 
-  let albumGroupOption = $derived(getSelectedAlbumGroupOption(userSettings));
+  let selectedAlbumGroupOption = $derived(getSelectedAlbumGroupOption(userSettings));
+  const albumPlaces = createQuery(
+    () => ({
+      ...getAlbumPlacesQuery(),
+      enabled: selectedAlbumGroupOption === AlbumGroupBy.Place,
+    }),
+    () => queryClient,
+  );
+  let albumGroupOption = $derived(getDisplayedAlbumGroupOption(selectedAlbumGroupOption, albumPlaces.data));
+  $effect(() => refreshAlbumPlacesWithAlbums());
   let groupedAlbums = $derived.by(() => {
     const groupFunc = groupOptions[albumGroupOption] ?? groupOptions[AlbumGroupBy.None];
     const groupedAlbums = groupFunc(stringToSortOrder(userSettings.groupOrder), filteredAlbums);
