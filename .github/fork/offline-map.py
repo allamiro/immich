@@ -23,6 +23,8 @@ COUNTRY_LABEL_ZOOM_SHIFT = 2
 CITY_LABEL_ZOOM_SHIFT = 1.5
 SKIPPED_PLACE_CLASSES = {"Scientific station", "Historic place"}
 LABEL_FONT = ["GoogleSans", "sans-serif"]
+NATIVE_LABEL_FONT = ["Noto Sans Regular"]
+NATIVE_GLYPHS = SERVED_FROM + "glyphs/{fontstack}/{range}.pbf"
 
 PALETTES = {
     "light": {
@@ -155,6 +157,7 @@ def style(theme):
     return {
         "version": 8,
         "name": f"Built-in world map ({theme})",
+        "metadata": {"fork:native": {"glyphs": NATIVE_GLYPHS, "text-font": NATIVE_LABEL_FONT}},
         "sources": {
             "builtin-countries": {
                 "type": "geojson",

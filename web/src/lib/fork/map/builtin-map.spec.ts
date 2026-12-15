@@ -4,7 +4,10 @@ import type { StyleSpecification } from 'maplibre-gl';
 const servedFrom = '/fork/map/';
 const themes = ['light', 'dark'] as const;
 const dataFiles = ['countries.json', 'lakes.json', 'places.json'];
+const glyphRanges = ['0-255', '256-511', '512-767'];
 const sizeBudgetInBytes = 5 * 1024 * 1024;
+
+type NativeHints = { glyphs: string; 'text-font': string[] };
 
 const urlScheme = /^[a-z][\d+.a-z-]*:/i;
 const hexColor = /^#[\da-f]{6}$/i;
@@ -13,6 +16,13 @@ const fetchText = async (file: string) => {
   const response = await fetch(servedFrom + file);
   expect(response.ok, `${file} is served`).toBe(true);
   return response.text();
+};
+
+const fetchSize = async (file: string) => {
+  const response = await fetch(servedFrom + file);
+  expect(response.ok, `${file} is served`).toBe(true);
+  const content = await response.arrayBuffer();
+  return content.byteLength;
 };
 
 const fetchStyle = async (theme: string) => JSON.parse(await fetchText(`${theme}.json`)) as StyleSpecification;
@@ -47,6 +57,13 @@ const withoutPalette = (value: unknown): unknown => {
   }
 
   return value;
+};
+
+const nativeHintsOf = (style: StyleSpecification) => (style.metadata as { 'fork:native': NativeHints })['fork:native'];
+
+const glyphRangesOf = (names: string[]) => {
+  const starts = names.flatMap((name) => [...name].map((letter) => Math.floor(letter.codePointAt(0)! / 256) * 256));
+  return [...new Set(starts)].map((start) => `${start}-${start + 255}`);
 };
 
 const dataUrlsOf = (style: StyleSpecification) =>
@@ -122,9 +139,27 @@ describe('built-in offline map', () => {
     expect(namesOf('city')).toEqual(expect.arrayContaining(['Paris', 'Tokyo', 'Nairobi']));
   });
 
+  it('should offer native apps glyphs for every letter of a place name, with their license', async () => {
+    const [style] = await Promise.all(themes.map((theme) => fetchStyle(theme)));
+    const { glyphs, 'text-font': fonts } = nativeHintsOf(style);
+    const { features } = JSON.parse(await fetchText('places.json')) as FeatureCollection;
+    const ranges = glyphRangesOf(features.map(({ properties }) => String(properties?.name)));
+
+    expect(glyphs).toBe(servedFrom + 'glyphs/{fontstack}/{range}.pbf');
+    expect(fonts).toEqual(['Noto Sans Regular']);
+    for (const range of ranges) {
+      expect(await fetchSize(`glyphs/${fonts[0]}/${range}.pbf`)).toBeGreaterThan(0);
+    }
+    expect(await fetchText('glyphs/OFL.txt')).toContain('SIL OPEN FONT LICENSE Version 1.1');
+  });
+
   it('should stay within the size budget', async () => {
-    const files = [...themes.map((theme) => `${theme}.json`), ...dataFiles];
-    const sizes = await Promise.all(files.map(async (file) => new Blob([await fetchText(file)]).size));
+    const files = [
+      ...themes.map((theme) => `${theme}.json`),
+      ...dataFiles,
+      ...glyphRanges.map((range) => `glyphs/Noto Sans Regular/${range}.pbf`),
+    ];
+    const sizes = await Promise.all(files.map((file) => fetchSize(file)));
 
     expect(sizes.reduce((total, size) => total + size, 0)).toBeLessThan(sizeBudgetInBytes);
   });

@@ -1,6 +1,14 @@
 {
   "version": 8,
   "name": "Built-in world map (dark)",
+  "metadata": {
+    "fork:native": {
+      "glyphs": "/fork/map/glyphs/{fontstack}/{range}.pbf",
+      "text-font": [
+        "Noto Sans Regular"
+      ]
+    }
+  },
   "sources": {
     "builtin-countries": {
       "type": "geojson",
