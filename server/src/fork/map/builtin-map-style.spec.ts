@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { AdminConfigDto, defaults } from 'src/dtos/config.dto.js';
 import { builtinMapStyle, isMapStyle } from 'src/fork/map/builtin-map-style.js';
+import { SystemConfigService } from 'src/services/system-config.service.js';
+import { ServiceMocks, newTestService } from 'test/utils.js';
 
 const webStaticFolder = join(import.meta.dirname, '..', '..', '..', '..', 'web', 'static');
 
@@ -51,4 +53,30 @@ describe('built-in map style', () => {
       expect(result.error?.issues.map(({ path }) => path.join('.'))).toEqual(['map.lightStyle']);
     },
   );
+
+  describe('on an existing install', () => {
+    let sut: SystemConfigService;
+    let mocks: ServiceMocks;
+
+    beforeEach(() => {
+      ({ sut, mocks } = newTestService(SystemConfigService));
+    });
+
+    it('should replace the old default when the admin never changed the map style', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ ffmpeg: { crf: 30 }, map: { enabled: true } });
+
+      const { map } = await sut.getAdminConfig();
+
+      expect(map).toEqual({ enabled: true, lightStyle: builtinMapStyle.light, darkStyle: builtinMapStyle.dark });
+    });
+
+    it('should keep a style URL the admin saved', async () => {
+      const lightStyle = 'https://tiles.immich.cloud/v1/style/light.json';
+      mocks.systemMetadata.get.mockResolvedValue({ map: { lightStyle } });
+
+      const { map } = await sut.getAdminConfig();
+
+      expect(map).toEqual({ enabled: true, lightStyle, darkStyle: builtinMapStyle.dark });
+    });
+  });
 });
