@@ -92,6 +92,7 @@ export enum AlbumGroupBy {
   None = 'None',
   Year = 'Year',
   Owner = 'Owner',
+  Place = 'Place',
 }
 
 export enum AlbumSortBy {
