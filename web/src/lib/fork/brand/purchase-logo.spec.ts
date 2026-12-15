@@ -1,3 +1,4 @@
+import TestWrapper from '#lib/components/TestWrapper.svelte';
 import PurchaseInfo from '#lib/components/shared-components/side-bar/PurchaseInfo.svelte';
 import UpstreamLogo from '#lib/fork/brand/UpstreamLogo.svelte';
 import mark from '#lib/fork/brand/assets/mark.svg';
@@ -39,7 +40,7 @@ describe("Immich's purchase surfaces", () => {
   });
 
   it('shows the fork mark on the support prompt in the sidebar', async () => {
-    const { baseElement } = await render(PurchaseInfo, {});
+    const { baseElement } = await render(TestWrapper, { component: PurchaseInfo, componentProps: {} });
     expect(logos(baseElement)).toEqual([{ src: mark, alt: 'Allamiro Photos logo' }]);
   });
 });
