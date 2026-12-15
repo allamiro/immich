@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -77,6 +78,21 @@ class OfflineMapTest(unittest.TestCase):
         for theme in THEMES:
             self.assertNotIn("glyphs", offline_map.style(theme))
             self.assertNotIn("sprite", offline_map.style(theme))
+
+    def test_native_apps_are_pointed_at_glyphs_that_are_committed(self):
+        for theme in THEMES:
+            hints = offline_map.style(theme)["metadata"]["fork:native"]
+            self.assertEqual(hints["glyphs"], "/fork/map/glyphs/{fontstack}/{range}.pbf")
+            for font in hints["text-font"]:
+                self.assertTrue((COMMITTED / "glyphs" / font / "0-255.pbf").is_file(), font)
+        self.assertIn("SIL OPEN FONT LICENSE", (COMMITTED / "glyphs" / "OFL.txt").read_text(encoding="utf-8"))
+
+    def test_the_committed_glyphs_cover_every_committed_place_name(self):
+        places = json.loads((COMMITTED / "places.json").read_text(encoding="utf-8"))["features"]
+        ranges = {ord(letter) // 256 * 256 for place in places for letter in place["properties"]["name"]}
+        for font in offline_map.NATIVE_LABEL_FONT:
+            for start in sorted(ranges):
+                self.assertTrue((COMMITTED / "glyphs" / font / f"{start}-{start + 255}.pbf").is_file(), start)
 
     def test_the_committed_styles_are_what_the_script_writes(self):
         for theme in THEMES:
