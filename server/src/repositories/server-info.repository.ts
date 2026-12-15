@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
 import { ReleaseChannel } from 'src/enum.js';
+import { fetchLatestForkRelease } from 'src/fork/version/fork-release.js';
 import { ConfigRepository } from 'src/repositories/config.repository.js';
 import { LoggingRepository } from 'src/repositories/logging.repository.js';
 
@@ -58,24 +59,7 @@ export class ServerInfoRepository {
   async getLatestRelease(channel: ReleaseChannel): Promise<VersionResponse> {
     try {
       const { versionCheck } = this.configRepository.getEnv();
-      const url = new URL(versionCheck.url);
-      switch (channel) {
-        case ReleaseChannel.Stable: {
-          url.searchParams.append('channel', 'stable');
-          break;
-        }
-        case ReleaseChannel.ReleaseCandidate: {
-          url.searchParams.append('channel', 'rc');
-          break;
-        }
-      }
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`Version check request failed with status ${response.status}: ${await response.text()}`);
-      }
-
-      return response.json();
+      return await fetchLatestForkRelease(versionCheck.url, channel);
     } catch (error) {
       throw new Error('Failed to fetch latest release', { cause: error });
     }

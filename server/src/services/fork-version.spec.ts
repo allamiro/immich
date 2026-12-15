@@ -23,6 +23,8 @@ const upstreamVersion = {
   featureLevel: expect.any(Number),
 };
 
+const forkVersion = { ...upstreamVersion, prerelease: 1 };
+
 describe('fork version 3.4.1-fork.1', () => {
   describe(VersionService.name, () => {
     let sut: VersionService;
@@ -74,37 +76,46 @@ describe('fork version 3.4.1-fork.1', () => {
       expect(mocks.websocket.clientBroadcast).not.toHaveBeenCalled();
     });
 
-    it('should announce the next upstream patch release', async () => {
-      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockRelease('v3.4.2'));
+    it('should announce the next fork release', async () => {
+      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockRelease('v3.4.1-fork.2'));
 
       await expect(sut.handleVersionCheck()).resolves.toBe(JobStatus.Success);
 
-      expect(mocks.logger.log).toHaveBeenCalledWith(expect.stringMatching(/^Found v3\.4\.2, released at /));
+      expect(mocks.logger.log).toHaveBeenCalledWith(expect.stringMatching(/^Found v3\.4\.1-fork\.2, released at /));
       expect(mocks.websocket.clientBroadcast).toHaveBeenCalledWith('on_new_release', {
         isAvailable: true,
         checkedAt: expect.any(String),
-        serverVersion: upstreamVersion,
-        releaseVersion: { major: 3, minor: 4, patch: 2, prerelease: null, featureLevel: expect.any(Number) },
-        type: 'patch',
+        serverVersion: forkVersion,
+        releaseVersion: { ...forkVersion, prerelease: 2 },
+        type: 'prerelease',
       });
     });
 
-    it('should announce the next upstream minor release', async () => {
-      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockRelease('v3.5.0'));
+    it('should announce a fork release on a newer upstream base', async () => {
+      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockRelease('v3.5.0-fork.1'));
 
       await expect(sut.handleVersionCheck()).resolves.toBe(JobStatus.Success);
 
       expect(mocks.websocket.clientBroadcast).toHaveBeenCalledWith(
         'on_new_release',
-        expect.objectContaining({ isAvailable: true, type: 'minor' }),
+        expect.objectContaining({ isAvailable: true, type: 'preminor' }),
       );
     });
 
-    it('should tell a connecting client that the stored upstream release is not new', async () => {
+    it.each(['v3.4.2', 'v3.5.0'])('should not announce the upstream release %s', async (release) => {
+      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockRelease(release));
+
+      await expect(sut.handleVersionCheck()).resolves.toBe(JobStatus.Success);
+
+      expect(mocks.logger.log).not.toHaveBeenCalled();
+      expect(mocks.websocket.clientBroadcast).not.toHaveBeenCalled();
+    });
+
+    it('should tell a connecting client that a stored upstream release is not new', async () => {
       mocks.systemMetadata.get.mockImplementation((key) =>
         Promise.resolve(
           key === SystemMetadataKey.VersionCheckState
-            ? { checkedAt: '2026-11-15T00:00:00.000Z', releaseVersion: 'v3.4.1' }
+            ? { checkedAt: '2026-11-15T00:00:00.000Z', releaseVersion: 'v3.4.2' }
             : { newVersionCheck: { ...defaults.newVersionCheck, enabled: true } },
         ),
       );
@@ -112,13 +123,11 @@ describe('fork version 3.4.1-fork.1', () => {
       await sut.onWebsocketConnection({ userId: '42' });
 
       expect(mocks.websocket.clientSend).toHaveBeenCalledWith('on_server_version', '42', upstreamVersion);
-      expect(mocks.websocket.clientSend).toHaveBeenCalledWith('on_new_release', '42', {
-        isAvailable: false,
-        checkedAt: '2026-11-15T00:00:00.000Z',
-        serverVersion: upstreamVersion,
-        releaseVersion: upstreamVersion,
-        type: null,
-      });
+      expect(mocks.websocket.clientSend).toHaveBeenCalledWith(
+        'on_new_release',
+        '42',
+        expect.objectContaining({ isAvailable: false, serverVersion: forkVersion }),
+      );
     });
   });
 
