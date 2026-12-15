@@ -1,5 +1,6 @@
 import { ActivityService } from 'src/services/activity.service.js';
 import { AlbumMoveService } from 'src/services/album-move.service.js';
+import { AlbumPlaceService } from 'src/services/album-place.service.js';
 import { AlbumService } from 'src/services/album.service.js';
 import { ApiKeyService } from 'src/services/api-key.service.js';
 import { ApiService } from 'src/services/api.service.js';
@@ -116,4 +117,5 @@ export const services = [
   WorkflowExecutionService,
   WorkflowService,
   AlbumMoveService,
+  AlbumPlaceService,
 ];

@@ -1060,6 +1060,14 @@ export type AlbumStatisticsResponseDto = {
     /** Number of shared albums */
     shared: number;
 };
+export type AlbumPlaceResponseDto = {
+    /** Album ID */
+    albumId: string;
+    /** Country that holds more than half of the album assets that have a country. Null when no country holds more than half of them. */
+    country: string | null;
+    /** Number of distinct countries among the album assets. An album without any asset that has a country is left out of the response. */
+    countryCount: number;
+};
 export type UpdateAlbumDto = {
     /** Album name */
     albumName?: string;
@@ -4756,6 +4764,17 @@ export function getAlbumStatistics(opts?: Oazapfts.RequestOpts) {
         status: 200;
         data: AlbumStatisticsResponseDto;
     }>("/albums/statistics", {
+        ...opts
+    }));
+}
+/**
+ * Retrieve album places
+ */
+export function getAlbumPlaces(opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: AlbumPlaceResponseDto[];
+    }>("/albums/statistics/places", {
         ...opts
     }));
 }
