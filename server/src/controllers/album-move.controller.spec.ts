@@ -49,7 +49,7 @@ describe(AlbumMoveController.name, () => {
         .put(`/albums/${factory.uuid()}/assets/move`)
         .send({ targetAlbumId: factory.uuid(), assetIds: ['invalid'] });
       expect(status).toEqual(400);
-      expect(body).toEqual(factory.responses.validationError([{ path: ['assetIds', 0], message: 'Invalid UUID' }]));
+      expect(body).toEqual(factory.responses.validationError([{ path: ['assetIds', '0'], message: 'Invalid UUID' }]));
     });
   });
 
@@ -68,7 +68,7 @@ describe(AlbumMoveController.name, () => {
         .put(`/albums/${factory.uuid()}/assets/move-from-timeline`)
         .send({ assetIds: ['invalid'] });
       expect(status).toEqual(400);
-      expect(body).toEqual(factory.responses.validationError([{ path: ['assetIds', 0], message: 'Invalid UUID' }]));
+      expect(body).toEqual(factory.responses.validationError([{ path: ['assetIds', '0'], message: 'Invalid UUID' }]));
       expect(service.moveTimelineAssets).not.toHaveBeenCalled();
     });
 
