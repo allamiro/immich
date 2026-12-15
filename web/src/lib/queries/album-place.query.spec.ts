@@ -1,8 +1,6 @@
-import { resourceManager } from '#lib/managers/resource-manager.svelte.ts';
 import { getAlbumPlacesQuery, refreshAlbumPlacesWithAlbums } from '#lib/queries/album-place.query.ts';
-import { getAlbumStatisticsQuery, invalidateAlbums } from '#lib/queries/album.query.ts';
+import { getAlbumStatisticsQuery, getAllAlbumsQuery, invalidateAlbums } from '#lib/queries/album.query.ts';
 import { queryClient } from '#lib/queries/client.ts';
-import { QueryKeys } from '#lib/queries/query-keys.ts';
 import { test } from '#test/unit/fixtures.ts';
 import type { AlbumPlaceResponseDto } from '@immich/sdk';
 import { QueryObserver } from '@tanstack/svelte-query';
@@ -50,16 +48,20 @@ describe('getAlbumPlacesQuery', () => {
 });
 
 describe('refreshAlbumPlacesWithAlbums', () => {
+  const albumListKey = getAllAlbumsQuery().queryKey;
+  const albumPlacesKey = getAlbumPlacesQuery().queryKey;
   let stops: Array<() => void> = [];
 
   const letRefreshesRun = () => new Promise((resolve) => setTimeout(resolve, 50));
 
+  const refreshAlbumListOnly = () => queryClient.invalidateQueries({ queryKey: albumListKey, exact: true });
+
   const watchPlaces = async ({ followAlbums }: { followAlbums: boolean }) => {
-    queryClient.setQueryData(QueryKeys.albums(), []);
+    queryClient.setQueryData(albumListKey, []);
     stops = [
       new QueryObserver(queryClient, getAlbumPlacesQuery()).subscribe(noop),
       new QueryObserver(queryClient, {
-        queryKey: QueryKeys.albums(),
+        queryKey: albumListKey,
         queryFn: () => [],
         staleTime: Infinity,
       }).subscribe(noop),
@@ -67,7 +69,7 @@ describe('refreshAlbumPlacesWithAlbums', () => {
     if (followAlbums) {
       stops.push(refreshAlbumPlacesWithAlbums());
     }
-    await vi.waitFor(() => expect(queryClient.getQueryState(QueryKeys.albumPlaces())?.status).toBe('success'));
+    await vi.waitFor(() => expect(queryClient.getQueryState(albumPlacesKey)?.status).toBe('success'));
     await letRefreshesRun();
   };
 
@@ -79,12 +81,12 @@ describe('refreshAlbumPlacesWithAlbums', () => {
     queryClient.clear();
   });
 
-  test('reads the places again when an album changes elsewhere', async ({ api, settle }) => {
+  test('reads the places again when only the album list is refreshed', async ({ api, settle }) => {
     api.on({ getAlbumPlaces: () => ({ json: places }) });
     await watchPlaces({ followAlbums: true });
     const callsBefore = api.getAlbumPlaces.calls.length;
 
-    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+    void refreshAlbumListOnly();
 
     await vi.waitFor(() => expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 1), { timeout: 3000 });
     await letRefreshesRun();
@@ -93,7 +95,7 @@ describe('refreshAlbumPlacesWithAlbums', () => {
     expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
   });
 
-  test('reads the places again when an album changes during a refresh', async ({ api, settle }) => {
+  test('reads the places again when the album list is refreshed during a refresh', async ({ api, settle }) => {
     api.on({ getAlbumPlaces: () => ({ json: places }) });
     await watchPlaces({ followAlbums: true });
     const callsBefore = api.getAlbumPlaces.calls.length;
@@ -106,13 +108,13 @@ describe('refreshAlbumPlacesWithAlbums', () => {
       },
     });
 
-    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+    void refreshAlbumListOnly();
     await vi.waitFor(() => expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 1), { timeout: 3000 });
-    resourceManager.handleEvent({ changed: ['/albums/album-2'], deleted: [], correlationId: 'another-device.2' });
+    void refreshAlbumListOnly();
 
     await vi.waitFor(() => expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 2), { timeout: 3000 });
     answerPlaces();
-    await vi.waitFor(() => expect(queryClient.getQueryState(QueryKeys.albumPlaces())?.fetchStatus).toBe('idle'), {
+    await vi.waitFor(() => expect(queryClient.getQueryState(albumPlacesKey)?.fetchStatus).toBe('idle'), {
       timeout: 3000,
     });
     await settle();
@@ -138,7 +140,7 @@ describe('refreshAlbumPlacesWithAlbums', () => {
     await watchPlaces({ followAlbums: false });
     const callsBefore = api.getAlbumPlaces.calls.length;
 
-    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+    void refreshAlbumListOnly();
     await letRefreshesRun();
     await settle();
 
@@ -166,7 +168,7 @@ describe('refreshAlbumPlacesWithAlbums', () => {
     stops.pop()?.();
     const callsBefore = api.getAlbumPlaces.calls.length;
 
-    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+    void refreshAlbumListOnly();
     await letRefreshesRun();
     await settle();
 

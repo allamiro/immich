@@ -1,3 +1,4 @@
+import { invalidateAlbums } from '#lib/queries/album.query.ts';
 import {
   AlbumFilter,
   AlbumGroupBy,
@@ -148,6 +149,27 @@ describe('albums grouped by place', () => {
     await expect.element(app.albums.card('Rome')).toBeVisible();
     expect(groupHeaders().elements()).toHaveLength(0);
     expect(page.getByText('no_location').elements()).toHaveLength(0);
+  });
+
+  test('reads the places again when the albums are refreshed here', async ({ data, api, render, settle, app }) => {
+    const paris = factory.album({ albumName: 'Paris' });
+    data.addAlbums(paris);
+    let country = 'France';
+    api.on({ getAlbumPlaces: () => ({ json: [{ albumId: paris.id, country, countryCount: 1 }] }) });
+    albumViewSettings.set(viewSettings());
+
+    await render(AlbumsPage, loadAlbumsPage);
+    await settle();
+    await expect.element(groupHeader('France')).toBeVisible();
+    country = 'Italy';
+    await invalidateAlbums();
+    await settle();
+
+    expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
+    expect(api.getAlbumPlaces.calls).toHaveLength(2);
+    await expect.element(groupHeader('Italy')).toBeVisible();
+    expect(groupHeaderTexts()).toEqual(['Italy']);
+    await expect.element(app.albums.card('Paris')).toBeVisible();
   });
 
   test('does not read the places for another grouping', async ({ data, api, render, settle, app }) => {
