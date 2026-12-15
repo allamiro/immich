@@ -84,6 +84,13 @@ const getUploadLimits = (upload: SystemConfig['upload'], createdAt?: Date) => {
     .join(', ');
 };
 
+const isWithinAppendLimits = (upload: SystemConfig['upload'], contentLength: number, isComplete: boolean) => {
+  const { maxAppendSize, minAppendSize } = upload;
+  const isSmallEnough = maxAppendSize === null || contentLength <= maxAppendSize;
+  const isLargeEnough = isComplete || minAppendSize === null || contentLength >= minAppendSize;
+  return isSmallEnough && isLargeEnough;
+};
+
 @Injectable()
 export class AssetUploadService extends BaseService {
   // a new request aborts the previous one for the same asset, which failed on the client but still holds the lock
@@ -118,6 +125,11 @@ export class AssetUploadService extends BaseService {
 
     if (isComplete ? uploadLength !== contentLength : contentLength > uploadLength) {
       return sendInconsistentLength(res);
+    }
+
+    const appendsNothing = contentLength === 0;
+    if (!isWithinAppendLimits(limits, contentLength, isComplete || appendsNothing)) {
+      throw new BadRequestException('Request content must be within the upload limits of a single request');
     }
 
     // a shared link upload should prove it has the file before a duplicate is added to the link
@@ -190,6 +202,12 @@ export class AssetUploadService extends BaseService {
     if (size === null) {
       setComplete(res, true);
       return sendDuplicate(res, id);
+    }
+
+    const { upload: limits } = await this.getConfig({ withCache: true });
+    res.setHeader('Upload-Limit', getUploadLimits(limits, upload.createdAt));
+    if (!isWithinAppendLimits(limits, contentLength, uploadComplete)) {
+      throw new BadRequestException('Request content must be within the upload limits of a single request');
     }
 
     const expectedOffset = await this.getCurrentOffset(path);

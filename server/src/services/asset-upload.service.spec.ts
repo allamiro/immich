@@ -1,4 +1,4 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, UnauthorizedException } from '@nestjs/common';
 import { AssetMediaStatus } from 'src/dtos/asset-media-response.dto.js';
 import { JobName, JobStatus } from 'src/enum.js';
 import { AssetUploadService } from 'src/services/asset-upload.service.js';
@@ -21,6 +21,69 @@ describe(AssetUploadService.name, () => {
       const auth = AuthFactory.from().sharedLink({ allowUpload: false }).build();
 
       await expect(sut.startUpload(auth, {} as any, {} as any, {} as any)).rejects.toThrow(UnauthorizedException);
+    });
+
+    it('should reject content larger than the maximum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { maxAppendSize: 50 } });
+      const dto = { isResumable: true, isComplete: false, uploadLength: 100, contentLength: 60 };
+
+      await expect(
+        sut.startUpload(AuthFactory.create(), {} as any, { setHeader: vitest.fn() } as any, dto as any),
+      ).rejects.toThrow(BadRequestException);
+
+      expect(mocks.assetUpload.create).not.toHaveBeenCalled();
+    });
+
+    it('should reject partial content smaller than the minimum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { minAppendSize: 50 } });
+      const dto = { isResumable: true, isComplete: false, uploadLength: 100, contentLength: 40 };
+
+      await expect(
+        sut.startUpload(AuthFactory.create(), {} as any, { setHeader: vitest.fn() } as any, dto as any),
+      ).rejects.toThrow(BadRequestException);
+
+      expect(mocks.assetUpload.create).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('resumeUpload', () => {
+    const pendingUpload = {
+      path: '/upload/pending.jpg',
+      size: 100,
+      checksum: Buffer.from('checksum'),
+      fileModifiedAt: new Date(),
+      createdAt: new Date(),
+    };
+    const lock = { [Symbol.asyncDispose]: () => Promise.resolve() };
+    const req = { on: vitest.fn() } as any;
+    const res = { setHeader: vitest.fn() } as any;
+
+    it('should reject an append larger than the maximum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { maxAppendSize: 50 } });
+      mocks.lock.lock.mockResolvedValue(lock);
+      mocks.assetUpload.get.mockResolvedValue(pendingUpload);
+      const dto = { uploadComplete: false, uploadLength: 100, uploadOffset: 0, contentLength: 60 };
+
+      await expect(sut.resumeUpload(AuthFactory.create(), req, res, factory.uuid(), dto)).rejects.toThrow(
+        BadRequestException,
+      );
+
+      expect(mocks.storage.createWriteStream).not.toHaveBeenCalled();
+      expect(mocks.assetUpload.delete).not.toHaveBeenCalled();
+    });
+
+    it('should reject a partial append smaller than the minimum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { minAppendSize: 50 } });
+      mocks.lock.lock.mockResolvedValue(lock);
+      mocks.assetUpload.get.mockResolvedValue(pendingUpload);
+      const dto = { uploadComplete: false, uploadLength: 100, uploadOffset: 0, contentLength: 40 };
+
+      await expect(sut.resumeUpload(AuthFactory.create(), req, res, factory.uuid(), dto)).rejects.toThrow(
+        BadRequestException,
+      );
+
+      expect(mocks.storage.createWriteStream).not.toHaveBeenCalled();
+      expect(mocks.assetUpload.delete).not.toHaveBeenCalled();
     });
   });
 
