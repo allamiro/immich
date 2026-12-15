@@ -57,6 +57,30 @@ test('offers Move to album in the Photos selection bar only', async ({ page, dat
   await expect(moveButton(page)).toHaveCount(0);
 });
 
+test('moves the selection from the Photos menu as well', async ({ page, data, api, app }) => {
+  const { assets, album } = setup(data);
+  api.on({
+    moveTimelineAssetsToAlbum: ({ params, body }) => {
+      archiveOnServer(data, params.id, body.assetIds);
+      return { json: body.assetIds.map((id) => ({ id, success: true })) };
+    },
+  });
+  await page.goto(Route.photos());
+  await app.timeline.select(assets[0]);
+
+  await page.getByLabel('menu', { exact: true }).click();
+  await page.getByRole('menuitem', { name: 'move_to_album', exact: true }).click();
+  await expect(app.dialog.getByText('move_to_album', { exact: true })).toBeVisible();
+  await app.dialog.getByText('Trip', { exact: true }).first().click();
+
+  await expect(toast(page, 'assets_moved_to_album_archived_title')).toBeVisible();
+  await expect(app.timeline.thumbnail(assets[0])).toHaveCount(0);
+  expect(api.moveTimelineAssetsToAlbum).toHaveBeenCalledWith({
+    params: { id: album.id },
+    body: { assetIds: [assets[0].id] },
+  });
+});
+
 test('moves the selection into the album and out of Photos', async ({ page, data, api, app }) => {
   const { assets, album } = setup(data);
   const selected = assets.slice(0, 2);
