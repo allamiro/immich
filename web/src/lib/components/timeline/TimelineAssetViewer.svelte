@@ -123,6 +123,10 @@
     } else {
       timelineManager.removeAssets([asset.id]);
     }
+    if (assetCursor.current.id !== asset.id) {
+      return;
+    }
+
     await showNextOrClose(asset.id);
   };
 
