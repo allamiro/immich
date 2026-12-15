@@ -195,3 +195,71 @@ test('shift-click between two assets taken at the same time selects only those t
     await expect(app.timeline.thumbnail(asset)).not.toHaveAttribute('data-selected');
   }
 });
+
+test('moves the open photo to another album from the viewer and goes on to the next one', async ({
+  page,
+  data,
+  api,
+  app,
+}) => {
+  const { assets, source, target } = setup(data, 0);
+  const [asset, next] = assets;
+  api.on({
+    searchAssets: () => inBoth([]),
+    moveAssetsToAlbum: ({ params, body }) => {
+      data.removeFromAlbum(params.id, body.assetIds);
+      return { json: body.assetIds.map((id) => ({ id, success: true })) };
+    },
+  });
+  await page.goto(Route.viewAlbum({ id: source.id }));
+  await app.timeline.thumbnail(asset).click();
+  await app.viewer.waitForAsset(asset);
+
+  await app.viewer.moreButton.click();
+  const menuItems = await page.getByRole('menuitem').allInnerTexts();
+  const names = menuItems.map((name) => name.trim());
+  const addToAlbum = names.indexOf('add_to_album');
+  expect(names.slice(addToAlbum, addToAlbum + 3)).toEqual(['add_to_album', 'move_to_album', 'remove_from_album']);
+  await app.viewer.menuItem('move_to_album').click();
+  await expect(app.dialog.getByText('move_to_album', { exact: true })).toBeVisible();
+  await expect(app.dialog.getByText('Holiday', { exact: true })).toHaveCount(0);
+  await app.dialog.getByText('Trip', { exact: true }).first().click();
+
+  await expect(app.toast('assets_moved_to_album_count')).toBeVisible();
+  await app.viewer.waitForAsset(next);
+  await expect(page).toHaveURL(new RegExp(`/photos/${next.id}`));
+  await expect(app.viewer.media(asset)).toHaveCount(0);
+  expect(api.searchAssets).toHaveBeenCalledWith({
+    body: { filter: { albumIds: { all: [source.id, target.id] }, or: [{ id: { eq: asset.id } }] }, size: 1000 },
+  });
+  expect(api.moveAssetsToAlbum).toHaveBeenCalledWith({
+    params: { id: source.id },
+    body: { targetAlbumId: target.id, assetIds: [asset.id] },
+  });
+
+  await app.viewer.backButton.click();
+  await expect(app.timeline.thumbnail(next)).toBeVisible();
+  await expect(app.timeline.thumbnail(asset)).toHaveCount(0);
+});
+
+test('keeps the photo open in the album when the viewer move is cancelled', async ({ page, data, api, app }) => {
+  const { assets, source } = setup(data, 0);
+  const [asset] = assets;
+  await page.goto(Route.viewAlbum({ id: source.id }));
+  await app.timeline.thumbnail(asset).click();
+  await app.viewer.waitForAsset(asset);
+
+  await app.viewer.moreButton.click();
+  await app.viewer.menuItem('move_to_album').click();
+  await expect(app.dialog.getByText('move_to_album', { exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  await expect(app.dialog).toBeHidden();
+  await app.viewer.waitForAsset(asset);
+  await expect(page).toHaveURL(new RegExp(`/photos/${asset.id}`));
+  expect(api.searchAssets).not.toHaveBeenCalled();
+  expect(api.moveAssetsToAlbum).not.toHaveBeenCalled();
+
+  await app.viewer.backButton.click();
+  await expect(app.timeline.thumbnail(asset)).toBeVisible();
+});
