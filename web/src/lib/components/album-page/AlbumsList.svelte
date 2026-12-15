@@ -3,7 +3,7 @@
   import AlbumsTable from '#lib/components/album-page/AlbumsTable.svelte';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { getAlbumPlacesQuery, refreshAlbumPlacesWithAlbums } from '#lib/queries/album-place.query.ts';
-  import { createQuery } from '#lib/queries/client.ts';
+  import { queryClient } from '#lib/queries/client.ts';
   import { handleDeleteAlbum, isAlbumOwner } from '#lib/services/album.service.ts';
   import {
     AlbumFilter,
@@ -23,6 +23,7 @@
   } from '#lib/utils/album-utils.ts';
   import { normalizeSearchString } from '#lib/utils/string-utils.ts';
   import { type AlbumResponseDto } from '@immich/sdk';
+  import { createQuery } from '@tanstack/svelte-query';
   import { groupBy } from 'lodash-es';
   import { onMount, type Snippet } from 'svelte';
   import { t } from 'svelte-i18n';
@@ -152,10 +153,13 @@
   );
 
   let selectedAlbumGroupOption = $derived(getSelectedAlbumGroupOption(userSettings));
-  const albumPlaces = createQuery(() => ({
-    ...getAlbumPlacesQuery(),
-    enabled: selectedAlbumGroupOption === AlbumGroupBy.Place,
-  }));
+  const albumPlaces = createQuery(
+    () => ({
+      ...getAlbumPlacesQuery(),
+      enabled: selectedAlbumGroupOption === AlbumGroupBy.Place,
+    }),
+    () => queryClient,
+  );
   let albumGroupOption = $derived(getDisplayedAlbumGroupOption(selectedAlbumGroupOption, albumPlaces.data));
   $effect(() => refreshAlbumPlacesWithAlbums());
   let groupedAlbums = $derived.by(() => {
