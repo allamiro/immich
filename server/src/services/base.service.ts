@@ -70,6 +70,7 @@ import { ViewRepository } from 'src/repositories/view-repository.js';
 import { WebAuthnRepository } from 'src/repositories/webauthn.repository.js';
 import { WebsocketRepository } from 'src/repositories/websocket.repository.js';
 import { WorkflowRepository } from 'src/repositories/workflow.repository.js';
+import { Resource } from 'src/resource-paths.js';
 import { UserTable } from 'src/schema/tables/user.table.js';
 import type { LoginDetails } from 'src/services/auth.service.js';
 import type { ClassConstructor } from 'src/types.js';
@@ -428,6 +429,7 @@ export class BaseService {
 
     await this.albumRepository.addAssetIds(album.id, [assetId]);
     const userIds = album.albumUsers.map(({ user }) => user.id);
+    this.resourceRepository.send({ userIds, changed: [Resource.album(album)] });
     await this.eventRepository.emit('AlbumUpdate', {
       id: album.id,
       userIds,
