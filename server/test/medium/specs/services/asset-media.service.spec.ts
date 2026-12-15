@@ -9,6 +9,7 @@ import { AssetRepository } from 'src/repositories/asset.repository.js';
 import { EventRepository } from 'src/repositories/event.repository.js';
 import { JobRepository } from 'src/repositories/job.repository.js';
 import { LoggingRepository } from 'src/repositories/logging.repository.js';
+import { ResourceRepository } from 'src/repositories/resource.repository.js';
 import { SharedLinkRepository } from 'src/repositories/shared-link.repository.js';
 import { StorageRepository } from 'src/repositories/storage.repository.js';
 import { UserRepository } from 'src/repositories/user.repository.js';
@@ -27,7 +28,7 @@ const setup = (db?: Kysely<DB>) => {
   return newMediumService(AssetMediaService, {
     database: db || defaultDatabase,
     real: [AccessRepository, AlbumRepository, AssetRepository, SharedLinkRepository, UserRepository],
-    mock: [EventRepository, LoggingRepository, JobRepository, StorageRepository],
+    mock: [EventRepository, LoggingRepository, JobRepository, ResourceRepository, StorageRepository],
   });
 };
 
@@ -209,6 +210,11 @@ describe(AssetService.name, () => {
 
       const response = await sut.uploadAsset(auth, uploadDto, mediumFactory.uploadFile());
       expect(response).toEqual({ id: expect.any(String), status: AssetMediaStatus.CREATED });
+
+      expect(ctx.getMock(ResourceRepository).send).toHaveBeenCalledExactlyOnceWith({
+        userIds: [user.id],
+        changed: [`/albums/${album.id}`],
+      });
 
       const result = await ctx.get(AlbumRepository).getAssetIds(album.id, [response.id]);
       const assets = [...result];

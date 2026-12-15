@@ -1,10 +1,12 @@
-import { UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, UnauthorizedException } from '@nestjs/common';
 import { AssetMediaStatus } from 'src/dtos/asset-media-response.dto.js';
 import { JobName, JobStatus } from 'src/enum.js';
 import { AssetUploadService } from 'src/services/asset-upload.service.js';
+import { AlbumFactory } from 'test/factories/album.factory.js';
 import { AuthFactory } from 'test/factories/auth.factory.js';
+import { getForAlbum } from 'test/mappers.js';
 import { factory } from 'test/small.factory.js';
-import { ServiceMocks, makeStream, newTestService } from 'test/utils.js';
+import { ServiceMocks, expectResourceEvents, makeStream, newTestService } from 'test/utils.js';
 
 describe(AssetUploadService.name, () => {
   let sut: AssetUploadService;
@@ -19,6 +21,69 @@ describe(AssetUploadService.name, () => {
       const auth = AuthFactory.from().sharedLink({ allowUpload: false }).build();
 
       await expect(sut.startUpload(auth, {} as any, {} as any, {} as any)).rejects.toThrow(UnauthorizedException);
+    });
+
+    it('should reject content larger than the maximum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { maxAppendSize: 50 } });
+      const dto = { isResumable: true, isComplete: false, uploadLength: 100, contentLength: 60 };
+
+      await expect(
+        sut.startUpload(AuthFactory.create(), {} as any, { setHeader: vitest.fn() } as any, dto as any),
+      ).rejects.toThrow(BadRequestException);
+
+      expect(mocks.assetUpload.create).not.toHaveBeenCalled();
+    });
+
+    it('should reject partial content smaller than the minimum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { minAppendSize: 50 } });
+      const dto = { isResumable: true, isComplete: false, uploadLength: 100, contentLength: 40 };
+
+      await expect(
+        sut.startUpload(AuthFactory.create(), {} as any, { setHeader: vitest.fn() } as any, dto as any),
+      ).rejects.toThrow(BadRequestException);
+
+      expect(mocks.assetUpload.create).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('resumeUpload', () => {
+    const pendingUpload = {
+      path: '/upload/pending.jpg',
+      size: 100,
+      checksum: Buffer.from('checksum'),
+      fileModifiedAt: new Date(),
+      createdAt: new Date(),
+    };
+    const lock = { [Symbol.asyncDispose]: () => Promise.resolve() };
+    const req = { on: vitest.fn() } as any;
+    const res = { setHeader: vitest.fn() } as any;
+
+    it('should reject an append larger than the maximum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { maxAppendSize: 50 } });
+      mocks.lock.lock.mockResolvedValue(lock);
+      mocks.assetUpload.get.mockResolvedValue(pendingUpload);
+      const dto = { uploadComplete: false, uploadLength: 100, uploadOffset: 0, contentLength: 60 };
+
+      await expect(sut.resumeUpload(AuthFactory.create(), req, res, factory.uuid(), dto)).rejects.toThrow(
+        BadRequestException,
+      );
+
+      expect(mocks.storage.createWriteStream).not.toHaveBeenCalled();
+      expect(mocks.assetUpload.delete).not.toHaveBeenCalled();
+    });
+
+    it('should reject a partial append smaller than the minimum append size', async () => {
+      mocks.systemMetadata.get.mockResolvedValue({ upload: { minAppendSize: 50 } });
+      mocks.lock.lock.mockResolvedValue(lock);
+      mocks.assetUpload.get.mockResolvedValue(pendingUpload);
+      const dto = { uploadComplete: false, uploadLength: 100, uploadOffset: 0, contentLength: 40 };
+
+      await expect(sut.resumeUpload(AuthFactory.create(), req, res, factory.uuid(), dto)).rejects.toThrow(
+        BadRequestException,
+      );
+
+      expect(mocks.storage.createWriteStream).not.toHaveBeenCalled();
+      expect(mocks.assetUpload.delete).not.toHaveBeenCalled();
     });
   });
 
@@ -94,6 +159,31 @@ describe(AssetUploadService.name, () => {
 
       expect(mocks.event.emit).toHaveBeenCalledWith('AssetHide', { assetId: motionAssetId, userId: auth.user.id });
       expect(mocks.event.emit).toHaveBeenCalledWith('AlbumUpdate', { id: albumId, userIds, recipientIds: userIds });
+      expectResourceEvents(mocks, { userIds, changed: [`/albums/${albumId}`] });
+    });
+
+    it('should notify album users when a duplicate is added to a shared album', async () => {
+      const [assetId, duplicateId] = [factory.uuid(), factory.uuid()];
+      const album = AlbumFactory.create();
+      const userIds = album.albumUsers.map(({ user }) => user.id);
+      const checksum = Buffer.from('checksum');
+      const auth = AuthFactory.from().sharedLink({ albumId: album.id }).build();
+      mocks.assetUpload.complete.mockResolvedValue({ duplicateId, motionId: null, albumUserIds: userIds });
+      mocks.assetUpload.getSidecarPath.mockResolvedValue(void 0);
+      mocks.assetUpload.delete.mockResolvedValue();
+      mocks.storage.utimes.mockResolvedValue();
+      mocks.storage.unlink.mockResolvedValue();
+      mocks.album.getById.mockResolvedValue(getForAlbum(album));
+      mocks.album.addAssetIds.mockResolvedValue();
+
+      const path = `/upload/${assetId}.jpg`;
+      await expect(sut.onComplete(auth, assetId, path, checksum, checksum, new Date())).resolves.toEqual({
+        id: duplicateId,
+        status: AssetMediaStatus.DUPLICATE,
+      });
+
+      expect(mocks.album.addAssetIds).toHaveBeenCalledWith(album.id, [duplicateId]);
+      expectResourceEvents(mocks, { userIds, changed: [`/albums/${album.id}`] });
     });
 
     it('should leave the upload pending if setting the file time fails', async () => {

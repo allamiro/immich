@@ -22,7 +22,7 @@ export const createApp = (page: Page, data: MockData) => {
   const sidebar = page.getByTestId('sidebar-parent');
   const accountButton = page.getByRole('button').and(page.getByTitle(/\(.+@.+\)$/));
   const purchasePanel = dialog.filter({
-    has: page.getByRole('heading', { name: 'purchase_panel_title', exact: true }),
+    has: page.getByRole('heading', { name: 'support_fork_button', exact: true }),
   });
 
   return {
@@ -261,7 +261,7 @@ export const createApp = (page: Page, data: MockData) => {
       archiveLink: link('archive'),
       trashLink: link('trash'),
       purchaseInfo: {
-        buyButton: sidebar.getByRole('button', { name: 'purchase_button_buy_immich' }),
+        buyButton: sidebar.getByRole('link', { name: 'support_fork_button' }),
         panel: purchasePanel,
         neverShowAgainButton: purchasePanel.getByRole('button', { name: 'purchase_button_never_show_again' }),
         remindMeButton: purchasePanel.getByRole('button', { name: 'purchase_button_reminder' }),
