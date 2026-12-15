@@ -317,6 +317,31 @@ from
 on conflict do nothing
 rollback
 
+-- AlbumRepository.getCountryCounts
+select
+  "album"."id" as "albumId",
+  "asset_exif"."country" as "country",
+  count("asset"."id")::int as "assetCount"
+from
+  "album"
+  inner join "album_user" on "album_user"."albumId" = "album"."id"
+  and "album_user"."userId" = $1
+  inner join "album_asset" on "album_asset"."albumId" = "album"."id"
+  inner join "asset" on "asset"."id" = "album_asset"."assetId"
+  inner join "asset_exif" on "asset_exif"."assetId" = "asset"."id"
+where
+  "album"."deletedAt" is null
+  and "asset"."deletedAt" is null
+  and "asset"."visibility" in ('archive', 'timeline')
+  and "asset_exif"."country" is not null
+  and "asset_exif"."country" != $2
+group by
+  "album"."id",
+  "asset_exif"."country"
+order by
+  "album"."id",
+  "asset_exif"."country"
+
 -- AlbumRepository.addAssetIdsAndArchive
 begin
 insert into

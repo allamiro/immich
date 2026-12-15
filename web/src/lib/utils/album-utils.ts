@@ -117,6 +117,7 @@ export const groupOptionsMetadata: AlbumGroupOptionMetadata[] = [
     defaultOrder: SortOrder.Asc,
     isDisabled: () => false,
   },
+  { id: AlbumGroupBy.Place, defaultOrder: SortOrder.Asc, isDisabled: () => false },
 ];
 
 export const findGroupOptionMetadata = (groupBy: string) => {
