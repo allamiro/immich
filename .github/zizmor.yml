@@ -1,0 +1,6 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        'immich-app/devtools/.github/workflows/shared-pr-require-conventional-commit.yml': ref-pin
+        '*': hash-pin
