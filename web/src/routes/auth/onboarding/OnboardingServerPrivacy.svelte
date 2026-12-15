@@ -25,7 +25,7 @@
 
   <SettingSwitch
     title={$t('admin.map_settings')}
-    subtitle={$t('admin.map_implications')}
+    subtitle={$t('admin.map_fork_implications')}
     bind:checked={configToEdit.map.enabled}
   />
   <SettingSwitch

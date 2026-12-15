@@ -28,7 +28,7 @@
           <div class="ms-4 mt-4 flex flex-col gap-4">
             <SettingSwitch
               title={$t('admin.map_enable_description')}
-              subtitle={$t('admin.map_implications')}
+              subtitle={$t('admin.map_fork_implications')}
               {disabled}
               bind:checked={configToEdit.map.enabled}
             />
@@ -38,7 +38,7 @@
             <SettingInputField
               inputType={SettingInputFieldType.TEXT}
               label={$t('admin.map_light_style')}
-              description={$t('admin.map_style_description')}
+              description={$t('admin.map_fork_style_description')}
               bind:value={configToEdit.map.lightStyle}
               disabled={disabled || !configToEdit.map.enabled}
               isEdited={configToEdit.map.lightStyle !== config.map.lightStyle}
@@ -46,7 +46,7 @@
             <SettingInputField
               inputType={SettingInputFieldType.TEXT}
               label={$t('admin.map_dark_style')}
-              description={$t('admin.map_style_description')}
+              description={$t('admin.map_fork_style_description')}
               bind:value={configToEdit.map.darkStyle}
               disabled={disabled || !configToEdit.map.enabled}
               isEdited={configToEdit.map.darkStyle !== config.map.darkStyle}
