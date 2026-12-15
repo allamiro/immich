@@ -1,5 +1,6 @@
 import { Route } from '#lib/route.ts';
 import { expect, test } from '#test/medium/fixtures.ts';
+import { MaintenanceAction } from '@immich/sdk';
 
 test('follows the server into maintenance mode without waiting for a new live connection', async ({
   page,
@@ -7,6 +8,10 @@ test('follows the server into maintenance mode without waiting for a new live co
   api,
   app,
 }) => {
+  api.on({
+    maintenanceLogin: () => ({ status: 201, json: { username: '' } }),
+    getMaintenanceStatus: () => ({ json: { active: true, action: MaintenanceAction.Start } }),
+  });
   await page.goto(Route.albums());
   await expect(app.albums.createAlbumButton).toBeVisible();
 
@@ -15,6 +20,6 @@ test('follows the server into maintenance mode without waiting for a new live co
   data.serverConfig.maintenanceMode = true;
 
   await expect(page).toHaveURL(/\/maintenance\?/);
-  await expect(app.maintenanceMode.title).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'maintenance_title', exact: true })).toBeVisible();
   expect(api.maintenanceLogin).toHaveBeenCalledWith({ body: {} });
 });
