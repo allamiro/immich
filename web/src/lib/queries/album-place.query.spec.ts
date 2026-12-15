@@ -1,9 +1,13 @@
-import { getAlbumPlacesQuery } from '#lib/queries/album-place.query.ts';
+import { resourceManager } from '#lib/managers/resource-manager.svelte.ts';
+import { getAlbumPlacesQuery, refreshAlbumPlacesWithAlbums } from '#lib/queries/album-place.query.ts';
 import { getAlbumStatisticsQuery, invalidateAlbums } from '#lib/queries/album.query.ts';
 import { queryClient } from '#lib/queries/client.ts';
+import { QueryKeys } from '#lib/queries/query-keys.ts';
 import { test } from '#test/unit/fixtures.ts';
 import type { AlbumPlaceResponseDto } from '@immich/sdk';
-import { describe, expect } from 'vitest';
+import { QueryObserver } from '@tanstack/svelte-query';
+import { noop } from 'lodash-es';
+import { afterEach, describe, expect, vi } from 'vitest';
 
 const places: AlbumPlaceResponseDto[] = [
   { albumId: 'album-1', country: 'France', countryCount: 1 },
@@ -41,6 +45,105 @@ describe('getAlbumPlacesQuery', () => {
     await invalidateAlbums();
 
     expect(queryClient.getQueryState(getAlbumPlacesQuery().queryKey)?.isInvalidated).toBe(true);
+    expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
+  });
+});
+
+describe('refreshAlbumPlacesWithAlbums', () => {
+  let stops: Array<() => void> = [];
+
+  const letRefreshesRun = () => new Promise((resolve) => setTimeout(resolve, 50));
+
+  const watchPlaces = async ({ followAlbums }: { followAlbums: boolean }) => {
+    queryClient.setQueryData(QueryKeys.albums(), []);
+    stops = [
+      new QueryObserver(queryClient, getAlbumPlacesQuery()).subscribe(noop),
+      new QueryObserver(queryClient, {
+        queryKey: QueryKeys.albums(),
+        queryFn: () => [],
+        staleTime: Infinity,
+      }).subscribe(noop),
+    ];
+    if (followAlbums) {
+      stops.push(refreshAlbumPlacesWithAlbums());
+    }
+    await vi.waitFor(() => expect(queryClient.getQueryState(QueryKeys.albumPlaces())?.status).toBe('success'));
+    await letRefreshesRun();
+  };
+
+  afterEach(() => {
+    for (const stop of stops) {
+      stop();
+    }
+    stops = [];
+    queryClient.clear();
+  });
+
+  test('reads the places again when an album changes elsewhere', async ({ api, settle }) => {
+    api.on({ getAlbumPlaces: () => ({ json: places }) });
+    await watchPlaces({ followAlbums: true });
+    const callsBefore = api.getAlbumPlaces.calls.length;
+
+    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+
+    await vi.waitFor(() => expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 1), { timeout: 3000 });
+    await letRefreshesRun();
+    await settle();
+    expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 1);
+    expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
+  });
+
+  test('reads the places once when the albums are refreshed here', async ({ api, settle }) => {
+    api.on({ getAlbumPlaces: () => ({ json: places }) });
+    await watchPlaces({ followAlbums: true });
+    const callsBefore = api.getAlbumPlaces.calls.length;
+
+    await invalidateAlbums();
+    await letRefreshesRun();
+    await settle();
+
+    expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 1);
+    expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
+  });
+
+  test('leaves the places alone when nothing follows the albums', async ({ api, settle }) => {
+    api.on({ getAlbumPlaces: () => ({ json: places }) });
+    await watchPlaces({ followAlbums: false });
+    const callsBefore = api.getAlbumPlaces.calls.length;
+
+    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+    await letRefreshesRun();
+    await settle();
+
+    expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore);
+    expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
+  });
+
+  test('ignores other lists being refreshed', async ({ api, settle }) => {
+    api.on({ getAlbumPlaces: () => ({ json: places }) });
+    await watchPlaces({ followAlbums: true });
+    queryClient.setQueryData(['people'], []);
+    const callsBefore = api.getAlbumPlaces.calls.length;
+
+    await queryClient.invalidateQueries({ queryKey: ['people'], exact: true });
+    await letRefreshesRun();
+    await settle();
+
+    expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore);
+    expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
+  });
+
+  test('stops following the albums once it is unsubscribed', async ({ api, settle }) => {
+    api.on({ getAlbumPlaces: () => ({ json: places }) });
+    await watchPlaces({ followAlbums: true });
+    stops.pop()?.();
+    const callsBefore = api.getAlbumPlaces.calls.length;
+
+    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+    await letRefreshesRun();
+    await settle();
+
+    expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore);
     expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
   });
 });
