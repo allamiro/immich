@@ -18,6 +18,12 @@ export interface AlbumAssetCount {
   lastModifiedAssetTimestamp: Date | null;
 }
 
+export interface AlbumCountryCount {
+  albumId: string;
+  country: string;
+  assetCount: number;
+}
+
 const withAlbumUsers = (authUserId?: string) => (eb: ExpressionBuilder<DB, 'album'>) =>
   jsonArrayFrom(
     eb
@@ -287,6 +293,25 @@ export class AlbumRepository {
         .where('album_asset.assetId', '=', anyUuid(assetIds))
         .execute();
     });
+  }
+
+  @GenerateSql({ params: [DummyValue.UUID] })
+  getCountryCounts(userId: string): Promise<AlbumCountryCount[]> {
+    return this.buildAlbumBaseQuery(userId, {})
+      .innerJoin('album_asset', 'album_asset.albumId', 'album.id')
+      .innerJoin('asset', 'asset.id', 'album_asset.assetId')
+      .innerJoin('asset_exif', 'asset_exif.assetId', 'asset.id')
+      .select('album.id as albumId')
+      .select((eb) => eb.ref('asset_exif.country').$notNull().as('country'))
+      .select((eb) => sql<number>`${eb.fn.count('asset.id')}::int`.as('assetCount'))
+      .where('asset.deletedAt', 'is', null)
+      .where('asset.visibility', 'in', [sql.lit(AssetVisibility.Archive), sql.lit(AssetVisibility.Timeline)])
+      .where('asset_exif.country', 'is not', null)
+      .where('asset_exif.country', '!=', '')
+      .groupBy(['album.id', 'asset_exif.country'])
+      .orderBy('album.id')
+      .orderBy('asset_exif.country')
+      .execute();
   }
 
   @GenerateSql({ params: [DummyValue.UUID, [DummyValue.UUID]] })

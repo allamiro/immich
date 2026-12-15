@@ -2427,6 +2427,50 @@
         "x-immich-state": "Stable"
       }
     },
+    "/albums/statistics/places": {
+      "get": {
+        "description": "Returns, for each album available to the authenticated user, the number of distinct countries its assets were taken in and the country that holds more than half of the assets that have a country. Trashed assets do not count. Albums without any asset that has a country are left out.",
+        "operationId": "getAlbumPlaces",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AlbumPlaceResponseDto"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "cookie": []
+          },
+          {
+            "api_key": []
+          }
+        ],
+        "summary": "Retrieve album places",
+        "tags": [
+          "Albums"
+        ],
+        "x-immich-history": [
+          {
+            "state": "Added",
+            "version": "v3"
+          }
+        ],
+        "x-immich-permission": "album.read"
+      }
+    },
     "/albums/{id}": {
       "delete": {
         "description": "Delete a specific album by its ID. Note the album is initially trashed and then immediately scheduled for deletion, but relies on a background job to complete the process.",
@@ -20419,6 +20463,35 @@
         },
         "required": [
           "assetIds"
+        ],
+        "type": "object"
+      },
+      "AlbumPlaceResponseDto": {
+        "properties": {
+          "albumId": {
+            "description": "Album ID",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+            "type": "string"
+          },
+          "country": {
+            "description": "Country that holds more than half of the album assets that have a country. Null when no country holds more than half of them.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "countryCount": {
+            "description": "Number of distinct countries among the album assets. An album without any asset that has a country is left out of the response.",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "albumId",
+          "country",
+          "countryCount"
         ],
         "type": "object"
       },
