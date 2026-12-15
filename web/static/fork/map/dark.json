@@ -1,0 +1,241 @@
+{
+  "version": 8,
+  "name": "Built-in world map (dark)",
+  "sources": {
+    "builtin-countries": {
+      "type": "geojson",
+      "data": "/fork/map/countries.json",
+      "attribution": "Made with Natural Earth",
+      "tolerance": 0.25
+    },
+    "builtin-lakes": {
+      "type": "geojson",
+      "data": "/fork/map/lakes.json",
+      "tolerance": 0.25
+    },
+    "builtin-places": {
+      "type": "geojson",
+      "data": "/fork/map/places.json"
+    }
+  },
+  "layers": [
+    {
+      "id": "water",
+      "type": "background",
+      "paint": {
+        "background-color": "#0d1017"
+      }
+    },
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "builtin-countries",
+      "paint": {
+        "fill-color": "#1e2230",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "lakes",
+      "type": "fill",
+      "source": "builtin-lakes",
+      "paint": {
+        "fill-color": "#0d1017",
+        "fill-antialias": false
+      }
+    },
+    {
+      "id": "country-borders",
+      "type": "line",
+      "source": "builtin-countries",
+      "layout": {
+        "line-join": "round",
+        "line-cap": "round"
+      },
+      "paint": {
+        "line-color": "#454b63",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          4,
+          0.9,
+          8,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "city-dots",
+      "type": "circle",
+      "source": "builtin-places",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kind"
+          ],
+          "city"
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "minzoom"
+          ],
+          [
+            "zoom"
+          ]
+        ]
+      ],
+      "paint": {
+        "circle-radius": [
+          "case",
+          [
+            "get",
+            "capital"
+          ],
+          3,
+          2.25
+        ],
+        "circle-color": "#8389a6",
+        "circle-stroke-color": "#1e2230",
+        "circle-stroke-width": 1
+      }
+    },
+    {
+      "id": "city-labels",
+      "type": "symbol",
+      "source": "builtin-places",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kind"
+          ],
+          "city"
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "minzoom"
+          ],
+          [
+            "zoom"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "GoogleSans",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          11,
+          8,
+          14
+        ],
+        "text-variable-anchor": [
+          "left",
+          "right",
+          "top",
+          "bottom"
+        ],
+        "text-radial-offset": 0.5,
+        "text-max-width": 8,
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": "#a4abc6",
+        "text-halo-color": "#1e2230",
+        "text-halo-width": 1.25
+      }
+    },
+    {
+      "id": "country-labels",
+      "type": "symbol",
+      "source": "builtin-places",
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "get",
+            "kind"
+          ],
+          "country"
+        ],
+        [
+          "<=",
+          [
+            "get",
+            "minzoom"
+          ],
+          [
+            "zoom"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "GoogleSans",
+          "sans-serif"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          11,
+          6,
+          17
+        ],
+        "text-max-width": 7,
+        "text-letter-spacing": 0.04,
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ]
+      },
+      "paint": {
+        "text-color": "#c5cbe3",
+        "text-halo-color": "#1e2230",
+        "text-halo-width": 1.5
+      }
+    }
+  ]
+}
