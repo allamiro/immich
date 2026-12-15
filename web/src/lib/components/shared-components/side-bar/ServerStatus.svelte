@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { forkReleaseName, forkReleaseUrl } from '#lib/fork/version/fork-release.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { releaseManager } from '#lib/managers/release-manager.svelte.ts';
   import ServerAboutModal from '#lib/modals/ServerAboutModal.svelte';
@@ -28,14 +29,14 @@
       return;
     }
 
-    const availableVersion = semverToName(release.releaseVersion);
-    const serverVersion = semverToName(release.serverVersion);
+    const availableVersion = forkReleaseName(release.releaseVersion);
+    const serverVersion = forkReleaseName(release.serverVersion);
 
     if (serverVersion === availableVersion) {
       return;
     }
 
-    return { availableVersion, releaseUrl: `https://github.com/immich-app/immich/releases/tag/${availableVersion}` };
+    return { availableVersion, releaseUrl: forkReleaseUrl(availableVersion) };
   };
 
   const releaseInfo = $derived(getReleaseInfo(releaseManager.value));

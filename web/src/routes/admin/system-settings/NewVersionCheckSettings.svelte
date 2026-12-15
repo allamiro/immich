@@ -1,6 +1,7 @@
 <script lang="ts">
   import SettingSwitch from '#lib/components/shared-components/settings/SettingSwitch.svelte';
   import SystemConfigButtonRow from '#lib/components/shared-components/settings/SystemConfigButtonRow.svelte';
+  import { forkVersionCheckHost } from '#lib/fork/version/fork-release.ts';
   import { createPreloadedQuery } from '#lib/queries/client.ts';
   import { getAdminConfigQuery } from '#lib/queries/config-admin.query.ts';
   import { ReleaseChannel } from '@immich/sdk';
@@ -21,7 +22,7 @@
       <div class="ms-4 mt-4 flex flex-col gap-4">
         <SettingSwitch
           title={$t('admin.version_check_enabled_description')}
-          subtitle={$t('admin.version_check_implications', { values: { server: 'version.immich.cloud' } })}
+          subtitle={$t('admin.version_check_implications', { values: { server: forkVersionCheckHost } })}
           key="newVersionCheck.enabled"
           bind:checked={configToEdit.newVersionCheck.enabled}
         />
