@@ -13,6 +13,7 @@ import { AuthDto } from 'src/dtos/auth.dto.js';
 import { SystemConfig } from 'src/dtos/config.dto.js';
 import { AssetType, ImmichWorker, JobName, JobStatus, QueueName, StorageFolder } from 'src/enum.js';
 import type { ArgOf } from 'src/repositories/event.repository.js';
+import { Resource } from 'src/resource-paths.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { JobOf } from 'src/types.js';
 import { requireLivePhotoAccess, requireQuota, requireUploadAccess } from 'src/utils/access.js';
@@ -368,6 +369,7 @@ export class AssetUploadService extends BaseService {
 
     if (sharedLink?.albumId && albumUserIds) {
       const data = { id: sharedLink.albumId, userIds: albumUserIds, recipientIds: albumUserIds };
+      this.resourceRepository.send({ userIds: albumUserIds, changed: [Resource.album(data)] });
       promises.push(this.eventRepository.emit('AlbumUpdate', data));
     }
 
