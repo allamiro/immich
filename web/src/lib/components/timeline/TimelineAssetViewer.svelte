@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AssetViewerEvents from '#lib/components/AssetViewerEvents.svelte';
   import OnEvents from '#lib/components/OnEvents.svelte';
   import type { AssetCursor } from '#lib/components/asset-viewer/AssetViewer.svelte';
   import type { Action } from '#lib/components/asset-viewer/actions/action.ts';
@@ -14,7 +15,13 @@
   import { handleErrorAsync } from '#lib/utils/handle-error.ts';
   import { navigate } from '#lib/utils/navigation.ts';
   import { toTimelineAsset } from '#lib/utils/timeline-util.ts';
-  import { getAssetInfo, type AlbumResponseDto, type AssetResponseDto, type PersonResponseDto } from '@immich/sdk';
+  import {
+    AssetVisibility,
+    getAssetInfo,
+    type AlbumResponseDto,
+    type AssetResponseDto,
+    type PersonResponseDto,
+  } from '@immich/sdk';
   import { onDestroy, onMount } from 'svelte';
   import { t } from 'svelte-i18n';
 
@@ -70,12 +77,12 @@
 
   const loadCloseAssets = async (currentAsset: AssetResponseDto) => {
     const [nextAsset, previousAsset] = await Promise.all([getNextAsset(currentAsset), getPreviousAsset(currentAsset)]);
+    const hasLeftTimeline =
+      assetCursor.current.id === currentAsset.id && !timelineManager.getTimelineMonthByAssetId(currentAsset.id);
 
-    assetCursor = {
-      current: currentAsset,
-      nextAsset,
-      previousAsset,
-    };
+    assetCursor = hasLeftTimeline
+      ? { ...assetCursor, current: currentAsset }
+      : { current: currentAsset, nextAsset, previousAsset };
   };
 
   //TODO: replace this with async derived in svelte 6
@@ -113,6 +120,15 @@
         (await navigateToAsset(assetCursor?.previousAsset)) ||
         (await handleClose(assetCursor.current.id));
     }
+  };
+
+  const onAssetLeave = async ({ asset }: { asset: AssetResponseDto }) => {
+    timelineManager.update([asset.id], (timelineAsset) => (timelineAsset.visibility = AssetVisibility.Archive));
+    if ((await navigateToAsset(assetCursor?.nextAsset)) || (await navigateToAsset(assetCursor?.previousAsset))) {
+      return;
+    }
+
+    await handleClose(asset.id);
   };
 
   const handlePreAction = async (action: Action) => {
@@ -184,6 +200,7 @@
 </script>
 
 <OnEvents {onAlbumRemoveAssets} />
+<AssetViewerEvents {onAssetLeave} />
 
 {#await import('#lib/components/asset-viewer/AssetViewer.svelte') then { default: AssetViewer }}
   <AssetViewer
