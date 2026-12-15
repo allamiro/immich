@@ -93,6 +93,33 @@ describe('refreshAlbumPlacesWithAlbums', () => {
     expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
   });
 
+  test('reads the places again when an album changes during a refresh', async ({ api, settle }) => {
+    api.on({ getAlbumPlaces: () => ({ json: places }) });
+    await watchPlaces({ followAlbums: true });
+    const callsBefore = api.getAlbumPlaces.calls.length;
+    let answerPlaces = noop;
+    const untilAnswered = new Promise<void>((resolve) => (answerPlaces = resolve));
+    api.on({
+      getAlbumPlaces: async () => {
+        await untilAnswered;
+        return { json: places };
+      },
+    });
+
+    resourceManager.handleEvent({ changed: ['/albums/album-1'], deleted: [], correlationId: 'another-device.1' });
+    await vi.waitFor(() => expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 1), { timeout: 3000 });
+    resourceManager.handleEvent({ changed: ['/albums/album-2'], deleted: [], correlationId: 'another-device.2' });
+
+    await vi.waitFor(() => expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 2), { timeout: 3000 });
+    answerPlaces();
+    await vi.waitFor(() => expect(queryClient.getQueryState(QueryKeys.albumPlaces())?.fetchStatus).toBe('idle'), {
+      timeout: 3000,
+    });
+    await settle();
+    expect(api.getAlbumPlaces.calls).toHaveLength(callsBefore + 2);
+    expect(api.getAlbumPlaces).toHaveBeenCalledWith({});
+  });
+
   test('reads the places once when the albums are refreshed here', async ({ api, settle }) => {
     api.on({ getAlbumPlaces: () => ({ json: places }) });
     await watchPlaces({ followAlbums: true });
