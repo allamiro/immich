@@ -1,0 +1,140 @@
+<script lang="ts">
+  import Portal from '#lib/elements/Portal.svelte';
+  import { productName } from '#lib/fork/brand/brand.ts';
+  import { supportUrl } from '#lib/fork/support/support.ts';
+  import { createMutation } from '#lib/queries/client.ts';
+  import { updateMyPreferencesMutation } from '#lib/queries/user.query.ts';
+  import { Button, Icon, IconButton, Logo } from '@immich/ui';
+  import { mdiClose, mdiOpenInNew } from '@mdi/js';
+  import { t } from 'svelte-i18n';
+  import { SvelteDate } from 'svelte/reactivity';
+  import { fade } from 'svelte/transition';
+
+  let showPanel = $state(false);
+  let hoverPanel = $state(false);
+  let hoverLink = $state(false);
+
+  const updatePreferences = createMutation(() =>
+    updateMyPreferencesMutation({ error: { toast: 'errors.error_hiding_buy_button' } }),
+  );
+
+  const onLinkHover = () => {
+    showPanel = true;
+    hoverLink = true;
+  };
+
+  const hidePrompt = (always: boolean) => {
+    const hideBuyButtonUntil = new SvelteDate();
+
+    if (always) {
+      hideBuyButtonUntil.setFullYear(hideBuyButtonUntil.getFullYear() + 100);
+    } else {
+      hideBuyButtonUntil.setDate(hideBuyButtonUntil.getDate() + 30);
+    }
+
+    updatePreferences.mutate(
+      [{ userPreferencesUpdateDto: { purchase: { hideBuyButtonUntil: hideBuyButtonUntil.toISOString() } } }],
+      { onSuccess: () => (showPanel = false) },
+    );
+  };
+
+  $effect(() => {
+    if (showPanel && !hoverPanel && !hoverLink) {
+      setTimeout(() => {
+        if (!hoverPanel && !hoverLink) {
+          showPanel = false;
+        }
+      }, 300);
+    }
+  });
+</script>
+
+<a
+  href={supportUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  onmouseover={onLinkHover}
+  onmouseleave={() => (hoverLink = false)}
+  onfocus={onLinkHover}
+  onblur={() => (hoverLink = false)}
+  class="mt-2 flex w-full min-w-52 place-content-center place-items-center justify-between rounded-lg border border-immich-primary/20 p-2 shadow-md dark:border-immich-dark-primary/10 dark:bg-immich-dark-primary/10"
+>
+  <div class="flex place-content-center place-items-center gap-1">
+    <Logo variant="icon" size="tiny" />
+    <p class="flex font-medium text-primary">
+      {$t('support_fork_button', { values: { product: productName } })}
+    </p>
+  </div>
+
+  <Icon icon={mdiOpenInNew} class="hidden font-medium text-primary sidebar:flex" size="18" />
+</a>
+
+<Portal target="body">
+  {#if showPanel}
+    <dialog
+      open
+      class="absolute inset-s-64 bottom-19 hidden w-125 rounded-3xl border border-gray-200 bg-gray-50 px-8 py-6 text-black shadow-2xl sidebar:block dark:border-gray-800 dark:bg-immich-dark-gray dark:text-white"
+      transition:fade={{ duration: 150 }}
+      onmouseover={() => (hoverPanel = true)}
+      onmouseleave={() => (hoverPanel = false)}
+      onfocus={() => (hoverPanel = true)}
+      onblur={() => (hoverPanel = false)}
+    >
+      <div class="flex place-items-center justify-between">
+        <Logo variant="icon" size="small" />
+        <IconButton
+          shape="round"
+          color="secondary"
+          variant="ghost"
+          icon={mdiClose}
+          onclick={() => (showPanel = false)}
+          aria-label={$t('close')}
+          size="medium"
+          class="text-immich-dark-gray/85 dark:text-immich-gray"
+        />
+      </div>
+
+      <h1 class="my-3 text-lg font-medium text-primary">
+        {$t('support_fork_button', { values: { product: productName } })}
+      </h1>
+
+      <div class="my-4 flex flex-col gap-4 text-gray-800 dark:text-white">
+        <p>{$t('support_fork_panel_info_1', { values: { product: productName } })}</p>
+        <p>{$t('support_fork_panel_info_2')}</p>
+      </div>
+
+      <Button
+        shape="round"
+        class="mt-2"
+        fullWidth
+        href={supportUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        trailingIcon={mdiOpenInNew}
+      >
+        {$t('support_fork_donate')}
+      </Button>
+      <div class="mt-3 flex gap-4">
+        <Button shape="round" size="small" fullWidth color="secondary" variant="ghost" onclick={() => hidePrompt(true)}>
+          {$t('purchase_button_never_show_again')}
+        </Button>
+        <Button
+          shape="round"
+          size="small"
+          fullWidth
+          color="secondary"
+          variant="ghost"
+          onclick={() => hidePrompt(false)}
+        >
+          {$t('purchase_button_reminder')}
+        </Button>
+      </div>
+    </dialog>
+  {/if}
+</Portal>
+
+<style>
+  dialog {
+    margin: 0;
+  }
+</style>

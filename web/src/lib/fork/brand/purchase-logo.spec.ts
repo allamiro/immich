@@ -38,8 +38,8 @@ describe("Immich's purchase surfaces", () => {
     expect(logos(baseElement)).toEqual([{ src: upstreamMark, alt: 'Immich logo' }]);
   });
 
-  it('shows the upstream logo on the buy button in the sidebar', async () => {
+  it('shows the fork mark on the support prompt in the sidebar', async () => {
     const { baseElement } = await render(PurchaseInfo, {});
-    expect(logos(baseElement)).toEqual([{ src: upstreamMark, alt: 'Immich logo' }]);
+    expect(logos(baseElement)).toEqual([{ src: mark, alt: 'Allamiro Photos logo' }]);
   });
 });
