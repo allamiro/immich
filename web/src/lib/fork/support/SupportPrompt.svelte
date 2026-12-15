@@ -11,6 +11,8 @@
   import { SvelteDate } from 'svelte/reactivity';
   import { fade } from 'svelte/transition';
 
+  const neverShowAgainYear = 2124;
+
   let showPanel = $state(false);
   let hoverPanel = $state(false);
   let hoverLink = $state(false);
@@ -24,7 +26,7 @@
     const hideBuyButtonUntil = new SvelteDate();
 
     if (always) {
-      hideBuyButtonUntil.setFullYear(hideBuyButtonUntil.getFullYear() + 100);
+      hideBuyButtonUntil.setFullYear(neverShowAgainYear);
     } else {
       hideBuyButtonUntil.setDate(hideBuyButtonUntil.getDate() + 30);
     }
