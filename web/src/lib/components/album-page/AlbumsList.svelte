@@ -2,7 +2,7 @@
   import AlbumCardGroup from '#lib/components/album-page/AlbumCardGroup.svelte';
   import AlbumsTable from '#lib/components/album-page/AlbumsTable.svelte';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
-  import { getAlbumPlacesQuery } from '#lib/queries/album-place.query.ts';
+  import { getAlbumPlacesQuery, refreshAlbumPlacesWithAlbums } from '#lib/queries/album-place.query.ts';
   import { createQuery } from '#lib/queries/client.ts';
   import { handleDeleteAlbum, isAlbumOwner } from '#lib/services/album.service.ts';
   import {
@@ -157,6 +157,7 @@
     enabled: selectedAlbumGroupOption === AlbumGroupBy.Place,
   }));
   let albumGroupOption = $derived(getDisplayedAlbumGroupOption(selectedAlbumGroupOption, albumPlaces.data));
+  $effect(() => refreshAlbumPlacesWithAlbums());
   let groupedAlbums = $derived.by(() => {
     const groupFunc = groupOptions[albumGroupOption] ?? groupOptions[AlbumGroupBy.None];
     const groupedAlbums = groupFunc(stringToSortOrder(userSettings.groupOrder), filteredAlbums);
