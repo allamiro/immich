@@ -7,6 +7,7 @@
   import { languageManager } from '#lib/managers/language-manager.svelte.ts';
   import { createPreloadedQuery } from '#lib/queries/client.ts';
   import { getPublicConfigQuery } from '#lib/queries/config-public.query.ts';
+  import { getViewerMoveToAlbumAction } from '#lib/services/album-move.service.ts';
   import { getAlbumAssetActions } from '#lib/services/album.service.ts';
   import { getGlobalActions } from '#lib/services/app.service.ts';
   import { getAssetActions } from '#lib/services/asset.service.ts';
@@ -119,6 +120,7 @@
         <ActionMenuItem action={Actions.Restore} />
 
         <ActionMenuItem action={Actions.AddToAlbum} />
+        <ActionMenuItem action={getViewerMoveToAlbumAction($t, asset, album)} />
         <ActionMenuItem action={Actions.RemoveFromAlbum} />
 
         <ActionMenuItem action={StackActions.AddUploads} />
