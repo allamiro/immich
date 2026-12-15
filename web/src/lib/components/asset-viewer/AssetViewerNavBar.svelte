@@ -135,7 +135,7 @@
         {/if}
 
         <ActionMenuItem action={Actions.AddToAlbum} />
-        <ActionMenuItem action={getViewerMoveToAlbumAction($t, asset, album)} />
+        <ActionMenuItem action={getViewerMoveToAlbumAction($t, asset, album, () => asset)} />
         <ActionMenuItem action={Actions.RemoveFromAlbum} />
 
         <ActionMenuItem action={StackActions.AddUploads} />

@@ -650,6 +650,24 @@ describe('getViewerMoveToAlbumAction', () => {
     expect(onAssetLeave).toHaveBeenCalledExactlyOnceWith({ asset, reason: 'archive' });
   });
 
+  test('leaves the viewer alone when it shows another asset by the time the move is done', async ({ api, settle }) => {
+    signIn();
+    openOn(photosRoute);
+    const asset = factory.asset({ ownerId: user.id });
+    const shownAsset = factory.asset({ ownerId: user.id });
+    answer([targetAlbum]);
+    api.on({ moveTimelineAssetsToAlbum: ({ body }) => ({ json: body.assetIds.map((id) => succeeded(id)) }) });
+
+    await runAction(getViewerMoveToAlbumAction($t, asset, undefined, () => shownAsset));
+    await settle();
+
+    expect(api.moveTimelineAssetsToAlbum).toHaveBeenCalledWith({
+      params: { id: targetAlbum.id },
+      body: { assetIds: [asset.id] },
+    });
+    expect(onAssetLeave).not.toHaveBeenCalled();
+  });
+
   test('keeps the viewer on the asset when the picker is closed on Photos', async ({ api }) => {
     signIn();
     openOn(photosRoute);
