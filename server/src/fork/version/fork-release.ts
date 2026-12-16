@@ -1,4 +1,5 @@
 import { SemVer, compare } from 'semver';
+import { ServerVersionResponseDto } from 'src/dtos/server.dto.js';
 import { ReleaseChannel } from 'src/enum.js';
 
 export const forkReleasesApiUrl = 'https://api.github.com/repos/allamiro/immich/releases';
@@ -59,4 +60,13 @@ export const isForkReleaseNewer = (current: SemVer, releaseVersion: string) => {
   const running = runningRelease(current);
   const baseOrder = compare(release[1], running.base);
   return baseOrder > 0 || (baseOrder === 0 && Number(release[2]) > running.fork);
+};
+
+export const forkVersionResponse = (version: string) => {
+  const release = forkReleaseTag.exec(version.startsWith('v') ? version : `v${version}`);
+  if (!release) {
+    return ServerVersionResponseDto.fromSemVer(new SemVer(version));
+  }
+
+  return { ...ServerVersionResponseDto.fromSemVer(new SemVer(release[1])), prerelease: Number(release[2]) };
 };

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { forkReleaseName, forkReleaseUrl } from '#lib/fork/version/fork-release.ts';
+  import { forkReleaseName, forkReleasesPageUrl } from '#lib/fork/version/fork-release.ts';
   import { authManager } from '#lib/managers/auth-manager.svelte.ts';
   import { releaseManager } from '#lib/managers/release-manager.svelte.ts';
   import ServerAboutModal from '#lib/modals/ServerAboutModal.svelte';
@@ -36,7 +36,7 @@
       return;
     }
 
-    return { availableVersion, releaseUrl: forkReleaseUrl(availableVersion) };
+    return { availableVersion, releaseUrl: forkReleasesPageUrl };
   };
 
   const releaseInfo = $derived(getReleaseInfo(releaseManager.value));
