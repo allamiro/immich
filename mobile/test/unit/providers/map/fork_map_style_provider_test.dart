@@ -150,4 +150,22 @@ void main() {
       {'X-Proxy-Auth': 'first'},
     ]);
   });
+
+  test('takes the custom headers back before the map gets a server style that loads from another host', () async {
+    server.files['/fork/map/light.json'] = {
+      ...forkTestStyle('/fork/map/countries.json'),
+      'glyphs': 'https://fonts.example.org/{fontstack}/{range}.pbf',
+    };
+    server.headers = const {'X-Proxy-Auth': 'secret'};
+
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'secret'},
+      <String, String>{},
+    ]);
+    expect(loaded.where((style) => style.hasValue), hasLength(2));
+    container.dispose();
+  });
 }

@@ -37,8 +37,11 @@ ForkMapStyleLoad forkMapStyleLoader(Ref ref, List<String> styles) {
   final isEveryStyleFromServer = styles.every(isServedByServer);
   final setMapRequestHeaders = ref.read(forkMapRequestHeadersProvider);
   Map<String, String>? sentHeaders;
+  var currentHeaders = const <String, String>{};
+  var hasStyleLeavingServer = false;
   void shareHeaders(Map<String, String> headers) {
-    final allowed = isEveryStyleFromServer ? headers : const <String, String>{};
+    currentHeaders = headers;
+    final allowed = isEveryStyleFromServer && !hasStyleLeavingServer ? headers : const <String, String>{};
     if (sentHeaders != null && mapEquals(sentHeaders, allowed)) {
       return;
     }
@@ -66,6 +69,10 @@ ForkMapStyleLoad forkMapStyleLoader(Ref ref, List<String> styles) {
           loaded,
         ) {
           hasFailed = loaded.hasError;
+          if (loaded case AsyncData(:final value) when !requestsOnlyFrom(value, Uri.parse(serverEndpoint()).origin)) {
+            hasStyleLeavingServer = true;
+            shareHeaders(currentHeaders);
+          }
           if (isActive) {
             onLoaded(loaded);
           }
