@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DateTime } from 'luxon';
-import { SemVer, diff, intersects, lt } from 'semver';
+import { SemVer, diff, lt } from 'semver';
 import { serverVersion } from 'src/constants.js';
 import { OnEvent, OnJob } from 'src/decorators.js';
 import { ReleaseEventV1, ReleaseType, ServerVersionResponseDto } from 'src/dtos/server.dto.js';
@@ -14,6 +14,7 @@ import {
   ReleaseChannel,
   SystemMetadataKey,
 } from 'src/enum.js';
+import { forkVersionResponse, isForkReleaseNewer } from 'src/fork/version/fork-release.js';
 import type { ArgOf } from 'src/repositories/event.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { VersionCheckMetadata } from 'src/types.js';
@@ -24,13 +25,10 @@ const asNotification = (
   { checkedAt, releaseVersion }: VersionCheckMetadata,
 ): ReleaseEventV1 => {
   return {
-    // can't use gt because it's broken for release candidates F https://github.com/npm/node-semver/issues/483
-    isAvailable: intersects(`>${serverVersion}`, releaseVersion, {
-      includePrerelease: channel === ReleaseChannel.ReleaseCandidate,
-    }),
+    isAvailable: isForkReleaseNewer(serverVersion, releaseVersion, channel),
     checkedAt,
     serverVersion: ServerVersionResponseDto.fromSemVer(serverVersion),
-    releaseVersion: ServerVersionResponseDto.fromSemVer(new SemVer(releaseVersion)),
+    releaseVersion: forkVersionResponse(releaseVersion),
     type: diff(serverVersion, releaseVersion) as ReleaseType,
   };
 };
@@ -127,12 +125,7 @@ export class VersionService extends BaseService {
 
       await this.systemMetadataRepository.set(SystemMetadataKey.VersionCheckState, metadata);
 
-      // can't use gt because it's broken for release candidates F https://github.com/npm/node-semver/issues/483
-      if (
-        intersects(`>${serverVersion}`, releaseVersion, {
-          includePrerelease: newVersionCheck.channel === ReleaseChannel.ReleaseCandidate,
-        })
-      ) {
+      if (isForkReleaseNewer(serverVersion, releaseVersion, newVersionCheck.channel)) {
         this.logger.log(`Found ${releaseVersion}, released at ${new Date(publishedAt).toLocaleString()}`);
         this.websocketRepository.clientBroadcast('on_new_release', asNotification(newVersionCheck.channel, metadata));
       }

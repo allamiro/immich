@@ -118,11 +118,20 @@ describe(VersionService.name, () => {
     });
 
     it('should run and notify if a new version is available', async () => {
-      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockVersionResponse('v100.0.0'));
+      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockVersionResponse('v100.0.0-fork.1'));
       await expect(sut.handleVersionCheck()).resolves.toEqual(JobStatus.Success);
       expect(mocks.systemMetadata.set).toHaveBeenCalled();
       expect(mocks.logger.log).toHaveBeenCalled();
-      expect(mocks.websocket.clientBroadcast).toHaveBeenCalled();
+      expect(mocks.websocket.clientBroadcast).toHaveBeenCalledWith(
+        'on_new_release',
+        expect.objectContaining({ isAvailable: true }),
+      );
+    });
+
+    it('should not notify about a release that is not a fork release', async () => {
+      mocks.serverInfo.getLatestRelease.mockResolvedValue(mockVersionResponse('v100.0.0'));
+      await expect(sut.handleVersionCheck()).resolves.toEqual(JobStatus.Success);
+      expect(mocks.websocket.clientBroadcast).not.toHaveBeenCalled();
     });
 
     it('should not notify if the version is equal', async () => {
@@ -194,6 +203,27 @@ describe(VersionService.name, () => {
         featureLevel: expect.any(Number),
       });
       expect(mocks.websocket.clientSend).toHaveBeenCalledWith('on_new_release', '42', expect.any(Object));
+    });
+
+    it.each([
+      [ReleaseChannel.Stable, false],
+      [ReleaseChannel.ReleaseCandidate, true],
+    ])('should offer a stored release candidate on the %s channel: %s', async (channel, isAvailable) => {
+      mocks.systemMetadata.get.mockImplementation((key) =>
+        Promise.resolve(
+          key === SystemMetadataKey.VersionCheckState
+            ? { checkedAt: '2026-12-16T00:00:00.000Z', releaseVersion: 'v100.0.0-rc.1-fork.1' }
+            : { newVersionCheck: { enabled: true, channel } },
+        ),
+      );
+
+      await sut.onWebsocketConnection({ userId: '42' });
+
+      expect(mocks.websocket.clientSend).toHaveBeenCalledWith(
+        'on_new_release',
+        '42',
+        expect.objectContaining({ isAvailable }),
+      );
     });
 
     it('should not send a release notification when the version check is disabled', async () => {
