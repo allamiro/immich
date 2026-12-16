@@ -49,9 +49,14 @@ class ForkMapTestServer {
     return http.Response(jsonEncode(files[path]), HttpStatus.ok);
   });
 
+  Map<String, String> headers = const {};
+  final mapRequestHeaders = <Map<String, String>>[];
+
   List<Override> get overrides => [
     forkMapFileApiRepositoryProvider.overrideWithValue(ForkMapFileApiRepository(() => client)),
     forkServerEndpointProvider.overrideWithValue(() => '$forkTestOrigin/api'),
+    forkServerHeadersProvider.overrideWithValue(() => headers),
+    forkMapRequestHeadersProvider.overrideWithValue((headers) async => mapRequestHeaders.add(headers)),
   ];
 
   List<String> get requestedPaths => requests.map((uri) => uri.path).toList();

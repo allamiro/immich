@@ -69,4 +69,31 @@ void main() {
 
     expect(loaded, isEmpty);
   });
+
+  test('gives the map the custom headers for the built-in style it loads from the connected server', () {
+    server.headers = const {'X-Proxy-Auth': 'secret'};
+
+    _valueFor('/fork/map/light.json', container, loaded);
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'secret'},
+    ]);
+    container.dispose();
+  });
+
+  test('keeps the custom headers away from a style on another host', () {
+    server.headers = const {'X-Proxy-Auth': 'secret'};
+
+    _valueFor('https://tiles.example.org/style.json', container, loaded);
+
+    expect(server.mapRequestHeaders, isEmpty);
+    container.dispose();
+  });
+
+  test('leaves the map request headers alone when there are no custom headers', () {
+    _valueFor('/fork/map/light.json', container, loaded);
+
+    expect(server.mapRequestHeaders, isEmpty);
+    container.dispose();
+  });
 }
