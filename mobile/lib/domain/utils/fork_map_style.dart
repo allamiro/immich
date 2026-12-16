@@ -2,6 +2,11 @@ import 'dart:convert';
 
 typedef ServerFileReader = Future<String> Function(Uri uri);
 
+ServerFileReader readingEachFileOnce(ServerFileReader read) {
+  final pending = <Uri, Future<String>>{};
+  return (uri) => pending.putIfAbsent(uri, () => read(uri));
+}
+
 const nativeHintsKey = 'fork:native';
 
 bool isServedByServer(String reference) => reference.startsWith('/') && !reference.startsWith('//');
