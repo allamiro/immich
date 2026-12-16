@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:immich_mobile/fork/map/server_map_style.dart';
+import 'package:immich_mobile/domain/utils/fork_map_style.dart';
 
 const _serverEndpoint = 'https://photos.example.com:8443/api';
 const _origin = 'https://photos.example.com:8443';
@@ -185,6 +185,27 @@ void main() {
       final server = _Server({'/fork/map/light.json': <Object?>[]});
 
       await expectLater(_load(server), throwsFormatException);
+    });
+  });
+
+  group('readingEachFileOnce', () {
+    test('asks the server once for a file that the light and the dark style share', () async {
+      final requests = <Uri>[];
+      final read = readingEachFileOnce((uri) async {
+        requests.add(uri);
+        return 'content of ${uri.path}';
+      });
+      final countries = Uri.parse('https://photos.example.com/fork/map/countries.json');
+      final places = Uri.parse('https://photos.example.com/fork/map/places.json');
+
+      final contents = await Future.wait([read(countries), read(countries), read(places)]);
+
+      expect(contents, [
+        'content of /fork/map/countries.json',
+        'content of /fork/map/countries.json',
+        'content of /fork/map/places.json',
+      ]);
+      expect(requests, [countries, places]);
     });
   });
 }
