@@ -51,9 +51,11 @@ const runningRelease = ({ version }: SemVer) => {
   return { base: new SemVer(version.replace(forkSuffix, '')), fork: fork ? Number(fork[1]) : 0 };
 };
 
-export const isForkReleaseNewer = (current: SemVer, releaseVersion: string) => {
+const isReleaseCandidate = (base: string) => base.includes('-');
+
+export const isForkReleaseNewer = (current: SemVer, releaseVersion: string, channel: ReleaseChannel) => {
   const release = forkReleaseTag.exec(releaseVersion);
-  if (!release) {
+  if (!release || (channel === ReleaseChannel.Stable && isReleaseCandidate(release[1]))) {
     return false;
   }
 
