@@ -4,7 +4,17 @@ typedef ServerFileReader = Future<String> Function(Uri uri);
 
 ServerFileReader readingEachFileOnce(ServerFileReader read) {
   final pending = <Uri, Future<String>>{};
-  return (uri) => pending.putIfAbsent(uri, () => read(uri));
+
+  Future<String> readForgettingFailure(Uri uri) async {
+    try {
+      return await Future.sync(() => read(uri));
+    } catch (_) {
+      pending.removeWhere((cached, _) => cached == uri);
+      rethrow;
+    }
+  }
+
+  return (uri) => pending.putIfAbsent(uri, () => readForgettingFailure(uri));
 }
 
 const nativeHintsKey = 'fork:native';
