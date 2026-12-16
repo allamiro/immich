@@ -1,5 +1,6 @@
 <script lang="ts">
   import SettingSwitch from '#lib/components/shared-components/settings/SettingSwitch.svelte';
+  import { forkVersionCheckHost } from '#lib/fork/version/fork-release.ts';
   import { createPreloadedQuery, executeMutation } from '#lib/queries/client.ts';
   import { getAdminConfigQuery, updateAdminConfigMutation } from '#lib/queries/config-admin.query.ts';
   import { cloneDeep } from 'lodash-es';
@@ -24,12 +25,12 @@
 
   <SettingSwitch
     title={$t('admin.map_settings')}
-    subtitle={$t('admin.map_implications')}
+    subtitle={$t('admin.map_fork_implications')}
     bind:checked={configToEdit.map.enabled}
   />
   <SettingSwitch
     title={$t('admin.version_check_settings')}
-    subtitle={$t('admin.version_check_implications', { values: { server: 'version.immich.cloud' } })}
+    subtitle={$t('admin.version_check_implications', { values: { server: forkVersionCheckHost } })}
     bind:checked={configToEdit.newVersionCheck.enabled}
   />
 </div>
