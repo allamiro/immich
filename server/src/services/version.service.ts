@@ -4,16 +4,28 @@ import { SemVer, diff, lt } from 'semver';
 import { serverVersion } from 'src/constants.js';
 import { OnEvent, OnJob } from 'src/decorators.js';
 import { ReleaseEventV1, ReleaseType, ServerVersionResponseDto } from 'src/dtos/server.dto.js';
-import { CronJob, DatabaseLock, ImmichWorker, JobName, JobStatus, QueueName, SystemMetadataKey } from 'src/enum.js';
+import {
+  CronJob,
+  DatabaseLock,
+  ImmichWorker,
+  JobName,
+  JobStatus,
+  QueueName,
+  ReleaseChannel,
+  SystemMetadataKey,
+} from 'src/enum.js';
 import { forkVersionResponse, isForkReleaseNewer } from 'src/fork/version/fork-release.js';
 import type { ArgOf } from 'src/repositories/event.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { VersionCheckMetadata } from 'src/types.js';
 import { handlePromiseError } from 'src/utils/misc.js';
 
-const asNotification = ({ checkedAt, releaseVersion }: VersionCheckMetadata): ReleaseEventV1 => {
+const asNotification = (
+  channel: ReleaseChannel,
+  { checkedAt, releaseVersion }: VersionCheckMetadata,
+): ReleaseEventV1 => {
   return {
-    isAvailable: isForkReleaseNewer(serverVersion, releaseVersion),
+    isAvailable: isForkReleaseNewer(serverVersion, releaseVersion, channel),
     checkedAt,
     serverVersion: ServerVersionResponseDto.fromSemVer(serverVersion),
     releaseVersion: forkVersionResponse(releaseVersion),
@@ -113,9 +125,9 @@ export class VersionService extends BaseService {
 
       await this.systemMetadataRepository.set(SystemMetadataKey.VersionCheckState, metadata);
 
-      if (isForkReleaseNewer(serverVersion, releaseVersion)) {
+      if (isForkReleaseNewer(serverVersion, releaseVersion, newVersionCheck.channel)) {
         this.logger.log(`Found ${releaseVersion}, released at ${new Date(publishedAt).toLocaleString()}`);
-        this.websocketRepository.clientBroadcast('on_new_release', asNotification(metadata));
+        this.websocketRepository.clientBroadcast('on_new_release', asNotification(newVersionCheck.channel, metadata));
       }
     } catch (error: Error | any) {
       this.logger.warn(`Unable to run version check: ${error}\n${error?.stack}`);
@@ -140,7 +152,7 @@ export class VersionService extends BaseService {
 
     const metadata = await this.systemMetadataRepository.get(SystemMetadataKey.VersionCheckState);
     if (metadata) {
-      this.websocketRepository.clientSend('on_new_release', userId, asNotification(metadata));
+      this.websocketRepository.clientSend('on_new_release', userId, asNotification(newVersionCheck.channel, metadata));
     }
   }
 }

@@ -105,7 +105,16 @@ describe('fork release check', () => {
       ['3.5.0-rc.1-fork.1', 'v3.5.0-rc.1-fork.1', false],
       ['3.4.2-fork.11', '3.4.2-fork.12', false],
     ])('compares the running %s with the release %s', (current, release, expected) => {
-      expect(isForkReleaseNewer(new SemVer(current), release)).toBe(expected);
+      expect(isForkReleaseNewer(new SemVer(current), release, ReleaseChannel.ReleaseCandidate)).toBe(expected);
+    });
+
+    it.each([
+      ['3.4.2-fork.11', 'v3.5.0-rc.1-fork.1', false],
+      ['3.5.0-rc.1-fork.1', 'v3.5.0-rc.2-fork.1', false],
+      ['3.4.2-fork.11', 'v3.4.2-fork.12', true],
+      ['3.5.0-rc.1-fork.1', 'v3.5.0-fork.1', true],
+    ])('on the stable channel compares the running %s with the release %s', (current, release, expected) => {
+      expect(isForkReleaseNewer(new SemVer(current), release, ReleaseChannel.Stable)).toBe(expected);
     });
   });
 

@@ -205,6 +205,27 @@ describe(VersionService.name, () => {
       expect(mocks.websocket.clientSend).toHaveBeenCalledWith('on_new_release', '42', expect.any(Object));
     });
 
+    it.each([
+      [ReleaseChannel.Stable, false],
+      [ReleaseChannel.ReleaseCandidate, true],
+    ])('should offer a stored release candidate on the %s channel: %s', async (channel, isAvailable) => {
+      mocks.systemMetadata.get.mockImplementation((key) =>
+        Promise.resolve(
+          key === SystemMetadataKey.VersionCheckState
+            ? { checkedAt: '2026-12-16T00:00:00.000Z', releaseVersion: 'v100.0.0-rc.1-fork.1' }
+            : { newVersionCheck: { enabled: true, channel } },
+        ),
+      );
+
+      await sut.onWebsocketConnection({ userId: '42' });
+
+      expect(mocks.websocket.clientSend).toHaveBeenCalledWith(
+        'on_new_release',
+        '42',
+        expect.objectContaining({ isAvailable }),
+      );
+    });
+
     it('should not send a release notification when the version check is disabled', async () => {
       mocks.systemMetadata.get.mockResolvedValueOnce({ newVersionCheck: { enabled: false } });
       await sut.onWebsocketConnection({ userId: '42' });
