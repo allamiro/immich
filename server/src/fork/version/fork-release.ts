@@ -1,4 +1,4 @@
-import { SemVer, intersects } from 'semver';
+import { SemVer, compare } from 'semver';
 import { ReleaseChannel } from 'src/enum.js';
 
 export const forkReleasesApiUrl = 'https://api.github.com/repos/allamiro/immich/releases';
@@ -42,7 +42,21 @@ export const fetchLatestForkRelease = async (releasesUrl: string, channel: Relea
   return { version: release.tag_name, published_at: release.published_at };
 };
 
-const forkReleaseTag = /^v?\d+\.\d+\.\d+-fork\.\d+$/;
+const forkReleaseTag = /^v(\d+\.\d+\.\d+(?:-[A-Za-z0-9.]+)?)-fork\.(\d+)$/;
+const forkSuffix = /-fork\.(\d+)$/;
 
-export const isForkReleaseNewer = (current: SemVer, releaseVersion: string) =>
-  forkReleaseTag.test(releaseVersion) && intersects(`>${current.version}`, releaseVersion, { includePrerelease: true });
+const runningRelease = ({ version }: SemVer) => {
+  const fork = forkSuffix.exec(version);
+  return { base: new SemVer(version.replace(forkSuffix, '')), fork: fork ? Number(fork[1]) : 0 };
+};
+
+export const isForkReleaseNewer = (current: SemVer, releaseVersion: string) => {
+  const release = forkReleaseTag.exec(releaseVersion);
+  if (!release) {
+    return false;
+  }
+
+  const running = runningRelease(current);
+  const baseOrder = compare(release[1], running.base);
+  return baseOrder > 0 || (baseOrder === 0 && Number(release[2]) > running.fork);
+};
