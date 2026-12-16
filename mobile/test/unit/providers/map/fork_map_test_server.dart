@@ -50,12 +50,16 @@ class ForkMapTestServer {
   });
 
   Map<String, String> headers = const {};
+  final headerChanges = StreamController<Map<String, String>>.broadcast();
   final mapRequestHeaders = <Map<String, String>>[];
+
+  Future<void> close() => headerChanges.close();
 
   List<Override> get overrides => [
     forkMapFileApiRepositoryProvider.overrideWithValue(ForkMapFileApiRepository(() => client)),
     forkServerEndpointProvider.overrideWithValue(() => '$forkTestOrigin/api'),
     forkServerHeadersProvider.overrideWithValue(() => headers),
+    forkServerHeaderChangesProvider.overrideWithValue(() => headerChanges.stream),
     forkMapRequestHeadersProvider.overrideWithValue((headers) async => mapRequestHeaders.add(headers)),
   ];
 
