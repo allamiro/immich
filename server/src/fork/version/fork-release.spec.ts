@@ -94,6 +94,11 @@ describe('fork release check', () => {
       ['3.4.2-fork.11', 'v3.4.2', false],
       ['3.4.2-fork.11', 'v100.0.0', false],
       ['3.4.2-fork.11', 'v3.4.3-rc.1', false],
+      ['3.4.2-fork.11', 'v3.5.0-rc.1-fork.1', true],
+      ['3.5.0-rc.1-fork.1', 'v3.5.0-rc.2-fork.1', true],
+      ['3.5.0-rc.1-fork.1', 'v3.5.0-fork.1', true],
+      ['3.5.0-rc.1-fork.1', 'v3.5.0-rc.1-fork.1', false],
+      ['3.4.2-fork.11', '3.4.2-fork.12', false],
     ])('compares the running %s with the release %s', (current, release, expected) => {
       expect(isForkReleaseNewer(new SemVer(current), release)).toBe(expected);
     });
