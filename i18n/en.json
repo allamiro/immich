@@ -249,6 +249,8 @@
     "manage_log_settings": "Manage log settings",
     "map_dark_style": "Dark style",
     "map_enable_description": "Enable map features",
+    "map_fork_implications": "The built-in map is served by this server and makes no outside requests. A custom style URL, if set, loads from that URL's host.",
+    "map_fork_style_description": "URL to a style.json map theme. The default is the built-in world map, which works offline.",
     "map_gps_settings": "Map & GPS Settings",
     "map_gps_settings_description": "Manage Map & GPS (Reverse Geocoding) Settings",
     "map_implications": "The map feature relies on an external tile service (tiles.immich.cloud)",

@@ -34,6 +34,7 @@ import {
   VideoContainer,
   VideoContainerSchema,
 } from 'src/enum.js';
+import { builtinMapStyle, mapStyleSchema } from 'src/fork/map/builtin-map-style.js';
 import type { DeepPartial } from 'src/types.js';
 
 const { Admin, User, Public } = ConfigVisibility;
@@ -304,8 +305,8 @@ const AdminConfigSchemaWithVisibility = z
     map: z
       .object({
         enabled: configBool.describe('Enabled').meta({ visibility: Public }),
-        lightStyle: z.url().describe('Light map style URL').meta({ visibility: Public }),
-        darkStyle: z.url().describe('Dark map style URL').meta({ visibility: Public }),
+        lightStyle: mapStyleSchema.describe('Light map style URL').meta({ visibility: Public }),
+        darkStyle: mapStyleSchema.describe('Dark map style URL').meta({ visibility: Public }),
       })
       .meta({ id: 'AdminConfigMapDto' }),
     reverseGeocoding: z
@@ -801,8 +802,8 @@ export const defaults = Object.freeze<SystemConfig>({
   },
   map: {
     enabled: true,
-    lightStyle: 'https://tiles.immich.cloud/v1/style/light.json',
-    darkStyle: 'https://tiles.immich.cloud/v1/style/dark.json',
+    lightStyle: builtinMapStyle.light,
+    darkStyle: builtinMapStyle.dark,
   },
   reverseGeocoding: {
     enabled: true,

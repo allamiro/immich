@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/models/map/map_state.model.dart';
 import 'package:immich_mobile/providers/infrastructure/settings.provider.dart';
+import 'package:immich_mobile/providers/map/fork_map_style.provider.dart';
 import 'package:immich_mobile/providers/server_info.provider.dart';
 
 final mapStateNotifierProvider = NotifierProvider<MapStateNotifier, MapState>(MapStateNotifier.new);
@@ -15,6 +16,7 @@ class MapStateNotifier extends Notifier<MapState> {
 
     final lightStyleUrl = ref.read(serverInfoProvider).serverConfig.mapLightStyleUrl;
     final darkStyleUrl = ref.read(serverInfoProvider).serverConfig.mapDarkStyleUrl;
+    final loadStyle = forkMapStyleLoader(ref);
 
     return MapState(
       themeMode: mapConfig.themeMode,
@@ -22,8 +24,8 @@ class MapStateNotifier extends Notifier<MapState> {
       includeArchived: mapConfig.includeArchived,
       withPartners: mapConfig.withPartners,
       relativeTime: mapConfig.relativeDays,
-      lightStyleFetched: AsyncData(lightStyleUrl),
-      darkStyleFetched: AsyncData(darkStyleUrl),
+      lightStyleFetched: loadStyle(lightStyleUrl, (style) => state = state.copyWith(lightStyleFetched: style)),
+      darkStyleFetched: loadStyle(darkStyleUrl, (style) => state = state.copyWith(darkStyleFetched: style)),
     );
   }
 
