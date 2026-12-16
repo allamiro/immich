@@ -23,16 +23,35 @@ ForkMapStyleLoad forkMapStyleLoader(Ref ref) {
       return AsyncData(style);
     }
 
-    unawaited(
-      AsyncValue.guard(() => loadServerMapStyle(style: style, serverEndpoint: serverEndpoint(), read: read)).then((
-        loaded,
-      ) {
-        if (isActive) {
-          onLoaded(loaded);
-        }
-      }),
-    );
+    var hasFailed = false;
 
+    void load() {
+      hasFailed = false;
+      unawaited(
+        AsyncValue.guard(() => loadServerMapStyle(style: style, serverEndpoint: serverEndpoint(), read: read)).then((
+          loaded,
+        ) {
+          hasFailed = loaded.hasError;
+          if (isActive) {
+            onLoaded(loaded);
+          }
+        }),
+      );
+    }
+
+    ref.onResume(() {
+      if (!hasFailed) {
+        return;
+      }
+      scheduleMicrotask(() {
+        if (isActive) {
+          onLoaded(const AsyncLoading());
+        }
+      });
+      load();
+    });
+
+    load();
     return const AsyncLoading();
   };
 }
