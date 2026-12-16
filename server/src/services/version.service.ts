@@ -15,7 +15,7 @@ const asNotification = ({ checkedAt, releaseVersion }: VersionCheckMetadata): Re
   return {
     isAvailable: isForkReleaseNewer(serverVersion, releaseVersion),
     checkedAt,
-    serverVersion: forkVersionResponse(serverVersion.version),
+    serverVersion: ServerVersionResponseDto.fromSemVer(serverVersion),
     releaseVersion: forkVersionResponse(releaseVersion),
     type: diff(serverVersion, releaseVersion) as ReleaseType,
   };
