@@ -8,7 +8,7 @@ import 'package:immich_mobile/providers/map/fork_map_style.provider.dart';
 import 'fork_map_test_server.dart';
 
 AsyncValue<String> _valueFor(String style, ProviderContainer container, List<AsyncValue<String>> loaded) =>
-    container.read(Provider((ref) => forkMapStyleLoader(ref)(style, loaded.add)));
+    container.read(Provider((ref) => forkMapStyleLoader(ref, [style])(style, loaded.add)));
 
 void main() {
   late ForkMapTestServer server;
@@ -70,10 +70,19 @@ void main() {
     expect(loaded, isEmpty);
   });
 
-  test('gives the map the custom headers for the built-in style it loads from the connected server', () {
+  void loadStyles(List<String> styles) => container.read(
+    Provider((ref) {
+      final load = forkMapStyleLoader(ref, styles);
+      for (final style in styles) {
+        load(style, loaded.add);
+      }
+    }),
+  );
+
+  test('gives the map the custom headers when every style comes from the connected server', () {
     server.headers = const {'X-Proxy-Auth': 'secret'};
 
-    _valueFor('/fork/map/light.json', container, loaded);
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
 
     expect(server.mapRequestHeaders, [
       {'X-Proxy-Auth': 'secret'},
@@ -81,19 +90,21 @@ void main() {
     container.dispose();
   });
 
-  test('keeps the custom headers away from a style on another host', () {
+  test('keeps the custom headers from the map when one style is on another host', () {
     server.headers = const {'X-Proxy-Auth': 'secret'};
 
-    _valueFor('https://tiles.example.org/style.json', container, loaded);
+    loadStyles(['/fork/map/light.json', 'https://tiles.example.org/dark.json']);
 
-    expect(server.mapRequestHeaders, isEmpty);
+    expect(server.mapRequestHeaders, [<String, String>{}]);
     container.dispose();
   });
 
-  test('leaves the map request headers alone when there are no custom headers', () {
-    _valueFor('/fork/map/light.json', container, loaded);
+  test('keeps the custom headers from the map when every style is on another host', () {
+    server.headers = const {'X-Proxy-Auth': 'secret'};
 
-    expect(server.mapRequestHeaders, isEmpty);
+    loadStyles(['https://tiles.example.org/light.json', 'https://tiles.example.org/dark.json']);
+
+    expect(server.mapRequestHeaders, [<String, String>{}]);
     container.dispose();
   });
 }
