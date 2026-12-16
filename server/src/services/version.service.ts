@@ -5,7 +5,7 @@ import { serverVersion } from 'src/constants.js';
 import { OnEvent, OnJob } from 'src/decorators.js';
 import { ReleaseEventV1, ReleaseType, ServerVersionResponseDto } from 'src/dtos/server.dto.js';
 import { CronJob, DatabaseLock, ImmichWorker, JobName, JobStatus, QueueName, SystemMetadataKey } from 'src/enum.js';
-import { isForkReleaseNewer } from 'src/fork/version/fork-release.js';
+import { forkVersionResponse, isForkReleaseNewer } from 'src/fork/version/fork-release.js';
 import type { ArgOf } from 'src/repositories/event.repository.js';
 import { BaseService } from 'src/services/base.service.js';
 import type { VersionCheckMetadata } from 'src/types.js';
@@ -15,8 +15,8 @@ const asNotification = ({ checkedAt, releaseVersion }: VersionCheckMetadata): Re
   return {
     isAvailable: isForkReleaseNewer(serverVersion, releaseVersion),
     checkedAt,
-    serverVersion: ServerVersionResponseDto.fromSemVer(serverVersion),
-    releaseVersion: ServerVersionResponseDto.fromSemVer(new SemVer(releaseVersion)),
+    serverVersion: forkVersionResponse(serverVersion.version),
+    releaseVersion: forkVersionResponse(releaseVersion),
     type: diff(serverVersion, releaseVersion) as ReleaseType,
   };
 };

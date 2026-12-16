@@ -2,7 +2,7 @@ import serverStatus from '#lib/components/shared-components/side-bar/ServerStatu
 import {
   forkLatestReleaseUrl,
   forkReleaseName,
-  forkReleaseUrl,
+  forkReleasesPageUrl,
   forkVersionCheckHost,
 } from '#lib/fork/version/fork-release.ts';
 import versionAnnouncementModal from '#lib/modals/VersionAnnouncementModal.svelte?raw';
@@ -22,7 +22,7 @@ describe('fork release links', () => {
   });
 
   it('links releases to the fork repository', () => {
-    expect(forkReleaseUrl('v3.4.2-fork.12')).toBe('https://github.com/allamiro/immich/releases/tag/v3.4.2-fork.12');
+    expect(forkReleasesPageUrl).toBe('https://github.com/allamiro/immich/releases');
     expect(forkLatestReleaseUrl).toBe('https://github.com/allamiro/immich/releases/latest');
   });
 

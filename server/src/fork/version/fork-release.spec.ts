@@ -1,7 +1,12 @@
 import { SemVer } from 'semver';
 import type { MockInstance } from 'vitest';
 import { ReleaseChannel } from 'src/enum.js';
-import { fetchLatestForkRelease, forkReleasesApiUrl, isForkReleaseNewer } from 'src/fork/version/fork-release.js';
+import {
+  fetchLatestForkRelease,
+  forkReleasesApiUrl,
+  forkVersionResponse,
+  isForkReleaseNewer,
+} from 'src/fork/version/fork-release.js';
 
 const releasesUrl = 'https://api.github.test/repos/owner/repo/releases';
 
@@ -101,6 +106,23 @@ describe('fork release check', () => {
       ['3.4.2-fork.11', '3.4.2-fork.12', false],
     ])('compares the running %s with the release %s', (current, release, expected) => {
       expect(isForkReleaseNewer(new SemVer(current), release)).toBe(expected);
+    });
+  });
+
+  describe(forkVersionResponse.name, () => {
+    it.each([
+      ['v3.4.2-fork.12', 3, 4, 2, 12],
+      ['3.4.2-fork.11', 3, 4, 2, 11],
+      ['v3.5.0-rc.1-fork.1', 3, 5, 0, 1],
+      ['v3.4.2', 3, 4, 2, null],
+    ])('carries the fork number of %s as a number', (version, major, minor, patch, prerelease) => {
+      expect(forkVersionResponse(version)).toEqual({
+        major,
+        minor,
+        patch,
+        prerelease,
+        featureLevel: expect.any(Number),
+      });
     });
   });
 });
