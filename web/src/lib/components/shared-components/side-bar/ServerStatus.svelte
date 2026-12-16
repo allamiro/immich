@@ -30,11 +30,6 @@
     }
 
     const availableVersion = forkReleaseName(release.releaseVersion);
-    const serverVersion = forkReleaseName(release.serverVersion);
-
-    if (serverVersion === availableVersion) {
-      return;
-    }
 
     return { availableVersion, releaseUrl: forkReleasesPageUrl };
   };

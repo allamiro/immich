@@ -85,7 +85,7 @@ describe('fork version 3.4.1-fork.1', () => {
       expect(mocks.websocket.clientBroadcast).toHaveBeenCalledWith('on_new_release', {
         isAvailable: true,
         checkedAt: expect.any(String),
-        serverVersion: forkVersion,
+        serverVersion: upstreamVersion,
         releaseVersion: { ...forkVersion, prerelease: 2 },
         type: 'prerelease',
       });
@@ -126,7 +126,7 @@ describe('fork version 3.4.1-fork.1', () => {
       expect(mocks.websocket.clientSend).toHaveBeenCalledWith(
         'on_new_release',
         '42',
-        expect.objectContaining({ isAvailable: false, serverVersion: forkVersion }),
+        expect.objectContaining({ isAvailable: false, serverVersion: upstreamVersion }),
       );
     });
   });
