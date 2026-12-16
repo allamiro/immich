@@ -207,5 +207,41 @@ void main() {
       ]);
       expect(requests, [countries, places]);
     });
+
+    test('reads a file again after a read of it failed', () async {
+      var isReachable = false;
+      final requests = <Uri>[];
+      final read = readingEachFileOnce((uri) async {
+        requests.add(uri);
+        if (!isReachable) {
+          throw StateError('offline');
+        }
+        return 'content of ${uri.path}';
+      });
+      final countries = Uri.parse('https://photos.example.com/fork/map/countries.json');
+
+      await expectLater(read(countries), throwsStateError);
+      isReachable = true;
+
+      expect(await read(countries), 'content of /fork/map/countries.json');
+      expect(await read(countries), 'content of /fork/map/countries.json');
+      expect(requests, [countries, countries]);
+    });
+
+    test('reads a file again after the reader failed before it started', () async {
+      var isReachable = false;
+      final read = readingEachFileOnce((uri) {
+        if (!isReachable) {
+          throw StateError('offline');
+        }
+        return Future.value('content of ${uri.path}');
+      });
+      final countries = Uri.parse('https://photos.example.com/fork/map/countries.json');
+
+      await expectLater(read(countries), throwsStateError);
+      isReachable = true;
+
+      expect(await read(countries), 'content of /fork/map/countries.json');
+    });
   });
 }
