@@ -22,22 +22,18 @@ final forkMapRequestHeadersProvider = Provider<Future<void> Function(Map<String,
 
 typedef ForkMapStyleLoad = AsyncValue<String> Function(String style, void Function(AsyncValue<String> loaded) onLoaded);
 
-ForkMapStyleLoad forkMapStyleLoader(Ref ref) {
+ForkMapStyleLoad forkMapStyleLoader(Ref ref, List<String> styles) {
   final read = readingEachFileOnce(ref.read(forkMapFileApiRepositoryProvider).read);
   final serverEndpoint = ref.read(forkServerEndpointProvider);
-  final serverHeaders = ref.read(forkServerHeadersProvider);
-  final setMapRequestHeaders = ref.read(forkMapRequestHeadersProvider);
+  final headers = ref.read(forkServerHeadersProvider)();
+  final isEveryStyleFromServer = styles.every(isServedByServer);
+  unawaited(ref.read(forkMapRequestHeadersProvider)(isEveryStyleFromServer ? headers : const {}));
   var isActive = true;
   ref.onDispose(() => isActive = false);
 
   return (style, onLoaded) {
     if (!isServedByServer(style)) {
       return AsyncData(style);
-    }
-
-    final headers = serverHeaders();
-    if (headers.isNotEmpty) {
-      unawaited(setMapRequestHeaders(headers));
     }
 
     var hasFailed = false;
