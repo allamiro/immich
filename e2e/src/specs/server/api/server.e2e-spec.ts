@@ -140,8 +140,8 @@ describe('/server', () => {
         publicUsers: true,
         isOnboarded: false,
         maintenanceMode: false,
-        mapDarkStyleUrl: 'https://tiles.immich.cloud/v1/style/dark.json',
-        mapLightStyleUrl: 'https://tiles.immich.cloud/v1/style/light.json',
+        mapDarkStyleUrl: '/fork/map/dark.json',
+        mapLightStyleUrl: '/fork/map/light.json',
         minFaces: 3,
       });
     });
