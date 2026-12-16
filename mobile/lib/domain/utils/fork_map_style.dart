@@ -108,3 +108,26 @@ Iterable<Map<String, dynamic>> _layersOf(Map<String, dynamic> document) {
   final layers = document['layers'];
   return layers is List ? layers.whereType<Map<String, dynamic>>() : const [];
 }
+
+bool requestsOnlyFrom(String style, String origin) {
+  final document = jsonDecode(style);
+  if (document is! Map<String, dynamic>) {
+    return false;
+  }
+
+  bool isOnOrigin(Object? reference) => reference is! String || reference.startsWith('$origin/');
+  return [
+    document['glyphs'],
+    ..._spriteReferences(document['sprite']),
+    ..._sourceReferences(document['sources']),
+  ].every(isOnOrigin);
+}
+
+Iterable<Object?> _spriteReferences(Object? sprite) =>
+    sprite is List ? sprite.whereType<Map<String, dynamic>>().map((entry) => entry['url']) : [sprite];
+
+Iterable<Object?> _sourceReferences(Object? sources) => sources is Map<String, dynamic>
+    ? sources.values.whereType<Map<String, dynamic>>().expand(
+        (source) => [source['url'], source['data'], ...(source['tiles'] is List ? source['tiles'] as List : const [])],
+      )
+    : const [];

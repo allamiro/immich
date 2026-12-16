@@ -244,4 +244,52 @@ void main() {
       expect(await read(countries), 'content of /fork/map/countries.json');
     });
   });
+
+  group('requestsOnlyFrom', () {
+    const origin = 'https://photos.example.com';
+
+    test('accepts a style whose requests all go to the server', () {
+      final style = jsonEncode({
+        'glyphs': '$origin/fork/map/glyphs/{fontstack}/{range}.pbf',
+        'sources': {
+          'countries': {'type': 'geojson', 'data': <String, Object?>{}},
+        },
+      });
+
+      expect(requestsOnlyFrom(style, origin), isTrue);
+    });
+
+    test('rejects a style that asks another host for glyphs, sprites, tiles or data', () {
+      for (final style in [
+        {'glyphs': 'https://fonts.example.org/{fontstack}/{range}.pbf'},
+        {'sprite': 'https://sprites.example.org/sprite'},
+        {
+          'sprite': [
+            {'id': 'default', 'url': 'https://sprites.example.org/sprite'},
+          ],
+        },
+        {
+          'sources': {
+            'tiles': {
+              'type': 'vector',
+              'tiles': ['https://tiles.example.org/{z}/{x}/{y}.pbf'],
+            },
+          },
+        },
+        {
+          'sources': {
+            'tiles': {'type': 'vector', 'url': 'https://tiles.example.org/tiles.json'},
+          },
+        },
+        {
+          'sources': {
+            'places': {'type': 'geojson', 'data': 'https://data.example.org/places.json'},
+          },
+        },
+        {'glyphs': 'https://photos.example.com.evil.org/{fontstack}/{range}.pbf'},
+      ]) {
+        expect(requestsOnlyFrom(jsonEncode(style), origin), isFalse, reason: jsonEncode(style));
+      }
+    });
+  });
 }
