@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show mapEquals;
+
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/data/server/fork_map_file.dart';
 import 'package:immich_mobile/domain/models/store.model.dart';
@@ -16,6 +18,13 @@ final forkServerHeadersProvider = Provider<Map<String, String> Function()>((_) =
 
 Map<String, String> _connectedServerHeaders() => SettingsRepository.instance.appConfig.network.customHeaders;
 
+final forkServerHeaderChangesProvider = Provider<Stream<Map<String, String>> Function()>(
+  (_) => _connectedServerHeaderChanges,
+);
+
+Stream<Map<String, String>> _connectedServerHeaderChanges() =>
+    SettingsRepository.instance.watchConfig().map((config) => config.network.customHeaders);
+
 final forkMapRequestHeadersProvider = Provider<Future<void> Function(Map<String, String> headers)>(
   (_) => setHttpHeaders,
 );
@@ -25,9 +34,21 @@ typedef ForkMapStyleLoad = AsyncValue<String> Function(String style, void Functi
 ForkMapStyleLoad forkMapStyleLoader(Ref ref, List<String> styles) {
   final read = readingEachFileOnce(ref.read(forkMapFileApiRepositoryProvider).read);
   final serverEndpoint = ref.read(forkServerEndpointProvider);
-  final headers = ref.read(forkServerHeadersProvider)();
   final isEveryStyleFromServer = styles.every(isServedByServer);
-  unawaited(ref.read(forkMapRequestHeadersProvider)(isEveryStyleFromServer ? headers : const {}));
+  final setMapRequestHeaders = ref.read(forkMapRequestHeadersProvider);
+  Map<String, String>? sentHeaders;
+  void shareHeaders(Map<String, String> headers) {
+    final allowed = isEveryStyleFromServer ? headers : const <String, String>{};
+    if (sentHeaders != null && mapEquals(sentHeaders, allowed)) {
+      return;
+    }
+    sentHeaders = allowed;
+    unawaited(setMapRequestHeaders(allowed));
+  }
+
+  shareHeaders(ref.read(forkServerHeadersProvider)());
+  final headerChanges = ref.read(forkServerHeaderChangesProvider)().listen(shareHeaders);
+  ref.onDispose(headerChanges.cancel);
   var isActive = true;
   ref.onDispose(() => isActive = false);
 

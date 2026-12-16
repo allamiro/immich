@@ -15,6 +15,8 @@ void main() {
   late ProviderContainer container;
   late List<AsyncValue<String>> loaded;
 
+  tearDown(() => server.close());
+
   setUp(() {
     server = ForkMapTestServer();
     container = ProviderContainer(overrides: server.overrides);
@@ -106,5 +108,46 @@ void main() {
 
     expect(server.mapRequestHeaders, [<String, String>{}]);
     container.dispose();
+  });
+
+  test('follows the custom headers when they change while a map is open', () async {
+    server.headers = const {'X-Proxy-Auth': 'first'};
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
+
+    server.headerChanges.add(const {'X-Proxy-Auth': 'second'});
+    await pumpEventQueue();
+    server.headerChanges.add(const {});
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'first'},
+      {'X-Proxy-Auth': 'second'},
+      <String, String>{},
+    ]);
+    container.dispose();
+  });
+
+  test('keeps changed custom headers from the map when a style is on another host', () async {
+    server.headers = const {'X-Proxy-Auth': 'first'};
+    loadStyles(['/fork/map/light.json', 'https://tiles.example.org/dark.json']);
+
+    server.headerChanges.add(const {'X-Proxy-Auth': 'second'});
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [<String, String>{}]);
+    container.dispose();
+  });
+
+  test('stops following header changes once the map state is gone', () async {
+    server.headers = const {'X-Proxy-Auth': 'first'};
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
+    container.dispose();
+
+    server.headerChanges.add(const {'X-Proxy-Auth': 'second'});
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'first'},
+    ]);
   });
 }
