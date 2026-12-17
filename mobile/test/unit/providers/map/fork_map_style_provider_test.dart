@@ -8,12 +8,14 @@ import 'package:immich_mobile/providers/map/fork_map_style.provider.dart';
 import 'fork_map_test_server.dart';
 
 AsyncValue<String> _valueFor(String style, ProviderContainer container, List<AsyncValue<String>> loaded) =>
-    container.read(Provider((ref) => forkMapStyleLoader(ref)(style, loaded.add)));
+    container.read(Provider((ref) => forkMapStyleLoader(ref, [style])(style, loaded.add)));
 
 void main() {
   late ForkMapTestServer server;
   late ProviderContainer container;
   late List<AsyncValue<String>> loaded;
+
+  tearDown(() => server.close());
 
   setUp(() {
     server = ForkMapTestServer();
@@ -68,5 +70,102 @@ void main() {
     await pumpEventQueue();
 
     expect(loaded, isEmpty);
+  });
+
+  void loadStyles(List<String> styles) => container.read(
+    Provider((ref) {
+      final load = forkMapStyleLoader(ref, styles);
+      for (final style in styles) {
+        load(style, loaded.add);
+      }
+    }),
+  );
+
+  test('gives the map the custom headers when every style comes from the connected server', () {
+    server.headers = const {'X-Proxy-Auth': 'secret'};
+
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'secret'},
+    ]);
+    container.dispose();
+  });
+
+  test('keeps the custom headers from the map when one style is on another host', () {
+    server.headers = const {'X-Proxy-Auth': 'secret'};
+
+    loadStyles(['/fork/map/light.json', 'https://tiles.example.org/dark.json']);
+
+    expect(server.mapRequestHeaders, [<String, String>{}]);
+    container.dispose();
+  });
+
+  test('keeps the custom headers from the map when every style is on another host', () {
+    server.headers = const {'X-Proxy-Auth': 'secret'};
+
+    loadStyles(['https://tiles.example.org/light.json', 'https://tiles.example.org/dark.json']);
+
+    expect(server.mapRequestHeaders, [<String, String>{}]);
+    container.dispose();
+  });
+
+  test('follows the custom headers when they change while a map is open', () async {
+    server.headers = const {'X-Proxy-Auth': 'first'};
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
+
+    server.headerChanges.add(const {'X-Proxy-Auth': 'second'});
+    await pumpEventQueue();
+    server.headerChanges.add(const {});
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'first'},
+      {'X-Proxy-Auth': 'second'},
+      <String, String>{},
+    ]);
+    container.dispose();
+  });
+
+  test('keeps changed custom headers from the map when a style is on another host', () async {
+    server.headers = const {'X-Proxy-Auth': 'first'};
+    loadStyles(['/fork/map/light.json', 'https://tiles.example.org/dark.json']);
+
+    server.headerChanges.add(const {'X-Proxy-Auth': 'second'});
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [<String, String>{}]);
+    container.dispose();
+  });
+
+  test('stops following header changes once the map state is gone', () async {
+    server.headers = const {'X-Proxy-Auth': 'first'};
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
+    container.dispose();
+
+    server.headerChanges.add(const {'X-Proxy-Auth': 'second'});
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'first'},
+    ]);
+  });
+
+  test('takes the custom headers back before the map gets a server style that loads from another host', () async {
+    server.files['/fork/map/light.json'] = {
+      ...forkTestStyle('/fork/map/countries.json'),
+      'glyphs': 'https://fonts.example.org/{fontstack}/{range}.pbf',
+    };
+    server.headers = const {'X-Proxy-Auth': 'secret'};
+
+    loadStyles(['/fork/map/light.json', '/fork/map/dark.json']);
+    await pumpEventQueue();
+
+    expect(server.mapRequestHeaders, [
+      {'X-Proxy-Auth': 'secret'},
+      <String, String>{},
+    ]);
+    expect(loaded.where((style) => style.hasValue), hasLength(2));
+    container.dispose();
   });
 }
