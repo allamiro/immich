@@ -25230,7 +25230,7 @@
           "FileMigrationQueueAll",
           "LibraryDeleteCheck",
           "LibraryDelete",
-          "LibraryRemoveAsset",
+          "LibraryOfflineAssets",
           "LibrarySyncFilesQueueAll",
           "LibrarySyncFiles",
           "LibraryScanQueueAll",
