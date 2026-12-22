@@ -9,6 +9,18 @@ from
 where
   "sessionId" = $1
 
+-- SyncCheckpointRepository.getOldest
+select
+  "createdAt"
+from
+  "session_sync_checkpoint"
+where
+  "sessionId" = $1
+order by
+  "createdAt" asc
+limit
+  $2
+
 -- SyncCheckpointRepository.deleteAll
 delete from "session_sync_checkpoint"
 where
