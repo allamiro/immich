@@ -1001,6 +1001,7 @@ export type AlbumResponseDto = {
     albumUsers: AlbumUserResponseDto[];
     /** Number of assets */
     assetCount: number;
+    /** Only returned when retrieving a single album. Use the album contributions endpoint instead. */
     contributorCounts?: ContributorCountResponseDto[];
     /** Creation date */
     createdAt: string;
@@ -1102,6 +1103,12 @@ export type AlbumMoveAssetsDto = {
 export type AlbumMoveFromTimelineDto = {
     /** Asset IDs */
     assetIds: string[];
+};
+export type AlbumContributionResponseDto = {
+    /** Number of assets the user added to the album */
+    assetCount: number;
+    /** User ID */
+    userId: string;
 };
 export type MapMarkerResponseDto = {
     /** City name */
@@ -1369,7 +1376,7 @@ export type ExifResponseDto = {
     orientation?: string | null;
     /** Projection type */
     projectionType?: string | null;
-    /** Rating */
+    /** Rating in range [1-5] (starred), -1 (rejected), or null (unrated) */
     rating?: number | null;
     /** State/province name */
     state?: string | null;
@@ -4908,6 +4915,19 @@ export function moveTimelineAssetsToAlbum({ id, albumMoveFromTimelineDto }: {
         method: "PUT",
         body: albumMoveFromTimelineDto
     })));
+}
+/**
+ * Retrieve album contributions
+ */
+export function getAlbumContributions({ id }: {
+    id: string;
+}, opts?: Oazapfts.RequestOpts) {
+    return oazapfts.ok(oazapfts.fetchJson<{
+        status: 200;
+        data: AlbumContributionResponseDto[];
+    }>(`/albums/${encodeURIComponent(id)}/contributions`, {
+        ...opts
+    }));
 }
 /**
  * Delete an album if it is empty

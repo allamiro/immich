@@ -1,9 +1,13 @@
-import { calcNewDate, getPreferredTimeZone, getTimezones, toIsoDate } from '#lib/modals/timezone-utils.ts';
-import { DateTime } from 'luxon';
+import { getPreferredTimeZone, getTimezones, toZonedDateTime } from '#lib/modals/timezone-utils.ts';
+import { DateTime, Settings } from 'luxon';
 
-const berlin = (date: string) => getTimezones(date).find((zone) => zone.value === 'Europe/Berlin')!;
+const berlin = (date: string) => getTimezones(date).find((zone) => zone.value === 'Europe/Berlin');
 
 describe('getPreferredTimeZone', () => {
+  afterEach(() => {
+    Settings.defaultZone = 'system';
+  });
+
   it('prefers the initial time zone with its offset for the date', () => {
     const date = DateTime.fromISO('2024-01-01');
     expect(getPreferredTimeZone(date, 'Europe/Berlin', getTimezones('2024-01-01T00:00:00.000'))).toMatchObject({
@@ -26,12 +30,24 @@ describe('getPreferredTimeZone', () => {
     expect(getPreferredTimeZone(date, 'Europe/Berlin', timezones, tokyo)).toBe(tokyo);
   });
 
-  it('matches zones by the offset they had on that date', () => {
-    const date = DateTime.fromISO('1969-01-15T12:00:00.000+00:00', { setZone: true });
-    const timezones = getTimezones('1969-01-15T12:00:00.000');
-    const sameOffset = timezones.filter((zone) => zone.offsetMinutes === 0).map((zone) => zone.value);
-    expect(sameOffset).not.toContain('Europe/London');
-    expect(getPreferredTimeZone(date, undefined, timezones).offsetMinutes).toBe(0);
+  it('falls back from the selected zone when the time does not exist there', () => {
+    const date = DateTime.fromISO('2024-03-31T02:30:00.000+09:00', { setZone: true });
+    const selected = berlin('2024-01-01T00:00:00.000');
+    const timezones = getTimezones('2024-03-31T02:30:00');
+    expect(getPreferredTimeZone(date, 'Asia/Tokyo', timezones, selected)).toMatchObject({ value: 'Asia/Tokyo' });
+  });
+
+  it('prefers the user zone among zones with the asset offset', () => {
+    Settings.defaultZone = 'Europe/Berlin';
+    const date = DateTime.fromISO('2024-07-01T00:00:00.000+02:00', { setZone: true });
+    const timezones = getTimezones('2024-07-01T00:00:00.000');
+    expect(getPreferredTimeZone(date, undefined, timezones)).toMatchObject({ value: 'Europe/Berlin' });
+  });
+
+  it('otherwise picks the first zone with the asset offset', () => {
+    const date = DateTime.fromISO('2024-07-01T00:00:00.000+02:00', { setZone: true });
+    const timezones = getTimezones('2024-07-01T00:00:00.000');
+    expect(getPreferredTimeZone(date, undefined, timezones)).toMatchObject({ value: 'Africa/Blantyre' });
   });
 
   it('falls back to UTC when nothing matches', () => {
@@ -41,67 +57,61 @@ describe('getPreferredTimeZone', () => {
 
 describe('getTimezones', () => {
   it.each(['2024-01-01T00:00', '2024-01-01T00:00:00', '2024-01-01T00:00:00.000'])(
-    'treats %s as a valid date for every precision a datetime-local input emits',
+    'lists %s for every precision a datetime-local input emits',
     (date) => {
-      expect(berlin(date)).toMatchObject({ valid: true, label: 'Europe/Berlin (+01:00)' });
+      expect(berlin(date)).toMatchObject({ label: 'Europe/Berlin (+01:00)', offsetMinutes: 60 });
     },
   );
 
-  it('marks a time that does not exist in a zone as invalid', () => {
-    expect(getTimezones('2024-03-31T02:30:00').some((zone) => zone.value === 'Europe/Berlin')).toBe(false);
+  it('leaves out a zone in which the time does not exist', () => {
+    expect(berlin('2024-03-31T02:30:00')).toBeUndefined();
   });
 
-  it('labels a zone with the offset it is saved with on that date', () => {
-    const date = '1969-01-15T12:00:00.000';
-    const london = getTimezones(date).find((zone) => zone.value === 'Europe/London')!;
-    expect(london).toMatchObject({ offsetMinutes: 60, label: 'Europe/London (+01:00)' });
-    expect(toIsoDate(date, london)).toBe('1969-01-15T12:00:00.000+01:00');
+  it('sorts by offset then name', () => {
+    expect(
+      getTimezones('2024-07-01T00:00:00.000')
+        .slice(0, 4)
+        .map((zone) => zone.label),
+    ).toEqual([
+      'Pacific/Midway (-11:00)',
+      'Pacific/Niue (-11:00)',
+      'Pacific/Pago_Pago (-11:00)',
+      'Pacific/Honolulu (-10:00)',
+    ]);
   });
 
-  it('labels a zone that used local mean time on that date with its current offset', () => {
-    const date = '1850-01-15T11:22:00.000';
-    const rome = getTimezones(date).find((zone) => zone.value === 'Europe/Rome')!;
-    expect(rome).toMatchObject({ offsetMinutes: 60, label: 'Europe/Rome (+01:00)' });
-    expect(toIsoDate(date, rome)).toBe('1850-01-15T11:22:00.000+01:00');
-  });
-});
-
-describe('toIsoDate', () => {
-  it('keeps the local time and applies the zone offset', () => {
-    expect(toIsoDate('2024-01-01T00:00:00.000', berlin('2024-01-01T00:00:00.000'))).toBe(
-      '2024-01-01T00:00:00.000+01:00',
-    );
-  });
-
-  it('applies the daylight saving offset', () => {
-    expect(toIsoDate('2024-07-01T00:00:00.000', berlin('2024-07-01T00:00:00.000'))).toBe(
-      '2024-07-01T00:00:00.000+02:00',
-    );
-  });
-
-  it('applies the offset the zone had on that date', () => {
-    const date = '1990-03-15T15:58:00.000';
-    const vincennes = getTimezones(date).find((zone) => zone.value === 'America/Indiana/Vincennes')!;
-    expect(toIsoDate(date, vincennes)).toBe('1990-03-15T15:58:00.000-05:00');
-  });
-
-  it('applies the current offset when the zone used local mean time on that date', () => {
-    const date = '1850-01-15T11:22:00.000';
-    const rome = getTimezones(date).find((zone) => zone.value === 'Europe/Rome')!;
-    expect(toIsoDate(date, rome)).toBe('1850-01-15T11:22:00.000+01:00');
+  it('returns no zones for an empty date', () => {
+    expect(getTimezones('')).toEqual([]);
   });
 });
 
-describe('calcNewDate', () => {
+describe('toZonedDateTime', () => {
   it.each([
-    ['2024-01-01T00:00:00.000+01:00', 0, undefined, '2024-01-01T00:00:00.000'],
-    ['2024-01-01T04:00:00.000+05:00', 0, undefined, '2024-01-01T04:00:00.000'],
-    ['2024-01-01T00:00:00.000+00:00', 0, 'Europe/Berlin', '2024-01-01T01:00:00.000'],
-    ['2024-07-01T00:00:00.000+00:00', 0, 'Europe/Berlin', '2024-07-01T02:00:00.000'],
-    ['2024-01-01T00:00:00.000+01:00', 1440, undefined, '2024-01-02T00:00:00.000'],
-    ['2024-01-01T00:00:00.000+01:00', -1440, undefined, '2023-12-31T00:00:00.000'],
-    ['2024-01-01T00:00:00.000-01:00', -1440, 'America/Anchorage', '2023-12-30T16:00:00.000'],
-  ])('%s shifted by %i minutes in %s is %s', (timestamp, duration, timezone, expected) => {
-    expect(calcNewDate(DateTime.fromISO(timestamp, { setZone: true }), duration, timezone)).toBe(expected);
+    ['2024-01-01T00:00:00.000', '2024-01-01T00:00:00.000+01:00'],
+    ['2024-07-01T00:00:00.000', '2024-07-01T00:00:00.000+02:00'],
+  ])('keeps the local time %s and applies the zone offset', (date, expected) => {
+    expect(toZonedDateTime(date, 'Europe/Berlin').toISO()).toBe(expected);
+  });
+
+  it.each([
+    ['America/St_Johns', '2024-01-01T12:00:00.000', '2024-01-01T12:00:00.000-03:30'],
+    ['America/St_Johns', '2024-07-01T12:00:00.000', '2024-07-01T12:00:00.000-02:30'],
+    ['Pacific/Marquesas', '2024-01-01T12:00:00.000', '2024-01-01T12:00:00.000-09:30'],
+    ['Australia/Darwin', '2024-01-01T12:00:00.000', '2024-01-01T12:00:00.000+09:30'],
+  ])('handles the half-hour offset of %s on %s', (zone, date, expected) => {
+    expect(toZonedDateTime(date, zone).toISO()).toBe(expected);
+  });
+
+  it('uses the offset the zone had on that date', () => {
+    const date = toZonedDateTime('1990-03-15T15:58:00.000', 'America/Indiana/Vincennes');
+    expect(date.toISO()).toBe('1990-03-15T15:58:00.000-05:00');
+  });
+
+  it.each([
+    ['Europe/Rome', '1850-04-27T11:22:00.000', '1850-04-27T11:22:00.000+02:00'],
+    ['America/Caracas', '2010-06-01T12:00:00.000', '2010-06-01T12:00:00.000-04:00'],
+    ['Asia/Singapore', '1975-06-01T12:00:00.000', '1975-06-01T12:00:00.000+08:00'],
+  ])('uses the current offset in %s when exiftool rejects the historical one', (zone, date, expected) => {
+    expect(toZonedDateTime(date, zone).toISO()).toBe(expected);
   });
 });

@@ -1,6 +1,7 @@
 import { getActivitiesQuery, getActivityStatisticsQuery, getMyLikeQuery } from '#lib/queries/activity.query.ts';
 import { getAlbumPlacesQuery } from '#lib/queries/album-place.query.ts';
 import {
+  getAlbumContributionsQuery,
   getAlbumInfoQuery,
   getAlbumMapMarkersQuery,
   getAlbumQuery,
@@ -71,7 +72,6 @@ import {
 import {
   getAboutInfoQuery,
   getServerConfigQuery,
-  getServerFeaturesQuery,
   getServerStatisticsQuery,
   getServerVersionQuery,
   getStorageQuery,
@@ -136,6 +136,7 @@ const queries: Record<string, QueryFactory> = {
   getAlbumStatisticsQuery: () => getAlbumStatisticsQuery(),
   getAlbumPlacesQuery: () => getAlbumPlacesQuery(),
   getAlbumInfoQuery: () => getAlbumInfoQuery(id),
+  getAlbumContributionsQuery: () => getAlbumContributionsQuery(id),
   getAlbumMapMarkersQuery: () => getAlbumMapMarkersQuery(id),
   getApiKeysQuery: () => getApiKeysQuery(),
   searchMemoriesQuery: () => searchMemoriesQuery({ isSaved: true }),
@@ -194,7 +195,6 @@ const queries: Record<string, QueryFactory> = {
   getVersionHistoryQuery: () => getVersionHistoryQuery(),
   getStorageQuery: () => getStorageQuery(),
   getServerConfigQuery: () => getServerConfigQuery(),
-  getServerFeaturesQuery: () => getServerFeaturesQuery(),
   getSupportedMediaTypesQuery: () => getSupportedMediaTypesQuery(),
   getServerStatisticsQuery: () => getServerStatisticsQuery(),
   getServerVersionQuery: () => getServerVersionQuery(),
