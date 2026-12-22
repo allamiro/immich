@@ -36,6 +36,7 @@
     "search_type_description",
     "sync_upload_album_setting_subtitle",
     "upload_to_immich",
+    "version_announcement_message",
     "welcome_to_immich"
   ],
   "overrides": {
@@ -208,6 +209,10 @@
         "upstream": "Lähetä Immichiin ({count})",
         "value": "Lähetä Allamiro Photosiin ({count})"
       },
+      "version_announcement_message": {
+        "upstream": "Hei! Sovelluksen uusi versio on saatavilla. Käythän vilkaisemassa <link>julkaisun tiedot</link> ja varmistathan, että ohjelman määritykset ovat ajan tasalla. Erityisesti, jos käytössä on Watchtower tai jokin muu mekanismi Immich-sovelluksen automaattista päivitystä varten.",
+        "value": "Hei! Allamiro Photosin uusi versio on saatavilla. Käythän vilkaisemassa <link>julkaisun tiedot</link> ja varmistathan, että ohjelman määritykset ovat ajan tasalla. Erityisesti, jos käytössä on Watchtower tai jokin muu mekanismi Allamiro Photos -sovelluksen automaattista päivitystä varten."
+      },
       "welcome_to_immich": {
         "upstream": "Tervetuloa Immichiin",
         "value": "Tervetuloa Allamiro Photosiin"
@@ -313,6 +318,10 @@
       "sync_upload_album_setting_subtitle": {
         "upstream": "Kreiraj i prenesi svoje fotografije i videozapise u odabrane albume na Immichu",
         "value": "Kreiraj i prenesi svoje fotografije i videozapise u odabrane albume u aplikaciji Allamiro Photos"
+      },
+      "version_announcement_message": {
+        "upstream": "Bok! Dostupna je nova verzija Immicha. Odvojite malo vremena da pročitate <link>bilješke o izdanju</link> kako biste bili sigurni da je vaše postavljanje ažurno kako biste spriječili bilo kakve pogrešne konfiguracije, pogotovo ako koristite WatchTower ili bilo koji mehanizam koji automatski upravlja ažuriranjem vaše instance Immicha.",
+        "value": "Bok! Dostupna je nova verzija aplikacije Allamiro Photos. Odvojite malo vremena da pročitate <link>bilješke o izdanju</link> kako biste bili sigurni da je vaše postavljanje ažurno kako biste spriječili bilo kakve pogrešne konfiguracije, pogotovo ako koristite WatchTower ili bilo koji mehanizam koji automatski upravlja ažuriranjem vaše instance aplikacije Allamiro Photos."
       }
     },
     "hu": {
@@ -498,6 +507,10 @@
         "upstream": "ಇಮ್ಮಿಚ್ ({count}) ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
         "value": "Allamiro Photos ({count}) ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
       },
+      "version_announcement_message": {
+        "upstream": "ನಮಸ್ಕಾರ! ಇಮ್ಮಿಚ್‌ನ ಹೊಸ ಆವೃತ್ತಿ ಲಭ್ಯವಿದೆ. ಯಾವುದೇ ತಪ್ಪು ಸಂರಚನೆಗಳನ್ನು ತಡೆಗಟ್ಟಲು ನಿಮ್ಮ ಸೆಟಪ್ ನವೀಕೃತವಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು, ವಿಶೇಷವಾಗಿ ನೀವು ವಾಚ್‌ಟವರ್ ಅಥವಾ ನಿಮ್ಮ ಇಮ್ಮಿಚ್ ನಿದರ್ಶನವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸುವುದನ್ನು ನಿರ್ವಹಿಸುವ ಯಾವುದೇ ಕಾರ್ಯವಿಧಾನವನ್ನು ಬಳಸುತ್ತಿದ್ದರೆ, ದಯವಿಟ್ಟು <link>release notes</link> ಓದಲು ಸ್ವಲ್ಪ ಸಮಯ ತೆಗೆದುಕೊಳ್ಳಿ.",
+        "value": "ನಮಸ್ಕಾರ! Allamiro Photos‌ನ ಹೊಸ ಆವೃತ್ತಿ ಲಭ್ಯವಿದೆ. ಯಾವುದೇ ತಪ್ಪು ಸಂರಚನೆಗಳನ್ನು ತಡೆಗಟ್ಟಲು ನಿಮ್ಮ ಸೆಟಪ್ ನವೀಕೃತವಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು, ವಿಶೇಷವಾಗಿ ನೀವು ವಾಚ್‌ಟವರ್ ಅಥವಾ ನಿಮ್ಮ Allamiro Photos ನಿದರ್ಶನವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸುವುದನ್ನು ನಿರ್ವಹಿಸುವ ಯಾವುದೇ ಕಾರ್ಯವಿಧಾನವನ್ನು ಬಳಸುತ್ತಿದ್ದರೆ, ದಯವಿಟ್ಟು <link>release notes</link> ಓದಲು ಸ್ವಲ್ಪ ಸಮಯ ತೆಗೆದುಕೊಳ್ಳಿ."
+      },
       "welcome_to_immich": {
         "upstream": "ಸ್ವಾಗತ ಇಮ್ಮಿಚ್",
         "value": "ಸ್ವಾಗತ Allamiro Photos"
@@ -599,6 +612,10 @@
       "sync_upload_album_setting_subtitle": {
         "upstream": "Создавать на сервере такие же альбомы, как выбранные на устройстве, и загружать в них фото и видео",
         "value": "Создавать на сервере такие же альбомы, как выбранные на устройстве, и загружать в них фото и видео"
+      },
+      "version_announcement_message": {
+        "upstream": "Здравствуйте! Доступна новая версия приложения. Пожалуйста, прочтите <link>заметки к выпуску</link> и убедитесь, что параметры конфигурации актуальны, дабы избежать ошибок, особенно если используется WatchTower или другой механизм автоматического обновления приложения.",
+        "value": "Здравствуйте! Доступна новая версия Allamiro Photos. Пожалуйста, прочтите <link>заметки к выпуску</link> и убедитесь, что параметры конфигурации актуальны, дабы избежать ошибок, особенно если используется WatchTower или другой механизм автоматического обновления приложения."
       }
     },
     "sl": {
@@ -714,6 +731,10 @@
         "upstream": "இம்மிச்சிற்கு பதிவேற்று ({count})",
         "value": "Allamiro Photos-க்கு பதிவேற்று ({count})"
       },
+      "version_announcement_message": {
+        "upstream": "வணக்கம்! இம்மியின் புதிய பதிப்பு கிடைக்கிறது. எந்தவொரு தவறான கருத்துக்களையும் தடுக்க உங்கள் அமைப்பு புதுப்பித்த நிலையில் இருப்பதை உறுதிசெய்ய <link>வெளியீட்டுக் குறிப்புகள்</link> ஐப் படிக்கச் சிறிது நேரம் ஒதுக்குங்கள், குறிப்பாக நீங்கள் காவற்கோபுரத்தைப் பயன்படுத்தினால் அல்லது உங்கள் இம்மிச் நிகழ்வைத் தானாகவே புதுப்பிப்பதைக் கையாளும் எந்தவொரு பொறிமுறையையும் பயன்படுத்தினால்.",
+        "value": "வணக்கம்! Allamiro Photos-இன் புதிய பதிப்பு கிடைக்கிறது. எந்தவொரு தவறான கருத்துக்களையும் தடுக்க உங்கள் அமைப்பு புதுப்பித்த நிலையில் இருப்பதை உறுதிசெய்ய <link>வெளியீட்டுக் குறிப்புகள்</link> ஐப் படிக்கச் சிறிது நேரம் ஒதுக்குங்கள், குறிப்பாக நீங்கள் காவற்கோபுரத்தைப் பயன்படுத்தினால் அல்லது உங்கள் Allamiro Photos நிகழ்வைத் தானாகவே புதுப்பிப்பதைக் கையாளும் எந்தவொரு பொறிமுறையையும் பயன்படுத்தினால்."
+      },
       "welcome_to_immich": {
         "upstream": "இம்மிச்சிற்கு வருக",
         "value": "Allamiro Photos-க்கு வருக"
@@ -787,6 +808,10 @@
       "upload_to_immich": {
         "upstream": "Immich'e Yükle ({count})",
         "value": "Allamiro Photos'a Yükle ({count})"
+      },
+      "version_announcement_message": {
+        "upstream": "Merhaba! Immich'in yeni bir sürümü mevcut. Lütfen yapılandırmanızın güncel olduğundan emin olmak için <link>sürüm notlarını</link> okumak için biraz zaman ayırın, özellikle WatchTower veya Immich kurulumunuzu otomatik olarak güncelleyen bir mekanizma kullanıyorsanız yanlış yapılandırmaların önüne geçmek adına bu önemlidir.",
+        "value": "Merhaba! Allamiro Photos'un yeni bir sürümü mevcut. Lütfen yapılandırmanızın güncel olduğundan emin olmak için <link>sürüm notlarını</link> okumak için biraz zaman ayırın, özellikle WatchTower veya Allamiro Photos kurulumunuzu otomatik olarak güncelleyen bir mekanizma kullanıyorsanız yanlış yapılandırmaların önüne geçmek adına bu önemlidir."
       },
       "welcome_to_immich": {
         "upstream": "Immich'e hoş geldiniz",
