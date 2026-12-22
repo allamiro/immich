@@ -82,6 +82,9 @@ class _RemoteAlbumBottomSheetState extends ConsumerState<RemoteAlbumBottomSheet>
       maxChildSize: 0.85,
       shouldCloseOnMinExtent: false,
       actions: <ActionColumnButton>[
+        ActionColumnButton(
+          action: MoveToAlbumAction(source: .timeline, albumId: widget.album.id, ownsAlbum: ownsAlbum),
+        ),
         const .new(action: AssetDebugAction(source: .timeline)),
         const .new(action: ShareAction(source: .timeline)),
         const .new(action: ShareLinkAction(source: .timeline)),
@@ -99,9 +102,6 @@ class _RemoteAlbumBottomSheetState extends ConsumerState<RemoteAlbumBottomSheet>
           .new(action: StackAction(source: .timeline)),
         ],
         const .new(action: CleanupLocalAction(source: .timeline)),
-        ActionColumnButton(
-          action: MoveToAlbumAction(source: .timeline, albumId: widget.album.id, ownsAlbum: ownsAlbum),
-        ),
         if (ownsAlbum) ...[
           ActionColumnButton(
             action: RemoveFromAlbumAction(source: .timeline, albumId: widget.album.id),
