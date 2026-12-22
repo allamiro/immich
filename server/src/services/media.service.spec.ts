@@ -1475,7 +1475,7 @@ describe(MediaService.name, () => {
       await sut.handleAssetEditThumbnailGeneration({ id: asset.id });
 
       expect(mocks.media.decodeImage).toHaveBeenCalledWith(extractedBuffer, {
-        profile: Colorspace.Srgb,
+        profile: Colorspace.P3,
         strict: true,
         orientation: 6,
         size: undefined,
@@ -1505,7 +1505,7 @@ describe(MediaService.name, () => {
 
       expect(mocks.media.decodeImage).toHaveBeenCalledOnce();
       expect(mocks.media.decodeImage).toHaveBeenCalledWith(asset.originalPath, {
-        profile: Colorspace.Srgb,
+        profile: Colorspace.P3,
         strict: true,
         size: undefined,
       });
