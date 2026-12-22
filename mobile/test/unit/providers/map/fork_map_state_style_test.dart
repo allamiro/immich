@@ -40,6 +40,8 @@ void main() {
   late ForkMapTestServer server;
   late ProviderContainer container;
 
+  tearDown(() => server.close());
+
   setUp(() {
     serverInfoService = MockServerInfoService();
     server = ForkMapTestServer();
