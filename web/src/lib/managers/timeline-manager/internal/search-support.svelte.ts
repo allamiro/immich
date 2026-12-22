@@ -1,5 +1,5 @@
-import { getOrderingDate, plainDateTimeCompare, type TimelineYearMonth } from '#lib/utils/timeline-util.ts';
-import { AssetOrder, AssetOrderBy, type AssetResponseDto } from '@immich/sdk';
+import { type TimelineYearMonth } from '#lib/utils/timeline-util.ts';
+import { type AssetResponseDto } from '@immich/sdk';
 import { DateTime } from 'luxon';
 import { TimelineManager } from '../timeline-manager.svelte';
 import type { TimelineMonth } from '../timeline-month.svelte';
@@ -124,15 +124,9 @@ export async function retrieveRange(timelineManager: TimelineManager, start: Ass
   if (!endTimelineMonth || !endAsset) {
     return [];
   }
-  const assetOrder: AssetOrder = timelineManager.getAssetOrder();
-  const orderBy: AssetOrderBy = timelineManager.getOrderBy();
-  if (
-    plainDateTimeCompare(
-      assetOrder === AssetOrder.Desc,
-      getOrderingDate(startAsset, orderBy),
-      getOrderingDate(endAsset, orderBy),
-    ) < 0
-  ) {
+  const startPosition = getDisplayPosition(timelineManager, startTimelineMonth, startAsset);
+  const endPosition = getDisplayPosition(timelineManager, endTimelineMonth, endAsset);
+  if (compareDisplayPositions(startPosition, endPosition) > 0) {
     [startAsset, endAsset] = [endAsset, startAsset];
     // eslint-disable-next-line no-useless-assignment
     [startTimelineMonth, endTimelineMonth] = [endTimelineMonth, startTimelineMonth];
@@ -147,10 +141,24 @@ export async function retrieveRange(timelineManager: TimelineManager, start: Ass
   })) {
     range.push(targetAsset);
     if (targetAsset.id === endAsset.id) {
-      break;
+      return range;
     }
   }
-  return range;
+  return [];
+}
+
+function getDisplayPosition(timelineManager: TimelineManager, timelineMonth: TimelineMonth, asset: TimelineAsset) {
+  const timelineDay = timelineMonth.findTimelineDayForAsset(asset);
+  return [
+    timelineManager.months.indexOf(timelineMonth),
+    timelineDay ? timelineMonth.timelineDays.indexOf(timelineDay) : -1,
+    timelineDay ? timelineDay.viewerAssets.findIndex(({ id }) => id === asset.id) : -1,
+  ];
+}
+
+function compareDisplayPositions(a: number[], b: number[]) {
+  const index = a.findIndex((value, i) => value !== b[i]);
+  return index === -1 ? 0 : a[index] - b[index];
 }
 
 export function findTimelineMonthForDate(timelineManager: TimelineManager, targetYearMonth: TimelineYearMonth) {
