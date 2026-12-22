@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:immich_mobile/domain/models/album/album.model.dart';
@@ -75,12 +77,32 @@ void main() {
 
   Finder moveToAlbumButton() => find.widgetWithText(ImmichColumnButton, translations.move_to_album);
 
+  void expectMoveToAlbumLeadsTheRow(WidgetTester tester) {
+    final buttons = find.byType(ImmichColumnButton);
+    final leftEdges = [for (final button in buttons.evaluate()) tester.getTopLeft(find.byWidget(button.widget)).dx];
+
+    expect(leftEdges.length, greaterThan(1));
+    expect(tester.getTopLeft(moveToAlbumButton()).dx, leftEdges.reduce(min));
+  }
+
   group('TimelineMoveToAlbumAction in the selection sheets', () {
     testWidgets('is shown in the sheet of the main timeline', (tester) async {
       await pumpSheet(tester, const GeneralBottomSheet(minChildSize: 0.23));
 
       expect(moveToAlbumButton(), findsOneWidget);
       expect(find.descendant(of: timelineMoveButton(), matching: moveToAlbumButton()), findsOneWidget);
+    });
+
+    testWidgets('comes first in the sheet of the main timeline', (tester) async {
+      await pumpSheet(tester, const GeneralBottomSheet(minChildSize: 0.23));
+
+      expectMoveToAlbumLeadsTheRow(tester);
+    });
+
+    testWidgets('leaves the album to album move first in the album sheet', (tester) async {
+      await pumpSheet(tester, RemoteAlbumBottomSheet(album: album));
+
+      expectMoveToAlbumLeadsTheRow(tester);
     });
 
     for (final origin in [
