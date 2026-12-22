@@ -16,7 +16,7 @@ class MapStateNotifier extends Notifier<MapState> {
 
     final lightStyleUrl = ref.read(serverInfoProvider).serverConfig.mapLightStyleUrl;
     final darkStyleUrl = ref.read(serverInfoProvider).serverConfig.mapDarkStyleUrl;
-    final loadStyle = forkMapStyleLoader(ref);
+    final loadStyle = forkMapStyleLoader(ref, [lightStyleUrl, darkStyleUrl]);
 
     return MapState(
       themeMode: mapConfig.themeMode,
