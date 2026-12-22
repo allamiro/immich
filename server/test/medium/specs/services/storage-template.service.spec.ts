@@ -1,12 +1,12 @@
 import { Kysely } from 'kysely';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { StorageCore } from 'src/cores/storage.core.js';
 import { defaults } from 'src/dtos/config.dto.js';
-import { AssetFileType, AssetPathType, JobStatus } from 'src/enum.js';
+import { AssetFileType, AssetPathType, AssetVisibility, JobStatus } from 'src/enum.js';
 import { AssetJobRepository } from 'src/repositories/asset-job.repository.js';
 import { AssetRepository } from 'src/repositories/asset.repository.js';
 import { ConfigRepository } from 'src/repositories/config.repository.js';
@@ -56,6 +56,74 @@ const setup = async () => {
 const writeFileAt = async (path: string, content: Buffer) => {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, content);
+};
+
+type Context = Awaited<ReturnType<typeof setup>>['ctx'];
+
+const newStoredAsset = async (
+  ctx: Context,
+  {
+    ownerId,
+    path,
+    content,
+    fileCreatedAt,
+    sidecar,
+    isMissing,
+  }: { ownerId: string; path: string; content: string; fileCreatedAt: string; sidecar?: string; isMissing?: boolean },
+) => {
+  const { asset } = await ctx.newAsset({
+    ownerId,
+    originalPath: path,
+    originalFileName: basename(path),
+    checksum: createHash('sha1').update(content).digest(),
+    fileCreatedAt: new Date(fileCreatedAt),
+  });
+  await ctx.newExif({ assetId: asset.id, fileSizeInByte: Buffer.byteLength(content) });
+  if (!isMissing) {
+    await writeFileAt(path, Buffer.from(content));
+  }
+  if (sidecar) {
+    await writeFileAt(`${path}.xmp`, Buffer.from(sidecar));
+    await ctx.newAssetFile({ assetId: asset.id, type: AssetFileType.Sidecar, path: `${path}.xmp` });
+  }
+  return { id: asset.id, content };
+};
+
+const getOriginalPath = async (id: string) => {
+  const { originalPath } = await database
+    .selectFrom('asset')
+    .select('originalPath')
+    .where('id', '=', id)
+    .executeTakeFirstOrThrow();
+  return originalPath;
+};
+
+const getOriginalPaths = (ids: string[]) => Array.fromAsync(ids, (id) => getOriginalPath(id));
+
+const getSidecarPath = async (id: string) => {
+  const { path } = await database
+    .selectFrom('asset_file')
+    .select('path')
+    .where('assetId', '=', id)
+    .where('type', '=', AssetFileType.Sidecar)
+    .executeTakeFirstOrThrow();
+  return path;
+};
+
+const readStored = async (path: string) => (existsSync(path) ? await readFile(path, 'utf8') : 'missing');
+
+const listFiles = async (folder: string) => {
+  const entries = await readdir(folder, { recursive: true, withFileTypes: true });
+  return entries
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name))
+    .toSorted();
+};
+
+const useTemplate = async ({ sut, ctx }: Awaited<ReturnType<typeof setup>>, template: string) => {
+  const newConfig = { ...config, storageTemplate: { ...config.storageTemplate, template } };
+  await ctx.updateConfig(newConfig);
+  sut.onConfigInit({ newConfig });
 };
 
 const getMoves = (entityId: string) =>
@@ -175,6 +243,193 @@ describe(StorageTemplateService.name, () => {
       await expect(getMoves(asset.id)).resolves.toEqual([
         expect.objectContaining({ oldPath, newPath: recordedNewPath }),
       ]);
+    });
+  });
+
+  describe('handleMigration', () => {
+    it('should keep every file with its own asset when two migrations overlap', async () => {
+      const { sut, ctx } = await setup();
+      const { user } = await ctx.newUser();
+      const library = join(mediaLocation, 'library', user.id);
+      const numbers = Array.from({ length: 10 }, (_, index) => index + 1);
+      const moved = [];
+      for (const number of numbers) {
+        moved.push(
+          await newStoredAsset(ctx, {
+            ownerId: user.id,
+            path: join(library, '2023', '2023-09-09', `IMG_${number}.mov`),
+            content: `moved to the day before ${number}`,
+            fileCreatedAt: '2023-09-08T12:00:00.000Z',
+          }),
+        );
+      }
+
+      await Promise.all([sut.handleMigration(), sut.handleMigration()]);
+
+      const later = [];
+      for (const number of numbers) {
+        later.push(
+          await newStoredAsset(ctx, {
+            ownerId: user.id,
+            path: join(mediaLocation, 'upload', user.id, `IMG_${number}.mov`),
+            content: `taken on the later day ${number}`,
+            fileCreatedAt: '2023-09-09T12:00:00.000Z',
+          }),
+        );
+      }
+      await sut.handleMigration();
+      await useTemplate({ sut, ctx }, '{{y}}/{{MM}}/{{dd}}/{{filename}}');
+      await sut.handleMigration();
+
+      const assets = [...moved, ...later];
+      const paths = await getOriginalPaths(assets.map(({ id }) => id));
+      const stored = await Promise.all(paths.map((path) => readStored(path)));
+      expect(stored).toEqual(assets.map(({ content }) => content));
+      expect(paths.toSorted()).toEqual(
+        numbers
+          .flatMap((number) => ['08', '09'].map((day) => join(library, '2023', '09', day, `IMG_${number}.mov`)))
+          .toSorted(),
+      );
+      await expect(listFiles(library)).resolves.toEqual(paths.toSorted());
+    });
+
+    it('should not take the file of another asset that is stored at the same path', async () => {
+      const { sut, ctx } = await setup();
+      const { user } = await ctx.newUser();
+      const path = join(mediaLocation, 'library', user.id, '2023', '2023-09-09', 'IMG_0001.jpg');
+      const lost = await newStoredAsset(ctx, {
+        ownerId: user.id,
+        path,
+        content: 'lost file',
+        fileCreatedAt: '2023-09-09T12:00:00.000Z',
+        isMissing: true,
+      });
+      const present = await newStoredAsset(ctx, {
+        ownerId: user.id,
+        path,
+        content: 'real file',
+        fileCreatedAt: '2023-09-09T12:00:00.000Z',
+      });
+
+      await useTemplate({ sut, ctx }, '{{y}}/{{MM}}/{{filename}}');
+      await sut.handleMigrationSingle({ id: lost.id });
+      await sut.handleMigrationSingle({ id: present.id });
+
+      const newPath = join(mediaLocation, 'library', user.id, '2023', '09', 'IMG_0001.jpg');
+      await expect(getOriginalPath(lost.id)).resolves.toBe(path);
+      await expect(getOriginalPath(present.id)).resolves.toBe(newPath);
+      await expect(readStored(newPath)).resolves.toBe('real file');
+    });
+
+    it('should ignore a stale move whose old path now holds the file of another asset', async () => {
+      const { sut, ctx } = await setup();
+      const { user } = await ctx.newUser();
+      const library = join(mediaLocation, 'library', user.id);
+      const stalePath = join(library, '2023', '2023-09-09', 'IMG_0004.jpg');
+      const moved = await newStoredAsset(ctx, {
+        ownerId: user.id,
+        path: join(library, '2023', '2023-09-08', 'IMG_0004.jpg'),
+        content: 'first',
+        fileCreatedAt: '2023-09-08T12:00:00.000Z',
+      });
+      const other = await newStoredAsset(ctx, {
+        ownerId: user.id,
+        path: stalePath,
+        content: 'other',
+        fileCreatedAt: '2023-09-09T12:00:00.000Z',
+      });
+      await ctx.get(MoveRepository).create({
+        entityId: moved.id,
+        pathType: AssetPathType.Original,
+        oldPath: stalePath,
+        newPath: join(library, '2023', '2023-09-08', 'IMG_0004+1.jpg'),
+      });
+
+      await useTemplate({ sut, ctx }, '{{y}}/{{MM}}/{{dd}}/{{filename}}');
+      await sut.handleMigrationSingle({ id: moved.id });
+      await sut.handleMigrationSingle({ id: other.id });
+
+      const paths = await getOriginalPaths([moved.id, other.id]);
+      expect(paths).toEqual(['08', '09'].map((day) => join(library, '2023', '09', day, 'IMG_0004.jpg')));
+      await expect(Promise.all(paths.map((path) => readStored(path)))).resolves.toEqual(['first', 'other']);
+      await expect(getMoves(moved.id)).resolves.toEqual([]);
+    });
+
+    it('should keep the sidecar next to an original that could not be moved', async () => {
+      const { sut, ctx } = await setup();
+      const { user } = await ctx.newUser();
+      const path = join(mediaLocation, 'upload', user.id, 'aa', 'IMG_0002.jpg');
+      const lost = await newStoredAsset(ctx, {
+        ownerId: user.id,
+        path,
+        content: 'lost file',
+        fileCreatedAt: '2023-09-09T12:00:00.000Z',
+        sidecar: 'sidecar of the lost file',
+        isMissing: true,
+      });
+
+      await sut.handleMigrationSingle({ id: lost.id });
+
+      await expect(getOriginalPath(lost.id)).resolves.toBe(path);
+      await expect(getSidecarPath(lost.id)).resolves.toBe(`${path}.xmp`);
+      await expect(readStored(`${path}.xmp`)).resolves.toBe('sidecar of the lost file');
+    });
+
+    it('should not start a second move for a motion video that is also listed on its own', async () => {
+      const { sut, ctx } = await setup();
+      const { user } = await ctx.newUser();
+      const ids = [];
+      for (let number = 1; number <= 10; number++) {
+        const [still, video] = await Promise.all(
+          ['heic', 'mov'].map((extension) =>
+            newStoredAsset(ctx, {
+              ownerId: user.id,
+              path: join(mediaLocation, 'upload', user.id, String(number), `IMG_${number}.${extension}`),
+              content: `${extension} ${number}`,
+              fileCreatedAt: '2023-09-08T12:00:00.000Z',
+            }),
+          ),
+        );
+        const assets = ctx.get(AssetRepository);
+        await assets.update({ id: still.id, livePhotoVideoId: video.id });
+        await assets.update({ id: video.id, visibility: AssetVisibility.Archive });
+        ids.push(still.id, video.id);
+      }
+
+      await sut.handleMigration();
+
+      const paths = await getOriginalPaths(ids);
+      await expect(listFiles(join(mediaLocation, 'library', user.id))).resolves.toEqual(paths.toSorted());
+      for (const id of ids) {
+        await expect(getMoves(id)).resolves.toEqual([]);
+      }
+    });
+
+    it('should not leave a copy behind on every run when the copied file cannot be finished', async () => {
+      const { sut, ctx } = await setup();
+      const { user } = await ctx.newUser();
+      const path = join(mediaLocation, 'upload', user.id, 'cc', 'IMG_0003.jpg');
+      const asset = await newStoredAsset(ctx, {
+        ownerId: user.id,
+        path,
+        content: 'copied file',
+        fileCreatedAt: '2023-09-09T12:00:00.000Z',
+      });
+      const storage = ctx.get(StorageRepository);
+      vi.spyOn(storage, 'rename').mockRejectedValue(Object.assign(new Error('cross-device'), { code: 'EXDEV' }));
+      vi.spyOn(storage, 'utimes').mockRejectedValue(Object.assign(new Error('not permitted'), { code: 'EPERM' }));
+
+      await sut.handleMigrationSingle({ id: asset.id });
+      await sut.handleMigrationSingle({ id: asset.id });
+      await sut.handleMigrationSingle({ id: asset.id });
+
+      const originalPath = await getOriginalPath(asset.id);
+      await expect(readStored(originalPath)).resolves.toBe('copied file');
+      const files = [
+        ...(await listFiles(join(mediaLocation, 'upload', user.id))),
+        ...(await listFiles(join(mediaLocation, 'library', user.id))),
+      ];
+      expect(files).toEqual([originalPath]);
     });
   });
 });

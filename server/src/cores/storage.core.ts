@@ -29,10 +29,12 @@ export interface MoveRequest {
   pathType: PathType;
   oldPath: string | null;
   newPath: string;
-  assetInfo?: {
-    sizeInBytes: number;
-    checksum: Buffer;
-  };
+  assetInfo?: AssetFileInfo;
+}
+
+export interface AssetFileInfo {
+  sizeInBytes: number;
+  checksum: Buffer;
 }
 
 export type ThumbnailPathEntity = { id: string; ownerId: string };
@@ -195,10 +197,19 @@ export class StorageCore {
     }
   }
 
-  async moveFile(request: MoveRequest) {
+  async moveFile(request: MoveRequest): Promise<boolean> {
     const { entityId, ownerId, pathType, oldPath, newPath, assetInfo } = request;
     if (!oldPath || oldPath === newPath) {
-      return;
+      return true;
+    }
+
+    const { isCurrent, isShared } =
+      pathType === AssetPathType.Original
+        ? await this.moveRepository.getPathClaim(entityId, oldPath)
+        : { isCurrent: true, isShared: false };
+    if (!isCurrent) {
+      this.logger.debug(`Skipping move of ${entityId}, it is no longer stored at ${oldPath}`);
+      return false;
     }
 
     this.ensureFolders(newPath);
@@ -206,37 +217,29 @@ export class StorageCore {
     let move = await this.moveRepository.getByEntity(entityId, pathType);
     if (move) {
       this.logger.log(`Attempting to finish incomplete move: ${move.oldPath} => ${move.newPath}`);
-      const isOldPathExists = await this.storageRepository.checkFileExists(move.oldPath);
-      const isNewPathExists = await this.storageRepository.checkFileExists(move.newPath);
-      const newPathCheck = isNewPathExists ? move.newPath : null;
-      const actualPath = isOldPathExists ? move.oldPath : newPathCheck;
+      const actualPath = await this.findMovedFile(move, { oldPath, isShared, assetInfo });
       if (!actualPath) {
-        this.logger.warn('Unable to complete move. File does not exist at either location.');
-        return;
+        return false;
       }
 
-      const isFileAtNewLocation = actualPath === move.newPath;
-      this.logger.log(`Found file at ${isFileAtNewLocation ? 'new' : 'old'} location`);
-
-      if (
-        isFileAtNewLocation &&
-        assetInfo &&
-        !(await this.verifyNewPathContentsMatchesExpected(move.oldPath, move.newPath, assetInfo))
-      ) {
-        this.logger.fatal(
-          `Skipping move as file verification failed, old file is missing and new file is different to what was expected`,
-        );
-        return;
-      }
-
+      this.logger.log(`Found file at ${actualPath === move.newPath ? 'new' : 'old'} location`);
       move = await this.moveRepository.update(move.id, { id: move.id, oldPath: actualPath, newPath });
     } else {
+      if (isShared && assetInfo) {
+        const isOwnFile =
+          (await this.storageRepository.checkFileExists(oldPath)) && (await this.isExpectedFile(oldPath, assetInfo));
+        if (!isOwnFile) {
+          this.logger.warn(`Skipping move of ${entityId}, the file at ${oldPath} is not its own`);
+          return false;
+        }
+      }
+
       move = await this.moveRepository.create({ entityId, pathType, oldPath, newPath });
     }
 
     if (pathType === AssetPathType.Original && !assetInfo) {
       this.logger.warn(`Unable to complete move. Missing asset info for ${entityId}`);
-      return;
+      return false;
     }
 
     if (move.oldPath !== newPath) {
@@ -248,7 +251,7 @@ export class StorageCore {
           this.logger.warn(
             `Unable to complete move. Error renaming file with code ${error.code} and message: ${error.message}`,
           );
-          return;
+          return false;
         }
         this.logger.debug(`Unable to rename file. Falling back to copy, verify and delete`);
         await this.storageRepository.copyFile(move.oldPath, newPath);
@@ -256,11 +259,12 @@ export class StorageCore {
         if (!(await this.verifyNewPathContentsMatchesExpected(move.oldPath, newPath, assetInfo))) {
           this.logger.warn(`Skipping move due to file size mismatch`);
           await this.storageRepository.unlink(newPath);
-          return;
+          return false;
         }
 
-        const { atime, mtime } = await this.storageRepository.stat(move.oldPath);
-        await this.storageRepository.utimes(newPath, atime, mtime);
+        if (!(await this.copyFileTimes(move.oldPath, newPath))) {
+          return false;
+        }
 
         try {
           await this.storageRepository.unlink(move.oldPath);
@@ -272,12 +276,60 @@ export class StorageCore {
 
     await this.savePath(pathType, entityId, newPath, ownerId);
     await this.moveRepository.delete(move.id);
+    return true;
+  }
+
+  private async findMovedFile(
+    move: { oldPath: string; newPath: string },
+    { oldPath, isShared, assetInfo }: { oldPath: string; isShared: boolean; assetInfo?: AssetFileInfo },
+  ) {
+    const existingPaths = [];
+    for (const path of new Set([oldPath, move.oldPath, move.newPath])) {
+      if (await this.storageRepository.checkFileExists(path)) {
+        existingPaths.push(path);
+      }
+    }
+
+    if (existingPaths.length === 0) {
+      this.logger.warn('Unable to complete move. File does not exist at either location.');
+      return;
+    }
+
+    for (const path of existingPaths) {
+      const isTrusted = !assetInfo || (path === oldPath && !isShared);
+      if (isTrusted || (await this.isExpectedFile(path, assetInfo))) {
+        return path;
+      }
+    }
+
+    this.logger.fatal(
+      `Skipping move as file verification failed, old file is missing and new file is different to what was expected`,
+    );
+  }
+
+  private isExpectedFile(path: string, assetInfo: AssetFileInfo) {
+    return this.verifyNewPathContentsMatchesExpected(path, path, assetInfo, { isChecksumRequired: true });
+  }
+
+  private async copyFileTimes(oldPath: string, newPath: string) {
+    try {
+      const { atime, mtime } = await this.storageRepository.stat(oldPath);
+      await this.storageRepository.utimes(newPath, atime, mtime);
+      return true;
+    } catch (error: any) {
+      this.logger.warn(`Unable to complete move. Error copying file times to ${newPath}: ${error.message}`);
+      if (await this.storageRepository.checkFileExists(oldPath)) {
+        await this.storageRepository.unlink(newPath);
+      }
+      return false;
+    }
   }
 
   private async verifyNewPathContentsMatchesExpected(
     oldPath: string,
     newPath: string,
-    assetInfo?: { sizeInBytes: number; checksum: Buffer },
+    assetInfo?: AssetFileInfo,
+    { isChecksumRequired = false }: { isChecksumRequired?: boolean } = {},
   ) {
     const newStat = await this.storageRepository.stat(newPath);
     const { size: oldPathSize } = assetInfo
@@ -295,7 +347,7 @@ export class StorageCore {
       logger: this.logger,
     };
     const config = await getConfig(repos, { withCache: true });
-    if (assetInfo && config.storageTemplate.hashVerificationEnabled) {
+    if (assetInfo && (isChecksumRequired || config.storageTemplate.hashVerificationEnabled)) {
       const { checksum } = assetInfo;
       const newChecksum = await this.cryptoRepository.hashFile(newPath);
       if (!newChecksum.equals(checksum)) {

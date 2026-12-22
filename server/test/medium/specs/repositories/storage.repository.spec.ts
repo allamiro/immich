@@ -1,5 +1,17 @@
 import { R_OK } from 'node:constants';
-import { chmod, mkdir, mkdtemp, mkdtempDisposable, rename, rm, symlink, utimes, writeFile } from 'node:fs/promises';
+import {
+  chmod,
+  mkdir,
+  mkdtemp,
+  mkdtempDisposable,
+  readdir,
+  rename,
+  rm,
+  rmdir,
+  symlink,
+  utimes,
+  writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
@@ -519,5 +531,35 @@ describe(StorageRepository.name, () => {
         await expect(sut.checkFileExists(join(tempDir.path, 'photo.xmp'), R_OK)).resolves.toBe(false);
       },
     );
+  });
+
+  describe('removeEmptyDirs', () => {
+    it('should finish when another cleanup removes a folder first', async () => {
+      await using root = await mkdtempDisposable(join(tmpdir(), 'immich-empty-dirs-'));
+      const kept = join(root.path, 'kept');
+      const removedFirst = join(root.path, 'removed-first');
+      for (const folder of [kept, removedFirst, join(root.path, 'empty')]) {
+        await mkdir(folder);
+      }
+      await writeFile(join(kept, 'photo.jpg'), 'photo');
+      const removeEmptyDirs = sut.removeEmptyDirs.bind(sut);
+      vitest.spyOn(sut, 'removeEmptyDirs').mockImplementation(async (directory, self) => {
+        if (directory === removedFirst) {
+          await rmdir(directory);
+        }
+        await removeEmptyDirs(directory, self);
+      });
+
+      await sut.removeEmptyDirs(root.path);
+
+      await expect(readdir(root.path)).resolves.toEqual(['kept']);
+      await expect(readdir(kept)).resolves.toEqual(['photo.jpg']);
+    });
+
+    it('should fail when the folder itself is missing', async () => {
+      await using root = await mkdtempDisposable(join(tmpdir(), 'immich-empty-dirs-'));
+
+      await expect(sut.removeEmptyDirs(join(root.path, 'missing'))).rejects.toThrow('ENOENT');
+    });
   });
 });
