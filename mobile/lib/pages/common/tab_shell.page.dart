@@ -16,6 +16,7 @@ import 'package:immich_mobile/providers/infrastructure/readonly_mode.provider.da
 import 'package:immich_mobile/providers/search/search_input_focus.provider.dart';
 import 'package:immich_mobile/providers/tab.provider.dart';
 import 'package:immich_mobile/routing/router.dart';
+import 'package:immich_mobile/widgets/common/beside_navigation_rail.dart';
 
 @RoutePage()
 class TabShellPage extends ConsumerStatefulWidget {
@@ -92,7 +93,7 @@ class _TabShellPageState extends ConsumerState<TabShellPage> {
                     children: [
                       navigationRail(tabsRouter),
                       const VerticalDivider(),
-                      Expanded(child: child),
+                      Expanded(child: BesideNavigationRail(child: child)),
                     ],
                   )
                 : child,

@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/domain/models/album/album.model.dart';
 import 'package:immich_mobile/domain/models/asset/base_asset.model.dart';
 import 'package:immich_mobile/domain/models/config/album_config.dart';
@@ -15,6 +18,7 @@ import 'package:immich_mobile/presentation/widgets/bottom_sheet/general_bottom_s
 import 'package:immich_mobile/presentation/widgets/bottom_sheet/locked_folder_bottom_sheet.widget.dart';
 import 'package:immich_mobile/presentation/widgets/bottom_sheet/partner_detail_bottom_sheet.widget.dart';
 import 'package:immich_mobile/presentation/widgets/bottom_sheet/remote_album_bottom_sheet.widget.dart';
+import 'package:immich_mobile/presentation/widgets/timeline/timeline.state.dart';
 import 'package:immich_mobile/providers/album/album_sort_by_options.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/settings.provider.dart';
@@ -75,12 +79,125 @@ void main() {
 
   Finder moveToAlbumButton() => find.widgetWithText(ImmichColumnButton, translations.move_to_album);
 
+  void expectMoveToAlbumLeadsTheRow(WidgetTester tester) {
+    final buttons = find.byType(ImmichColumnButton);
+    final leftEdges = [for (final button in buttons.evaluate()) tester.getTopLeft(find.byWidget(button.widget)).dx];
+
+    expect(leftEdges.length, greaterThan(1));
+    expect(tester.getTopLeft(moveToAlbumButton()).dx, leftEdges.reduce(min));
+  }
+
+  void useScreen(WidgetTester tester, Size size, {double textScale = 1}) {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = size
+      ..padding = const FakeViewPadding(bottom: 24)
+      ..viewPadding = const FakeViewPadding(bottom: 24);
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  }
+
+  double lowestLabelEdge(WidgetTester tester) {
+    final labels = find.descendant(of: find.byType(ImmichColumnButton), matching: find.byType(Text));
+    return [for (final label in labels.evaluate()) tester.getBottomLeft(find.byWidget(label.widget)).dy].reduce(max);
+  }
+
+  double sheetHeight(WidgetTester tester) => tester.getSize(find.byType(CustomScrollView)).height;
+
+  group('height of the selection sheets', () {
+    const phoneSideways = Size(914, 411);
+    const phoneUpright = Size(411, 914);
+
+    for (final textScale in [1.0, 2.0]) {
+      testWidgets('shows the whole labels in an album on a phone held sideways at text size $textScale', (
+        tester,
+      ) async {
+        useScreen(tester, phoneSideways, textScale: textScale);
+        await pumpSheet(tester, RemoteAlbumBottomSheet(album: album));
+
+        expect(lowestLabelEdge(tester), lessThanOrEqualTo(phoneSideways.height - 24));
+      });
+
+      testWidgets('shows the whole labels in Photos on a phone held sideways at text size $textScale', (tester) async {
+        useScreen(tester, phoneSideways, textScale: textScale);
+        await pumpSheet(tester, const GeneralBottomSheet(minChildSize: 0.23));
+
+        expect(lowestLabelEdge(tester), lessThanOrEqualTo(phoneSideways.height - 24));
+      });
+    }
+
+    testWidgets('stays clear of the gesture bar when the tabs hide its space from the page', (tester) async {
+      useScreen(tester, phoneSideways);
+      await pumpSheet(
+        tester,
+        Builder(
+          builder: (context) => MediaQuery.removePadding(
+            context: context,
+            removeBottom: true,
+            child: const GeneralBottomSheet(minChildSize: 0.23),
+          ),
+        ),
+      );
+
+      expect(lowestLabelEdge(tester), lessThanOrEqualTo(phoneSideways.height - 24));
+    });
+
+    testWidgets('grows past the largest size of the sheet when the labels need it', (tester) async {
+      useScreen(tester, phoneSideways, textScale: 2);
+      await pumpSheet(tester, const LockedFolderBottomSheet());
+
+      expect(lowestLabelEdge(tester), lessThanOrEqualTo(phoneSideways.height - 24));
+    });
+
+    testWidgets('keeps the height in an album on a phone held upright', (tester) async {
+      useScreen(tester, phoneUpright);
+      await pumpSheet(tester, RemoteAlbumBottomSheet(album: RemoteAlbumFactory.create()));
+
+      expect(sheetHeight(tester), moreOrLessEquals(phoneUpright.height * 0.22, epsilon: 0.5));
+    });
+
+    testWidgets('keeps the whole labels while the photos are scrolled on a phone held sideways', (tester) async {
+      useScreen(tester, phoneSideways);
+      await pumpSheet(tester, const ArchiveBottomSheet());
+
+      ProviderScope.containerOf(
+        tester.element(find.byType(ArchiveBottomSheet)),
+      ).read(timelineStateProvider.notifier).setScrolling(true);
+      await tester.pumpAndSettle();
+
+      expect(lowestLabelEdge(tester), lessThanOrEqualTo(phoneSideways.height - 24));
+    });
+
+    testWidgets('fits the labels again after the phone is turned', (tester) async {
+      useScreen(tester, phoneUpright);
+      await pumpSheet(tester, RemoteAlbumBottomSheet(album: RemoteAlbumFactory.create()));
+
+      tester.view.physicalSize = phoneSideways;
+      await tester.pumpAndSettle();
+
+      expect(lowestLabelEdge(tester), lessThanOrEqualTo(phoneSideways.height - 24));
+    });
+  });
+
   group('TimelineMoveToAlbumAction in the selection sheets', () {
     testWidgets('is shown in the sheet of the main timeline', (tester) async {
       await pumpSheet(tester, const GeneralBottomSheet(minChildSize: 0.23));
 
       expect(moveToAlbumButton(), findsOneWidget);
       expect(find.descendant(of: timelineMoveButton(), matching: moveToAlbumButton()), findsOneWidget);
+    });
+
+    testWidgets('comes first in the sheet of the main timeline', (tester) async {
+      await pumpSheet(tester, const GeneralBottomSheet(minChildSize: 0.23));
+
+      expectMoveToAlbumLeadsTheRow(tester);
+    });
+
+    testWidgets('leaves the album to album move first in the album sheet', (tester) async {
+      await pumpSheet(tester, RemoteAlbumBottomSheet(album: album));
+
+      expectMoveToAlbumLeadsTheRow(tester);
     });
 
     for (final origin in [
