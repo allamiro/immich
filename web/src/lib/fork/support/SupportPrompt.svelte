@@ -15,6 +15,8 @@
   let showPanel = $state(false);
   let hoverPanel = $state(false);
   let hoverLink = $state(false);
+  let link = $state<HTMLAnchorElement>();
+  let panel = $state<HTMLDialogElement>();
 
   const updatePreferences = createMutation(() =>
     updateMyPreferencesMutation({ error: { toast: 'errors.error_hiding_buy_button' } }),
@@ -23,6 +25,47 @@
   const onLinkHover = () => {
     showPanel = true;
     hoverLink = true;
+  };
+
+  const dismissPanel = () => {
+    link?.focus();
+    showPanel = false;
+    hoverPanel = false;
+  };
+
+  const getPanelControls = () =>
+    panel?.getClientRects().length ? [...panel.querySelectorAll<HTMLElement>('a, button')] : [];
+
+  const onLinkKeydown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && showPanel) {
+      event.stopPropagation();
+      dismissPanel();
+      return;
+    }
+
+    const firstControl = getPanelControls().at(0);
+    if (event.key === 'Tab' && !event.shiftKey && firstControl) {
+      event.preventDefault();
+      firstControl.focus();
+    }
+  };
+
+  const onPanelKeydown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      dismissPanel();
+      return;
+    }
+
+    const edgeControl = getPanelControls().at(event.shiftKey ? 0 : -1);
+    if (event.key !== 'Tab' || document.activeElement !== edgeControl) {
+      return;
+    }
+
+    link?.focus();
+    if (event.shiftKey) {
+      event.preventDefault();
+    }
   };
 
   const hidePrompt = (always: boolean) => {
@@ -52,6 +95,7 @@
 </script>
 
 <a
+  bind:this={link}
   href={supportUrl}
   target="_blank"
   rel="noopener noreferrer"
@@ -59,6 +103,7 @@
   onmouseleave={() => (hoverLink = false)}
   onfocus={onLinkHover}
   onblur={() => (hoverLink = false)}
+  onkeydown={onLinkKeydown}
   class="mt-2 flex w-full min-w-52 place-content-center place-items-center justify-between rounded-lg border border-immich-primary/20 p-2 shadow-md dark:border-immich-dark-primary/10 dark:bg-immich-dark-primary/10"
 >
   <div class="flex place-content-center place-items-center gap-1">
@@ -74,13 +119,16 @@
 <Portal target="body">
   {#if showPanel}
     <dialog
+      bind:this={panel}
       open
+      aria-labelledby="support-prompt-title"
       class="absolute inset-s-64 bottom-19 hidden w-125 rounded-3xl border border-gray-200 bg-gray-50 px-8 py-6 text-black shadow-2xl sidebar:block dark:border-gray-800 dark:bg-immich-dark-gray dark:text-white"
       transition:fade={{ duration: 150 }}
-      onmouseover={() => (hoverPanel = true)}
+      onmouseenter={() => (hoverPanel = true)}
       onmouseleave={() => (hoverPanel = false)}
-      onfocus={() => (hoverPanel = true)}
-      onblur={() => (hoverPanel = false)}
+      onfocusin={() => (hoverPanel = true)}
+      onfocusout={() => (hoverPanel = false)}
+      onkeydown={onPanelKeydown}
     >
       <div class="flex place-items-center justify-between">
         <Logo variant="icon" size="small" />
@@ -89,14 +137,14 @@
           color="secondary"
           variant="ghost"
           icon={mdiClose}
-          onclick={() => (showPanel = false)}
+          onclick={dismissPanel}
           aria-label={$t('close')}
           size="medium"
           class="text-immich-dark-gray/85 dark:text-immich-gray"
         />
       </div>
 
-      <h1 class="my-3 text-lg font-medium text-primary">
+      <h1 id="support-prompt-title" class="my-3 text-lg font-medium text-primary">
         {$t('support_fork_button', { values: { product: productName } })}
       </h1>
 
