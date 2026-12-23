@@ -1,115 +1,37 @@
+import { exiftoolTimeZoneOffsets } from '#lib/constants.ts';
+import { sortBy } from 'lodash-es';
 import { DateTime, FixedOffsetZone } from 'luxon';
 
 export type ZoneOption = {
   /**
   Timezone name with offset
-  
+
   e.g. Asia/Jerusalem (+03:00)
   */
   label: string;
 
   /**
   Timezone name
-  
+
   e.g. Asia/Jerusalem
   */
   value: string;
 
   /**
   Timezone offset in minutes
-  
+
   e.g. 300
   */
   offsetMinutes: number;
-
-  /**
-  True iff the date is valid
-  
-  Dates may be invalid for various reasons, for example setting a day that does not exist (30 Feb 2024).
-  Due to daylight saving time, 2:30am is invalid for Europe/Berlin on Mar 31 2024.The two following local times
-  are one second apart:
-  
-  - Mar 31 2024 01:59:59 (GMT+0100, unix timestamp 1725058799)
-  - Mar 31 2024 03:00:00 (GMT+0200, unix timestamp 1711846800)
-  
-  Mar 31 2024 02:30:00 does not exist in Europe/Berlin, this is an invalid date/time/time zone combination.
-  */
-  valid: boolean;
 };
 
-const userTimeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;
 const knownTimezones = Intl.supportedValuesOf('timeZone');
 
-const isQuarterHourOffset = (offsetMinutes: number) => offsetMinutes % 15 === 0;
-
-export function getTimezones(selectedDate: string) {
-  return knownTimezones
-    .map((zone) => zoneOptionForDate(zone, selectedDate))
-    .filter((zone) => zone.valid)
-    .sort((zoneA, zoneB) => sortTwoZones(zoneA, zoneB));
-}
-
-function getModernOffsetForZoneAndDate(
-  zone: string,
-  dateString: string,
-): { offsetMinutes: number; offsetFormat: string } {
-  const dt = DateTime.fromISO(dateString, { zone });
-
-  // we determine the *modern* offset for this zone based on its current rules.
-  // To do this, we "move" the date to the current year, keeping the local time components.
-  // This allows Luxon to apply current-year DST rules.
-  const modernYearDt = dt.set({ year: DateTime.now().year });
-
-  // Calculate the offset at that modern year's date.
-  const modernOffsetMinutes = modernYearDt.setZone(zone, { keepLocalTime: true }).offset;
-  const modernOffsetFormat = modernYearDt.setZone(zone, { keepLocalTime: true }).toFormat('ZZ');
-
-  return { offsetMinutes: modernOffsetMinutes, offsetFormat: modernOffsetFormat };
-}
-
-function getSavedOffsetForZoneAndDate(
-  zone: string,
-  dateString: string,
-): { offsetMinutes: number; offsetFormat: string } {
-  const dateTime = DateTime.fromISO(dateString, { zone });
-  if (isQuarterHourOffset(dateTime.offset)) {
-    return { offsetMinutes: dateTime.offset, offsetFormat: dateTime.toFormat('ZZ') };
-  }
-
-  return getModernOffsetForZoneAndDate(zone, dateString);
-}
-
-function zoneOptionForDate(zone: string, date: string) {
-  const { offsetMinutes, offsetFormat: zoneOffsetAtDate } = getSavedOffsetForZoneAndDate(zone, date);
-  // For validity, we still need to check if the exact date/time exists in the *original* timezone.
-  // Use the fact that in DST gaps Luxon advances the missing time by an hour.
-  // Ignore milliseconds:
-  // - milliseconds are not relevant for TZ calculations
-  // - browsers strip insignificant .000 making string comparison with milliseconds more fragile.
-  //
-  // Also, some browsers emit `datetime-local` values without seconds when seconds are 00,
-  // e.g. `2024-01-01T00:00` instead of `2024-01-01T00:00:00.000`.
-  // In that case we must compare with minute precision (otherwise every zone looks "invalid").
-  const dateInTimezone = DateTime.fromISO(date, { zone });
-  const withoutMillis = date.replace(/\.\d+/, '');
-  const hasSeconds = /T\d{2}:\d{2}:\d{2}$/.test(withoutMillis);
-  const compareFormat = hasSeconds ? "yyyy-MM-dd'T'HH:mm:ss" : "yyyy-MM-dd'T'HH:mm";
-  const exists = withoutMillis === dateInTimezone.toFormat(compareFormat);
-  const valid = dateInTimezone.isValid && exists;
-  return {
-    value: zone,
-    offsetMinutes,
-    label: zone + ' (' + zoneOffsetAtDate + ')' + (valid ? '' : ' [invalid date!]'),
-    valid,
-  };
-}
-
-function sortTwoZones(zoneA: ZoneOption, zoneB: ZoneOption) {
-  const offsetDifference = zoneA.offsetMinutes - zoneB.offsetMinutes;
-  if (offsetDifference !== 0) {
-    return offsetDifference;
-  }
-  return zoneA.value.localeCompare(zoneB.value, undefined, { sensitivity: 'base' });
+export function getTimezones(localDateTime: string) {
+  const options = knownTimezones
+    .filter((zone) => existsInZone(localDateTime, zone))
+    .map((zone) => toZoneOption(zone, toZonedDateTime(localDateTime, zone)));
+  return sortBy(options, ['offsetMinutes', 'value']);
 }
 
 /*
@@ -133,37 +55,42 @@ export function getPreferredTimeZone(
   selectedOption?: ZoneOption,
 ) {
   const offset = date.offset;
+  const userTimeZone = DateTime.local().zoneName;
   const previousSelection = timezones.find((item) => item.value === selectedOption?.value);
   const fromInitialTimeZone = timezones.find((item) => item.value === initialTimeZone);
   const sameAsUserTimeZone = timezones.find((item) => item.offsetMinutes === offset && item.value === userTimeZone);
   const firstWithSameOffset = timezones.find((item) => item.offsetMinutes === offset);
-  const utcFallback = {
-    label: 'UTC (+00:00)',
-    offsetMinutes: 0,
-    value: 'UTC',
-    valid: true,
-  };
+  const utcFallback = { label: 'UTC (+00:00)', offsetMinutes: 0, value: 'UTC' };
   return previousSelection ?? fromInitialTimeZone ?? sameAsUserTimeZone ?? firstWithSameOffset ?? utcFallback;
 }
 
-export function toDatetime(selectedDate: string, selectedZone: ZoneOption) {
-  const dateTime = DateTime.fromISO(selectedDate, { zone: selectedZone.value });
-  if (isQuarterHourOffset(dateTime.offset)) {
+export function toZonedDateTime(localDateTime: string, zone: string) {
+  const dateTime = DateTime.fromISO(localDateTime, { zone });
+  if (!dateTime.isValid || exiftoolTimeZoneOffsets.has(dateTime.toFormat('ZZ'))) {
     return dateTime;
   }
 
-  const { offsetMinutes } = getModernOffsetForZoneAndDate(selectedZone.value, selectedDate);
-  return dateTime.setZone(FixedOffsetZone.instance(offsetMinutes), { keepLocalTime: true });
+  // exiftool rejects offsets outside its list, so use the offset the zone has on this day in the current year
+  const currentOffset = dateTime.set({ year: DateTime.now().year }).offset;
+  return dateTime.setZone(FixedOffsetZone.instance(currentOffset), { keepLocalTime: true });
 }
 
-export function toIsoDate(selectedDate: string, selectedZone: ZoneOption) {
-  return toDatetime(selectedDate, selectedZone).toISO({ includeOffset: true })!;
+/*
+ * Dates may be invalid for various reasons, for example setting a day that does not exist (30 Feb 2024).
+ * Due to daylight saving time, 2:30am is invalid for Europe/Berlin on Mar 31 2024. The two following local times
+ * are one second apart:
+ *
+ * - Mar 31 2024 01:59:59 (GMT+0100, unix timestamp 1711846799)
+ * - Mar 31 2024 03:00:00 (GMT+0200, unix timestamp 1711846800)
+ *
+ * Mar 31 2024 02:30:00 does not exist in Europe/Berlin, Luxon moves it forward, so its wall clock differs.
+ */
+function existsInZone(localDateTime: string, zone: string) {
+  const wallClock = DateTime.fromISO(localDateTime, { zone: 'utc' });
+  const zoned = DateTime.fromISO(localDateTime, { zone });
+  return zoned.isValid && zoned.toISO({ includeOffset: false }) === wallClock.toISO({ includeOffset: false });
 }
 
-export const calcNewDate = (timestamp: DateTime, selectedDuration: number, timezone?: string) => {
-  let newDateTime = timestamp.plus({ minutes: selectedDuration });
-  if (timezone) {
-    newDateTime = newDateTime.setZone(timezone);
-  }
-  return newDateTime.toFormat("yyyy-MM-dd'T'HH:mm:ss.SSS");
-};
+function toZoneOption(zone: string, dateTime: DateTime) {
+  return { label: `${zone} (${dateTime.toFormat('ZZ')})`, value: zone, offsetMinutes: dateTime.offset };
+}

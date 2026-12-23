@@ -24,7 +24,7 @@
   import { lang, locale } from '#lib/stores/preferences.store.ts';
   import { groupAssetsByLocalDay } from '#lib/utils/asset-day-groups.ts';
   import { parseUtcDate } from '#lib/utils/date-time.ts';
-  import { isAlbumsRoute, isPeopleRoute } from '#lib/utils/navigation.ts';
+  import { isAlbumsRoute, isLoginRoute, isPeopleRoute } from '#lib/utils/navigation.ts';
   import { toTimelineAsset } from '#lib/utils/timeline-util.ts';
   import {
     AssetOrder,
@@ -135,7 +135,7 @@
     if (shallow && type === 'goto') return;
 
     // Prevent setting previousRoute to the current page.
-    if (from?.url && from.route.id !== page.route.id) {
+    if (from?.url && from.route.id !== page.route.id && !isLoginRoute(from.route.id)) {
       previousRoute = from.url.href;
     }
     const route = from?.route?.id;
