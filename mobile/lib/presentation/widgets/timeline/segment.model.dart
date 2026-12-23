@@ -40,6 +40,8 @@ abstract class Segment {
   }) : gridIndex = firstIndex + 1,
        gridOffset = startOffset + headerExtent + spacing;
 
+  int get columnCount;
+
   bool containsIndex(int index) => firstIndex <= index && index <= lastIndex;
 
   bool isWithinOffset(double offset) => startOffset <= offset && offset <= endOffset;

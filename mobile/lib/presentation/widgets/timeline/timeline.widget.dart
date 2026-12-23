@@ -237,8 +237,7 @@ class _SliverTimelineState extends ConsumerState<_SliverTimeline> with WidgetsBi
     }
 
     final assetIndexInSegment = assetIndex - targetSegment.firstAssetIndex;
-    final columnCount = ref.read(timelineArgsProvider).columnCount;
-    final rowIndexInSegment = (assetIndexInSegment / columnCount).floor();
+    final rowIndexInSegment = (assetIndexInSegment / targetSegment.columnCount).floor();
     final targetRowIndex = targetSegment.firstIndex + 1 + rowIndexInSegment;
     return (
       top: targetSegment.indexToLayoutOffset(targetRowIndex),
@@ -305,8 +304,7 @@ class _SliverTimelineState extends ConsumerState<_SliverTimeline> with WidgetsBi
       final rowIndex = segment.getMinChildIndexForScrollOffset(currentOffset);
       if (rowIndex > segment.firstIndex) {
         final rowIndexInSegment = rowIndex - (segment.firstIndex + 1);
-        final assetsPerRow = ref.read(timelineArgsProvider).columnCount;
-        final assetIndexInSegment = rowIndexInSegment * assetsPerRow;
+        final assetIndexInSegment = rowIndexInSegment * segment.columnCount;
         targetAssetIndex = segment.firstAssetIndex + assetIndexInSegment;
       } else {
         targetAssetIndex = segment.firstAssetIndex;
