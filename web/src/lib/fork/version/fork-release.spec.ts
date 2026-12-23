@@ -40,4 +40,8 @@ describe('fork release links', () => {
     expect(source).not.toContain('version.immich.cloud');
     expect(source).not.toContain('immich-app/immich/releases');
   });
+
+  it("does not sign the announcement with the name of Immich's founder", () => {
+    expect(versionAnnouncementModal).not.toContain('version_announcement_closing');
+  });
 });
