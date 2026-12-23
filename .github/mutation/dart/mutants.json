@@ -718,49 +718,49 @@
           "description": "hides the action when remote assets are selected",
           "edits": [
             {
-              "find": "if (assetIds.isEmpty) {",
-              "replace": "if (assetIds.isNotEmpty) {"
+              "find": "assetIds.isEmpty ? null : assetIds",
+              "replace": "assetIds.isNotEmpty ? null : assetIds"
             }
           ],
           "id": "flip-selection-check",
           "operator": "flip-condition",
-          "scope": "final _stateProvider = Provider.family.autoDispose<List<String>?, _MoveScope>("
+          "scope": "final _stateProvider = Provider.family.autoDispose<List<String>?, ActionSource>("
         },
         {
-          "description": "treats a selection with foreign assets as owned",
+          "description": "offers the action to a viewer of the album instead of an editor",
           "edits": [
             {
-              "find": "assets.owned(userId).length == assets.length",
-              "replace": "assets.owned(userId).length != assets.length"
+              "find": "!canEditAlbum || assetIds == null",
+              "replace": "canEditAlbum || assetIds == null"
             }
           ],
-          "id": "ownership-not-equal",
-          "operator": "swap-equality",
-          "scope": "final _stateProvider = Provider.family.autoDispose<List<String>?, _MoveScope>("
+          "id": "edit-permission-flipped",
+          "operator": "flip-condition",
+          "scope": "ActionItem? create("
         },
         {
-          "description": "requires owning both the album and every selected asset",
+          "description": "hides the action only from a viewer without a selection",
           "edits": [
             {
-              "find": "scope.ownsAlbum || ownsSelectedAssets ? assetIds : null",
-              "replace": "scope.ownsAlbum && ownsSelectedAssets ? assetIds : null"
+              "find": "if (!canEditAlbum || assetIds == null) {",
+              "replace": "if (assetIds == null || (!canEditAlbum && assetIds.isEmpty)) {"
             }
           ],
-          "id": "ownership-and",
+          "id": "edit-permission-and",
           "operator": "logical-operator",
-          "scope": "final _stateProvider = Provider.family.autoDispose<List<String>?, _MoveScope>("
+          "scope": "ActionItem? create("
         },
         {
-          "description": "offers the action without owning the album or the assets",
+          "description": "offers the action to a viewer of the album",
           "edits": [
             {
-              "find": "return scope.ownsAlbum || ownsSelectedAssets ? assetIds : null;",
-              "replace": "return assetIds;"
+              "find": "!canEditAlbum || assetIds == null",
+              "replace": "assetIds == null"
             }
           ],
-          "id": "ownership-ignored",
+          "id": "edit-permission-ignored",
           "operator": "remove-condition",
-          "scope": "final _stateProvider = Provider.family.autoDispose<List<String>?, _MoveScope>("
+          "scope": "ActionItem? create("
         },
         {
           "description": "shows no error when the duplicates check fails",

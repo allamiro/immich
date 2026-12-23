@@ -10,32 +10,23 @@ import 'package:immich_mobile/presentation/widgets/album/move_duplicates_dialog.
 import 'package:immich_mobile/presentation/widgets/bottom_sheet/base_bottom_sheet.widget.dart';
 import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/toast.provider.dart';
-import 'package:immich_mobile/providers/user.provider.dart';
 
-typedef _MoveScope = ({ActionSource source, bool ownsAlbum});
-
-final _stateProvider = Provider.family.autoDispose<List<String>?, _MoveScope>((ref, scope) {
-  final assets = ref.watch(assetsActionProvider(scope.source));
+final _stateProvider = Provider.family.autoDispose<List<String>?, ActionSource>((ref, source) {
+  final assets = ref.watch(assetsActionProvider(source));
   final assetIds = assets.remote().map((asset) => asset.id).toList(growable: false);
-  if (assetIds.isEmpty) {
-    return null;
-  }
-
-  final userId = ref.watch(currentUserProvider)?.id;
-  final ownsSelectedAssets = userId != null && assets.owned(userId).length == assets.length;
-  return scope.ownsAlbum || ownsSelectedAssets ? assetIds : null;
+  return assetIds.isEmpty ? null : assetIds;
 }, dependencies: [assetsActionProvider]);
 
 class MoveToAlbumAction extends AssetActionBuilder {
   final String albumId;
-  final bool ownsAlbum;
+  final bool canEditAlbum;
 
-  const MoveToAlbumAction({required super.source, required this.albumId, required this.ownsAlbum});
+  const MoveToAlbumAction({required super.source, required this.albumId, required this.canEditAlbum});
 
   @override
   ActionItem? create(BuildContext context, WidgetRef ref) {
-    final assetIds = ref.watch(_stateProvider((source: source, ownsAlbum: ownsAlbum)));
-    if (assetIds == null) {
+    final assetIds = ref.watch(_stateProvider(source));
+    if (!canEditAlbum || assetIds == null) {
       return null;
     }
 

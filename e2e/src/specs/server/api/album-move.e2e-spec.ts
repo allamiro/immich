@@ -478,7 +478,7 @@ describe('/albums', () => {
             foreignAsset,
             inTarget,
             trashed,
-            canMove: canEditBoth && (!foreignAsset || !trashed || (source === AlbumUserRole.Owner && inTarget)),
+            canMove: canEditBoth && (!foreignAsset || !trashed || inTarget),
           }));
         }),
       );

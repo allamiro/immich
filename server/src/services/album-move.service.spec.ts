@@ -297,7 +297,7 @@ describe(AlbumMoveService.name, () => {
       expect(mocks.album.moveAssetIds).toHaveBeenCalledWith(source.id, target.id, [asset1.id]);
     });
 
-    it('should skip assets a shared user is not allowed to remove from the source album', async () => {
+    it('should let an editor move an asset of another user that is already in the target album', async () => {
       const user = UserFactory.create();
       const source = AlbumFactory.from().albumUser({ userId: user.id, role: AlbumUserRole.Editor }).build();
       const target = AlbumFactory.from().owner(user).build();
@@ -311,9 +311,9 @@ describe(AlbumMoveService.name, () => {
 
       await expect(
         sut.moveAssets(AuthFactory.create(user), source.id, { targetAlbumId: target.id, assetIds: [asset.id] }),
-      ).resolves.toEqual([{ success: false, id: asset.id, error: BulkIdErrorReason.NO_PERMISSION }]);
+      ).resolves.toEqual([{ success: true, id: asset.id }]);
 
-      expect(mocks.album.moveAssetIds).not.toHaveBeenCalled();
+      expect(mocks.album.moveAssetIds).toHaveBeenCalledExactlyOnceWith(source.id, target.id, [asset.id]);
     });
 
     it('should skip locked assets, like adding them to an album does', async () => {

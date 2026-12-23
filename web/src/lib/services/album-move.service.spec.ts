@@ -605,6 +605,11 @@ describe('getViewerMoveToAlbumAction', () => {
     assetCount: 4,
     albumUsers: factory.albumUsers({ owner: partner, editors: [user] }),
   });
+  const viewedAlbum = factory.album({
+    albumName: 'Viewed',
+    assetCount: 4,
+    albumUsers: factory.albumUsers({ owner: partner, viewers: [user] }),
+  });
   let $t: MessageFormatter;
   let show: MockInstance<typeof modalManager.show>;
   let primary: MockInstance<typeof toastManager.primary>;
@@ -698,15 +703,15 @@ describe('getViewerMoveToAlbumAction', () => {
     expect(offered).toEqual(otherRoutes.map(() => false));
   });
 
-  test('is offered in an album to its owner and to the owner of the asset, not to another member', () => {
+  test('is offered in an album to its owner and editors, not to a viewer', () => {
     signIn();
     openOn('/(user)/albums/[albumId=id]/[[photos=photos]]/[[assetId=id]]');
     const own = factory.asset({ ownerId: user.id });
     const foreign = factory.asset({ ownerId: partner.id });
 
     expect(getViewerMoveToAlbumAction($t, foreign, ownAlbum).$if?.()).toBe(true);
-    expect(getViewerMoveToAlbumAction($t, own, partnerAlbum).$if?.()).toBe(true);
-    expect(getViewerMoveToAlbumAction($t, foreign, partnerAlbum).$if?.()).toBe(false);
+    expect(getViewerMoveToAlbumAction($t, foreign, partnerAlbum).$if?.()).toBe(true);
+    expect(getViewerMoveToAlbumAction($t, own, viewedAlbum).$if?.()).toBe(false);
   });
 
   test('is not offered to a visitor who is not signed in', () => {

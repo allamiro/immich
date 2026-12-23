@@ -54,7 +54,6 @@ export class AlbumMoveService extends BaseService {
     const sourceAlbum = await this.findOrFail(id, auth.user.id);
     const targetAlbum = await this.findOrFail(targetAlbumId, auth.user.id);
 
-    const canAlwaysRemove = await this.checkAccess({ auth, permission: Permission.AlbumDelete, ids: [id] });
     const sourceAssetIds = await this.albumRepository.getAssetIds(id, assetIds);
     const targetAssetIds = await this.albumRepository.getAssetIds(targetAlbumId, [...sourceAssetIds]);
     const shareableAssetIds = await this.checkAccess({ auth, permission: Permission.AssetShare, ids: sourceAssetIds });
@@ -71,9 +70,7 @@ export class AlbumMoveService extends BaseService {
         continue;
       }
 
-      const hasAccess =
-        !lockedAssetIds.has(assetId) &&
-        (shareableAssetIds.has(assetId) || (canAlwaysRemove.has(id) && targetAssetIds.has(assetId)));
+      const hasAccess = !lockedAssetIds.has(assetId) && (shareableAssetIds.has(assetId) || targetAssetIds.has(assetId));
       if (!hasAccess) {
         results.push({ id: assetId, success: false, error: BulkIdErrorReason.NO_PERMISSION });
         continue;
