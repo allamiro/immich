@@ -263,13 +263,16 @@ export class StorageTemplateService extends BaseService {
       }
 
       try {
-        await this.storageCore.moveFile({
+        const isMoved = await this.storageCore.moveFile({
           entityId: id,
           pathType: AssetPathType.Original,
           oldPath,
           newPath,
           assetInfo: { sizeInBytes: fileSizeInByte, checksum },
         });
+        if (!isMoved) {
+          return;
+        }
 
         const sidecarPath = getAssetFile(asset.files, AssetFileType.Sidecar, { isEdited: false })?.path;
         if (sidecarPath) {

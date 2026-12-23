@@ -9,6 +9,21 @@ where
   "entityId" = $1
   and "pathType" = $2
 
+-- MoveRepository.getPathClaim
+select
+  "id",
+  "originalPath"
+from
+  "asset"
+where
+  (
+    "id" = $1
+    or (
+      "libraryId" is null
+      and "originalPath" = $2
+    )
+  )
+
 -- MoveRepository.delete
 delete from "move_history"
 where

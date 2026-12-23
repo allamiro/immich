@@ -24,6 +24,21 @@ export class MoveRepository {
       .executeTakeFirst();
   }
 
+  @GenerateSql({ params: [DummyValue.UUID, DummyValue.STRING] })
+  async getPathClaim(assetId: string, path: string): Promise<{ isCurrent: boolean; isShared: boolean }> {
+    const assets = await this.db
+      .selectFrom('asset')
+      .select(['id', 'originalPath'])
+      .where((eb) =>
+        eb.or([eb('id', '=', assetId), eb.and([eb('libraryId', 'is', null), eb('originalPath', '=', path)])]),
+      )
+      .execute();
+    return {
+      isCurrent: assets.some(({ id, originalPath }) => id === assetId && originalPath === path),
+      isShared: assets.some(({ id }) => id !== assetId),
+    };
+  }
+
   update(id: string, entity: Updateable<MoveTable>) {
     return this.db
       .updateTable('move_history')
