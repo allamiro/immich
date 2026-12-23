@@ -66,7 +66,7 @@ void main() {
     tester
         .state<ScrollableState>(find.descendant(of: find.byType(Timeline), matching: find.byType(Scrollable)).first)
         .position
-        .jumpTo(90000);
+        .jumpTo(50000);
 
     await tester.pump(const Duration(milliseconds: 200));
     await tester.pump();

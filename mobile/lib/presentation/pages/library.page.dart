@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/data/store.dart';
@@ -6,6 +7,7 @@ import 'package:immich_mobile/domain/models/user.model.dart';
 import 'package:immich_mobile/extensions/asyncvalue_extensions.dart';
 import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
+import 'package:immich_mobile/presentation/utils/window_layout.dart';
 import 'package:immich_mobile/presentation/widgets/images/local_album_thumbnail.widget.dart';
 import 'package:immich_mobile/presentation/widgets/images/remote_image_provider.dart';
 import 'package:immich_mobile/presentation/widgets/images/thumbnail.widget.dart';
@@ -50,42 +52,38 @@ class _ActionButtonGrid extends ConsumerWidget {
     return SliverPadding(
       padding: const EdgeInsets.only(left: 16, top: 16, right: 16, bottom: 12),
       sliver: SliverToBoxAdapter(
-        child: Column(
-          children: [
-            Row(
-              children: [
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final buttons = [
+              _ActionButton(
+                icon: Icons.favorite_outline_rounded,
+                onTap: () => context.pushRoute(const FavoriteRoute()),
+                label: context.t.favorites,
+              ),
+              _ActionButton(
+                icon: Icons.archive_outlined,
+                onTap: () => context.pushRoute(const ArchiveRoute()),
+                label: context.t.archived,
+              ),
+              _ActionButton(
+                icon: Icons.link_outlined,
+                onTap: () => context.pushRoute(const SharedLinkRoute()),
+                label: context.t.shared_links,
+              ),
+              if (isTrashEnable)
                 _ActionButton(
-                  icon: Icons.favorite_outline_rounded,
-                  onTap: () => context.pushRoute(const FavoriteRoute()),
-                  label: context.t.favorites,
+                  icon: Icons.delete_outline_rounded,
+                  onTap: () => context.pushRoute(const TrashRoute()),
+                  label: context.t.trash,
                 ),
-                const SizedBox(width: 8),
-                _ActionButton(
-                  icon: Icons.archive_outlined,
-                  onTap: () => context.pushRoute(const ArchiveRoute()),
-                  label: context.t.archived,
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                _ActionButton(
-                  icon: Icons.link_outlined,
-                  onTap: () => context.pushRoute(const SharedLinkRoute()),
-                  label: context.t.shared_links,
-                ),
-                isTrashEnable ? const SizedBox(width: 8) : const SizedBox.shrink(),
-                isTrashEnable
-                    ? _ActionButton(
-                        icon: Icons.delete_outline_rounded,
-                        onTap: () => context.pushRoute(const TrashRoute()),
-                        label: context.t.trash,
-                      )
-                    : const SizedBox.shrink(),
-              ],
-            ),
-          ],
+            ];
+            final buttonsPerRow = constraints.maxWidth >= kExpandedContentWidth ? buttons.length : 2;
+
+            return Column(
+              spacing: 8,
+              children: [for (final row in buttons.slices(buttonsPerRow)) Row(spacing: 8, children: row)],
+            );
+          },
         ),
       ),
     );
@@ -124,6 +122,13 @@ class _ActionButton extends StatelessWidget {
   }
 }
 
+const double _cardSpacing = 8;
+
+double _collectionCardSize(double availableWidth) {
+  final cardsPerRow = availableWidth >= kMediumWindowWidth ? 4 : 2;
+  return (availableWidth - _cardSpacing * (cardsPerRow - 1)) / cardsPerRow;
+}
+
 class _CollectionCards extends StatelessWidget {
   const _CollectionCards();
 
@@ -133,8 +138,8 @@ class _CollectionCards extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16),
       sliver: SliverToBoxAdapter(
         child: Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: _cardSpacing,
+          runSpacing: _cardSpacing,
           children: [
             _PeopleCollectionCard(),
             _PlacesCollectionCard(),
@@ -156,9 +161,7 @@ class _PeopleCollectionCard extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isTablet = constraints.maxWidth > 600;
-        final widthFactor = isTablet ? 0.25 : 0.5;
-        final size = context.width * widthFactor - 20.0;
+        final size = _collectionCardSize(constraints.maxWidth);
 
         return GestureDetector(
           onTap: () => context.pushRoute(const PeopleCollectionRoute()),
@@ -221,9 +224,7 @@ class _PlacesCollectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isTablet = constraints.maxWidth > 600;
-        final widthFactor = isTablet ? 0.25 : 0.5;
-        final size = context.width * widthFactor - 20.0;
+        final size = _collectionCardSize(constraints.maxWidth);
 
         return GestureDetector(
           onTap: () => context.pushRoute(PlaceRoute(currentLocation: null)),
@@ -275,9 +276,7 @@ class _LocalAlbumsCollectionCard extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isTablet = constraints.maxWidth > 600;
-        final widthFactor = isTablet ? 0.25 : 0.5;
-        final size = context.width * widthFactor - 20.0;
+        final size = _collectionCardSize(constraints.maxWidth);
 
         return GestureDetector(
           onTap: () => context.pushRoute(const LocalAlbumsRoute()),
@@ -345,9 +344,7 @@ class _MemoriesCollectionCard extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isTablet = constraints.maxWidth > 600;
-        final widthFactor = isTablet ? 0.25 : 0.5;
-        final size = context.width * widthFactor - 20.0;
+        final size = _collectionCardSize(constraints.maxWidth);
 
         return GestureDetector(
           onTap: () => context.pushRoute(const MemoryListRoute()),
