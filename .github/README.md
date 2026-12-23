@@ -183,7 +183,7 @@ In `docker-compose.yml`, the server image:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.3-fork.1
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.3-fork.2
 ```
 
 In `.env`, the upstream release that fork release is built on:
