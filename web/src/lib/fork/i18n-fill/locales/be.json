@@ -1,0 +1,658 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Гэты параметр зададзены ў файле канфігурацыі"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Гэты параметр зададзены праз пераменную асяроддзя"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "Узровень кадавання"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Больш высокі ўзровень дае меншыя файлы пры той жа якасці, але кадаванне займае больш часу. Не ўплывае на JPEG."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "Высокі"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "Нізкі"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "Максімальны"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "Сярэдні"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Ідэнтыфікатар канфігурацыі"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Неабавязкова. Канфігурацыя Apprise, да якой адносяцца імя карыстальніка і пароль. Не патрэбна для ўваходу адміністратара."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Неабавязкова. Пароль для сервера Apprise API. Можна выкарыстоўваць без імя карыстальніка."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Праверыць злучэнне і захаваць"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Налады сервера Apprise API, які адпраўляе апавяшчэнні на URL-адрасы, уведзеныя карыстальнікамі ў сваіх наладах"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Не ўдалося падключыцца да сервера Apprise, праверце ўведзеныя значэнні"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Падключана да сервера Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Тайм-аўт"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Колькі секунд чакаць адказу сервера Apprise API"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Адрас сервера Apprise API, напрыклад http://apprise:8000 або https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Неабавязкова. Імя карыстальніка для сервера Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Уключыць апавяшчэнні Apprise"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "Адрас у знешнім пастаўшчыку ідэнтыфікацыі, дзе карыстальнік можа кіраваць сваімі наладамі або профілем."
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "Дадатковыя дамены"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "Дадатковыя давераныя дамены (related origin requests). Яны будуць працаваць, толькі калі даступны і дамен ключоў доступу."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "Дамен ключоў доступу"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "Дамен, які выкарыстоўваецца для ключоў доступу (relying party). Пакіньце пустым, каб вызначыць яго з загалоўка Origin. Калі змяніць гэта значэнне, існуючыя ключы доступу перастануць працаваць."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "Уваход з дапамогай ключа доступу"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "Уваход па ключы доступу"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "Кіраванне наладамі ўваходу па ключы доступу"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL-адрас знешняга дамена"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL-адрас для знешніх спасылак, напрыклад https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "Шаблоны сховішча дазваляюць задаць уласную структуру папак на дыску для запампаваных аб’ектаў. Гэта заўсёды можна змяніць пазней."
+  },
+  "admin.transcoding_realtime_description": {
+    "english": "260c5a9e",
+    "value": "Дазваляе транскадаваць відэа ў рэальным часе падчас прайгравання. Дае магчымасць пераключаць якасць, але можа павялічыць затрымку і выклікаць перарывістае прайграванне ў залежнасці ад магчымасцей сервера."
+  },
+  "admin.transcoding_realtime_enabled_description": {
+    "english": "261c2de4",
+    "value": "Калі адключана, сервер не будзе запускаць новыя сеансы транскадавання ў рэальным часе."
+  },
+  "admin.transcoding_realtime_resolutions_description": {
+    "english": "0ddaf8e5",
+    "value": "Раздзяляльнасці, даступныя для транскадавання ў рэальным часе. Больш высокія раздзяляльнасці могуць выклікаць праблемы з прайграваннем, калі сервер не паспявае іх транскадаваць."
+  },
+  "admin.transcoding_realtime_video_codecs_description": {
+    "english": "a6165baa",
+    "value": "Відэакодэкі, даступныя для транскадавання ў рэальным часе. Падчас прайгравання кліенты выберуць найлепшы варыянт, які яны падтрымліваюць. AV1 больш эфектыўны за HEVC, а HEVC — за H.264. Пры выкарыстанні апаратнага паскарэння выбірайце толькі тыя кодэкі, у якія можа кадаваць паскаральнік. Пры праграмным транскадаванні ўлічвайце, што H.264 хутчэйшы за AV1, а AV1 — за HEVC."
+  },
+  "admin.version_check_channel": {
+    "english": "6a7f174d",
+    "value": "Канал выпускаў"
+  },
+  "admin.version_check_channel_description": {
+    "english": "f6053f1a",
+    "value": "Выберыце канал выпускаў, пра версіі якога вы хочаце атрымліваць паведамленні"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "таксама"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Атрымліваць апавяшчэнне Apprise, калі вас дадаюць у абагулены альбом"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Атрымліваць апавяшчэнне Apprise, калі ў абагуленым альбоме з’яўляюцца новыя аб’екты"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Апавяшчэнні Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Адпраўляць на"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Вашы ўласныя URL-адрасы Apprise або тэг, наладжаны адміністратарам. Выберыце тэг са спіса або ўвядзіце яго."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Уключыць апавяшчэнні Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL-адрасы Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Куды адпраўляць вашы апавяшчэнні, напрыклад discord://webhook_id/webhook_token."
+  },
+  "assets_added_to_album_partial_count": {
+    "english": "c1f87f7c",
+    "value": "Дададзена {successCount} з {totalCount} {totalCount, plural, one {аб’екта} few {аб’ектаў} many {аб’ектаў} other {аб’екта}} у альбом"
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, few {#-і} other {#-ы}} дзень нараджэння"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "Дзень нараджэння {name} · {age, plural, one {# год} few {# гады} many {# гадоў} other {# года}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "Не ўдалося ачысціць кэш файлаў"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "Кэш файлаў ачышчаны"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "Людзі распазнаюцца на фота ўсіх удзельнікаў групы"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "Скінуць распазнаванне твараў"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "Скід распазнавання твараў выдаліць усіх людзей для ўсіх карыстальнікаў гэтай групы. Ужо зададзеныя імёны і даты нараджэння будуць страчаны. Вы ўпэўнены, што хочаце працягнуць?"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "Вас запрасілі далучыцца да гэтай групы распазнавання людзей."
+  },
+  "cover": {
+    "english": "63047220",
+    "value": "Запоўніць"
+  },
+  "date_time_original": {
+    "english": "ef9e70f6",
+    "value": "Арыгінальныя дата/час"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "Гэтыя элементы будуць выдалены з праграмы «Фота», але застануцца даступнымі на серверы Immich. Яны будуць у альбоме «Нядаўна выдаленыя» 30 дзён."
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "Выдаліць ключ доступу"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "Вы ўпэўнены, што хочаце выдаліць гэты ключ доступу?"
+  },
+  "duplicate": {
+    "english": "fc330336",
+    "value": "Дубляваць"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "Рэдагаваць ключ доступу"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "Рэдагаваць чалавека"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "Не ўдалося загрузіць рэзервовыя копіі базы даных"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "Немагчыма выйсці з групы распазнавання людзей"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Немагчыма загрузіць тэгі Apprise"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "Немагчыма загрузіць групу распазнавання людзей"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "Схаваныя"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "Схаваць уладальнікаў аб’ектаў"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "Апошняе выкарыстанне"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "шырата, даўгата"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "Выйсці з групы"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "Людзі больш не будуць распазнавацца на фота ўсіх удзельнікаў групы. Вы ўпэўнены, што хочаце працягнуць?"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Уведзены адрас «{from}» перанакіроўвае на «{to}». Хочаце падключыцца да гэтага новага URL-адраса?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "Увайсці з ключом доступу"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "Аднаўленне з рэзервовай копіі"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "База даных будзе адноўлена з апошняй рэзервовай копіі. Вы таксама можаце выбраць іншую."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "Загрузка рэзервовых копій…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "Няма рэзервовых копій базы даных."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "Выбраць іншую рэзервовую копію"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "Рэзервовая копія базы даных"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "Адкуль вы хочаце аднавіць даныя?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "Запампаваць рэзервовую копію"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "Кіраваць людзьмі"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "Дайце іншым карыстальнікам доступ да {count, plural, =1 {гэтага чалавека} other {вашых людзей}} для прагляду або кіравання ад вашага імя. Гэта дзеянне не абагульвае ніякіх аб’ектаў."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "Кіраваць доступам"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "Кіраванне абагульваннем з іншымі карыстальнікамі"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "Кіраванне вашымі ключамі доступу"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {У гэтай вобласці няма фота} other {# фота}}"
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "Бягучыя"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "Паказваць будучыя ўспаміны"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "Будучыя"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Вы ўпэўнены, што хочаце змяніць тэгі выбраных аб’ектаў ({count})?"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count} дададзена ў заблакіраваную папку, некаторыя лакальныя копіі захаваны"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "Новы ключ доступу"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Наладзьце ключ доступу ў браўзеры"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "Без фільтра"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "Няма GPS"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "Абагульвайце свае фота і відэа з іншымі карыстальнікамі"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, =1 {Ключ доступу} other {Ключы доступу}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "Гэты браўзер не падтрымлівае ключы доступу"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Ключы доступу, зарэгістраваныя на серверы Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "Заўвага: выдаленне ключа доступу з сервера Immich не выдаляе яго з вашай прылады"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "Група распазнавання людзей"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "Змяніць толькі для мяне"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "Адзначце, каб прымяніць змяненні толькі для вашага карыстальніка"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "Усе карыстальнікі вашай групы распазнавання людзей ужо маюць доступ да гэтага чалавека."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "Прымяніць змяненні для"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "Даныя якіх людзей абнаўляць, калі вы змяняеце імя або дату нараджэння"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "Усіх з агульным доступам"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "Толькі мяне"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Замацаваць альбом"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Замацаваны альбом"
+  },
+  "plugin_method_filter_type_description": {
+    "english": "da70b62e",
+    "value": "Гэты метад можа фільтраваць падзеі і пры пэўных умовах спыняць выкананне наступных крокаў"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Ключы прадукту падтрымліваюць распрацоўку Immich і даюць вам значок прыхільніка."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Ключы прадукту не ўключаюць FUTO Backups."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "Націскайце клавішы ад 1 да 5, каб хутка ацаніць аб’ект, і 0, каб ачысціць ацэнку"
+  },
+  "recently_added_body": {
+    "english": "361e366f",
+    "value": "Адразу пераходзьце да ўсяго, што вы нядаўна дадалі, на асобнай старонцы."
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "Аб’ект выдалены са стоса"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Ключ доступу выдалены: {name}"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "Нешта пайшло не так, скіньце лакальную базу даных кнопкай ніжэй"
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Замяніць ключ"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Захаваць тэгі"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "Апішыце фота, якое хочаце знайсці, напрыклад «Дзеці скачуць на батуце»"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "Фільтруйце па часе здымкі, выбраўшы гатовы або ўласны дыяпазон дат."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "Фільтруйце па тэгах, якія вы дадалі для ўпарадкавання бібліятэкі."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Выберыце, як Immich разумее ваш пошук: па візуальным змесціве, звестках пра файл або тэксце на відарысе."
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "Выбранае месцазнаходжанне"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "Абагуліць у адказ"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Абагуліць усіх"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "Даць карыстальніку {user} доступ да ўсіх вашых людзей."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Абагуліць журналы"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "Даць доступ карыстальніку"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "Абагулена мной"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "Абагулена з"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "Абагулена ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Прадвызначана паказваць панэль аб’ектаў"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "Паказаць фота ў гэтай вобласці"
+  },
+  "smart_album": {
+    "english": "9fdc2a45",
+    "value": "Разумны альбом"
+  },
+  "some_assets_already_have_a_location_warning": {
+    "english": "57fb6773",
+    "value": "Некаторыя з выбраных аб’ектаў ужо маюць месцазнаходжанне"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "Стос створаны"
+  },
+  "step_details": {
+    "english": "36fdcdcd",
+    "value": "Падрабязнасці кроку"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Спыніць абагульванне гэтага чалавека з гэтым карыстальнікам"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "Выкарыстана {used}"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Перш чым звяртацца ў афіцыйныя каналы падтрымкі Immich, пераканайцеся, што вы выкарыстоўваеце <link>апошнюю версію</link> Immich."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Дадаць/рэдагаваць тэгі"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Поўны шлях: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Назва тэга"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Не можаце знайсці тэг? <link>Стварыце новы.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Тэг ёсць на ўсіх выбраных аб’ектах ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Тэг ёсць на {count} з {total} выбраных аб’ектаў"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Пры перацягванні паласы прагортваць бесперапынна, а не пераскокваць па месяцах"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Плаўнае прагортванне хронікі"
+  },
+  "trigger_asset_metadata_extraction": {
+    "english": "5ac24545",
+    "value": "Выманне метаданых аб’екта"
+  },
+  "trigger_asset_metadata_extraction_description": {
+    "english": "d619e722",
+    "value": "Спрацоўвае пасля вымання метаданых EXIF з аб’екта"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Распазнаванне тэксту аб’екта (OCR)"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Спрацоўвае пасля распазнавання тэксту (OCR) на аб’екце"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Аб’екту дададзены тэг"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Спрацоўвае пры дадаванні тэга да аб’екта"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Адмацаваць альбом"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Паказаць больш"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Чаканне ключа доступу…"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Вядзенне журнала для гэтага сцэнарыя зараз адключана."
+  }
+}

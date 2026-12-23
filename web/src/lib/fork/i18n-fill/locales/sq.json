@@ -1,0 +1,3510 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Ky cilësim është vendosur përmes një skedari konfigurimi"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Ky cilësim është vendosur përmes variablës së mjedisit"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "Përpjekja"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Një përpjekje më e lartë prodhon skedarë më të vegjël me të njëjtën cilësi, por kodimi zgjat më shumë. Kjo nuk ka efekt te JPEG."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "E lartë"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "E ulët"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "Maksimale"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "Mesatare"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID e konfigurimit"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Opsionale. Konfigurimi Apprise të cilit i përkasin emri i përdoruesit dhe fjalëkalimi. Nuk nevojitet për hyrjen si administrator."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Opsionale. Fjalëkalimi për serverin Apprise API. Mund të përdoret edhe pa emër përdoruesi."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testo lidhjen dhe ruaj"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Cilësimet për serverin Apprise API, që dërgon njoftime te URL-të që përdoruesit vendosin në cilësimet e tyre"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Nuk u lidh dot me serverin Apprise, kontrollo vlerat e tua"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "U lidh me serverin Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Koha maksimale e pritjes"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Sekondat e pritjes për serverin Apprise API para se të ndërpritet përpjekja"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adresa e serverit Apprise API, për shembull http://apprise:8000 ose https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opsionale. Emri i përdoruesit për serverin Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Aktivizo njoftimet Apprise"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "Domene shtesë"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "Domene shtesë të besuara (related origin requests). Këto funksionojnë vetëm nëse edhe domeni i çelësave të kalimit është i arritshëm."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "Domeni i çelësave të kalimit"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "Domeni i përdorur për çelësat e kalimit (relying party). Lëre bosh për ta nxjerrë nga header-i origin. Nëse e ndryshon këtë vlerë, çelësat ekzistues të kalimit nuk do të funksionojnë më."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "Hyr me çelës kalimi"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "Hyrja me çelës kalimi"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "Menaxho cilësimet e hyrjes me çelës kalimi"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL-ja e domenit të jashtëm"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL-ja e përdorur për lidhjet e jashtme, p.sh. https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "Shabllonet e ruajtjes të lejojnë të përcaktosh një strukturë të personalizuar dosjesh në disk për asetet e ngarkuara. Kjo mund të ndryshohet kurdo më vonë."
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "I personalizuar"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "Ndërto strukturën tënde të dosjeve me variablat e shabllonit"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "Rendit skedarët në dosje sipas vitit, muajit dhe ditës"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "Pa shabllon"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "Mbaj strukturën e dosjeve që Immich përdor si parazgjedhje"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "Variablat e shabllonit"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "njihet edhe si"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Merr njoftim Apprise kur shtohesh në një album të ndarë"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Merr njoftim Apprise kur një album i ndarë ka asete të reja"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Njoftimet Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Dërgo te"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "URL-të e tua Apprise, ose një etiketë e krijuar nga administratori. Zgjidh një etiketë nga lista ose shkruaje vetë."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Aktivizo njoftimet Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL-të Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Ku të dërgohen njoftimet e tua, për shembull discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "Ditëlindja e {age, selectordinal, =4 {#-t} =24 {#-t} =34 {#-t} =44 {#-t} =54 {#-t} =64 {#-t} =74 {#-t} =84 {#-t} =94 {#-t} one {#-rë} other {#-të}}"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "Ditëlindja e {name}"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "Ditëlindja e {name} · {age, plural, one {# vjeç} other {# vjeç}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "Pastrimi i memories së skedarëve dështoi"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "Memoria e skedarëve u pastrua"
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "Fshi çelësin e kalimit"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "Je i sigurt që dëshiron të fshish këtë çelës kalimi?"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "Modifiko çelësin e kalimit"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "Modifiko personin"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "Ngarkimi i kopjeve rezervë të bazës së të dhënave dështoi"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Nuk arrihet të ngarkohen etiketat Apprise"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "I fshehur"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "Përdorur së fundmi"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "gjerësia, gjatësia gjeografike"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Adresa që vendose, \"{from}\", të ridrejtoi te \"{to}\". Dëshiron të lidhesh me këtë URL të re?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "Hyr me çelës kalimi"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "Po rikthehet nga kopja rezervë"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "Baza jote e të dhënave do të rikthehet nga kopja rezervë më e fundit. Mund të zgjedhësh edhe një tjetër."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "Po ngarkohen kopjet rezervë…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "Nuk ka kopje rezervë të bazës së të dhënave."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "Zgjidh një kopje tjetër rezervë"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "Kopje rezervë e bazës së të dhënave"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "Nga ku dëshiron ta bësh rikthimin?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "Ngarko një kopje rezervë"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "Menaxho personat"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "Jepu përdoruesve të tjerë akses te {count, plural, one {ky person, që ta shohin ose ta menaxhojnë} other {personat e tu, që t'i shohin ose t'i menaxhojnë}} në emrin tënd. Ky veprim nuk ndan asnjë aset."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "Menaxho aksesin"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "Menaxho çelësat e tu të kalimit"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {Nuk ka foto në këtë zonë} one {# foto} other {# foto}}"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "Media"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "Shfaq vetëm fotot ose videot nga biblioteka jote."
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "Aktuale"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "Shfaq kujtimet e ardhshme"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "Të ardhshme"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Je i sigurt që dëshiron të modifikosh etiketat e {count} aseteve të përzgjedhura?"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count} u shtuan te dosja e kyçur, disa kopje lokale u mbajtën"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# person} other {# persona}}"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "Çelës i ri kalimi"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Konfiguro çelësin tënd të kalimit në shfletues"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "Pa filtër"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "Pa GPS"
+  },
+  "oauth": {
+    "english": "22077a14",
+    "value": "OAuth"
+  },
+  "obtainium_configurator": {
+    "english": "92e3354a",
+    "value": "Konfiguruesi i Obtainium"
+  },
+  "obtainium_configurator_instructions": {
+    "english": "55b5dbc3",
+    "value": "Përdor Obtainium për të instaluar dhe përditësuar aplikacionin Android drejtpërdrejt nga versionet e Immich në GitHub. Krijo një çelës API dhe zgjidh një variant për të krijuar lidhjen tënde të konfigurimit për Obtainium"
+  },
+  "ocr": {
+    "english": "f421768f",
+    "value": "OCR"
+  },
+  "ocr_body": {
+    "english": "f8bd0e05",
+    "value": "Tani Immich lexon tekstin brenda fotove të tua, kështu që mund t'i kërkosh sipas asaj që shkruhet në to."
+  },
+  "ocr_title": {
+    "english": "852395bb",
+    "value": "Kërko tekst në fotot e tua"
+  },
+  "official_immich_resources": {
+    "english": "512fb9aa",
+    "value": "Burimet zyrtare të Immich"
+  },
+  "offset": {
+    "english": "8995c7ea",
+    "value": "Kompensimi"
+  },
+  "oldest_first": {
+    "english": "e606cbf0",
+    "value": "Më të vjetrat të parat"
+  },
+  "on_this_device": {
+    "english": "28e7f8a6",
+    "value": "Në këtë pajisje"
+  },
+  "onboarding": {
+    "english": "f3963338",
+    "value": "Konfigurimi fillestar"
+  },
+  "onboarding_locale_description": {
+    "english": "d15c6e91",
+    "value": "Zgjidh gjuhën tënde të preferuar. Mund ta ndryshosh më vonë te cilësimet."
+  },
+  "onboarding_privacy_description": {
+    "english": "d5a3da69",
+    "value": "Veçoritë e mëposhtme (opsionale) mbështeten në shërbime të jashtme dhe mund të çaktivizohen në çdo kohë te cilësimet."
+  },
+  "onboarding_server_welcome_description": {
+    "english": "2aab9171",
+    "value": "Le ta konfigurojmë instancën tënde me disa cilësime të zakonshme."
+  },
+  "onboarding_theme_description": {
+    "english": "ecd1094a",
+    "value": "Zgjidh një temë ngjyrash për instancën tënde. Mund ta ndryshosh më vonë te cilësimet."
+  },
+  "onboarding_user_welcome_description": {
+    "english": "c2128aa9",
+    "value": "Le të fillojmë!"
+  },
+  "onboarding_welcome_user": {
+    "english": "9fd97dee",
+    "value": "Mirë se erdhe, {user}"
+  },
+  "only_favorites": {
+    "english": "8dc8b84a",
+    "value": "Vetëm të preferuarat"
+  },
+  "open": {
+    "english": "538b10e9",
+    "value": "Hap"
+  },
+  "open_calendar": {
+    "english": "563a1e09",
+    "value": "Hap kalendarin"
+  },
+  "open_in_browser": {
+    "english": "e219a7b0",
+    "value": "Hap në shfletues"
+  },
+  "open_in_immich_body": {
+    "english": "7fc478eb",
+    "value": "Vendos Immich si galerinë tënde në Android për të hapur foto drejtpërdrejt nga aplikacione të tjera."
+  },
+  "open_in_immich_title": {
+    "english": "a900886c",
+    "value": "Hap fotot në Immich"
+  },
+  "open_in_map_view": {
+    "english": "4c831353",
+    "value": "Hap në pamjen e hartës"
+  },
+  "open_in_openstreetmap": {
+    "english": "4078533f",
+    "value": "Hap në OpenStreetMap"
+  },
+  "open_the_search_filters": {
+    "english": "312773c9",
+    "value": "Hap filtrat e kërkimit"
+  },
+  "options": {
+    "english": "353e0d45",
+    "value": "Opsionet"
+  },
+  "or": {
+    "english": "5d342984",
+    "value": "ose"
+  },
+  "organize_into_albums": {
+    "english": "e8d78646",
+    "value": "Organizo në albume"
+  },
+  "organize_into_albums_description": {
+    "english": "91a96a87",
+    "value": "Vendos fotot ekzistuese në albume duke përdorur cilësimet aktuale të sinkronizimit"
+  },
+  "organize_your_library": {
+    "english": "a71371b8",
+    "value": "Organizo bibliotekën tënde"
+  },
+  "original": {
+    "english": "a92b8b72",
+    "value": "origjinal"
+  },
+  "other": {
+    "english": "6e38ff95",
+    "value": "Të tjera"
+  },
+  "other_devices": {
+    "english": "9e7d8362",
+    "value": "Pajisje të tjera"
+  },
+  "other_variables": {
+    "english": "7f2a7f30",
+    "value": "Variabla të tjera"
+  },
+  "owned": {
+    "english": "8922a21e",
+    "value": "Në pronësi"
+  },
+  "owner": {
+    "english": "9b22be74",
+    "value": "Pronari"
+  },
+  "page": {
+    "english": "e83d9196",
+    "value": "Faqe"
+  },
+  "partner": {
+    "english": "16b28759",
+    "value": "Partner"
+  },
+  "partner_can_access": {
+    "english": "ed954e19",
+    "value": "{partner} ka akses te"
+  },
+  "partner_can_access_assets": {
+    "english": "5699ba6e",
+    "value": "Të gjitha fotot dhe videot e tua, përveç atyre të arkivuara dhe të fshira"
+  },
+  "partner_can_access_location": {
+    "english": "45dd656a",
+    "value": "Vendndodhja ku janë bërë fotot e tua"
+  },
+  "partner_list_user_photos": {
+    "english": "b5b82ea7",
+    "value": "Fotot e {user}"
+  },
+  "partner_page_empty_message": {
+    "english": "41e2ed25",
+    "value": "Fotot e tua nuk janë ndarë ende me asnjë partner."
+  },
+  "partner_page_no_more_users": {
+    "english": "e1b931c3",
+    "value": "Nuk ka më përdorues për të shtuar"
+  },
+  "partner_page_select_partner": {
+    "english": "c7d0c07b",
+    "value": "Zgjidh partnerin"
+  },
+  "partner_page_stop_sharing_content": {
+    "english": "1b5283d3",
+    "value": "{partner} nuk do të ketë më akses te fotot e tua."
+  },
+  "partner_sharing": {
+    "english": "00138eb5",
+    "value": "Ndarja me partnerët"
+  },
+  "partners": {
+    "english": "e50ac71e",
+    "value": "Partnerët"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "Ndaj fotot dhe videot e tua me përdorues të tjerë"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {Çelës kalimi} other {Çelësa kalimi}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "Ky shfletues nuk i mbështet çelësat e kalimit"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Çelësat e kalimit të regjistruar në serverin Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "Shënim: Heqja e një çelësi kalimi nga serveri Immich nuk e heq atë nga pajisja jote"
+  },
+  "password": {
+    "english": "2cc30838",
+    "value": "Fjalëkalimi"
+  },
+  "password_does_not_match": {
+    "english": "02e18289",
+    "value": "Fjalëkalimi nuk përputhet"
+  },
+  "password_required": {
+    "english": "61aa76a1",
+    "value": "Kërkohet fjalëkalimi"
+  },
+  "password_reset_success": {
+    "english": "dbaf4960",
+    "value": "Fjalëkalimi u rivendos me sukses"
+  },
+  "past_durations.days": {
+    "english": "e32b7e76",
+    "value": "{days, plural, one {Ditën e fundit} other {# ditët e fundit}}"
+  },
+  "past_durations.hours": {
+    "english": "5adfcdc8",
+    "value": "{hours, plural, one {Orën e fundit} other {# orët e fundit}}"
+  },
+  "past_durations.years": {
+    "english": "bd733805",
+    "value": "{years, plural, one {Vitin e fundit} other {# vitet e fundit}}"
+  },
+  "pattern": {
+    "english": "f49120c9",
+    "value": "Modeli"
+  },
+  "pause": {
+    "english": "44f9bf2d",
+    "value": "Pezullo"
+  },
+  "pause_memories": {
+    "english": "a3e17984",
+    "value": "Pezullo kujtimet"
+  },
+  "paused": {
+    "english": "de281feb",
+    "value": "Pezulluar"
+  },
+  "pending": {
+    "english": "3352afdc",
+    "value": "Në pritje"
+  },
+  "people": {
+    "english": "8390060e",
+    "value": "Personat"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "Grupi i klasterit të personave"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# person} other {# persona}}"
+  },
+  "people_edits_count": {
+    "english": "44f61769",
+    "value": "{count, plural, one {U modifikua # person} other {U modifikuan # persona}}"
+  },
+  "people_feature_description": {
+    "english": "8d7fd72e",
+    "value": "Shfletimi i fotove dhe videove të grupuara sipas personave"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "Zgjidh një ose më shumë persona për të gjetur fotot ku shfaqen."
+  },
+  "permanent_deletion_warning": {
+    "english": "0e4c5025",
+    "value": "Paralajmërim për fshirjen e përhershme"
+  },
+  "permanent_deletion_warning_setting_description": {
+    "english": "42f817b1",
+    "value": "Shfaq një paralajmërim kur asetet fshihen përgjithmonë"
+  },
+  "permanently_delete": {
+    "english": "39538dbd",
+    "value": "Fshi përgjithmonë"
+  },
+  "permanently_delete_assets_count": {
+    "english": "648e2c95",
+    "value": "Fshi përgjithmonë {count, plural, one {asetin} other {asetet}}"
+  },
+  "permanently_delete_assets_prompt": {
+    "english": "b11f2e72",
+    "value": "Je i sigurt që dëshiron të fshish përgjithmonë {count, plural, one {këtë aset?} other {këto <b>#</b> asete?}} Kjo do {count, plural, one {ta heqë atë edhe nga albumet ku ndodhet} other {t'i heqë ato edhe nga albumet ku ndodhen}}."
+  },
+  "permanently_deleted_asset": {
+    "english": "58eb24df",
+    "value": "Aseti u fshi përgjithmonë"
+  },
+  "permission": {
+    "english": "9bc44a22",
+    "value": "Leja"
+  },
+  "permission_empty": {
+    "english": "99834e33",
+    "value": "Leja nuk duhet të jetë bosh"
+  },
+  "person": {
+    "english": "c36eeba0",
+    "value": "Person"
+  },
+  "person_age_months": {
+    "english": "01fae5fa",
+    "value": "{months, plural, one {# muajsh} other {# muajsh}}"
+  },
+  "person_age_year_months": {
+    "english": "29eb029e",
+    "value": "1 vjeç e {months, plural, one {# muajsh} other {# muajsh}}"
+  },
+  "person_age_years": {
+    "english": "3f878cc5",
+    "value": "{years, plural, one {# vjeç} other {# vjeç}}"
+  },
+  "person_birthdate": {
+    "english": "92becc4d",
+    "value": "Lindur më {date}"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "Ndrysho vetëm për mua"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "Shënoje për t'i zbatuar ndryshimet vetëm për përdoruesin tënd"
+  },
+  "person_hidden": {
+    "english": "71383703",
+    "value": "{name}{hidden, select, true { (i fshehur)} other {}}"
+  },
+  "person_recognized": {
+    "english": "fa107b6c",
+    "value": "Personi u njoh"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "Çdo përdorues në grupin tënd të klasterit ka tashmë akses te ky person."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "Zbato ndryshimet për"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "Cilët persona të përditësohen kur ndryshon një emër ose datë lindjeje"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "Të gjithë me akses të ndarë"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "Vetëm unë"
+  },
+  "photo_shared_all_users": {
+    "english": "3c6d0d58",
+    "value": "Duket se i ke ndarë fotot e tua me të gjithë përdoruesit ose nuk ke asnjë përdorues me të cilin t'i ndash."
+  },
+  "photos": {
+    "english": "cde554d0",
+    "value": "Fotot"
+  },
+  "photos_and_videos": {
+    "english": "2dda96d2",
+    "value": "Foto & video"
+  },
+  "photos_from_previous_years": {
+    "english": "3faa71bb",
+    "value": "Foto nga vitet e mëparshme"
+  },
+  "pick_a_location": {
+    "english": "67f80b8a",
+    "value": "Zgjidh një vendndodhje"
+  },
+  "pick_custom_range": {
+    "english": "1ad98857",
+    "value": "Interval i personalizuar"
+  },
+  "pick_date_range": {
+    "english": "656ad963",
+    "value": "Zgjidh një interval datash"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fikso albumin"
+  },
+  "pin_code_changed_successfully": {
+    "english": "c7e56964",
+    "value": "Kodi PIN u ndryshua me sukses"
+  },
+  "pin_code_reset_successfully": {
+    "english": "ac9d8e85",
+    "value": "Kodi PIN u rivendos me sukses"
+  },
+  "pin_code_setup_successfully": {
+    "english": "2875a5aa",
+    "value": "Kodi PIN u konfigurua me sukses"
+  },
+  "pin_verification": {
+    "english": "d5f929b4",
+    "value": "Verifikimi i kodit PIN"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Album i fiksuar"
+  },
+  "place": {
+    "english": "9ad2489c",
+    "value": "Vend"
+  },
+  "places": {
+    "english": "a808d03d",
+    "value": "Vendet"
+  },
+  "places_count": {
+    "english": "6005cc77",
+    "value": "{count, plural, one {{count, number} vend} other {{count, number} vende}}"
+  },
+  "play": {
+    "english": "29ab6f83",
+    "value": "Luaj"
+  },
+  "play_memories": {
+    "english": "80aa0422",
+    "value": "Luaj kujtimet"
+  },
+  "play_motion_photo": {
+    "english": "3804c577",
+    "value": "Luaj foton me lëvizje"
+  },
+  "play_or_pause_video": {
+    "english": "685b7995",
+    "value": "Luaj ose pezullo videon"
+  },
+  "play_original_video": {
+    "english": "2673dda9",
+    "value": "Luaj videon origjinale"
+  },
+  "play_original_video_setting_description": {
+    "english": "276c6016",
+    "value": "Prefero riprodhimin e videove origjinale në vend të videove të transkoduara. Nëse aseti origjinal nuk është i përputhshëm, mund të mos riprodhohet siç duhet."
+  },
+  "play_transcoded_video": {
+    "english": "5806216b",
+    "value": "Luaj videon e transkoduar"
+  },
+  "please_auth_to_access": {
+    "english": "771900c9",
+    "value": "Të lutem vërtetohu për të pasur akses"
+  },
+  "plugin_method_filter_type_description": {
+    "english": "da70b62e",
+    "value": "Kjo metodë mund të filtrojë ngjarjet dhe të parandalojë me kusht ekzekutimin e hapave pasues"
+  },
+  "port": {
+    "english": "e2c53cc6",
+    "value": "Porta"
+  },
+  "preferences_settings_subtitle": {
+    "english": "61d9a2ba",
+    "value": "Menaxho preferencat e aplikacionit"
+  },
+  "preferences_settings_title": {
+    "english": "b6e5d7dd",
+    "value": "Preferencat"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "Arkivat e përgatitura"
+  },
+  "preparing": {
+    "english": "98bfff6f",
+    "value": "Po përgatitet"
+  },
+  "preset": {
+    "english": "c91eb13e",
+    "value": "Paravendosja"
+  },
+  "preview": {
+    "english": "fdda4cf7",
+    "value": "Pamja paraprake"
+  },
+  "previous": {
+    "english": "ead1fb48",
+    "value": "I mëparshmi"
+  },
+  "previous_memory": {
+    "english": "f1944f9b",
+    "value": "Kujtimi i mëparshëm"
+  },
+  "previous_or_next_day": {
+    "english": "5dab090e",
+    "value": "Një ditë përpara/mbrapa"
+  },
+  "previous_or_next_month": {
+    "english": "a18e5bf6",
+    "value": "Një muaj përpara/mbrapa"
+  },
+  "previous_or_next_photo": {
+    "english": "802eb984",
+    "value": "Një foto përpara/mbrapa"
+  },
+  "previous_or_next_year": {
+    "english": "01c01d61",
+    "value": "Një vit përpara/mbrapa"
+  },
+  "primary": {
+    "english": "c7827f79",
+    "value": "Parësor"
+  },
+  "privacy": {
+    "english": "ebfa87e7",
+    "value": "Privatësia"
+  },
+  "profile": {
+    "english": "cd17328e",
+    "value": "Profili"
+  },
+  "profile_drawer_github": {
+    "english": "b22dd5f2",
+    "value": "GitHub"
+  },
+  "profile_drawer_readonly_mode": {
+    "english": "90743bf9",
+    "value": "Mënyra vetëm-lexim është aktivizuar. Shtyp gjatë ikonën e avatarit të përdoruesit për të dalë."
+  },
+  "profile_image_of_user": {
+    "english": "61de4b69",
+    "value": "Fotoja e profilit e {user}"
+  },
+  "profile_picture_set": {
+    "english": "4d75928a",
+    "value": "Fotoja e profilit u caktua."
+  },
+  "projection_type": {
+    "english": "5dd42908",
+    "value": "Lloji i projeksionit"
+  },
+  "public_album": {
+    "english": "dd4e796f",
+    "value": "Album publik"
+  },
+  "public_share": {
+    "english": "7eae18cb",
+    "value": "Ndarje publike"
+  },
+  "purchase_account_info": {
+    "english": "b84de1ff",
+    "value": "Mbështetës"
+  },
+  "purchase_activated_subtitle": {
+    "english": "71be0bc5",
+    "value": "Faleminderit që mbështet Immich dhe softuerin me burim të hapur"
+  },
+  "purchase_activated_time": {
+    "english": "aec436f7",
+    "value": "Aktivizuar më {date}"
+  },
+  "purchase_activated_title": {
+    "english": "e78e0b3d",
+    "value": "Çelësi yt u aktivizua me sukses"
+  },
+  "purchase_button_activate": {
+    "english": "3b8f0190",
+    "value": "Aktivizo"
+  },
+  "purchase_button_buy": {
+    "english": "cada780b",
+    "value": "Bli"
+  },
+  "purchase_button_buy_immich": {
+    "english": "2ced7466",
+    "value": "Bli Immich"
+  },
+  "purchase_button_never_show_again": {
+    "english": "875f47ea",
+    "value": "Mos e shfaq më kurrë"
+  },
+  "purchase_button_reminder": {
+    "english": "ff381b57",
+    "value": "Ma kujto pas 30 ditësh"
+  },
+  "purchase_button_remove_key": {
+    "english": "8be4effe",
+    "value": "Hiq çelësin"
+  },
+  "purchase_button_select": {
+    "english": "3e892b4d",
+    "value": "Zgjidh"
+  },
+  "purchase_failed_activation": {
+    "english": "45c32175",
+    "value": "Aktivizimi dështoi! Të lutem kontrollo email-in tënd për çelësin e saktë të produktit!"
+  },
+  "purchase_individual_description_1": {
+    "english": "b02c9316",
+    "value": "Për një individ"
+  },
+  "purchase_individual_description_2": {
+    "english": "dace1177",
+    "value": "Statusi i mbështetësit"
+  },
+  "purchase_individual_title": {
+    "english": "4debea66",
+    "value": "Individual"
+  },
+  "purchase_input_suggestion": {
+    "english": "a9ae8ede",
+    "value": "Ke një çelës produkti? Vendose më poshtë"
+  },
+  "purchase_lifetime_description": {
+    "english": "d13b05a1",
+    "value": "Blerje për gjithë jetën"
+  },
+  "purchase_option_title": {
+    "english": "4370d128",
+    "value": "OPSIONET E BLERJES"
+  },
+  "purchase_panel_info_1": {
+    "english": "4a41e957",
+    "value": "Zhvillimi i Immich kërkon shumë kohë dhe përpjekje, dhe kemi inxhinierë me kohë të plotë që punojnë për ta bërë sa më të mirë. Misioni ynë është që softueri me burim të hapur dhe praktikat etike të biznesit të bëhen një burim i qëndrueshëm të ardhurash për zhvilluesit, dhe të krijojmë një ekosistem që respekton privatësinë, me alternativa të vërteta ndaj shërbimeve shfrytëzuese në cloud."
+  },
+  "purchase_panel_info_2": {
+    "english": "bb882fcc",
+    "value": "Meqenëse jemi zotuar të mos shtojmë veçori me pagesë, kjo blerje nuk do të të japë veçori shtesë në Immich. Mbështetemi te përdorues si ti për zhvillimin e vazhdueshëm të Immich."
+  },
+  "purchase_panel_title": {
+    "english": "edf21102",
+    "value": "Mbështet projektin"
+  },
+  "purchase_per_server": {
+    "english": "1b1042af",
+    "value": "Për server"
+  },
+  "purchase_per_user": {
+    "english": "64e6cccf",
+    "value": "Për përdorues"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Çelësat e produktit mbështesin zhvillimin e Immich dhe të japin një distinktiv mbështetësi."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Çelësat e produktit nuk përfshijnë FUTO Backups."
+  },
+  "purchase_remove_product_key": {
+    "english": "c542e409",
+    "value": "Hiq çelësin e produktit"
+  },
+  "purchase_remove_product_key_prompt": {
+    "english": "81e3ca4f",
+    "value": "Je i sigurt që dëshiron të heqësh çelësin e produktit?"
+  },
+  "purchase_remove_server_product_key": {
+    "english": "be7dd138",
+    "value": "Hiq çelësin e produktit të serverit"
+  },
+  "purchase_remove_server_product_key_prompt": {
+    "english": "ae7e936a",
+    "value": "Je i sigurt që dëshiron të heqësh çelësin e produktit të serverit?"
+  },
+  "purchase_server_description_1": {
+    "english": "96be1813",
+    "value": "Për të gjithë serverin"
+  },
+  "purchase_server_description_2": {
+    "english": "dace1177",
+    "value": "Statusi i mbështetësit"
+  },
+  "purchase_server_title": {
+    "english": "6d7302f2",
+    "value": "Server"
+  },
+  "purchase_settings_server_activated": {
+    "english": "a4b2587d",
+    "value": "Çelësi i produktit të serverit menaxhohet nga administratori"
+  },
+  "query_asset_id": {
+    "english": "7f9524c0",
+    "value": "Kërko ID-në e asetit"
+  },
+  "queue_status": {
+    "english": "2101ff2b",
+    "value": "Po vendosen në radhë {count}/{total}"
+  },
+  "rate_asset": {
+    "english": "61aab53b",
+    "value": "Vlerëso asetin"
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "Përdor tastet nga 1 deri në 5 për të vlerësuar shpejt një aset, dhe 0 për të pastruar vlerësimin"
+  },
+  "rating": {
+    "english": "0f87d11a",
+    "value": "Vlerësimi me yje"
+  },
+  "rating_clear": {
+    "english": "0479d557",
+    "value": "Pastro vlerësimin"
+  },
+  "rating_count": {
+    "english": "d7904ea5",
+    "value": "{count, plural, =0 {Pa vlerësim} one {# yll} other {# yje}}"
+  },
+  "rating_description": {
+    "english": "2a9d5e2f",
+    "value": "Shfaq vlerësimin EXIF në panelin e informacionit"
+  },
+  "reaction_options": {
+    "english": "5fdeef90",
+    "value": "Opsionet e reagimit"
+  },
+  "read_changelog": {
+    "english": "8b84328b",
+    "value": "Lexo listën e ndryshimeve"
+  },
+  "readonly_mode_disabled": {
+    "english": "5868b58f",
+    "value": "Mënyra vetëm-lexim u çaktivizua"
+  },
+  "readonly_mode_enabled": {
+    "english": "67244664",
+    "value": "Mënyra vetëm-lexim u aktivizua"
+  },
+  "ready_for_upload": {
+    "english": "f5ce6670",
+    "value": "Gati për ngarkim"
+  },
+  "reassign": {
+    "english": "9376a1e1",
+    "value": "Ricakto"
+  },
+  "reassigned_assets_to_existing_person": {
+    "english": "be96c622",
+    "value": "{count, plural, one {U ricaktua # aset} other {U ricaktuan # asete}} te {name, select, null {një person ekzistues} other {{name}}}"
+  },
+  "reassigned_assets_to_new_person": {
+    "english": "a8eeadf6",
+    "value": "{count, plural, one {U ricaktua # aset} other {U ricaktuan # asete}} te një person i ri"
+  },
+  "reassing_hint": {
+    "english": "bfbb6c0c",
+    "value": "Cakto asetet e përzgjedhura te një person ekzistues"
+  },
+  "recent": {
+    "english": "50e888fe",
+    "value": "Të fundit"
+  },
+  "recent_searches": {
+    "english": "e8d581b2",
+    "value": "Kërkimet e fundit"
+  },
+  "recently_added": {
+    "english": "5bbd0ec3",
+    "value": "Shtuar së fundmi"
+  },
+  "recently_added_body": {
+    "english": "361e366f",
+    "value": "Shko drejtpërdrejt te gjithçka që ke shtuar kohët e fundit, në një faqe të posaçme."
+  },
+  "recently_added_description": {
+    "english": "e2cb5b70",
+    "value": "Shfleto asetet e tua të renditura sipas kohës kur u ngarkuan në Immich"
+  },
+  "recently_added_page_title": {
+    "english": "b6019d23",
+    "value": "Shtuar së fundmi"
+  },
+  "recently_added_title": {
+    "english": "5bbd0ec3",
+    "value": "Shtuar së fundmi"
+  },
+  "recently_taken": {
+    "english": "e389e0de",
+    "value": "Realizuar së fundmi"
+  },
+  "refresh_encoded_videos": {
+    "english": "1c039f76",
+    "value": "Rifresko videot e koduara"
+  },
+  "refresh_faces": {
+    "english": "9414741a",
+    "value": "Rifresko fytyrat"
+  },
+  "refresh_metadata": {
+    "english": "7b918439",
+    "value": "Rifresko meta të dhënat"
+  },
+  "refresh_thumbnails": {
+    "english": "e35efc61",
+    "value": "Rifresko miniaturat"
+  },
+  "refreshed": {
+    "english": "639d9545",
+    "value": "U rifreskua"
+  },
+  "refreshing_encoded_video": {
+    "english": "580207d1",
+    "value": "Po rifreskohet videoja e koduar"
+  },
+  "refreshing_faces": {
+    "english": "b0e5f7ea",
+    "value": "Po rifreskohen fytyrat"
+  },
+  "refreshing_metadata": {
+    "english": "80da1709",
+    "value": "Po rifreskohen meta të dhënat"
+  },
+  "regenerating_thumbnails": {
+    "english": "eb7b5f55",
+    "value": "Po rigjenerohen miniaturat"
+  },
+  "remote": {
+    "english": "0da0f373",
+    "value": "Në distancë"
+  },
+  "remote_assets": {
+    "english": "bca7d4ec",
+    "value": "Asete në distancë"
+  },
+  "remote_media_summary": {
+    "english": "ce193b93",
+    "value": "Përmbledhje e medias në distancë"
+  },
+  "remove": {
+    "english": "21a5901d",
+    "value": "Hiq"
+  },
+  "remove_assets_album_confirmation": {
+    "english": "6d86c40c",
+    "value": "Je i sigurt që dëshiron të heqësh {count, plural, one {# aset} other {# asete}} nga albumi?"
+  },
+  "remove_assets_shared_link_confirmation": {
+    "english": "4973e2b3",
+    "value": "Je i sigurt që dëshiron të heqësh {count, plural, one {# aset} other {# asete}} nga kjo lidhje e ndarë?"
+  },
+  "remove_assets_title": {
+    "english": "2f9db2fb",
+    "value": "Të hiqen asetet?"
+  },
+  "remove_custom_date_range": {
+    "english": "b9062a5d",
+    "value": "Hiq intervalin e personalizuar të datave"
+  },
+  "remove_filter": {
+    "english": "9e8bba61",
+    "value": "Hiq filtrin"
+  },
+  "remove_from_album": {
+    "english": "f9045398",
+    "value": "Hiq nga albumi"
+  },
+  "remove_from_album_action_prompt": {
+    "english": "9a348810",
+    "value": "{count} u hoqën nga albumi"
+  },
+  "remove_from_favorites": {
+    "english": "c23fbb86",
+    "value": "Hiq nga të preferuarat"
+  },
+  "remove_from_lock_folder_action_prompt": {
+    "english": "8b1e009d",
+    "value": "{count} u hoqën nga dosja e kyçur"
+  },
+  "remove_from_locked_folder": {
+    "english": "5633fab5",
+    "value": "Hiq nga dosja e kyçur"
+  },
+  "remove_from_locked_folder_confirmation": {
+    "english": "e1d73278",
+    "value": "Je i sigurt që dëshiron t'i zhvendosësh këto foto dhe video jashtë dosjes së kyçur? Ato do të jenë të dukshme në bibliotekën tënde."
+  },
+  "remove_from_shared_link": {
+    "english": "6c6cc190",
+    "value": "Hiq nga lidhja e ndarë"
+  },
+  "remove_memory": {
+    "english": "a77498a0",
+    "value": "Hiq kujtimin"
+  },
+  "remove_photo_from_memory": {
+    "english": "25e66764",
+    "value": "Hiq foton nga ky kujtim"
+  },
+  "remove_tag": {
+    "english": "a038e50d",
+    "value": "Hiq etiketën"
+  },
+  "remove_user": {
+    "english": "803633f4",
+    "value": "Hiq përdoruesin"
+  },
+  "removed_api_key": {
+    "english": "786409a7",
+    "value": "U hoq çelësi API: {name}"
+  },
+  "removed_from_archive": {
+    "english": "54858ac3",
+    "value": "U hoq nga arkivi"
+  },
+  "removed_from_favorites": {
+    "english": "eea0e270",
+    "value": "U hoq nga të preferuarat"
+  },
+  "removed_from_favorites_count": {
+    "english": "b417f9f6",
+    "value": "{count, plural, one {U hoq #} other {U hoqën #}} nga të preferuarat"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "Aseti u hoq nga stiva"
+  },
+  "removed_memory": {
+    "english": "61add85a",
+    "value": "Kujtimi u hoq"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "U hoq çelësi i kalimit: {name}"
+  },
+  "removed_tagged_assets": {
+    "english": "071d9335",
+    "value": "Etiketa u hoq nga {count, plural, one {# aset} other {# asete}}"
+  },
+  "repository": {
+    "english": "e763c8b5",
+    "value": "Depoja e kodit"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "Je ftuar në një grup tjetër"
+  },
+  "require_password": {
+    "english": "f617eb7d",
+    "value": "Kërko fjalëkalim"
+  },
+  "rescan": {
+    "english": "50e15249",
+    "value": "Skano përsëri"
+  },
+  "reset": {
+    "english": "0ac8a560",
+    "value": "Rivendos"
+  },
+  "reset_password": {
+    "english": "679a51e9",
+    "value": "Rivendos fjalëkalimin"
+  },
+  "reset_people_visibility": {
+    "english": "1d46b581",
+    "value": "Rivendos dukshmërinë e personave"
+  },
+  "reset_pin_code": {
+    "english": "39fbda9c",
+    "value": "Rivendos kodin PIN"
+  },
+  "reset_pin_code_description": {
+    "english": "950d216a",
+    "value": "Nëse e ke harruar kodin PIN, mund të kontaktosh administratorin e serverit për ta rivendosur"
+  },
+  "reset_pin_code_with_password": {
+    "english": "d921982b",
+    "value": "Mund ta rivendosësh gjithmonë kodin PIN me fjalëkalimin tënd"
+  },
+  "reset_sqlite": {
+    "english": "282f5ac9",
+    "value": "Rivendos bazën e të dhënave SQLite"
+  },
+  "reset_sqlite_clear_app_data": {
+    "english": "9fc113e6",
+    "value": "Pastro të dhënat"
+  },
+  "reset_sqlite_confirmation": {
+    "english": "e86dd75e",
+    "value": "Je i sigurt që dëshiron t'i pastrosh të dhënat e aplikacionit? Kjo do të heqë të gjitha cilësimet dhe do të dalësh nga llogaria."
+  },
+  "reset_sqlite_confirmation_note": {
+    "english": "a11a0721",
+    "value": "Shënim: Do të duhet ta rinisësh aplikacionin pas pastrimit."
+  },
+  "reset_sqlite_done": {
+    "english": "a55a7580",
+    "value": "Të dhënat e aplikacionit u pastruan. Të lutem rinis Immich dhe hyr përsëri."
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "Diçka shkoi keq, rivendos bazën lokale të të dhënave me butonin më poshtë"
+  },
+  "reset_sqlite_success": {
+    "english": "cbf76649",
+    "value": "Baza e të dhënave SQLite u rivendos me sukses"
+  },
+  "reset_to_default": {
+    "english": "0db9f7dc",
+    "value": "Rivendos te parazgjedhja"
+  },
+  "resolution": {
+    "english": "aee818af",
+    "value": "Rezolucioni"
+  },
+  "resolve_duplicates": {
+    "english": "5fbc59eb",
+    "value": "Trajto duplikatët"
+  },
+  "resolved_all_duplicates": {
+    "english": "ce573af4",
+    "value": "U trajtuan të gjithë duplikatët"
+  },
+  "restore": {
+    "english": "0ff87f71",
+    "value": "Rikthe"
+  },
+  "restore_all": {
+    "english": "ec190cf6",
+    "value": "Rikthe të gjitha"
+  },
+  "restore_user": {
+    "english": "6054b0c0",
+    "value": "Rikthe përdoruesin"
+  },
+  "restored_asset": {
+    "english": "2345de63",
+    "value": "Aseti u rikthye"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "Rezultati"
+  },
+  "resume": {
+    "english": "454d1d8a",
+    "value": "Vazhdo"
+  },
+  "resume_paused_jobs": {
+    "english": "ad1ce57e",
+    "value": "Vazhdo {count, plural, one {# punë të pezulluar} other {# punë të pezulluara}}"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "Provo përsëri"
+  },
+  "review_duplicates": {
+    "english": "660c0ec5",
+    "value": "Shqyrto duplikatët"
+  },
+  "review_large_files": {
+    "english": "de9b62ad",
+    "value": "Shqyrto skedarët e mëdhenj"
+  },
+  "role": {
+    "english": "902b7e39",
+    "value": "Roli"
+  },
+  "role_viewer": {
+    "english": "8d4262ef",
+    "value": "Shikues"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "Je i sigurt që dëshiron ta zëvendësosh këtë çelës API me një të ri? Çelësi aktual do të pushojë së funksionuari menjëherë."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Zëvendëso çelësin"
+  },
+  "running": {
+    "english": "452925ec",
+    "value": "Në ekzekutim"
+  },
+  "save": {
+    "english": "4d2d5d68",
+    "value": "Ruaj"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Ruaj etiketat"
+  },
+  "saved": {
+    "english": "8a6979e4",
+    "value": "U ruajt"
+  },
+  "saved_api_key": {
+    "english": "0532823b",
+    "value": "Çelësi API u ruajt"
+  },
+  "saved_profile": {
+    "english": "878a8f19",
+    "value": "Profili u ruajt"
+  },
+  "saved_settings": {
+    "english": "e07c7f51",
+    "value": "Cilësimet u ruajtën"
+  },
+  "say_something": {
+    "english": "a7fac1f4",
+    "value": "Thuaj diçka"
+  },
+  "scaffold_body_error_occurred": {
+    "english": "f74e262c",
+    "value": "Ndodhi një gabim"
+  },
+  "scaffold_body_error_unrecoverable": {
+    "english": "89d26e60",
+    "value": "Ndodhi një gabim i pariparueshëm. Të lutem ndaj gabimin dhe gjurmën e stivës në Discord ose GitHub që të mund të ndihmojmë. Nëse të këshillohet, mund t'i pastrosh të dhënat e aplikacionit më poshtë."
+  },
+  "scan": {
+    "english": "6d148508",
+    "value": "Skano"
+  },
+  "scan_all_libraries": {
+    "english": "49caa078",
+    "value": "Skano të gjitha bibliotekat"
+  },
+  "scan_library": {
+    "english": "6d148508",
+    "value": "Skano"
+  },
+  "scanning": {
+    "english": "96ca474e",
+    "value": "Po skanohet"
+  },
+  "scanning_for_album": {
+    "english": "c2186e70",
+    "value": "Po kërkohen albumet..."
+  },
+  "screencast_mode_description": {
+    "english": "cd11fcad",
+    "value": "Shfaq në ekran treguesit e ngjarjeve të tastierës dhe mausit"
+  },
+  "screencast_mode_title": {
+    "english": "f0a6cd27",
+    "value": "Aktivizo ose çaktivizo modalitetin screencast"
+  },
+  "search_albums": {
+    "english": "fba95cd3",
+    "value": "Kërko albume"
+  },
+  "search_by_context": {
+    "english": "5124e2ad",
+    "value": "Kërko sipas kontekstit"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "Përshkruaj foton që dëshiron të gjesh, p.sh. \"Fëmijë që kërcejnë në trampolinë\""
+  },
+  "search_by_description": {
+    "english": "e47b2034",
+    "value": "Kërko sipas përshkrimit"
+  },
+  "search_by_description_example": {
+    "english": "de78e5cd",
+    "value": "Ditë ecjeje në Sapa"
+  },
+  "search_by_filename": {
+    "english": "d9747471",
+    "value": "Kërko sipas emrit të skedarit ose zgjatimit"
+  },
+  "search_by_filename_example": {
+    "english": "1e96ca34",
+    "value": "p.sh. IMG_1234.JPG ose PNG"
+  },
+  "search_by_full_path": {
+    "english": "364cc209",
+    "value": "Kërko sipas shtegut të plotë ose dosjes"
+  },
+  "search_by_full_path_example": {
+    "english": "4b08def8",
+    "value": "/John/Projects/3D_Printing/2026-07-01 - mund të kërkosh Projects, 3D, Printing, 2026 etj."
+  },
+  "search_by_ocr": {
+    "english": "d31be1ea",
+    "value": "Kërko me OCR"
+  },
+  "search_by_ocr_example": {
+    "english": "1ccb8481",
+    "value": "Latte"
+  },
+  "search_camera_lens_model": {
+    "english": "377c0bd4",
+    "value": "Kërko modelin e objektivit..."
+  },
+  "search_camera_make": {
+    "english": "6b145b6c",
+    "value": "Kërko markën e kamerës..."
+  },
+  "search_camera_model": {
+    "english": "a764dba5",
+    "value": "Kërko modelin e kamerës..."
+  },
+  "search_city": {
+    "english": "96338e1a",
+    "value": "Kërko qytetin..."
+  },
+  "search_country": {
+    "english": "9ccb541f",
+    "value": "Kërko shtetin..."
+  },
+  "search_filter_apply": {
+    "english": "cc97eab3",
+    "value": "Zbato filtrin"
+  },
+  "search_filter_camera_title": {
+    "english": "bb8be040",
+    "value": "Zgjidh llojin e kamerës"
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "I personalizuar"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "Filtro sipas kohës kur janë bërë fotot, me një interval të gatshëm ose me data të zgjedhura nga ti."
+  },
+  "search_filter_date_interval": {
+    "english": "b8ba004b",
+    "value": "{start} deri më {end}"
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "30 ditët e fundit"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "Vitin e kaluar"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "Këtë vit"
+  },
+  "search_filter_date_title": {
+    "english": "656ad963",
+    "value": "Zgjidh një interval datash"
+  },
+  "search_filter_display_option_not_in_album": {
+    "english": "6fee4eca",
+    "value": "Në asnjë album"
+  },
+  "search_filter_display_options": {
+    "english": "1cb7310b",
+    "value": "Opsionet e shfaqjes"
+  },
+  "search_filter_filename": {
+    "english": "f2ccb287",
+    "value": "Kërko sipas emrit të skedarit"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "Kërko foto të bëra në një qytet, shtet ose vendndodhje të caktuar."
+  },
+  "search_filter_location_title": {
+    "english": "436b77e0",
+    "value": "Zgjidh vendndodhjen"
+  },
+  "search_filter_media_type": {
+    "english": "74817611",
+    "value": "Lloji i medias"
+  },
+  "search_filter_media_type_title": {
+    "english": "21a0d213",
+    "value": "Zgjidh llojin e medias"
+  },
+  "search_filter_people_title": {
+    "english": "5c09cc6c",
+    "value": "Zgjidh personat"
+  },
+  "search_filter_star_rating": {
+    "english": "1fb22afa",
+    "value": "Vlerësimi me yje"
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "Filtro sipas etiketave që ke shtuar për të organizuar bibliotekën tënde."
+  },
+  "search_filter_tags_title": {
+    "english": "1c68476a",
+    "value": "Zgjidh etiketat"
+  },
+  "search_for": {
+    "english": "957ea1ae",
+    "value": "Kërko për"
+  },
+  "search_for_existing_person": {
+    "english": "9e653884",
+    "value": "Kërko një person ekzistues"
+  },
+  "search_no_more_result": {
+    "english": "a3c462ad",
+    "value": "Nuk ka më rezultate"
+  },
+  "search_no_people": {
+    "english": "2a6ee1bd",
+    "value": "Nuk ka persona"
+  },
+  "search_no_people_named": {
+    "english": "6b89e3fb",
+    "value": "Nuk ka persona me emrin \"{name}\""
+  },
+  "search_no_result": {
+    "english": "b2f81295",
+    "value": "Nuk u gjet asnjë rezultat, provo një term ose kombinim tjetër kërkimi"
+  },
+  "search_options": {
+    "english": "bb4e4fef",
+    "value": "Opsionet e kërkimit"
+  },
+  "search_page_search_photos_videos": {
+    "english": "e7b1b809",
+    "value": "Kërko fotot dhe videot e tua"
+  },
+  "search_page_view_all_button": {
+    "english": "4a4ffecb",
+    "value": "Shiko të gjitha"
+  },
+  "search_people": {
+    "english": "d8adfd00",
+    "value": "Kërko persona"
+  },
+  "search_places": {
+    "english": "9ecc0c63",
+    "value": "Kërko vende"
+  },
+  "search_rating": {
+    "english": "1889ce37",
+    "value": "Kërko sipas vlerësimit..."
+  },
+  "search_settings": {
+    "english": "c0ae2136",
+    "value": "Kërko te cilësimet"
+  },
+  "search_state": {
+    "english": "588c73c2",
+    "value": "Kërko rajonin..."
+  },
+  "search_tags": {
+    "english": "eab26bfc",
+    "value": "Kërko etiketa..."
+  },
+  "search_timezone": {
+    "english": "708b0352",
+    "value": "Kërko zonën kohore..."
+  },
+  "search_type": {
+    "english": "eb35e653",
+    "value": "Lloji i kërkimit"
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Zgjidh si e interpreton Immich kërkimin tënd: sipas përmbajtjes pamore, detajeve të skedarit ose tekstit në imazh."
+  },
+  "search_your_photos": {
+    "english": "97b7b7bd",
+    "value": "Kërko fotot e tua"
+  },
+  "searching_locales": {
+    "english": "da143bb2",
+    "value": "Po kërkohen cilësimet rajonale..."
+  },
+  "second": {
+    "english": "f486b7fd",
+    "value": "Sekondë"
+  },
+  "see_all_people": {
+    "english": "47c7e3a2",
+    "value": "Shiko të gjithë personat"
+  },
+  "select": {
+    "english": "3e892b4d",
+    "value": "Zgjidh"
+  },
+  "select_album": {
+    "english": "c5a3ba0e",
+    "value": "Zgjidh albumin"
+  },
+  "select_album_cover": {
+    "english": "c51f45b9",
+    "value": "Zgjidh kopertinën e albumit"
+  },
+  "select_all": {
+    "english": "6af21072",
+    "value": "Zgjidh të gjitha"
+  },
+  "select_all_duplicates": {
+    "english": "995a18cc",
+    "value": "Zgjidh të gjithë duplikatët"
+  },
+  "select_avatar_color": {
+    "english": "dd485acd",
+    "value": "Zgjidh ngjyrën e avatarit"
+  },
+  "select_count": {
+    "english": "0a3f317c",
+    "value": "{count, plural, one {Zgjidh #} other {Zgjidh #}}"
+  },
+  "select_cutoff_date": {
+    "english": "2472fba2",
+    "value": "Zgjidh datën kufi"
+  },
+  "select_face": {
+    "english": "1f13ed8e",
+    "value": "Zgjidh fytyrën"
+  },
+  "select_featured_photo": {
+    "english": "b63a6ad1",
+    "value": "Zgjidh foton kryesore"
+  },
+  "select_from_computer": {
+    "english": "7bc2458c",
+    "value": "Zgjidh nga kompjuteri"
+  },
+  "select_keep_all": {
+    "english": "06de8069",
+    "value": "Zgjidh të gjitha për mbajtje"
+  },
+  "select_new_face": {
+    "english": "7a00b4cc",
+    "value": "Zgjidh fytyrë të re"
+  },
+  "select_people": {
+    "english": "5c09cc6c",
+    "value": "Zgjidh persona"
+  },
+  "select_person": {
+    "english": "bbad7c9a",
+    "value": "Zgjidh personin"
+  },
+  "select_person_to_tag": {
+    "english": "1d64cbd0",
+    "value": "Zgjidh një person për ta etiketuar"
+  },
+  "select_photos": {
+    "english": "a1e861b6",
+    "value": "Zgjidh foto"
+  },
+  "select_quality": {
+    "english": "80f8addc",
+    "value": "Zgjidh cilësinë"
+  },
+  "select_trash_all": {
+    "english": "9bcf0fe0",
+    "value": "Zgjidh të gjitha për në kosh"
+  },
+  "selected": {
+    "english": "ef233294",
+    "value": "Të përzgjedhura"
+  },
+  "selected_count": {
+    "english": "7e069c7e",
+    "value": "{count, plural, one {# i përzgjedhur} other {# të përzgjedhura}}"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "Vendndodhja e përzgjedhur"
+  },
+  "send_message": {
+    "english": "d97db31c",
+    "value": "Dërgo mesazh"
+  },
+  "send_welcome_email": {
+    "english": "abeae7e3",
+    "value": "Dërgo email mirëseardhjeje"
+  },
+  "server_endpoint": {
+    "english": "34b7599b",
+    "value": "Pika fundore e serverit"
+  },
+  "server_info_box_app_version": {
+    "english": "1ccc12d8",
+    "value": "Versioni i aplikacionit"
+  },
+  "server_info_box_server_url": {
+    "english": "74398dc7",
+    "value": "URL-ja e serverit"
+  },
+  "server_offline": {
+    "english": "739b67b9",
+    "value": "Serveri është jashtë linje"
+  },
+  "server_online": {
+    "english": "0e172fcd",
+    "value": "Serveri është online"
+  },
+  "server_privacy": {
+    "english": "51c45f2e",
+    "value": "Privatësia e serverit"
+  },
+  "server_restarting_description": {
+    "english": "213c324c",
+    "value": "Kjo faqe do të rifreskohet pas pak."
+  },
+  "server_restarting_title": {
+    "english": "a6e7c9cf",
+    "value": "Serveri po riniset"
+  },
+  "server_stats": {
+    "english": "6ff197ed",
+    "value": "Statistikat e serverit"
+  },
+  "server_update_available": {
+    "english": "795065e6",
+    "value": "Ka një përditësim të serverit"
+  },
+  "server_version": {
+    "english": "9ee80f7a",
+    "value": "Versioni i serverit"
+  },
+  "set": {
+    "english": "28b19ea3",
+    "value": "Cakto"
+  },
+  "set_as_album_cover": {
+    "english": "95e395bd",
+    "value": "Cakto si kopertinë të albumit"
+  },
+  "set_as_featured_photo": {
+    "english": "8a0cc1e5",
+    "value": "Cakto si foto kryesore"
+  },
+  "set_as_profile_picture": {
+    "english": "cf7b40a6",
+    "value": "Cakto si foto profili"
+  },
+  "set_profile_picture": {
+    "english": "c19a62c4",
+    "value": "Cakto foton e profilit"
+  },
+  "set_slideshow_to_fullscreen": {
+    "english": "101769bd",
+    "value": "Shfaq diapozitivat në ekran të plotë"
+  },
+  "set_stack_primary_asset": {
+    "english": "a46aec37",
+    "value": "Cakto si aset kryesor"
+  },
+  "setting_image_navigation_enable_subtitle": {
+    "english": "e6d3d178",
+    "value": "Nëse aktivizohet, mund të kalosh te imazhi i mëparshëm/tjetër duke trokitur në çerekun e majtë/të djathtë të ekranit."
+  },
+  "setting_image_navigation_enable_title": {
+    "english": "99c12a6a",
+    "value": "Trokit për të naviguar"
+  },
+  "setting_image_navigation_title": {
+    "english": "0a02b904",
+    "value": "Navigimi i imazheve"
+  },
+  "setting_image_viewer_help": {
+    "english": "bbb97ea9",
+    "value": "Shikuesi i detajeve ngarkon së pari miniaturën e vogël, pastaj pamjen paraprake me madhësi mesatare dhe në fund origjinalin (nëse është aktivizuar)."
+  },
+  "setting_image_viewer_original_subtitle": {
+    "english": "0c3f1c59",
+    "value": "Aktivizoje për të ngarkuar imazhin origjinal me rezolucion të plotë (i madh!). Çaktivizoje për të ulur përdorimin e të dhënave (në rrjet dhe në memorien e pajisjes)."
+  },
+  "setting_image_viewer_original_title": {
+    "english": "612a9a0d",
+    "value": "Ngarko imazhin origjinal"
+  },
+  "setting_languages_apply": {
+    "english": "ca77bbdb",
+    "value": "Zbato"
+  },
+  "setting_languages_subtitle": {
+    "english": "d9cd4d2b",
+    "value": "Ndrysho gjuhën e aplikacionit"
+  },
+  "setting_notifications_notify_minutes": {
+    "english": "4a69f9cd",
+    "value": "{count} minuta"
+  },
+  "setting_notifications_notify_seconds": {
+    "english": "34c73a31",
+    "value": "{count} sekonda"
+  },
+  "setting_notifications_subtitle": {
+    "english": "8aa4509a",
+    "value": "Rregullo preferencat e njoftimeve"
+  },
+  "setting_video_viewer_auto_play_subtitle": {
+    "english": "8db44611",
+    "value": "Fillo automatikisht riprodhimin e videove kur hapen"
+  },
+  "setting_video_viewer_auto_play_title": {
+    "english": "03255c44",
+    "value": "Riprodho videot automatikisht"
+  },
+  "setting_video_viewer_looping_title": {
+    "english": "343782cd",
+    "value": "Përsëritja"
+  },
+  "setting_video_viewer_original_video_subtitle": {
+    "english": "84160756",
+    "value": "Kur transmetohet një video nga serveri, luaj origjinalin edhe kur ka një version të transkoduar. Mund të shkaktojë ndërprerje gjatë riprodhimit. Videot që ndodhen në pajisje luhen në cilësinë origjinale pavarësisht nga ky cilësim."
+  },
+  "setting_video_viewer_original_video_title": {
+    "english": "6f39f9a0",
+    "value": "Përdor gjithmonë videon origjinale"
+  },
+  "settings_saved": {
+    "english": "0cf7e9c3",
+    "value": "Cilësimet u ruajtën"
+  },
+  "setup_pin_code": {
+    "english": "3664d38b",
+    "value": "Konfiguro një kod PIN"
+  },
+  "share": {
+    "english": "4f856dd8",
+    "value": "Ndaj"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "Ndaj edhe ti"
+  },
+  "share_dialog_preparing": {
+    "english": "708885cb",
+    "value": "Po përgatitet..."
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Ndaj të gjithë personat"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "Jepi {user} akses te të gjithë personat e tu."
+  },
+  "share_link": {
+    "english": "cb7bf418",
+    "value": "Ndaj lidhjen"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Ndaj regjistrat"
+  },
+  "share_original": {
+    "english": "68a0288d",
+    "value": "Përdor origjinalin (i madh)"
+  },
+  "share_preview": {
+    "english": "3b3d845a",
+    "value": "Përdor pamjen paraprake (e vogël)"
+  },
+  "share_quality_body": {
+    "english": "e046e7c0",
+    "value": "Shtyp dhe mbaj butonin e ndarjes për të zgjedhur cilësinë e imazhit para se ta ndash."
+  },
+  "share_quality_title": {
+    "english": "85287dcd",
+    "value": "Zgjidh cilësinë e ndarjes"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "Ndaj aksesin me"
+  },
+  "shared": {
+    "english": "eb0bbef4",
+    "value": "I ndarë"
+  },
+  "shared_album_activities_input_disable": {
+    "english": "04418702",
+    "value": "Komentet janë të çaktivizuara"
+  },
+  "shared_album_activity_remove_content": {
+    "english": "6dfead0f",
+    "value": "Dëshiron ta fshish këtë aktivitet?"
+  },
+  "shared_album_activity_remove_title": {
+    "english": "5c7a0303",
+    "value": "Fshi aktivitetin"
+  },
+  "shared_album_section_people_action_error": {
+    "english": "45b47a0c",
+    "value": "Gabim gjatë largimit/heqjes nga albumi"
+  },
+  "shared_album_section_people_title": {
+    "english": "2644afae",
+    "value": "PERSONAT"
+  },
+  "shared_by": {
+    "english": "72aaaab9",
+    "value": "Ndarë nga"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "Ndarë nga unë"
+  },
+  "shared_by_user": {
+    "english": "f3a869ba",
+    "value": "Ndarë nga {user}"
+  },
+  "shared_by_you": {
+    "english": "6434519a",
+    "value": "Ndarë nga ti"
+  },
+  "shared_from_partner": {
+    "english": "eb6a4cd8",
+    "value": "Foto nga {partner}"
+  },
+  "shared_intent_upload_button_progress_text": {
+    "english": "00e2066d",
+    "value": "{current} / {total} të ngarkuara"
+  },
+  "shared_link_app_bar_title": {
+    "english": "59f4078d",
+    "value": "Lidhjet e ndara"
+  },
+  "shared_link_clipboard_copied_massage": {
+    "english": "bd385078",
+    "value": "U kopjua në kujtesën e fragmenteve"
+  },
+  "shared_link_create_error": {
+    "english": "acc9de68",
+    "value": "Gabim gjatë krijimit të lidhjes së ndarë"
+  },
+  "shared_link_custom_url_description": {
+    "english": "7340df7c",
+    "value": "Hape këtë lidhje të ndarë me një emër URL-je të personalizuar"
+  },
+  "shared_link_custom_url_warning": {
+    "english": "fea64cff",
+    "value": "Kujdes: një emër URL-je i personalizuar që përmban një vijë të pjerrët mund të mos funksionojë siç pret."
+  },
+  "shared_link_edit_description_hint": {
+    "english": "772eb22b",
+    "value": "Vendos përshkrimin e ndarjes"
+  },
+  "shared_link_edit_expire_after_option_day": {
+    "english": "db83588e",
+    "value": "1 ditë"
+  },
+  "shared_link_edit_expire_after_option_days": {
+    "english": "2a7dbeef",
+    "value": "{count} ditë"
+  },
+  "shared_link_edit_expire_after_option_hour": {
+    "english": "0c43fb4a",
+    "value": "1 orë"
+  },
+  "shared_link_edit_expire_after_option_hours": {
+    "english": "5b4592c3",
+    "value": "{count} orë"
+  },
+  "shared_link_edit_expire_after_option_minute": {
+    "english": "983277c4",
+    "value": "1 minutë"
+  },
+  "shared_link_edit_expire_after_option_minutes": {
+    "english": "4a69f9cd",
+    "value": "{count} minuta"
+  },
+  "shared_link_edit_expire_after_option_months": {
+    "english": "62743f73",
+    "value": "{count} muaj"
+  },
+  "shared_link_edit_expire_after_option_year": {
+    "english": "20b963ad",
+    "value": "{count} vit"
+  },
+  "shared_link_edit_password_hint": {
+    "english": "b6a2882e",
+    "value": "Vendos fjalëkalimin e ndarjes"
+  },
+  "shared_link_edit_submit_button": {
+    "english": "a23c91ec",
+    "value": "Përditëso lidhjen"
+  },
+  "shared_link_error_server_url_fetch": {
+    "english": "19fe572d",
+    "value": "Nuk merret dot URL-ja e serverit"
+  },
+  "shared_link_expires_day": {
+    "english": "f1a04c8f",
+    "value": "Skadon pas {count} dite"
+  },
+  "shared_link_expires_days": {
+    "english": "5b5930b4",
+    "value": "Skadon pas {count} ditësh"
+  },
+  "shared_link_expires_hour": {
+    "english": "c7f804dd",
+    "value": "Skadon pas {count} ore"
+  },
+  "shared_link_expires_hours": {
+    "english": "796f5dea",
+    "value": "Skadon pas {count} orësh"
+  },
+  "shared_link_expires_minute": {
+    "english": "64a7249b",
+    "value": "Skadon pas {count} minute"
+  },
+  "shared_link_expires_minutes": {
+    "english": "5b1f1938",
+    "value": "Skadon pas {count} minutash"
+  },
+  "shared_link_expires_never": {
+    "english": "88a61daf",
+    "value": "Skadon ∞"
+  },
+  "shared_link_expires_second": {
+    "english": "7bffbd4b",
+    "value": "Skadon pas {count} sekonde"
+  },
+  "shared_link_expires_seconds": {
+    "english": "6b96df28",
+    "value": "Skadon pas {count} sekondash"
+  },
+  "shared_link_individual_shared": {
+    "english": "ec1ab277",
+    "value": "Ndarje individuale"
+  },
+  "shared_link_info_chip_metadata": {
+    "english": "8783770f",
+    "value": "EXIF"
+  },
+  "shared_link_manage_links": {
+    "english": "2e6f596e",
+    "value": "Menaxho lidhjet e ndara"
+  },
+  "shared_link_options": {
+    "english": "343934ba",
+    "value": "Opsionet e lidhjes së ndarë"
+  },
+  "shared_link_password_description": {
+    "english": "ab500d58",
+    "value": "Kërko një fjalëkalim për të hapur këtë lidhje të ndarë"
+  },
+  "shared_links": {
+    "english": "ffaf792d",
+    "value": "Lidhjet e ndara"
+  },
+  "shared_links_description": {
+    "english": "5b3cb895",
+    "value": "Ndaj foto dhe video me një lidhje"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "Ndarë me"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "Të ndarë ({count})"
+  },
+  "shared_with_me": {
+    "english": "4db00d52",
+    "value": "Ndarë me mua"
+  },
+  "shared_with_partner": {
+    "english": "11d2c1cc",
+    "value": "Ndarë me {partner}"
+  },
+  "sharing": {
+    "english": "c3fd1573",
+    "value": "Ndarja"
+  },
+  "sharing_enter_password": {
+    "english": "1b5d5810",
+    "value": "Të lutem vendos fjalëkalimin për të parë këtë faqe."
+  },
+  "shift_to_permanent_delete": {
+    "english": "7bb6c023",
+    "value": "shtyp ⇧ për ta fshirë asetin përgjithmonë"
+  },
+  "show_album_options": {
+    "english": "7daff2e1",
+    "value": "Shfaq opsionet e albumit"
+  },
+  "show_albums": {
+    "english": "2b3957d0",
+    "value": "Shfaq albumet"
+  },
+  "show_all_people": {
+    "english": "535aa326",
+    "value": "Shfaq të gjithë personat"
+  },
+  "show_and_hide_people": {
+    "english": "793ab9a5",
+    "value": "Shfaq & fshih personat"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Shfaq panelin e aseteve si parazgjedhje"
+  },
+  "show_file_location": {
+    "english": "0aed220d",
+    "value": "Shfaq vendndodhjen e skedarit"
+  },
+  "show_gallery": {
+    "english": "a84aa5ba",
+    "value": "Shfaq galerinë"
+  },
+  "show_hidden_people": {
+    "english": "80d3b34b",
+    "value": "Shfaq personat e fshehur"
+  },
+  "show_in_timeline": {
+    "english": "c80f2712",
+    "value": "Shfaq në kronologji"
+  },
+  "show_in_timeline_setting_description": {
+    "english": "35bae850",
+    "value": "Shfaq fotot dhe videot e këtij përdoruesi në kronologjinë tënde"
+  },
+  "show_keyboard_shortcuts": {
+    "english": "0f90ddbe",
+    "value": "Shfaq shkurtoret e tastierës"
+  },
+  "show_less": {
+    "english": "4043bfcd",
+    "value": "Shfaq më pak"
+  },
+  "show_metadata": {
+    "english": "301f05e1",
+    "value": "Shfaq meta të dhënat"
+  },
+  "show_more_fields": {
+    "english": "ab16c78f",
+    "value": "{count, plural, one {Shfaq # fushë tjetër} other {Shfaq # fusha të tjera}}"
+  },
+  "show_or_hide_info": {
+    "english": "dc6a6b19",
+    "value": "Shfaq ose fshih informacionin"
+  },
+  "show_password": {
+    "english": "500e3555",
+    "value": "Shfaq fjalëkalimin"
+  },
+  "show_person_options": {
+    "english": "d79cd0e7",
+    "value": "Shfaq opsionet e personit"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "Shfaq fotot në këtë zonë"
+  },
+  "show_progress_bar": {
+    "english": "a7a27c52",
+    "value": "Shfaq shiritin e përparimit"
+  },
+  "show_schema": {
+    "english": "56a3cc6f",
+    "value": "Shfaq skemën"
+  },
+  "show_search_options": {
+    "english": "20b9ef46",
+    "value": "Shfaq opsionet e kërkimit"
+  },
+  "show_shared_links": {
+    "english": "8f98e63c",
+    "value": "Shfaq lidhjet e ndara"
+  },
+  "show_slideshow_metadata_overlay": {
+    "english": "a310e0c3",
+    "value": "Shfaq informacionin mbi imazh"
+  },
+  "show_slideshow_transition": {
+    "english": "2c6dac83",
+    "value": "Shfaq kalimet mes diapozitivave"
+  },
+  "show_supporter_badge": {
+    "english": "faacc610",
+    "value": "Distinktivi i mbështetësit"
+  },
+  "show_supporter_badge_description": {
+    "english": "c77bf668",
+    "value": "Shfaq një distinktiv mbështetësi"
+  },
+  "show_text_recognition": {
+    "english": "9048d194",
+    "value": "Shfaq njohjen e tekstit"
+  },
+  "show_text_search_menu": {
+    "english": "86fe3c30",
+    "value": "Shfaq menynë e kërkimit të tekstit"
+  },
+  "shuffle": {
+    "english": "92e2b8ee",
+    "value": "Përziej"
+  },
+  "sidebar": {
+    "english": "a2e5d767",
+    "value": "Shiriti anësor"
+  },
+  "sidebar_display_description": {
+    "english": "41b519f7",
+    "value": "Shfaq në shiritin anësor një lidhje për te kjo pamje"
+  },
+  "sign_out": {
+    "english": "28c4a4d0",
+    "value": "Dil"
+  },
+  "sign_up": {
+    "english": "6a7d7331",
+    "value": "Regjistrohu"
+  },
+  "skip": {
+    "english": "c197c7e2",
+    "value": "Anashkalo"
+  },
+  "skip_to_content": {
+    "english": "c7af44e6",
+    "value": "Kalo te përmbajtja"
+  },
+  "skip_to_folders": {
+    "english": "121eaab6",
+    "value": "Kalo te dosjet"
+  },
+  "skip_to_tags": {
+    "english": "4c3f47ac",
+    "value": "Kalo te etiketat"
+  },
+  "slideshow": {
+    "english": "0d3a774b",
+    "value": "Shfaqje e diapozitivave"
+  },
+  "slideshow_body": {
+    "english": "adcecd90",
+    "value": "Rri rehat dhe shiko fotot e tua në një shfaqje diapozitivash me ekran të plotë."
+  },
+  "slideshow_metadata_overlay_mode": {
+    "english": "69592d1e",
+    "value": "Përmbajtja mbi imazh"
+  },
+  "slideshow_metadata_overlay_mode_description_only": {
+    "english": "ab4b9785",
+    "value": "Vetëm përshkrimi"
+  },
+  "slideshow_metadata_overlay_mode_full": {
+    "english": "7fa5ff5c",
+    "value": "E plotë"
+  },
+  "slideshow_repeat": {
+    "english": "2a914eb6",
+    "value": "Përsërit shfaqjen e diapozitivave"
+  },
+  "slideshow_repeat_description": {
+    "english": "42a67f56",
+    "value": "Kthehu në fillim kur mbaron shfaqja e diapozitivave"
+  },
+  "slideshow_settings": {
+    "english": "aef4387c",
+    "value": "Cilësimet e shfaqjes së diapozitivave"
+  },
+  "slideshow_title": {
+    "english": "0d3a774b",
+    "value": "Shfaqje e diapozitivave"
+  },
+  "smart_album": {
+    "english": "9fdc2a45",
+    "value": "Album inteligjent"
+  },
+  "some_assets_already_have_a_location_warning": {
+    "english": "57fb6773",
+    "value": "Disa nga asetet e përzgjedhura kanë tashmë një vendndodhje"
+  },
+  "sort_albums_by": {
+    "english": "8c82a816",
+    "value": "Rendit albumet sipas..."
+  },
+  "sort_created": {
+    "english": "d551f3dd",
+    "value": "Data e krijimit"
+  },
+  "sort_items": {
+    "english": "6911e765",
+    "value": "Numri i artikujve"
+  },
+  "sort_modified": {
+    "english": "e888af18",
+    "value": "Data e modifikimit"
+  },
+  "sort_oldest": {
+    "english": "dc4a9212",
+    "value": "Fotoja më e vjetër"
+  },
+  "sort_people_by_similarity": {
+    "english": "6306dfa0",
+    "value": "Rendit personat sipas ngjashmërisë"
+  },
+  "sort_recent": {
+    "english": "44153c01",
+    "value": "Fotoja më e fundit"
+  },
+  "sort_title": {
+    "english": "24d471a9",
+    "value": "Titulli"
+  },
+  "source": {
+    "english": "61e2a3f8",
+    "value": "Burimi"
+  },
+  "stack": {
+    "english": "080cd59f",
+    "value": "Stivo"
+  },
+  "stack_action_prompt": {
+    "english": "046f8ee5",
+    "value": "{count} u stivosën"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "Stiva u krijua"
+  },
+  "stack_duplicates": {
+    "english": "0788a547",
+    "value": "Stivo duplikatët"
+  },
+  "stack_selected_photos": {
+    "english": "d0adc171",
+    "value": "Stivo fotot e përzgjedhura"
+  },
+  "stacked_assets_count": {
+    "english": "a4a972ea",
+    "value": "{count, plural, one {U stivos # aset} other {U stivosën # asete}}"
+  },
+  "stacktrace": {
+    "english": "00497ffc",
+    "value": "Gjurma e stivës"
+  },
+  "start": {
+    "english": "0ae8097f",
+    "value": "Fillo"
+  },
+  "start_date": {
+    "english": "9a3729e1",
+    "value": "Data e fillimit"
+  },
+  "start_date_before_end_date": {
+    "english": "887ec5f5",
+    "value": "Data e fillimit duhet të jetë para datës së mbarimit"
+  },
+  "state": {
+    "english": "1deca496",
+    "value": "Rajoni"
+  },
+  "step_delete": {
+    "english": "0b3d58ac",
+    "value": "Fshi hapin"
+  },
+  "step_delete_confirm": {
+    "english": "3da627f1",
+    "value": "Je i sigurt që dëshiron të fshish këtë hap?"
+  },
+  "step_details": {
+    "english": "36fdcdcd",
+    "value": "Detajet e hapit"
+  },
+  "steps": {
+    "english": "d46b8bd4",
+    "value": "Hapat"
+  },
+  "stop_casting": {
+    "english": "a9c8c0a8",
+    "value": "Ndalo transmetimin"
+  },
+  "stop_motion_photo": {
+    "english": "f3767fe9",
+    "value": "Ndalo foton me lëvizje"
+  },
+  "stop_photo_sharing": {
+    "english": "fa8e5b0e",
+    "value": "Të ndalohet ndarja e fotove të tua?"
+  },
+  "stop_photo_sharing_description": {
+    "english": "1b5283d3",
+    "value": "{partner} nuk do të ketë më akses te fotot e tua."
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Ndalo ndarjen e këtij personi me këtë përdorues"
+  },
+  "stop_sharing_photos_with_user": {
+    "english": "4479a410",
+    "value": "Ndalo ndarjen e fotove të tua me këtë përdorues"
+  },
+  "storage": {
+    "english": "d7cddc7c",
+    "value": "Hapësira e ruajtjes"
+  },
+  "storage_label": {
+    "english": "48b9f568",
+    "value": "Etiketa e ruajtjes"
+  },
+  "storage_quota": {
+    "english": "4fe8213a",
+    "value": "Kuota e ruajtjes"
+  },
+  "storage_usage": {
+    "english": "1d7c7101",
+    "value": "{used} nga {available} të përdorura"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} të përdorura"
+  },
+  "submit": {
+    "english": "4078e545",
+    "value": "Dërgo"
+  },
+  "success": {
+    "english": "6d8303b0",
+    "value": "Sukses"
+  },
+  "suggestions": {
+    "english": "d2aee5fa",
+    "value": "Sugjerime"
+  },
+  "sunrise_on_the_beach": {
+    "english": "85ee0a15",
+    "value": "Lindja e diellit në plazh"
+  },
+  "support": {
+    "english": "6be6f488",
+    "value": "Mbështetja"
+  },
+  "support_and_feedback": {
+    "english": "bac64c95",
+    "value": "Mbështetja & komentet"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Para se të kontaktosh kanalet zyrtare të mbështetjes së Immich, të lutem sigurohu që po përdor <link>versionin më të fundit</link> të Immich."
+  },
+  "support_third_party_description": {
+    "english": "29b995d4",
+    "value": "Instalimi yt i Immich është paketuar nga një palë e tretë. Problemet që has mund të shkaktohen nga ajo paketë, prandaj të lutem raportoji fillimisht tek ata përmes lidhjeve më poshtë."
+  },
+  "supporter": {
+    "english": "b84de1ff",
+    "value": "Mbështetës"
+  },
+  "swap_merge_direction": {
+    "english": "a4b2ffeb",
+    "value": "Ndërro drejtimin e bashkimit"
+  },
+  "sync": {
+    "english": "89a71bba",
+    "value": "Sinkronizo"
+  },
+  "sync_albums": {
+    "english": "95cb8dba",
+    "value": "Sinkronizo albumet"
+  },
+  "sync_local": {
+    "english": "104a5b95",
+    "value": "Sinkronizo të dhënat lokale"
+  },
+  "sync_remote": {
+    "english": "e143a9bc",
+    "value": "Sinkronizo të dhënat në distancë"
+  },
+  "sync_status": {
+    "english": "bee4d0d0",
+    "value": "Statusi i sinkronizimit"
+  },
+  "sync_status_subtitle": {
+    "english": "2ab0af87",
+    "value": "Shiko dhe menaxho sistemin e sinkronizimit"
+  },
+  "sync_upload_album_setting_subtitle": {
+    "english": "f04b718d",
+    "value": "Krijo dhe ngarko fotot dhe videot e tua te albumet e përzgjedhura në Immich"
+  },
+  "system_theme": {
+    "english": "141bdee1",
+    "value": "Tema e sistemit"
+  },
+  "system_theme_command_description": {
+    "english": "7018be15",
+    "value": "Përdor temën e sistemit ({value})"
+  },
+  "tag": {
+    "english": "f8835433",
+    "value": "Etiketë"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Shto/modifiko etiketa"
+  },
+  "tag_assets": {
+    "english": "cdd92f4c",
+    "value": "Etiketo asetet"
+  },
+  "tag_created": {
+    "english": "c758aedd",
+    "value": "U krijua etiketa: {tag}"
+  },
+  "tag_face": {
+    "english": "b823c9b0",
+    "value": "Etiketo fytyrën"
+  },
+  "tag_feature_description": {
+    "english": "150e5280",
+    "value": "Shfletimi i fotove dhe videove të grupuara sipas temave të etiketave"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Shtegu i plotë: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Emri i etiketës"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Nuk gjen dot një etiketë? <link>Krijo një etiketë të re.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "E vendosur në të gjitha {total} asetet e përzgjedhura"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "E vendosur në {count} nga {total} asetet e përzgjedhura"
+  },
+  "tag_people": {
+    "english": "37781a42",
+    "value": "Etiketo persona"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# etiketë} other {# etiketa}}"
+  },
+  "tag_updated": {
+    "english": "5c0ef964",
+    "value": "U përditësua etiketa: {tag}"
+  },
+  "tagged_assets": {
+    "english": "fca640fd",
+    "value": "{count, plural, one {U etiketua # aset} other {U etiketuan # asete}}"
+  },
+  "tags": {
+    "english": "76bda0c0",
+    "value": "Etiketat"
+  },
+  "tap_to_run_job": {
+    "english": "bc11a88d",
+    "value": "Trokit për të ekzekutuar punën"
+  },
+  "template": {
+    "english": "65966b2b",
+    "value": "Shablloni"
+  },
+  "text_recognition": {
+    "english": "8eb49741",
+    "value": "Njohja e tekstit"
+  },
+  "theme": {
+    "english": "4eaf7c92",
+    "value": "Tema"
+  },
+  "theme_selection": {
+    "english": "a411b6b0",
+    "value": "Zgjedhja e temës"
+  },
+  "theme_selection_description": {
+    "english": "463f1d2d",
+    "value": "Vendos automatikisht temën e çelët ose të errët sipas preferencës së sistemit në shfletuesin tënd"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Lëviz pa ndërprerje kur tërheq shiritin e rrëshqitjes, në vend që të kapet te muajt"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Lëvizje e butë në kronologji"
+  },
+  "theme_setting_asset_list_storage_indicator_title": {
+    "english": "af0b6534",
+    "value": "Shfaq treguesin e ruajtjes te miniaturat e aseteve"
+  },
+  "theme_setting_asset_list_tiles_per_row_title": {
+    "english": "6b44807f",
+    "value": "Numri i aseteve për rresht ({count})"
+  },
+  "theme_setting_colorful_interface_subtitle": {
+    "english": "6809853f",
+    "value": "Zbato ngjyrën kryesore te sipërfaqet e sfondit."
+  },
+  "theme_setting_colorful_interface_title": {
+    "english": "9746c934",
+    "value": "Ndërfaqe me ngjyra"
+  },
+  "theme_setting_primary_color_subtitle": {
+    "english": "9e74df36",
+    "value": "Zgjidh një ngjyrë për veprimet kryesore dhe theksimet."
+  },
+  "theme_setting_primary_color_title": {
+    "english": "1f189afa",
+    "value": "Ngjyra kryesore"
+  },
+  "theme_setting_system_primary_color_title": {
+    "english": "9da87c7e",
+    "value": "Përdor ngjyrën e sistemit"
+  },
+  "theme_setting_system_theme_switch": {
+    "english": "7f9b2591",
+    "value": "Automatike (ndiq cilësimin e sistemit)"
+  },
+  "then": {
+    "english": "654f3596",
+    "value": "Pastaj"
+  },
+  "they_will_be_merged_together": {
+    "english": "6c806e64",
+    "value": "Ata do të bashkohen"
+  },
+  "third_party_resources": {
+    "english": "a0ce43d6",
+    "value": "Burime të palëve të treta"
+  },
+  "time": {
+    "english": "dfe4e404",
+    "value": "Ora"
+  },
+  "time_based_memories": {
+    "english": "7af54241",
+    "value": "Kujtime sipas kohës"
+  },
+  "time_based_memories_duration": {
+    "english": "fddebe25",
+    "value": "Numri i sekondave për shfaqjen e çdo imazhi."
+  },
+  "timeline": {
+    "english": "30d783f6",
+    "value": "Kronologjia"
+  },
+  "timezone": {
+    "english": "ceae4742",
+    "value": "Zona kohore"
+  },
+  "to_change_password": {
+    "english": "87f6bf6e",
+    "value": "Ndrysho fjalëkalimin"
+  },
+  "to_multi_select": {
+    "english": "5f2e2504",
+    "value": "për përzgjedhje të shumëfishtë"
+  },
+  "to_parent": {
+    "english": "601a1b10",
+    "value": "Shko një nivel më lart"
+  },
+  "to_trash": {
+    "english": "042152a5",
+    "value": "Hidh në kosh"
+  },
+  "toggle_settings": {
+    "english": "aa958cb2",
+    "value": "Shfaq ose fshih cilësimet"
+  },
+  "toggle_theme_description": {
+    "english": "8a1231d0",
+    "value": "Ndërro temën"
+  },
+  "total": {
+    "english": "ad066d9d",
+    "value": "Totali"
+  },
+  "total_usage": {
+    "english": "917e3f86",
+    "value": "Përdorimi total"
+  },
+  "trash": {
+    "english": "042152a5",
+    "value": "Koshi"
+  },
+  "trash_action_prompt": {
+    "english": "343c2dc6",
+    "value": "{count} u zhvendosën në kosh"
+  },
+  "trash_all": {
+    "english": "14128f0a",
+    "value": "Hidhi të gjitha në kosh"
+  },
+  "trash_count": {
+    "english": "e3e34351",
+    "value": "Hidh {count, number} në kosh"
+  },
+  "trash_delete_asset": {
+    "english": "6824e1ad",
+    "value": "Hidh në kosh/fshi asetin"
+  },
+  "trash_no_results_message": {
+    "english": "378bfe3e",
+    "value": "Fotot dhe videot e hedhura në kosh do të shfaqen këtu."
+  },
+  "trash_page_delete_all": {
+    "english": "01e2162d",
+    "value": "Fshi të gjitha"
+  },
+  "trash_page_info": {
+    "english": "275af78f",
+    "value": "Artikujt në kosh do të fshihen përgjithmonë pas {days} ditësh"
+  },
+  "trashed_items_will_be_permanently_deleted_after": {
+    "english": "4d4a5a6f",
+    "value": "Artikujt në kosh do të fshihen përgjithmonë pas {days, plural, one {# dite} other {# ditësh}}."
+  },
+  "trigger": {
+    "english": "a5ea0da3",
+    "value": "Aktivizuesi"
+  },
+  "trigger_asset_metadata_extraction": {
+    "english": "5ac24545",
+    "value": "Nxjerrja e meta të dhënave të asetit"
+  },
+  "trigger_asset_metadata_extraction_description": {
+    "english": "d619e722",
+    "value": "Aktivizohet kur nxirren meta të dhënat EXIF të një aseti"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Nxjerrja OCR e asetit"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Aktivizohet kur nxirret teksti OCR i një aseti"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Aseti u etiketua"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Aktivizohet kur një asetit i shtohet një etiketë"
+  },
+  "trigger_asset_uploaded": {
+    "english": "972b15e8",
+    "value": "Ngarkimi i asetit"
+  },
+  "trigger_asset_uploaded_description": {
+    "english": "1bf360bb",
+    "value": "Aktivizohet kur ngarkohet një aset i ri"
+  },
+  "trigger_person_recognized": {
+    "english": "3870218c",
+    "value": "Personi u njoh"
+  },
+  "trigger_person_recognized_description": {
+    "english": "69d7ee66",
+    "value": "Aktivizohet kur njihet një person"
+  },
+  "troubleshoot": {
+    "english": "52553aa7",
+    "value": "Zgjidh problemet"
+  },
+  "unable_to_change_pin_code": {
+    "english": "1c28142f",
+    "value": "Nuk arrihet të ndryshohet kodi PIN"
+  },
+  "unable_to_check_version": {
+    "english": "75e8718c",
+    "value": "Nuk arrihet të kontrollohet versioni i aplikacionit ose i serverit"
+  },
+  "unable_to_setup_pin_code": {
+    "english": "427358ba",
+    "value": "Nuk arrihet të konfigurohet kodi PIN"
+  },
+  "unarchive": {
+    "english": "48015320",
+    "value": "Çarkivo"
+  },
+  "unarchive_action_prompt": {
+    "english": "25ead196",
+    "value": "{count} u hoqën nga Arkivi"
+  },
+  "unarchived_count": {
+    "english": "be949c78",
+    "value": "{count, plural, one {U çarkivua #} other {U çarkivuan #}}"
+  },
+  "undo": {
+    "english": "71fd4acf",
+    "value": "Zhbëj"
+  },
+  "unfavorite": {
+    "english": "ccc53ed6",
+    "value": "Hiq nga të preferuarat"
+  },
+  "unfavorite_action_prompt": {
+    "english": "2f1c4595",
+    "value": "{count} u hoqën nga të preferuarat"
+  },
+  "unhide_person": {
+    "english": "84248343",
+    "value": "Shfaq përsëri personin"
+  },
+  "unknown_country": {
+    "english": "164381a3",
+    "value": "Shtet i panjohur"
+  },
+  "unknown_date": {
+    "english": "6888dd2f",
+    "value": "Datë e panjohur"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "Skemë e panjohur"
+  },
+  "unknown_year": {
+    "english": "2d7951ae",
+    "value": "Vit i panjohur"
+  },
+  "unlimited": {
+    "english": "2d283a80",
+    "value": "I pakufizuar"
+  },
+  "unlink_motion_video": {
+    "english": "ae8ff807",
+    "value": "Shkëput videon me lëvizje"
+  },
+  "unlink_oauth": {
+    "english": "e76ef785",
+    "value": "Shkëput OAuth"
+  },
+  "unlinked_oauth_account": {
+    "english": "1e6744c7",
+    "value": "Llogaria OAuth u shkëput"
+  },
+  "unmute_memories": {
+    "english": "7ef9014a",
+    "value": "Aktivizo zërin e kujtimeve"
+  },
+  "unnamed_album": {
+    "english": "2b35d7e4",
+    "value": "Album pa emër"
+  },
+  "unnamed_album_delete_confirmation": {
+    "english": "d43b933e",
+    "value": "Je i sigurt që dëshiron të fshish këtë album?"
+  },
+  "unnamed_share": {
+    "english": "7adaaec0",
+    "value": "Ndarje pa emër"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Hiq fiksimin e albumit"
+  },
+  "unsaved_change": {
+    "english": "be920c9f",
+    "value": "Ndryshim i paruajtur"
+  },
+  "unselect_all": {
+    "english": "784fb005",
+    "value": "Çzgjidh të gjitha"
+  },
+  "unselect_all_duplicates": {
+    "english": "252133c9",
+    "value": "Çzgjidh të gjithë duplikatët"
+  },
+  "unstack": {
+    "english": "5d94034f",
+    "value": "Çstivo"
+  },
+  "unstack_action_prompt": {
+    "english": "46a49ad8",
+    "value": "{count} u çstivosën"
+  },
+  "unstacked_assets_count": {
+    "english": "58908dda",
+    "value": "{count, plural, one {U çstivos # aset} other {U çstivosën # asete}}"
+  },
+  "unsupported_field_type": {
+    "english": "04eaddfc",
+    "value": "Lloj fushe i pambështetur"
+  },
+  "unsupported_file_type": {
+    "english": "71acc67c",
+    "value": "Skedari {file} nuk mund të ngarkohet sepse lloji i tij {type} nuk mbështetet."
+  },
+  "untagged": {
+    "english": "f7df34de",
+    "value": "Pa etiketë"
+  },
+  "up_next": {
+    "english": "cb3b6d31",
+    "value": "Në vijim"
+  },
+  "update_location_action_prompt": {
+    "english": "e319a480",
+    "value": "Përditëso vendndodhjen e {count} aseteve të përzgjedhura me:"
+  },
+  "updated_at": {
+    "english": "513083d0",
+    "value": "Përditësuar"
+  },
+  "updated_password": {
+    "english": "83f57999",
+    "value": "Fjalëkalimi u përditësua"
+  },
+  "upload": {
+    "english": "826f7f7c",
+    "value": "Ngarko"
+  },
+  "upload_concurrency": {
+    "english": "87773aab",
+    "value": "Ngarkime paralele"
+  },
+  "upload_day_count": {
+    "english": "705b9b1d",
+    "value": "{date}: {count, plural, one {# ngarkim} other {# ngarkime}}"
+  },
+  "upload_details": {
+    "english": "afaf0922",
+    "value": "Detajet e ngarkimit"
+  },
+  "upload_error_with_count": {
+    "english": "09263aed",
+    "value": "Gabim ngarkimi për {count, plural, one {# aset} other {# asete}}"
+  },
+  "upload_errors": {
+    "english": "fe70d1a7",
+    "value": "Ngarkimi përfundoi me {count, plural, one {# gabim} other {# gabime}}."
+  },
+  "upload_progress": {
+    "english": "fb25bd54",
+    "value": "Të mbetura {remaining, number} - Të përpunuara {processed, number}/{total, number}"
+  },
+  "upload_skipped_duplicates": {
+    "english": "73fbf7c7",
+    "value": "{count, plural, one {U anashkalua # aset duplikat} other {U anashkaluan # asete duplikate}}"
+  },
+  "upload_success": {
+    "english": "45774df0",
+    "value": "Ngarkimi pati sukses, rifresko faqen për të parë asetet e reja të ngarkuara."
+  },
+  "upload_to_album_body": {
+    "english": "54ad13f8",
+    "value": "Nëse nuk e përdor veçorinë e ngarkimit manual, tani mund t'i shtosh fotot lokale drejtpërdrejt në një album ndërsa i ngarkon, pa pasur nevojë t'i shtosh më vonë."
+  },
+  "upload_to_album_title": {
+    "english": "a1b83d8d",
+    "value": "Ngarko drejtpërdrejt në një album"
+  },
+  "upload_to_immich": {
+    "english": "3e58b402",
+    "value": "Ngarko në Immich ({count})"
+  },
+  "uploading": {
+    "english": "bd2f53bc",
+    "value": "Po ngarkohet"
+  },
+  "uploading_media": {
+    "english": "ebdd9b18",
+    "value": "Po ngarkohet media"
+  },
+  "uploads": {
+    "english": "6485049d",
+    "value": "Ngarkimet"
+  },
+  "uploads_count": {
+    "english": "2a2834cb",
+    "value": "{count, plural, one {# ngarkim} other {# ngarkime}}"
+  },
+  "url": {
+    "english": "7569633e",
+    "value": "URL"
+  },
+  "usage": {
+    "english": "740f2048",
+    "value": "Përdorimi"
+  },
+  "use_biometric": {
+    "english": "94e07416",
+    "value": "Përdor biometrinë"
+  },
+  "use_browser_locale": {
+    "english": "3d2e41b6",
+    "value": "Përdor lokalen e shfletuesit"
+  },
+  "use_browser_locale_description": {
+    "english": "6cf3f1fd",
+    "value": "Formato datat, orët dhe numrat sipas lokales së shfletuesit tënd"
+  },
+  "use_current_connection": {
+    "english": "3f5b5c8b",
+    "value": "Përdor lidhjen aktuale"
+  },
+  "use_custom_date_range": {
+    "english": "85b5f6ca",
+    "value": "Përdor një interval të personalizuar datash"
+  },
+  "use_template": {
+    "english": "f2f4f786",
+    "value": "Përdor shabllonin"
+  },
+  "user": {
+    "english": "e0a63e12",
+    "value": "Përdoruesi"
+  },
+  "user_has_been_deleted": {
+    "english": "f85b6caf",
+    "value": "Ky përdorues është fshirë."
+  },
+  "user_id": {
+    "english": "9dd1ab8b",
+    "value": "ID e përdoruesit"
+  },
+  "user_liked": {
+    "english": "2e951740",
+    "value": "{user} pëlqeu {type, select, image {këtë foto} video {këtë video} other {këtë}}"
+  },
+  "user_pin_code_settings": {
+    "english": "c6515579",
+    "value": "Kodi PIN"
+  },
+  "user_pin_code_settings_description": {
+    "english": "de348c97",
+    "value": "Menaxho kodin tënd PIN"
+  },
+  "user_privacy": {
+    "english": "a6341a8e",
+    "value": "Privatësia e përdoruesit"
+  },
+  "user_purchase_settings": {
+    "english": "3afbdb82",
+    "value": "Blerja"
+  },
+  "user_purchase_settings_description": {
+    "english": "ad016508",
+    "value": "Menaxho blerjen tënde"
+  },
+  "user_usage_detail": {
+    "english": "6cb3cca2",
+    "value": "Detajet e përdorimit sipas përdoruesve"
+  },
+  "user_usage_stats": {
+    "english": "81763dce",
+    "value": "Statistikat e përdorimit të llogarisë"
+  },
+  "user_usage_stats_description": {
+    "english": "3e53fd33",
+    "value": "Shiko statistikat e përdorimit të llogarisë"
+  },
+  "users": {
+    "english": "06b432b3",
+    "value": "Përdoruesit"
+  },
+  "users_added_to_album_count": {
+    "english": "ea1e435e",
+    "value": "{count, plural, one {U shtua # përdorues} other {U shtuan # përdorues}} në album"
+  },
+  "utilities": {
+    "english": "b6c06577",
+    "value": "Mjete"
+  },
+  "validate": {
+    "english": "7a98446b",
+    "value": "Valido"
+  },
+  "validate_endpoint_error": {
+    "english": "deb4b1ad",
+    "value": "Të lutem vendos një URL të vlefshme"
+  },
+  "variables": {
+    "english": "7996f062",
+    "value": "Variablat"
+  },
+  "version_announcement_closing": {
+    "english": "99aa2746",
+    "value": "Miku yt, Alex"
+  },
+  "version_announcement_message": {
+    "english": "d44022e6",
+    "value": "Përshëndetje! Ka dalë një version i ri i Immich. Të lutem gjej pak kohë për të lexuar <link>shënimet e versionit</link> dhe sigurohu që konfigurimi yt është i përditësuar, për të shmangur konfigurime të gabuara, sidomos nëse përdor WatchTower ose ndonjë mekanizëm që e përditëson automatikisht instancën tënde të Immich."
+  },
+  "version_history": {
+    "english": "f57ecc4f",
+    "value": "Historiku i versioneve"
+  },
+  "version_history_item": {
+    "english": "27f37034",
+    "value": "{version} u instalua më {date}"
+  },
+  "video": {
+    "english": "5b67c80c",
+    "value": "Video"
+  },
+  "video_hover_setting": {
+    "english": "2877245f",
+    "value": "Luaj miniaturën e videos kur kalon mausin mbi të"
+  },
+  "video_hover_setting_description": {
+    "english": "a66859e2",
+    "value": "Luaj miniaturën e videos kur mausi ndodhet mbi artikull. Edhe kur është çaktivizuar, riprodhimi mund të niset duke kaluar mausin mbi ikonën e luajtjes."
+  },
+  "video_quality": {
+    "english": "d0231605",
+    "value": "Cilësia e videos"
+  },
+  "videos": {
+    "english": "63609fed",
+    "value": "Videot"
+  },
+  "videos_count": {
+    "english": "2cc92bdb",
+    "value": "{count, plural, one {# video} other {# video}}"
+  },
+  "view": {
+    "english": "5e4baa18",
+    "value": "Shiko"
+  },
+  "view_album": {
+    "english": "bf002907",
+    "value": "Shiko albumin"
+  },
+  "view_all": {
+    "english": "e7c3d42b",
+    "value": "Shiko të gjitha"
+  },
+  "view_all_users": {
+    "english": "64355417",
+    "value": "Shiko të gjithë përdoruesit"
+  },
+  "view_asset_owners": {
+    "english": "46502434",
+    "value": "Shiko pronarët e aseteve"
+  },
+  "view_details": {
+    "english": "e2c15a0e",
+    "value": "Shiko detajet"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "Shiko grupin"
+  },
+  "view_in_timeline": {
+    "english": "63139b76",
+    "value": "Shiko në kronologji"
+  },
+  "view_link": {
+    "english": "5d5aa7f8",
+    "value": "Shiko lidhjen"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Shiko më shumë"
+  },
+  "view_name": {
+    "english": "5e4baa18",
+    "value": "Pamja"
+  },
+  "view_next_asset": {
+    "english": "4959911d",
+    "value": "Shiko asetin tjetër"
+  },
+  "view_previous_asset": {
+    "english": "5dcc6801",
+    "value": "Shiko asetin e mëparshëm"
+  },
+  "view_qr_code": {
+    "english": "7e8cee78",
+    "value": "Shiko kodin QR"
+  },
+  "view_similar_photos": {
+    "english": "e004e062",
+    "value": "Shiko foto të ngjashme"
+  },
+  "view_stack": {
+    "english": "20f84ec0",
+    "value": "Shiko stivën"
+  },
+  "viewer_remove_from_stack": {
+    "english": "3bfcf8bb",
+    "value": "Hiq nga stiva"
+  },
+  "visibility": {
+    "english": "4cb08905",
+    "value": "Dukshmëria"
+  },
+  "visibility_changed": {
+    "english": "ac63075f",
+    "value": "Dukshmëria u ndryshua për {count, plural, one {# person} other {# persona}}"
+  },
+  "visual": {
+    "english": "3be50b99",
+    "value": "Vizual"
+  },
+  "waiting": {
+    "english": "c9450e48",
+    "value": "Në pritje"
+  },
+  "waiting_count": {
+    "english": "a781e935",
+    "value": "Në pritje: {count}"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Po pritet çelësi i kalimit…"
+  },
+  "warning": {
+    "english": "37c4fc8f",
+    "value": "Paralajmërim"
+  },
+  "week": {
+    "english": "55f2e27d",
+    "value": "Javë"
+  },
+  "welcome": {
+    "english": "588a5993",
+    "value": "Mirë se erdhe"
+  },
+  "welcome_to_immich": {
+    "english": "ed0129a7",
+    "value": "Mirë se erdhe në Immich"
+  },
+  "whats_new": {
+    "english": "091ebd33",
+    "value": "Çfarë ka të re"
+  },
+  "whats_new_settings_subtitle": {
+    "english": "9e6050f4",
+    "value": "Shiko çfarë ka të re në Immich"
+  },
+  "whats_new_version": {
+    "english": "d7f94491",
+    "value": "Versioni {version}"
+  },
+  "when": {
+    "english": "021e3a39",
+    "value": "Kur"
+  },
+  "width": {
+    "english": "3b42dfbf",
+    "value": "Gjerësia"
+  },
+  "wifi_name": {
+    "english": "1d7cef58",
+    "value": "Emri i Wi-Fi-t"
+  },
+  "workflow": {
+    "english": "fe3110c8",
+    "value": "Rrjedhë pune"
+  },
+  "workflow_delete_prompt": {
+    "english": "2953ec88",
+    "value": "Je i sigurt që dëshiron të fshish këtë rrjedhë pune?"
+  },
+  "workflow_deleted": {
+    "english": "cca291c5",
+    "value": "Rrjedha e punës u fshi"
+  },
+  "workflow_description": {
+    "english": "edce5e32",
+    "value": "Përshkrimi i rrjedhës së punës"
+  },
+  "workflow_info": {
+    "english": "981f1e64",
+    "value": "Informacioni i rrjedhës së punës"
+  },
+  "workflow_json": {
+    "english": "09e8e73a",
+    "value": "JSON-i i rrjedhës së punës"
+  },
+  "workflow_json_help": {
+    "english": "3b8540cc",
+    "value": "Modifiko konfigurimin e rrjedhës së punës në formatin JSON. Ndryshimet do të sinkronizohen me ndërtuesin vizual."
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "U përfundua"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "Çaktivizo regjistrimin"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Regjistrimi është aktualisht i çaktivizuar për këtë rrjedhë pune."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "Aktivizo regjistrimin"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "Gabim në hapin #{step}"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "U ndal"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "U ndal në hapin #{step}"
+  },
+  "workflow_name": {
+    "english": "df3e2a9b",
+    "value": "Emri i rrjedhës së punës"
+  },
+  "workflow_navigation_prompt": {
+    "english": "5b314575",
+    "value": "Je i sigurt që dëshiron të largohesh pa i ruajtur ndryshimet?"
+  },
+  "workflow_summary": {
+    "english": "ca9861b0",
+    "value": "Përmbledhja e rrjedhës së punës"
+  },
+  "workflow_templates": {
+    "english": "2d19bca3",
+    "value": "Shabllone të rrjedhave të punës"
+  },
+  "workflow_update_success": {
+    "english": "189d6544",
+    "value": "Rrjedha e punës u përditësua me sukses"
+  },
+  "workflows": {
+    "english": "e23d5661",
+    "value": "Rrjedhat e punës"
+  },
+  "workflows_help_text": {
+    "english": "96ed5abc",
+    "value": "Rrjedhat e punës automatizojnë veprimet mbi asetet e tua bazuar në aktivizues dhe filtra"
+  },
+  "wrong_pin_code": {
+    "english": "cd1c55e2",
+    "value": "Kod PIN i gabuar"
+  },
+  "x_of_total": {
+    "english": "7468c3ba",
+    "value": "{x}/{total}"
+  },
+  "year": {
+    "english": "155ee43c",
+    "value": "Vit"
+  },
+  "years_ago": {
+    "english": "70097cc9",
+    "value": "{years, plural, one {# vit} other {# vjet}} më parë"
+  },
+  "yes": {
+    "english": "b3a43630",
+    "value": "Po"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "Ti"
+  }
+}

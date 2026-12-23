@@ -1,0 +1,462 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "این تنظیم از طریق فایل پیکربندی تعیین شده است"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "این تنظیم از طریق متغیر محیطی تعیین شده است"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "میزان فشرده‌سازی"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "میزان بالاتر با همان کیفیت فایل‌های کوچک‌تری تولید می‌کند، اما کدگذاری بیشتر طول می‌کشد. این گزینه بر JPEG تأثیری ندارد."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "زیاد"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "کم"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "حداکثر"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "متوسط"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "شناسهٔ پیکربندی"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "اختیاری. پیکربندی Apprise که نام کاربری و گذرواژه به آن تعلق دارند. برای ورود مدیر لازم نیست."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "اختیاری. گذرواژهٔ سرور Apprise API. می‌توان از آن بدون نام کاربری استفاده کرد."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "آزمایش اتصال و ذخیره"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "تنظیمات سرور Apprise API که آگاهی‌ها را به URLهایی می‌فرستد که کاربران در تنظیمات خود وارد کرده‌اند"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "اتصال به سرور Apprise ناموفق بود، مقادیر را بررسی کنید"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "به سرور Apprise متصل شد"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "مهلت"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "تعداد ثانیه‌های انتظار برای سرور Apprise API پیش از انصراف"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "نشانی سرور Apprise API، برای مثال http://apprise:8000 یا https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "اختیاری. نام کاربری سرور Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "فعال‌سازی آگاهی‌های Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL دامنهٔ خارجی"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL مورد استفاده برای پیوند‌های خارجی، برای مثال https://photos.example.com"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "ساختار پوشهٔ خود را با متغیرهای الگو بسازید"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "مرتب‌سازی فایل‌ها در پوشه‌های سال، ماه و روز"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "بدون الگو"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "حفظ ساختار پوشه‌ای که Immich به‌طور پیش‌فرض استفاده می‌کند"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "متغیرهای الگو"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "معروف به"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "دریافت آگاهی Apprise هنگامی که به یک آلبوم مشترک افزوده می‌شوید"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "دریافت آگاهی Apprise هنگام افزودن دارایی‌های جدید به آلبوم مشترک"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "آگاهی‌های Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "ارسال به"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "‏URLهای Apprise خودتان، یا تگی که مدیر شما تنظیم کرده است. تگی را از فهرست انتخاب کنید یا بنویسید."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "فعال‌سازی آگاهی‌های Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URLهای Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "مقصد ارسال آگاهی‌های شما، برای مثال discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#مین}} زادروز"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "زادروز {name}"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "زادروز {name} · {age, plural, one {# ساله} other {# ساله}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "پاک‌سازی کش فایل ناموفق بود"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "کش فایل پاک شد"
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "حذف کلید عبور"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "آیا مطمئن هستید که می‌خواهید این کلید عبور را حذف کنید؟"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "ویرایش کلید عبور"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "ویرایش فرد"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "بارگذاری پشتیبان‌های پایگاه داده ناموفق بود"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "بارگذاری تگ‌های Apprise ممکن نیست"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "پنهان"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "آخرین استفاده"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "عرض جغرافیایی، طول جغرافیایی"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "نشانی‌ای که وارد کردید، «{from}»، به «{to}» هدایت شد. آیا می‌خواهید به این URL جدید متصل شوید؟"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "ورود با کلید عبور"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "در حال بازیابی از پشتیبان"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "پایگاه دادهٔ شما را از جدیدترین پشتیبان بازیابی می‌کنیم. می‌توانید پشتیبان دیگری هم انتخاب کنید."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "در حال بارگذاری پشتیبان‌ها…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "هیچ پشتیبانی از پایگاه داده وجود ندارد."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "انتخاب پشتیبانی دیگر"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "پشتیبان پایگاه داده"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "از کجا می‌خواهید بازیابی کنید؟"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "بارگذاری یک پشتیبان"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "مدیریت افراد"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "به کاربران دیگر دسترسی به {count, plural, one {این فرد} other {افراد خود}} بدهید تا بتوانند از طرف شما آن‌ها را مشاهده یا مدیریت کنند. این کار هیچ دارایی‌ای را به اشتراک نمی‌گذارد."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "مدیریت دسترسی"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "مدیریت کلیدهای عبور"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "آیا مطمئن هستید که می‌خواهید تگ‌های {count} دارایی انتخاب‌شده را تغییر دهید؟"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "کلید عبور جدید"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "کلید عبور خود را در مرورگر تنظیم کنید"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "بدون فیلتر"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "بدون GPS"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "عکس‌ها و ویدیوهای خود را با کاربران دیگر به اشتراک بگذارید"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {کلید عبور} other {کلیدهای عبور}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "این مرورگر از کلیدهای عبور پشتیبانی نمی‌کند"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "کلیدهای عبور ثبت‌شده در سرور Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "توجه: حذف کلید عبور از سرور Immich آن را از دستگاه شما حذف نمی‌کند"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "گروه تشخیص افراد"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "تغییر فقط برای من"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "برای اعمال تغییرات فقط برای کاربر خودتان، این گزینه را انتخاب کنید"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "همهٔ کاربران گروه تشخیص شما از قبل به این فرد دسترسی دارند."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "اعمال تغییرات برای"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "هنگام تغییر نام یا تاریخ تولد، برای چه کسانی به‌روزرسانی شود"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "همهٔ کسانی که دسترسی مشترک دارند"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "فقط من"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "سنجاق کردن آلبوم"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "آلبوم سنجاق‌شده"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "کلیدهای محصول از توسعهٔ Immich حمایت می‌کنند و به شما نشان حامی می‌دهند."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "کلیدهای محصول شامل FUTO Backups نمی‌شوند."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "برای امتیازدهی سریع به دارایی از کلیدهای 1 تا 5 و برای پاک کردن امتیاز از 0 استفاده کنید"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "دارایی از گروه خارج شد"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "کلید عبور حذف شد: {name}"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "ذخیرهٔ تگ‌ها"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "مکان انتخاب‌شده"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "هم‌رسانی متقابل"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "هم‌رسانی همهٔ افراد"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "به {user} دسترسی به همهٔ افراد خود را بدهید."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "هم‌رسانی لاگ‌ها"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "هم‌رسانی دسترسی با"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "مشترک توسط من"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "مشترک با"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "مشترک ({count})"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "گروه ایجاد شد"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "توقف هم‌رسانی این فرد با این کاربر"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} استفاده شده"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "پیش از تماس از طریق کانال‌های رسمی پشتیبانی Immich، لطفاً مطمئن شوید که از <link>آخرین نسخهٔ</link> Immich استفاده می‌کنید."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "افزودن/ویرایش تگ‌ها"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "نام تگ"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "موجود در همهٔ {total} دارایی انتخاب‌شده"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "موجود در {count} از {total} دارایی انتخاب‌شده"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "پیمایش پیوسته هنگام کشیدن نوار پیمایش به‌جای پرش بین ماه‌ها"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "پیمایش روان تایم‌لاین"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "استخراج OCR دارایی"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "زمانی که متن OCR یک دارایی استخراج می‌شود، فعال می‌شود"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "برداشتن سنجاق آلبوم"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "مشاهدهٔ بیشتر"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "در انتظار کلید عبور…"
+  }
+}

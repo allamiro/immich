@@ -336,12 +336,7 @@ jobs:
           done
           docker buildx imagetools create "${arguments[@]}" "${IMAGE}@${DIGEST}"
           for tag in ${TAGS}; do
-            actual=$(retry docker buildx imagetools inspect "${LEGACY_IMAGE}:${tag}" --format '{{json .Manifest}}' | jq -r .digest)
-            if [[ "$actual" != "$DIGEST" ]]; then
-              echo "::error::${LEGACY_IMAGE}:${tag} points at ${actual}, expected ${DIGEST}."
-              exit 1
-            fi
-            echo "${LEGACY_IMAGE}:${tag} -> ${DIGEST}"
+            expect_tag_digest "${LEGACY_IMAGE}:${tag}" "$DIGEST"
           done
 
       - name: Attest the manifest list
@@ -425,12 +420,7 @@ jobs:
             done
             docker buildx imagetools create "${arguments[@]}" "${image}@${DIGEST}"
             for tag in ${PROMOTE_TAGS}; do
-              actual=$(retry docker buildx imagetools inspect "${image}:${tag}" --format '{{json .Manifest}}' | jq -r .digest)
-              if [[ "$actual" != "$DIGEST" ]]; then
-                echo "::error::${image}:${tag} points at ${actual}, expected ${DIGEST}."
-                exit 1
-              fi
-              echo "${image}:${tag} -> ${DIGEST}"
+              expect_tag_digest "${image}:${tag}" "$DIGEST"
             done
           done
 

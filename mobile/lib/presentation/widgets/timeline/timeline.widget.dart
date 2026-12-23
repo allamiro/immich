@@ -9,6 +9,7 @@ import 'package:immich_mobile/domain/models/timeline.model.dart';
 import 'package:immich_mobile/domain/utils/event_stream.dart';
 import 'package:immich_mobile/extensions/asyncvalue_extensions.dart';
 import 'package:immich_mobile/extensions/build_context_extensions.dart';
+import 'package:immich_mobile/presentation/utils/window_layout.dart';
 import 'package:immich_mobile/presentation/widgets/action_buttons/download_status_floating_button.widget.dart';
 import 'package:immich_mobile/presentation/widgets/bottom_sheet/general_bottom_sheet.widget.dart';
 import 'package:immich_mobile/presentation/widgets/timeline/constants.dart';
@@ -63,7 +64,7 @@ class Timeline extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final columnCount = ref.watch(appConfigProvider.select((config) => config.timeline.tilesPerRow));
+    final tilesPerRow = ref.watch(appConfigProvider.select((config) => config.timeline.tilesPerRow));
     return LayoutBuilder(
       builder: (_, constraints) {
         return ProviderScope(
@@ -74,7 +75,7 @@ class Timeline extends ConsumerWidget {
               TimelineArgs(
                 maxWidth: constraints.maxWidth,
                 maxHeight: constraints.maxHeight,
-                columnCount: columnCount,
+                columnCount: timelineColumnCount(perRow: tilesPerRow, width: constraints.maxWidth),
                 showStorageIndicator: showStorageIndicator,
                 withStack: withStack,
                 groupBy: groupBy,
@@ -212,8 +213,7 @@ class _SliverTimelineState extends ConsumerState<_SliverTimeline> with WidgetsBi
       final targetSegment = segments.lastWhereOrNull((segment) => segment.firstAssetIndex <= _restoreAssetIndex!);
       if (targetSegment != null) {
         final assetIndexInSegment = _restoreAssetIndex! - targetSegment.firstAssetIndex;
-        final newColumnCount = ref.read(timelineArgsProvider).columnCount;
-        final rowIndexInSegment = (assetIndexInSegment / newColumnCount).floor();
+        final rowIndexInSegment = (assetIndexInSegment / targetSegment.columnCount).floor();
         final targetRowIndex = targetSegment.firstIndex + 1 + rowIndexInSegment;
         final targetOffset = targetSegment.indexToLayoutOffset(targetRowIndex);
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -238,8 +238,7 @@ class _SliverTimelineState extends ConsumerState<_SliverTimeline> with WidgetsBi
       final rowIndex = segment.getMinChildIndexForScrollOffset(currentOffset);
       if (rowIndex > segment.firstIndex) {
         final rowIndexInSegment = rowIndex - (segment.firstIndex + 1);
-        final assetsPerRow = ref.read(timelineArgsProvider).columnCount;
-        final assetIndexInSegment = rowIndexInSegment * assetsPerRow;
+        final assetIndexInSegment = rowIndexInSegment * segment.columnCount;
         targetAssetIndex = segment.firstAssetIndex + assetIndexInSegment;
       } else {
         targetAssetIndex = segment.firstAssetIndex;

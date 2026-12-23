@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:immich_ui/src/constants.dart';
 import 'package:immich_ui/src/internal.dart';
 
+const double _labelMaxWidth = 90;
+
 class ImmichColumnButton extends StatefulWidget {
   final IconData icon;
   final String label;
@@ -51,6 +53,7 @@ class _ImmichColumnButtonState extends State<ImmichColumnButton> {
   @override
   Widget build(BuildContext context) {
     final foreground = context.colorOverride ?? Theme.of(context).colorScheme.onSurface;
+    final textScale = MediaQuery.textScalerOf(context).scale(ImmichTextSize.body) / ImmichTextSize.body;
 
     return TextButton(
       onPressed: _onPressed,
@@ -62,7 +65,7 @@ class _ImmichColumnButtonState extends State<ImmichColumnButton> {
         shape: const RoundedRectangleBorder(borderRadius: .all(.circular(ImmichRadius.xl))),
       ),
       child: ConstrainedBox(
-        constraints: const .new(maxWidth: 90),
+        constraints: .new(maxWidth: _labelMaxWidth * textScale.clamp(1, 2)),
         child: Column(
           mainAxisSize: .min,
           children: [

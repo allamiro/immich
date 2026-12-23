@@ -1,0 +1,1322 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Tiu ĉi agordo estas difinita en agorda dosiero"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Tiu ĉi agordo estas difinita per la media variablo"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "Klopodo"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Pli alta klopodo donas malpli grandajn dosierojn samkvalite, sed la kodado daŭras pli longe. Ĝi ne efikas ĉe JPEG."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "Alta"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "Malalta"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "Maksimuma"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "Meza"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID de agordaĵaro"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Nedeviga. La agordaĵaro de Apprise, al kiu apartenas la uzantonomo kaj pasvorto. Ne necesas por administranta ensaluto."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Nedeviga. Pasvorto por la API-servilo de Apprise. Ĝi estas uzebla sen uzantonomo."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testi konekton kaj konservi"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Agordoj pri la API-servilo de Apprise, kiu sendas sciigojn al la URL-oj, kiujn uzantoj enmetas en siaj propraj agordoj"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Ne eblis konektiĝi al la servilo de Apprise, kontrolu la agordaĵojn"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Konektita al la servilo de Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Tempolimo"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Kiom da sekundoj atendi la API-servilon de Apprise antaŭ ol rezigni"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adreso de la API-servilo de Apprise, ekzemple http://apprise:8000 aŭ https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Nedeviga. Uzantonomo por la API-servilo de Apprise"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Ŝalti sciigojn per Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL-o de ekstera domajno"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL-o uzata por eksteraj ligiloj, ekz. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Ricevi sciigon per Apprise kiam iu aldonas vin al dividita albumo"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Ricevi sciigon per Apprise kiam dividita albumo havas novajn elementojn"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Sciigoj per Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Sendi al"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Viaj propraj URL-oj de Apprise, aŭ etikedo agordita de via administranto. Elektu etikedon el la listo aŭ tajpu ĝin."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Ŝalti sciigojn per Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL-oj de Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Kien sendi viajn sciigojn, ekzemple discord://webhook_id/webhook_token."
+  },
+  "clear_failed_count": {
+    "english": "c9646fc1",
+    "value": "Forviŝi malsukcesajn ({count})"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Ne eblis ŝargi etikedojn de Apprise"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "latitudo, longitudo"
+  },
+  "leave": {
+    "english": "fa2f3260",
+    "value": "Foriri"
+  },
+  "live": {
+    "english": "881c63cf",
+    "value": "Viva"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "La adreso, kiun vi tajpis, \"{from}\", alidirektis al \"{to}\". Ĉu vi volas konektiĝi al tiu nova URL-o?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "Ensaluti per pasa ŝlosilo"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "Restaŭrado el savkopio"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "Ni restaŭros vian datumbazon el la plej freŝa savkopio. Vi povas ankaŭ elekti alian."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "Ŝargado de savkopioj…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "Ne ekzistas savkopioj de la datumbazo."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "Elekti alian savkopion"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "Savkopio de datumbazo"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "De kie vi volas restaŭri?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "Alŝuti savkopion"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "Administri viajn pasajn ŝlosilojn"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Ĉu vi certas, ke vi volas ŝanĝi la etikedojn de {count} elektitaj elementoj?"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "Nova pasa ŝlosilo"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Agordu vian pasan ŝlosilon en la retumilo"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "Neniu GPS"
+  },
+  "notification_enabled_list_tile_content": {
+    "english": "3766f969",
+    "value": "Immich uzas sciigojn por fona savkopiado. Administru ilin en la agordoj de via aparato."
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "Dividi viajn fotojn kaj videojn kun aliaj uzantoj"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {Pasa ŝlosilo} other {Pasaj ŝlosiloj}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "Tiu ĉi retumilo ne subtenas pasajn ŝlosilojn"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Pasaj ŝlosiloj registritaj ĉe la servilo de Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "Noto: forigi pasan ŝlosilon de la servilo de Immich ne forigas ĝin de via aparato"
+  },
+  "pattern": {
+    "english": "f49120c9",
+    "value": "Skemo"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "Grupo de homoj"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# homo} other {# homoj}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "Elektu unu aŭ plurajn homojn por trovi fotojn, en kiuj ili aperas."
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "Ŝanĝi nur por mi"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "Marku por apliki ŝanĝojn nur por via uzanto"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "Ĉiuj uzantoj en via grupo de homoj jam havas aliron al tiu homo."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "Apliki ŝanĝojn al"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "Kiujn homojn ĝisdatigi, kiam vi ŝanĝas nomon aŭ naskiĝdaton"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "Ĉiuj kun dividita aliro"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Alpingli albumon"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Alpinglita albumo"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "Pretaj arĥivoj"
+  },
+  "primary": {
+    "english": "c7827f79",
+    "value": "Ĉefa"
+  },
+  "projection_type": {
+    "english": "5dd42908",
+    "value": "Tipo de projekcio"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Produkt-ŝlosiloj subtenas la evoluigon de Immich kaj donas al vi ŝildon de subtenanto."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Produkt-ŝlosiloj ne inkluzivas FUTO Backups."
+  },
+  "query_asset_id": {
+    "english": "7f9524c0",
+    "value": "Serĉi laŭ ID de elemento"
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "Uzu la klavojn de 1 ĝis 5 por rapide pritaksi elementon, kaj 0 por forviŝi la pritakson"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "Elemento forigita el stako"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Pasa ŝlosilo forigita: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "Iu invitis vin al alia grupo"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "Io misis; restarigu la lokan datumbazon per la suba butono"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "Rezulto"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "Reprovi"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "Ĉu vi certas, ke vi volas renovigi tiun ĉi API-ŝlosilon? La aktuala ŝlosilo tuj ĉesos funkcii."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Renovigi ŝlosilon"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Konservi etikedojn"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "Priskribu la foton, kiun vi volas trovi, ekz. \"Infanoj saltantaj sur trampolino\""
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "Propra"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "Filtri laŭ la tempo, kiam viaj fotoj estis faritaj, per preta intervalo aŭ propra dat-intervalo."
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "Serĉi fotojn faritajn en certa urbo, lando aŭ loko."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "Filtri laŭ etikedoj, kiujn vi aldonis por organizi vian bibliotekon."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Elektu, kiel Immich interpretu vian serĉon: laŭ vida enhavo, detaloj de dosiero aŭ enkorpigita teksto."
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "Elektita loko"
+  },
+  "setting_video_viewer_original_video_subtitle": {
+    "english": "84160756",
+    "value": "Dum elsendfluo de video el la servilo, ludi la originalon eĉ kiam transkodita versio disponeblas. Tio povas kaŭzi paŭzojn por bufrado. Videoj disponeblaj loke estas ludataj en originala kvalito sendepende de tiu ĉi agordo."
+  },
+  "setting_video_viewer_original_video_title": {
+    "english": "6f39f9a0",
+    "value": "Devigi originalan videon"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "Dividi reciproke"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Dividi ĉiujn homojn"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "Doni al {user} aliron al ĉiuj viaj homoj."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Dividi protokolojn"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "Dividi aliron kun"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "Dividita(j) de mi"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "Dividita kun"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "Dividita ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Defaŭlte montri panelon de elementoj"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "Montri fotojn en tiu ĉi areo"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "Stako kreita"
+  },
+  "stop_motion_photo": {
+    "english": "f3767fe9",
+    "value": "Haltigi mov-bildon"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Ĉesi dividi tiun homon kun tiu ĉi uzanto"
+  },
+  "storage": {
+    "english": "d7cddc7c",
+    "value": "Stokspaco"
+  },
+  "storage_label": {
+    "english": "48b9f568",
+    "value": "Etikedo de stokado"
+  },
+  "storage_quota": {
+    "english": "4fe8213a",
+    "value": "Kvoto de stokado"
+  },
+  "storage_usage": {
+    "english": "1d7c7101",
+    "value": "{used} el {available} uzita"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} uzita"
+  },
+  "submit": {
+    "english": "4078e545",
+    "value": "Sendi"
+  },
+  "success": {
+    "english": "6d8303b0",
+    "value": "Sukceso"
+  },
+  "suggestions": {
+    "english": "d2aee5fa",
+    "value": "Proponoj"
+  },
+  "sunrise_on_the_beach": {
+    "english": "85ee0a15",
+    "value": "Sunleviĝo ĉe la strando"
+  },
+  "support": {
+    "english": "6be6f488",
+    "value": "Subteno"
+  },
+  "support_and_feedback": {
+    "english": "bac64c95",
+    "value": "Subteno kaj komentoj"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Antaŭ ol turni vin al la oficialaj subtenkanaloj de Immich, bonvolu certiĝi, ke vi uzas la <link>plej novan version</link> de Immich."
+  },
+  "support_third_party_description": {
+    "english": "29b995d4",
+    "value": "Via instalaĵo de Immich estis pakita de ekstera liveranto. Eblas, ke tiu pakaĵo kaŭzas viajn problemojn, do bonvolu unue raporti ilin al la liveranto per la subaj ligiloj."
+  },
+  "supporter": {
+    "english": "b84de1ff",
+    "value": "Subtenanto"
+  },
+  "swap_merge_direction": {
+    "english": "a4b2ffeb",
+    "value": "Inversigi direkton de kunfando"
+  },
+  "sync_albums": {
+    "english": "95cb8dba",
+    "value": "Sinkronigi albumojn"
+  },
+  "sync_local": {
+    "english": "104a5b95",
+    "value": "Sinkronigi lokajn"
+  },
+  "sync_remote": {
+    "english": "e143a9bc",
+    "value": "Sinkronigi forajn"
+  },
+  "sync_status": {
+    "english": "bee4d0d0",
+    "value": "Stato de sinkronigo"
+  },
+  "sync_status_subtitle": {
+    "english": "2ab0af87",
+    "value": "Vidi kaj administri la sinkronigan sistemon"
+  },
+  "sync_upload_album_setting_subtitle": {
+    "english": "f04b718d",
+    "value": "Krei kaj alŝuti viajn fotojn kaj videojn al la elektitaj albumoj ĉe Immich"
+  },
+  "system_theme": {
+    "english": "141bdee1",
+    "value": "Etoso de sistemo"
+  },
+  "system_theme_command_description": {
+    "english": "7018be15",
+    "value": "Uzi la etoson de la sistemo ({value})"
+  },
+  "tag": {
+    "english": "f8835433",
+    "value": "Etikedo"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Aldoni/redakti etikedojn"
+  },
+  "tag_assets": {
+    "english": "cdd92f4c",
+    "value": "Etikedi elementojn"
+  },
+  "tag_created": {
+    "english": "c758aedd",
+    "value": "Etikedo kreita: {tag}"
+  },
+  "tag_face": {
+    "english": "b823c9b0",
+    "value": "Etikedi vizaĝon"
+  },
+  "tag_feature_description": {
+    "english": "150e5280",
+    "value": "Foliumi fotojn kaj videojn grupigitajn laŭ etikedaj temoj"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Plena vojo: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Nomo de etikedo"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Ĉu vi ne trovas etikedon? <link>Kreu novan etikedon.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Etikedo ĉe ĉiuj {total} elektitaj elementoj"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Etikedo ĉe {count} el {total} elektitaj elementoj"
+  },
+  "tag_people": {
+    "english": "37781a42",
+    "value": "Etikedi homojn"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# etikedo} other {# etikedoj}}"
+  },
+  "tag_updated": {
+    "english": "5c0ef964",
+    "value": "Etikedo ĝisdatigita: {tag}"
+  },
+  "tagged_assets": {
+    "english": "fca640fd",
+    "value": "Etikedis {count, plural, one {# elementon} other {# elementojn}}"
+  },
+  "tags": {
+    "english": "76bda0c0",
+    "value": "Etikedoj"
+  },
+  "tap_to_run_job": {
+    "english": "bc11a88d",
+    "value": "Tuŝetu por lanĉi taskon"
+  },
+  "template": {
+    "english": "65966b2b",
+    "value": "Ŝablono"
+  },
+  "text_recognition": {
+    "english": "8eb49741",
+    "value": "Rekonado de teksto"
+  },
+  "theme": {
+    "english": "4eaf7c92",
+    "value": "Etoso"
+  },
+  "theme_selection": {
+    "english": "a411b6b0",
+    "value": "Elekto de etoso"
+  },
+  "theme_selection_description": {
+    "english": "463f1d2d",
+    "value": "Aŭtomate elekti helan aŭ malhelan etoson laŭ la sistema prefero de via retumilo"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Rulumi kontinue dum ŝovado de la rulumskalo, anstataŭ salti laŭ monatoj"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Glata rulumado de tempolinio"
+  },
+  "theme_setting_asset_list_storage_indicator_title": {
+    "english": "af0b6534",
+    "value": "Montri indikilon de stokado sur bildetoj de elementoj"
+  },
+  "theme_setting_asset_list_tiles_per_row_title": {
+    "english": "6b44807f",
+    "value": "Nombro da elementoj en vico ({count})"
+  },
+  "theme_setting_colorful_interface_subtitle": {
+    "english": "6809853f",
+    "value": "Apliki la ĉefan koloron al fonaj surfacoj."
+  },
+  "theme_setting_colorful_interface_title": {
+    "english": "9746c934",
+    "value": "Bunta interfaco"
+  },
+  "theme_setting_primary_color_subtitle": {
+    "english": "9e74df36",
+    "value": "Elektu koloron por ĉefaj agoj kaj akcentoj."
+  },
+  "theme_setting_primary_color_title": {
+    "english": "1f189afa",
+    "value": "Ĉefa koloro"
+  },
+  "theme_setting_system_primary_color_title": {
+    "english": "9da87c7e",
+    "value": "Uzi koloron de la sistemo"
+  },
+  "theme_setting_system_theme_switch": {
+    "english": "7f9b2591",
+    "value": "Aŭtomata (laŭ agordo de la sistemo)"
+  },
+  "then": {
+    "english": "654f3596",
+    "value": "Tiam"
+  },
+  "they_will_be_merged_together": {
+    "english": "6c806e64",
+    "value": "Ili estos kunfanditaj"
+  },
+  "third_party_resources": {
+    "english": "a0ce43d6",
+    "value": "Eksteraj rimedoj"
+  },
+  "time": {
+    "english": "dfe4e404",
+    "value": "Horo"
+  },
+  "time_based_memories": {
+    "english": "7af54241",
+    "value": "Tempobazitaj memoraĵoj"
+  },
+  "time_based_memories_duration": {
+    "english": "fddebe25",
+    "value": "Kiom da sekundoj montri ĉiun bildon."
+  },
+  "timeline": {
+    "english": "30d783f6",
+    "value": "Tempolinio"
+  },
+  "timezone": {
+    "english": "ceae4742",
+    "value": "Horzono"
+  },
+  "to_archive": {
+    "english": "73690b65",
+    "value": "Enarĥivigi"
+  },
+  "to_change_password": {
+    "english": "87f6bf6e",
+    "value": "Ŝanĝi pasvorton"
+  },
+  "to_login": {
+    "english": "55edebd2",
+    "value": "Ensaluti"
+  },
+  "to_multi_select": {
+    "english": "5f2e2504",
+    "value": "por elekti plurajn"
+  },
+  "to_parent": {
+    "english": "601a1b10",
+    "value": "Iri al supra nivelo"
+  },
+  "to_select": {
+    "english": "1eef38b4",
+    "value": "por elekti"
+  },
+  "to_trash": {
+    "english": "042152a5",
+    "value": "Enrubujigi"
+  },
+  "toggle_settings": {
+    "english": "aa958cb2",
+    "value": "Montri/kaŝi agordojn"
+  },
+  "toggle_theme_description": {
+    "english": "8a1231d0",
+    "value": "Ŝanĝi etoson"
+  },
+  "total": {
+    "english": "ad066d9d",
+    "value": "Sumo"
+  },
+  "total_usage": {
+    "english": "917e3f86",
+    "value": "Suma uzado"
+  },
+  "trash": {
+    "english": "042152a5",
+    "value": "Rubujo"
+  },
+  "trash_action_prompt": {
+    "english": "343c2dc6",
+    "value": "{count} movita(j) al rubujo"
+  },
+  "trash_all": {
+    "english": "14128f0a",
+    "value": "Enrubujigi ĉion"
+  },
+  "trash_count": {
+    "english": "e3e34351",
+    "value": "Enrubujigi {count, number}"
+  },
+  "trash_delete_asset": {
+    "english": "6824e1ad",
+    "value": "Enrubujigi/forigi elementon"
+  },
+  "trash_no_results_message": {
+    "english": "378bfe3e",
+    "value": "Enrubujigitaj fotoj kaj videoj aperos ĉi tie."
+  },
+  "trash_page_delete_all": {
+    "english": "01e2162d",
+    "value": "Forigi ĉion"
+  },
+  "trash_page_info": {
+    "english": "275af78f",
+    "value": "Elementoj en la rubujo estos porĉiame forigitaj post {days} tagoj"
+  },
+  "trashed_items_will_be_permanently_deleted_after": {
+    "english": "4d4a5a6f",
+    "value": "Elementoj en la rubujo estos porĉiame forigitaj post {days, plural, one {# tago} other {# tagoj}}."
+  },
+  "trigger": {
+    "english": "a5ea0da3",
+    "value": "Ekigilo"
+  },
+  "trigger_asset_metadata_extraction": {
+    "english": "5ac24545",
+    "value": "Eltiro de metadatumoj de elemento"
+  },
+  "trigger_asset_metadata_extraction_description": {
+    "english": "d619e722",
+    "value": "Ekiĝas kiam la EXIF-metadatumoj de elemento estas eltiritaj"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Optika signo-rekono de elemento"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Ekiĝas kiam la teksto de elemento estas eltirita per optika signo-rekono"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Elemento etikedita"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Ekiĝas kiam etikedo estas aldonita al elemento"
+  },
+  "trigger_asset_uploaded": {
+    "english": "972b15e8",
+    "value": "Alŝuto de elemento"
+  },
+  "trigger_asset_uploaded_description": {
+    "english": "1bf360bb",
+    "value": "Ekiĝas kiam nova elemento estas alŝutita"
+  },
+  "trigger_person_recognized": {
+    "english": "3870218c",
+    "value": "Homo rekonita"
+  },
+  "trigger_person_recognized_description": {
+    "english": "69d7ee66",
+    "value": "Ekiĝas kiam homo estas rekonita"
+  },
+  "troubleshoot": {
+    "english": "52553aa7",
+    "value": "Problemsolvi"
+  },
+  "type": {
+    "english": "d155d06d",
+    "value": "Tipo"
+  },
+  "unable_to_change_pin_code": {
+    "english": "1c28142f",
+    "value": "Ne eblis ŝanĝi PIN-kodon"
+  },
+  "unable_to_check_version": {
+    "english": "75e8718c",
+    "value": "Ne eblis kontroli la version de la apo aŭ de la servilo"
+  },
+  "unable_to_setup_pin_code": {
+    "english": "427358ba",
+    "value": "Ne eblis krei PIN-kodon"
+  },
+  "unarchive": {
+    "english": "48015320",
+    "value": "Elarĥivigi"
+  },
+  "unarchive_action_prompt": {
+    "english": "25ead196",
+    "value": "{count} forigita(j) el arĥivo"
+  },
+  "unarchived_count": {
+    "english": "be949c78",
+    "value": "{count, plural, one {# elarĥivigita} other {# elarĥivigitaj}}"
+  },
+  "undo": {
+    "english": "71fd4acf",
+    "value": "Malfari"
+  },
+  "unhide_person": {
+    "english": "84248343",
+    "value": "Malkaŝi homon"
+  },
+  "unknown": {
+    "english": "cc200e59",
+    "value": "Nekonata"
+  },
+  "unknown_country": {
+    "english": "164381a3",
+    "value": "Nekonata lando"
+  },
+  "unknown_date": {
+    "english": "6888dd2f",
+    "value": "Nekonata dato"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "Nekonata skemo"
+  },
+  "unknown_year": {
+    "english": "2d7951ae",
+    "value": "Nekonata jaro"
+  },
+  "unlimited": {
+    "english": "2d283a80",
+    "value": "Senlima"
+  },
+  "unlink_motion_video": {
+    "english": "ae8ff807",
+    "value": "Malligi videon"
+  },
+  "unlink_oauth": {
+    "english": "e76ef785",
+    "value": "Malligi de OAuth"
+  },
+  "unlinked_oauth_account": {
+    "english": "1e6744c7",
+    "value": "OAuth-konto malligita"
+  },
+  "unmute_memories": {
+    "english": "7ef9014a",
+    "value": "Malsilentigi memoraĵojn"
+  },
+  "unnamed_album": {
+    "english": "2b35d7e4",
+    "value": "Sennoma albumo"
+  },
+  "unnamed_album_delete_confirmation": {
+    "english": "d43b933e",
+    "value": "Ĉu vi certas, ke vi volas forigi tiun ĉi albumon?"
+  },
+  "unnamed_share": {
+    "english": "7adaaec0",
+    "value": "Sennoma divido"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Depingli albumon"
+  },
+  "unsaved_change": {
+    "english": "be920c9f",
+    "value": "Nekonservita ŝanĝo"
+  },
+  "unselect_all": {
+    "english": "784fb005",
+    "value": "Malelekti ĉion"
+  },
+  "unselect_all_duplicates": {
+    "english": "252133c9",
+    "value": "Malelekti ĉiujn duoblaĵojn"
+  },
+  "unstack": {
+    "english": "5d94034f",
+    "value": "Malstaki"
+  },
+  "unstack_action_prompt": {
+    "english": "46a49ad8",
+    "value": "{count} malstakita(j)"
+  },
+  "unstacked_assets_count": {
+    "english": "58908dda",
+    "value": "Malstakis {count, plural, one {# elementon} other {# elementojn}}"
+  },
+  "unsupported_field_type": {
+    "english": "04eaddfc",
+    "value": "Nesubtenata tipo de kampo"
+  },
+  "unsupported_file_type": {
+    "english": "71acc67c",
+    "value": "Ne eblas alŝuti la dosieron {file}, ĉar la dosiertipo {type} ne estas subtenata."
+  },
+  "untagged": {
+    "english": "f7df34de",
+    "value": "Sen etikedo"
+  },
+  "up_next": {
+    "english": "cb3b6d31",
+    "value": "Sekvas"
+  },
+  "update_location_action_prompt": {
+    "english": "e319a480",
+    "value": "Ĝisdatigi la lokon de {count} elektitaj elementoj per:"
+  },
+  "updated_at": {
+    "english": "513083d0",
+    "value": "Ĝisdatigita"
+  },
+  "updated_password": {
+    "english": "83f57999",
+    "value": "Pasvorto ĝisdatigita"
+  },
+  "upload": {
+    "english": "826f7f7c",
+    "value": "Alŝuti"
+  },
+  "upload_day_count": {
+    "english": "705b9b1d",
+    "value": "{date}: {count, plural, one {# alŝuto} other {# alŝutoj}}"
+  },
+  "upload_details": {
+    "english": "afaf0922",
+    "value": "Detaloj pri alŝuto"
+  },
+  "upload_error_with_count": {
+    "english": "09263aed",
+    "value": "Eraro dum alŝuto de {count, plural, one {# elemento} other {# elementoj}}"
+  },
+  "upload_finished": {
+    "english": "0cb25962",
+    "value": "Alŝuto finita"
+  },
+  "upload_progress": {
+    "english": "fb25bd54",
+    "value": "Restas {remaining, number} - Traktitaj {processed, number}/{total, number}"
+  },
+  "upload_skipped_duplicates": {
+    "english": "73fbf7c7",
+    "value": "Preterlasis {count, plural, one {# duoblaĵon} other {# duoblaĵojn}}"
+  },
+  "upload_status_duplicates": {
+    "english": "494e259f",
+    "value": "Duoblaĵoj"
+  },
+  "upload_status_errors": {
+    "english": "e9ed60a6",
+    "value": "Eraroj"
+  },
+  "upload_status_uploaded": {
+    "english": "3a7edf2d",
+    "value": "Alŝutitaj"
+  },
+  "upload_to_album_body": {
+    "english": "54ad13f8",
+    "value": "Se vi ne uzas la funkcion por mana alŝutado: nun vi povas aldoni lokajn fotojn rekte al albumo dum vi alŝutas ilin. Ne plu necesas unue alŝuti kaj poste aldoni al albumo."
+  },
+  "upload_to_album_title": {
+    "english": "a1b83d8d",
+    "value": "Alŝuti rekte al albumo"
+  },
+  "upload_to_immich": {
+    "english": "3e58b402",
+    "value": "Alŝuti al Immich ({count})"
+  },
+  "uploading": {
+    "english": "bd2f53bc",
+    "value": "Alŝutado"
+  },
+  "uploading_media": {
+    "english": "ebdd9b18",
+    "value": "Alŝutado de fotoj kaj videoj"
+  },
+  "uploads": {
+    "english": "6485049d",
+    "value": "Alŝutoj"
+  },
+  "uploads_count": {
+    "english": "2a2834cb",
+    "value": "{count, plural, one {# alŝuto} other {# alŝutoj}}"
+  },
+  "url": {
+    "english": "7569633e",
+    "value": "URL-o"
+  },
+  "usage": {
+    "english": "740f2048",
+    "value": "Uzado"
+  },
+  "use_biometric": {
+    "english": "94e07416",
+    "value": "Uzi biometrion"
+  },
+  "use_browser_locale": {
+    "english": "3d2e41b6",
+    "value": "Uzi lokaĵaron de retumilo"
+  },
+  "use_browser_locale_description": {
+    "english": "6cf3f1fd",
+    "value": "Prezenti datojn, horojn kaj numerojn laŭ la lokaĵaro de via retumilo"
+  },
+  "use_current_connection": {
+    "english": "3f5b5c8b",
+    "value": "Uzi aktualan konekton"
+  },
+  "use_custom_date_range": {
+    "english": "85b5f6ca",
+    "value": "Uzi propran dat-intervalon anstataŭe"
+  },
+  "use_template": {
+    "english": "f2f4f786",
+    "value": "Uzi ŝablonon"
+  },
+  "user": {
+    "english": "e0a63e12",
+    "value": "Uzanto"
+  },
+  "user_has_been_deleted": {
+    "english": "f85b6caf",
+    "value": "Tiu ĉi uzanto estas forigita."
+  },
+  "user_id": {
+    "english": "9dd1ab8b",
+    "value": "ID de uzanto"
+  },
+  "user_liked": {
+    "english": "2e951740",
+    "value": "{type, select, image {Tiu ĉi foto plaĉis al {user}} video {Tiu ĉi video plaĉis al {user}} other {Tio ĉi plaĉis al {user}}}"
+  },
+  "user_pin_code_settings": {
+    "english": "c6515579",
+    "value": "PIN-kodo"
+  },
+  "user_purchase_settings": {
+    "english": "3afbdb82",
+    "value": "Aĉeto"
+  },
+  "user_usage_detail": {
+    "english": "6cb3cca2",
+    "value": "Detaloj pri uzado de uzanto"
+  },
+  "user_usage_stats": {
+    "english": "81763dce",
+    "value": "Statistikoj pri uzado de konto"
+  },
+  "user_usage_stats_description": {
+    "english": "3e53fd33",
+    "value": "Vidi statistikojn pri uzado de konto"
+  },
+  "username": {
+    "english": "1c08d4d9",
+    "value": "Uzantonomo"
+  },
+  "users": {
+    "english": "06b432b3",
+    "value": "Uzantoj"
+  },
+  "users_added_to_album_count": {
+    "english": "ea1e435e",
+    "value": "Aldonis {count, plural, one {# uzanton} other {# uzantojn}} al la albumo"
+  },
+  "utilities": {
+    "english": "b6c06577",
+    "value": "Iloj"
+  },
+  "validate": {
+    "english": "7a98446b",
+    "value": "Validigi"
+  },
+  "validate_endpoint_error": {
+    "english": "deb4b1ad",
+    "value": "Bonvolu tajpi validan URL-on"
+  },
+  "variables": {
+    "english": "7996f062",
+    "value": "Variabloj"
+  },
+  "version": {
+    "english": "5dcdd537",
+    "value": "Versio"
+  },
+  "version_announcement_closing": {
+    "english": "99aa2746",
+    "value": "Via amiko, Alex"
+  },
+  "version_announcement_message": {
+    "english": "d44022e6",
+    "value": "Saluton! Nova versio de Immich disponeblas. Bonvolu iom tempi por legi la <link>eldonajn notojn</link> kaj certiĝi, ke via instalaĵo estas ĝisdata, por eviti misagordojn, precipe se vi uzas WatchTower aŭ alian mekanismon, kiu aŭtomate ĝisdatigas vian instancon de Immich."
+  },
+  "version_history": {
+    "english": "f57ecc4f",
+    "value": "Historio de versioj"
+  },
+  "version_history_item": {
+    "english": "27f37034",
+    "value": "{version} instalita je {date}"
+  },
+  "video": {
+    "english": "5b67c80c",
+    "value": "Video"
+  },
+  "video_hover_setting": {
+    "english": "2877245f",
+    "value": "Ludi video-bildeton dum musumo"
+  },
+  "video_hover_setting_description": {
+    "english": "a66859e2",
+    "value": "Ludi video-bildeton kiam la muso estas super elemento. Eĉ se tio estas malŝaltita, eblas ekludi per musumo super la ludo-simbolo."
+  },
+  "video_quality": {
+    "english": "d0231605",
+    "value": "Kvalito de video"
+  },
+  "videos": {
+    "english": "63609fed",
+    "value": "Videoj"
+  },
+  "videos_count": {
+    "english": "2cc92bdb",
+    "value": "{count, plural, one {# video} other {# videoj}}"
+  },
+  "view": {
+    "english": "5e4baa18",
+    "value": "Vidi"
+  },
+  "view_album": {
+    "english": "bf002907",
+    "value": "Vidi albumon"
+  },
+  "view_all": {
+    "english": "e7c3d42b",
+    "value": "Vidi ĉion"
+  },
+  "view_all_users": {
+    "english": "64355417",
+    "value": "Vidi ĉiujn uzantojn"
+  },
+  "view_asset_owners": {
+    "english": "46502434",
+    "value": "Vidi posedantojn de elementoj"
+  },
+  "view_details": {
+    "english": "e2c15a0e",
+    "value": "Vidi detalojn"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "Vidi grupon"
+  },
+  "view_in_timeline": {
+    "english": "63139b76",
+    "value": "Vidi en tempolinio"
+  },
+  "view_link": {
+    "english": "5d5aa7f8",
+    "value": "Vidi ligilon"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Vidi pli"
+  },
+  "view_name": {
+    "english": "5e4baa18",
+    "value": "Vido"
+  },
+  "view_next_asset": {
+    "english": "4959911d",
+    "value": "Vidi sekvan elementon"
+  },
+  "view_previous_asset": {
+    "english": "5dcc6801",
+    "value": "Vidi antaŭan elementon"
+  },
+  "view_qr_code": {
+    "english": "7e8cee78",
+    "value": "Vidi QR-kodon"
+  },
+  "view_similar_photos": {
+    "english": "e004e062",
+    "value": "Vidi similajn fotojn"
+  },
+  "view_stack": {
+    "english": "20f84ec0",
+    "value": "Vidi stakon"
+  },
+  "viewer_remove_from_stack": {
+    "english": "3bfcf8bb",
+    "value": "Forigi el stako"
+  },
+  "visibility": {
+    "english": "4cb08905",
+    "value": "Videbleco"
+  },
+  "visibility_changed": {
+    "english": "ac63075f",
+    "value": "Videbleco ŝanĝita por {count, plural, one {# homo} other {# homoj}}"
+  },
+  "visual": {
+    "english": "3be50b99",
+    "value": "Vida"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Atendado de pasa ŝlosilo…"
+  },
+  "warning": {
+    "english": "37c4fc8f",
+    "value": "Averto"
+  },
+  "whats_new_settings_subtitle": {
+    "english": "9e6050f4",
+    "value": "Vidu, kio novas en Immich"
+  },
+  "whats_new_version": {
+    "english": "d7f94491",
+    "value": "Versio {version}"
+  },
+  "when": {
+    "english": "021e3a39",
+    "value": "Kiam"
+  },
+  "width": {
+    "english": "3b42dfbf",
+    "value": "Larĝo"
+  },
+  "workflow": {
+    "english": "fe3110c8",
+    "value": "Laborfluo"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "Finita"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "Malŝalti protokoladon"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Protokolado estas nun malŝaltita por tiu ĉi laborfluo."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "Ŝalti protokoladon"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "Eraro ĉe paŝo #{step}"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "Haltigita"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "Haltigita ĉe paŝo #{step}"
+  },
+  "workflow_templates": {
+    "english": "2d19bca3",
+    "value": "Ŝablonoj de laborfluoj"
+  },
+  "wrong_pin_code": {
+    "english": "cd1c55e2",
+    "value": "Malĝusta PIN-kodo"
+  },
+  "x_of_total": {
+    "english": "7468c3ba",
+    "value": "{x}/{total}"
+  },
+  "years_ago": {
+    "english": "70097cc9",
+    "value": "antaŭ {years, plural, one {# jaro} other {# jaroj}}"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "Vi"
+  },
+  "zoom_image": {
+    "english": "4579d05b",
+    "value": "Zomi bildon"
+  }
+}

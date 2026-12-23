@@ -1,0 +1,418 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "การตั้งค่านี้กำหนดผ่านไฟล์การกำหนดค่า"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "การตั้งค่านี้กำหนดผ่านตัวแปรสภาพแวดล้อม"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "ระดับการบีบอัด"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "ระดับที่สูงขึ้นจะทำให้ได้ไฟล์ขนาดเล็กลงที่คุณภาพเท่าเดิม แต่ใช้เวลาเข้ารหัสนานขึ้น ไม่มีผลกับ JPEG"
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "สูง"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "ต่ำ"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "สูงสุด"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "ปานกลาง"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID การกำหนดค่า"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "ไม่บังคับ การกำหนดค่า Apprise ที่ชื่อผู้ใช้และรหัสผ่านนี้เป็นของ ไม่จำเป็นสำหรับการเข้าสู่ระบบของผู้ดูแล"
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "ไม่บังคับ รหัสผ่านสำหรับเซิร์ฟเวอร์ Apprise API ใช้ได้โดยไม่ต้องมีชื่อผู้ใช้"
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "ทดสอบการเชื่อมต่อและบันทึก"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "การตั้งค่าสำหรับเซิร์ฟเวอร์ Apprise API ที่ส่งการแจ้งเตือนไปยัง URL ที่ผู้ใช้กรอกไว้ในการตั้งค่าของตนเอง"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ Apprise ได้ โปรดตรวจสอบค่าที่ตั้งไว้"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "เชื่อมต่อกับเซิร์ฟเวอร์ Apprise แล้ว"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "หมดเวลา"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "จำนวนวินาทีที่รอเซิร์ฟเวอร์ Apprise API ก่อนยกเลิก"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "ที่อยู่ของเซิร์ฟเวอร์ Apprise API เช่น http://apprise:8000 หรือ https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "ไม่บังคับ ชื่อผู้ใช้สำหรับเซิร์ฟเวอร์ Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "เปิดการแจ้งเตือนผ่าน Apprise"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "ตำแหน่งในผู้ให้บริการยืนยันตัวตนภายนอกที่ผู้ใช้สามารถจัดการการตั้งค่าหรือโปรไฟล์ของตนได้"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "โดเมนเพิ่มเติม"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "โดเมนเพิ่มเติมที่เชื่อถือได้ (related origin requests) จะใช้งานได้ก็ต่อเมื่อเข้าถึงโดเมนพาสคีย์ได้ด้วยเท่านั้น"
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "โดเมนพาสคีย์"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "โดเมนที่ใช้สำหรับพาสคีย์ (relying party) เว้นว่างไว้เพื่อใช้ค่าจากส่วนหัว origin การเปลี่ยนค่านี้จะทำให้พาสคีย์ที่มีอยู่ใช้งานไม่ได้อีกต่อไป"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL โดเมนภายนอก"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL ที่ใช้สำหรับลิงก์ภายนอก เช่น https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "เทมเพลตที่เก็บข้อมูลช่วยให้คุณกำหนดโครงสร้างโฟลเดอร์บนดิสก์สำหรับสื่อที่อัปโหลดได้เอง และเปลี่ยนแปลงภายหลังได้เสมอ"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "สร้างโครงสร้างโฟลเดอร์ของคุณเองด้วยตัวแปรเทมเพลต"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "จัดเรียงไฟล์ลงในโฟลเดอร์ตามปี เดือน และวัน"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "ไม่ใช้เทมเพลต"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "ใช้โครงสร้างโฟลเดอร์เริ่มต้นของ Immich"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "ตัวแปรเทมเพลต"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "หรือที่รู้จักในชื่อ"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "รับการแจ้งเตือนผ่าน Apprise เมื่อคุณถูกเพิ่มเข้าในอัลบั้มที่แชร์"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "รับการแจ้งเตือนผ่าน Apprise เมื่ออัลบั้มที่แชร์มีสื่อใหม่"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "การแจ้งเตือนผ่าน Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "ส่งไปยัง"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "URL Apprise ของคุณเอง หรือแท็กที่ผู้ดูแลระบบตั้งค่าไว้ เลือกแท็กจากรายการหรือพิมพ์เอง"
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "เปิดการแจ้งเตือนผ่าน Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL ของ Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "ปลายทางที่จะส่งการแจ้งเตือน เช่น discord://webhook_id/webhook_token"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "ไม่สามารถโหลดไฟล์สำรองของฐานข้อมูลได้"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "ไม่สามารถโหลดแท็ก Apprise ได้"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "ละติจูด, ลองจิจูด"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "ที่อยู่ที่คุณกรอก \"{from}\" ถูกเปลี่ยนเส้นทางไปยัง \"{to}\" คุณต้องการเชื่อมต่อกับ URL ใหม่นี้หรือไม่?"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "เราจะกู้คืนฐานข้อมูลของคุณจากไฟล์สำรองล่าสุด คุณเลือกไฟล์อื่นได้เช่นกัน"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "ไม่มีไฟล์สำรองของฐานข้อมูล"
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "เลือกไฟล์สำรองอื่น"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "ไฟล์สำรองของฐานข้อมูล"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "คุณต้องการกู้คืนจากที่ใด?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "อัปโหลดไฟล์สำรอง"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "ให้ผู้ใช้อื่นเข้าถึง{count, plural, =1 {บุคคลนี้} other {ผู้คนของคุณ}} เพื่อให้พวกเขาดูหรือจัดการแทนคุณได้ การกระทำนี้ไม่ได้แชร์สื่อใด ๆ"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "คุณต้องการแก้ไขแท็กของสื่อที่เลือก {count} รายการหรือไม่?"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "ตั้งค่าพาสคีย์ของคุณในเบราว์เซอร์"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "ไม่มี GPS"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "หมายเหตุ: การลบพาสคีย์ออกจากเซิร์ฟเวอร์ Immich ไม่ได้ลบพาสคีย์ออกจากอุปกรณ์ของคุณ"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "เปลี่ยนเฉพาะสำหรับฉัน"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "เลือกเพื่อใช้การเปลี่ยนแปลงกับผู้ใช้ของคุณเท่านั้น"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "ผู้ใช้ทุกคนในกลุ่มจดจำใบหน้าของคุณเข้าถึงบุคคลนี้ได้อยู่แล้ว"
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "ใช้การเปลี่ยนแปลงกับ"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "ผู้ที่จะได้รับการอัปเดตเมื่อคุณเปลี่ยนชื่อหรือวันเกิด"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "ทุกคนที่ได้รับสิทธิ์เข้าถึงร่วมกัน"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "ปักหมุดอัลบั้ม"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "อัลบั้มที่ปักหมุด"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "ไฟล์เก็บถาวรที่เตรียมไว้"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "รหัสผลิตภัณฑ์ช่วยสนับสนุนการพัฒนา Immich และมอบตราผู้สนับสนุนให้คุณ"
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "รหัสผลิตภัณฑ์ไม่รวม FUTO Backups"
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "ใช้ปุ่ม 1 ถึง 5 เพื่อให้คะแนนสื่ออย่างรวดเร็ว และ 0 เพื่อล้างคะแนน"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "นำสื่อออกจาก Stack แล้ว"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "ลบพาสคีย์แล้ว: {name}"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "คุณต้องการเปลี่ยนคีย์ API นี้เป็นคีย์ใหม่หรือไม่? คีย์ปัจจุบันจะหยุดทำงานทันที"
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "เปลี่ยนคีย์ใหม่"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "บันทึกแท็ก"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "ตำแหน่งที่เลือก"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "ให้ {user} เข้าถึงผู้คนทั้งหมดของคุณ"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "แชร์ล็อก"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "แชร์สิทธิ์เข้าถึงกับ"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "แชร์โดยฉัน"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "แชร์กับ"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "แชร์แล้ว ({count})"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "สร้าง Stack แล้ว"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "หยุดแชร์บุคคลนี้กับผู้ใช้นี้"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "ใช้ไป {used}"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "ก่อนติดต่อผ่านช่องทางช่วยเหลืออย่างเป็นทางการของ Immich โปรดตรวจสอบว่าคุณใช้ Immich <link>เวอร์ชันล่าสุด</link>อยู่"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "เพิ่ม/แก้ไขแท็ก"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "ชื่อแท็ก"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "ไม่พบแท็กใช่ไหม? <link>สร้างแท็กใหม่</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "ติดแท็กในสื่อที่เลือกทั้งหมด {total} รายการ"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "ติดแท็กใน {count} จาก {total} รายการที่เลือก"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "เลื่อนอย่างต่อเนื่องเมื่อลากแถบเลื่อน แทนการกระโดดไปทีละเดือน"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "เลื่อนไทม์ไลน์อย่างราบรื่น"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "ดึงข้อความ OCR จากสื่อ"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "ทริกเกอร์ตอนที่ดึงข้อความ OCR ของสื่อแล้ว"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "ทริกเกอร์ตอนที่เพิ่มแท็กให้สื่อ"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "เลิกปักหมุดอัลบั้ม"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "ดูเพิ่มเติม"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "กำลังรอพาสคีย์…"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "ปิดการบันทึกล็อก"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "ขณะนี้ปิดการบันทึกล็อกสำหรับ Workflow นี้อยู่"
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "เปิดการบันทึกล็อก"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "หยุดแล้ว"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "หยุดที่ขั้นตอน #{step}"
+  }
+}

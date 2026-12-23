@@ -1,0 +1,794 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Ezarpen hau konfigurazio-fitxategi baten bidez ezarrita dago"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Ezarpen hau ingurune-aldagaiaren bidez ezarrita dago"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "Esfortzua"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Esfortzu handiagoak fitxategi txikiagoak sortzen ditu kalitate berarekin, baina kodetzeak denbora gehiago behar du. Honek ez du eraginik JPEG formatuan."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "Handia"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "Txikia"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "Gehienezkoa"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "Ertaina"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Konfigurazioaren IDa"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Aukerakoa. Erabiltzaile-izena eta pasahitza dagozkion Apprise konfigurazioa. Ez da beharrezkoa administratzaile gisa saioa hasteko."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Aukerakoa. Apprise API zerbitzariaren pasahitza. Erabiltzaile-izenik gabe ere erabil daiteke."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Probatu konexioa eta gorde"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Erabiltzaileek beren ezarpenetan sartzen dituzten URLetara jakinarazpenak bidaltzen dituen Apprise API zerbitzariaren ezarpenak"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Ezin izan da Apprise zerbitzarira konektatu, egiaztatu zure balioak"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Apprise zerbitzarira konektatuta"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Denbora-muga"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Apprise API zerbitzariari zenbat segundoz itxaron behar zaion, bertan behera utzi aurretik"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API zerbitzariaren helbidea, adibidez http://apprise:8000 edo https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Aukerakoa. Apprise API zerbitzariaren erabiltzaile-izena"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise jakinarazpenak gaitu"
+  },
+  "admin.oauth_account_management_url": {
+    "english": "c8f308a6",
+    "value": "Kontua kudeatzeko URLa"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "Kanpoko identitate-hornitzailean erabiltzaileek beren ezarpenak edo profila kudeatzeko duten tokia."
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "Domeinu gehigarriak"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "Domeinu gehigarri fidagarriak (related origin requests). Sarbide-gakoen domeinua ere eskuragarri badago bakarrik funtzionatuko dute."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "Sarbide-gakoen domeinua"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "Sarbide-gakoetarako erabiltzen den domeinua (relying party). Utzi hutsik origin goiburutik ondorioztatzeko. Balio hau aldatzen baduzu, lehendik dauden sarbide-gakoek funtzionatzeari utziko diote."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "Saioa hasi sarbide-gako batekin"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "Sarbide-gako bidezko saio-hasiera"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "Kudeatu sarbide-gako bidezko saio-hasieraren ezarpenak"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "Kanpoko domeinuaren URLa"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "Kanpoko esteketarako erabiltzen den URLa, adibidez https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "Biltegiratze-txantiloiek diskoan karpeta-egitura pertsonalizatu bat zehazteko aukera ematen dizute, igotako baliabideetarako. Hau geroago ere alda dezakezu."
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "Pertsonalizatua"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "Sortu zure karpeta-egitura txantiloi-aldagaiekin"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "Antolatu fitxategiak urte, hilabete eta egunaren araberako karpetetan"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "Txantiloirik ez"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "Mantendu Immich-ek lehenespenez erabiltzen duen karpeta-egitura"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "Txantiloi-aldagaiak"
+  },
+  "advanced_filters": {
+    "english": "e93832e0",
+    "value": "Iragazki aurreratuak"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "ezizenez"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Jaso Apprise jakinarazpen bat partekatutako album batera gehitzen zaituztenean"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Jaso Apprise jakinarazpen bat partekatutako album batek baliabide berriak dituenean"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise jakinarazpenak"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Nora bidali"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Zure Apprise URLak, edo administratzaileak ezarritako etiketa bat. Aukeratu etiketa bat zerrendatik edo idatzi."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise jakinarazpenak gaitu"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URLak"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Zure jakinarazpenak nora bidali, adibidez discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#.}} urtebetetzea"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "{name}-(r)en urtebetetzea"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "{name}-(r)en urtebetetzea · {age, plural, one {Urte bat} other {# urte}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "Ezin izan da fitxategien cachea garbitu"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "Fitxategien cachea garbitu da"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "Pertsonak taldekide guztien argazkietan ezagutzen dira"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "Aurpegi-ezagutza berrezarri"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "Aurpegi-ezagutza berrezartzeak talde honetako erabiltzaile guztien pertsona guztiak ezabatuko ditu. Dagoeneko ezarritako izenak eta jaiotze-datak galduko dira. Ziur zaude jarraitu nahi duzula?"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "Pertsona-talde honetan sartzeko gonbidapena jaso duzu."
+  },
+  "decline": {
+    "english": "58eaef39",
+    "value": "Baztertu"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "Elementu hauek Argazkiak aplikaziotik ezabatuko dira, baina Immich zerbitzarian eskuragarri egongo dira oraindik. 30 egunez egongo dira duela gutxi ezabatutakoen artean."
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "Sarbide-gakoa ezabatu"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "Ziur zaude sarbide-gako hau ezabatu nahi duzula?"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "{filename} artxiboa deskargatzen (gutxi gorabehera {size})"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "{filename} deskargatzen"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "Sarbide-gakoa editatu"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "Pertsona editatu"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "Ezin izan dira datu-basearen babeskopiak kargatu"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "Ezin izan da pertsona-taldetik irten"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Ezin izan dira Apprise etiketak kargatu"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "Ezin izan da pertsona-taldea kargatu"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "Ezin izan da mapa kargatu"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "Mapak WebGL behar du behar bezala funtzionatzeko."
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "Iragazi honen arabera"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "Ezkutatuta"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "Baliabideen jabeak ezkutatu"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "Azken erabilera"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "latitudea, longitudea"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "Taldetik irten"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "Aurrerantzean ez dira pertsonak ezagutuko taldekide guztien argazkietan. Ziur zaude jarraitu nahi duzula?"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Sartu duzun helbideak, \"{from}\", \"{to}\" helbidera birbideratu du. URL berri honetara konektatu nahi duzu?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "Saioa hasi sarbide-gakoarekin"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "Babeskopiatik berreskuratzen"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "Zure datu-basea babeskopia berrienetik berreskuratuko dugu. Beste bat ere aukera dezakezu."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "Babeskopiak kargatzen…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "Ez dago datu-basearen babeskopiarik."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "Beste babeskopia bat aukeratu"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "Datu-basearen babeskopia"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "Nondik berreskuratu nahi duzu?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "Babeskopia bat igo"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "OAuth kontua kudeatu"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "Pertsonak kudeatu"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "Eman beste erabiltzaile batzuei {count, plural, one {pertsona honetarako} other {zure pertsonetarako}} sarbidea, zure izenean ikusi edo kudeatu ahal izateko. Ekintza honek ez du baliabiderik partekatzen."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "Sarbidea kudeatu"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "Kudeatu beste erabiltzaileekin partekatzea"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "Zure sarbide-gakoak kudeatu"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {Argazkirik ez eremu honetan} one {Argazki bat} other {# argazki}}"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "Multimedia"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "Erakutsi zure liburutegiko argazkiak edo bideoak soilik."
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "Oraingoak"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "Datozen gogorapenak erakutsi"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "Datozenak"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Ziur zaude hautatutako {count} baliabideren etiketak aldatu nahi dituzula?"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count} gehitu dira giltzapeko karpetara, kopia lokal batzuk mantendu dira"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {pertsona bat} other {# pertsona}}"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "Sarbide-gako berria"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Konfiguratu zure sarbide-gakoa arakatzailean"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "Iragazkirik ez"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "GPSrik ez"
+  },
+  "not_set": {
+    "english": "d7958fc6",
+    "value": "Ezarri gabe"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "Partekatu zure argazkiak eta bideoak beste erabiltzaileekin"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {Sarbide-gakoa} other {Sarbide-gakoak}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "Arakatzaile hau ez da sarbide-gakoekin bateragarria"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Immich zerbitzarian erregistratutako sarbide-gakoak"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "Oharra: sarbide-gako bat Immich zerbitzaritik kentzeak ez du zure gailutik kentzen"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "Pertsona-taldea"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {Pertsona bat} other {# pertsona}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "Hautatu pertsona bat edo gehiago, agertzen diren argazkiak aurkitzeko."
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "Niretzat bakarrik aldatu"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "Markatu aldaketak zure erabiltzaileari bakarrik aplikatzeko"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "Zure pertsona-taldeko erabiltzaile guztiek badute dagoeneko pertsona honetarako sarbidea."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "Aplikatu aldaketak hauei"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "Zein pertsona eguneratu izen bat edo jaiotze-data bat aldatzen duzunean"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "Sarbide partekatua duten guztiak"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "Ni bakarrik"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Albuma finkatu"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Finkatutako albuma"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "Prestatutako artxiboak"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Produktu-gakoek Immich-en garapena babesten dute eta babesle insignia bat ematen dizute."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Produktu-gakoek ez dute FUTO Backups barne hartzen."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "Erabili 1etik 5erako teklak baliabide bat azkar puntuatzeko, eta 0 puntuazioa ezabatzeko"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "Baliabidea multzotik kenduta"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Sarbide-gakoa kenduta: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "Beste talde batera gonbidatu zaituzte"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "Zerbait gaizki joan da, berrezarri datu-base lokala beheko botoiarekin"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "Emaitza"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "Saiatu berriro"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "Ziur zaude API gako hau berritu nahi duzula? Oraingo gakoak berehala utziko dio funtzionatzeari."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Gakoa berritu"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Etiketak gorde"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "Deskribatu aurkitu nahi duzun argazkia, adibidez \"Haurrak ohe elastikoan jauzika\""
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "Pertsonalizatua"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "Iragazi zure argazkiak atera zireneko dataren arabera, aurrez ezarritako tarte bat edo data-tarte pertsonalizatu bat erabiliz."
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "Azken 30 egunak"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "Iaz"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "Aurten"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "Bilatu hiri, herrialde edo kokapen jakin batean ateratako argazkiak."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "Iragazi zure liburutegia antolatzeko gehitu dituzun etiketen arabera."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Aukeratu Immich aplikazioak zure bilaketa nola interpretatzen duen: ikusizko edukiaren, fitxategiaren xehetasunen edo txertatutako testuaren arabera."
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "Aukeratutako kokapena"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "Zuk ere partekatu"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Pertsona guztiak partekatu"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "Eman {user} erabiltzaileari zure pertsona guztietarako sarbidea."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Erregistroak partekatu"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "Partekatu sarbidea honekin"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "Nik partekatuta"
+  },
+  "shared_link_custom_url_title": {
+    "english": "71a7a4f3",
+    "value": "URL pertsonalizatua"
+  },
+  "shared_link_custom_url_warning": {
+    "english": "fea64cff",
+    "value": "Oharra: barra (/) bat duen URL izen pertsonalizatu batek agian ez du espero bezala funtzionatuko."
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "Honekin partekatuta"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "Partekatuta ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Erakutsi baliabideen panela lehenespenez"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "Erakutsi eremu honetako argazkiak"
+  },
+  "skip": {
+    "english": "c197c7e2",
+    "value": "Saltatu"
+  },
+  "slideshow_body": {
+    "english": "adcecd90",
+    "value": "Jarri eroso eta ikusi zure argazkiak pantaila osoko diapositiba-aurkezpen batean."
+  },
+  "slideshow_title": {
+    "english": "0d3a774b",
+    "value": "Diapositibak"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "Multzoa sortuta"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Utzi pertsona hau erabiltzaile honekin partekatzeari"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} erabilita"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Immich-en laguntza-kanal ofizialetara jo aurretik, ziurtatu Immich-en <link>azken bertsioa</link> erabiltzen ari zarela."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Etiketak gehitu/editatu"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Bide osoa: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Etiketaren izena"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Ez duzu etiketa bat aurkitzen? <link>Sortu etiketa berri bat.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Hautatutako {total} baliabide guztietan etiketatuta"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Hautatutako {total} baliabideetatik {count} etiketatuta"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {etiketa bat} other {# etiketa}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Korritu etengabe korritze-barra arrastatzean, hilabetez hilabete jauzi egin beharrean"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Denbora-lerroan leunki mugitu"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Baliabideen OCR erauzketa"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Baliabide baten OCR testua erauzten denean abiarazten da"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Baliabidea etiketatuta"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Baliabide bati etiketa bat gehitzen zaionean abiarazten da"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "Eskema ezezaguna"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Albuma finkatzeari utzi"
+  },
+  "upload_to_album_body": {
+    "english": "54ad13f8",
+    "value": "Eskuzko igoera erabiltzen ez baduzu: orain argazki lokalak zuzenean album batera gehi ditzakezu igotzen dituzun bitartean. Ez dago lehenik igo eta gero albumera gehitu beharrik."
+  },
+  "upload_to_album_title": {
+    "english": "a1b83d8d",
+    "value": "Igo zuzenean album batera"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "Taldea ikusi"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Gehiago ikusi"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Sarbide-gakoaren zain…"
+  },
+  "whats_new": {
+    "english": "091ebd33",
+    "value": "Zer berri"
+  },
+  "whats_new_settings_subtitle": {
+    "english": "9e6050f4",
+    "value": "Ikusi zer berri dagoen Immich-en"
+  },
+  "whats_new_version": {
+    "english": "d7f94491",
+    "value": "{version} bertsioa"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "Osatuta"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "Erregistroak desgaitu"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Erregistroak desgaituta daude une honetan lan-fluxu honetarako."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "Erregistroak gaitu"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "Errorea #{step} urratsean"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "Geldituta"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "#{step} urratsean geldituta"
+  }
+}

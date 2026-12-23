@@ -1,0 +1,114 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID de configuración"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Opcional. La configuración de Apprise a la que pertenecen el nombre de usuario y la contraseña. No es necesaria para iniciar sesión como administrador."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Opcional. Contraseña del servidor de la API de Apprise. Se puede usar sin nombre de usuario."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Probar conexión y guardar"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Configuración del servidor de la API de Apprise que envía las notificaciones a las URL que los usuarios indican en sus propios ajustes"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "No se pudo conectar con el servidor de Apprise, verifique sus valores"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Conectado con el servidor de Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Tiempo de espera"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Segundos que se espera al servidor de la API de Apprise antes de desistir"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Dirección del servidor de la API de Apprise, por ejemplo http://apprise:8000 o https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opcional. Nombre de usuario del servidor de la API de Apprise"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Habilitar notificaciones de Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL del dominio externo"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL usada para enlaces externos, p. ej. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Reciba una notificación de Apprise cuando lo agreguen a un álbum compartido"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Reciba una notificación de Apprise cuando un álbum compartido tenga nuevos recursos"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Notificaciones de Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Enviar a"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Sus propias URL de Apprise o una etiqueta configurada por su administrador. Elija una etiqueta de la lista o escriba una."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Habilitar notificaciones de Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL de Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Adónde enviar sus notificaciones, por ejemplo discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "No se pudieron cargar las etiquetas de Apprise"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fijar álbum"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Álbum fijado"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} en uso"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Desfijar álbum"
+  }
+}

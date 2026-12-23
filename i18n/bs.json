@@ -1,14 +1,30 @@
 {
+  "admin": {
+    "map_fork_implications": "Ugrađenu mapu poslužuje ovaj server i ona ne šalje vanjske zahtjeve. Prilagođeni URL stila, ako je postavljen, učitava se s hosta tog URL-a.",
+    "map_fork_style_description": "URL do style.json teme mape. Zadana je ugrađena mapa svijeta, koja radi bez interneta."
+  },
+  "album_merge_confirm_delete": "Zatim se {source} briše, i to se ne može poništiti. Stavke ostaju u vašoj biblioteci i u svojim drugim albumima.",
+  "album_merge_confirm_move": "{count, plural, one {# stavka iz albuma {source} premješta se u {target}.} few {Sve # stavke iz albuma {source} premještaju se u {target}.} other {Svih # stavki iz albuma {source} premješta se u {target}.}}",
+  "album_merge_confirm_title": "Spojiti s albumom {album}?",
+  "album_merge_partial_description": "{count, plural, =0 {Ništa nije premješteno} one {# stavka je premještena u {target}} few {# stavke su premještene u {target}} other {# stavki je premješteno u {target}}}. Album {source} je zadržan.",
+  "album_merge_source_not_empty": "Album {album} još sadrži stavke",
   "assets_added_to_album_skipped_count": "{added, plural, one {Dodana je # stavka} few {Dodane su # stavke} other {Dodano je # stavki}} u album. {skipped, plural, one {# je već bila tamo} few {# su već bile tamo} other {# ih je već bilo tamo}}.",
   "assets_already_in_album_nothing_changed_count": "{count, plural, =1 {Stavka je već bila tamo} one {# stavka je već bila tamo} few {Sve # stavke su već bile tamo} other {Svih # stavki je već bilo tamo}}, pa se ništa nije promijenilo.",
   "assets_cannot_be_moved_to_album_count": "Nije moguće premjestiti {count, plural, one {# stavku} few {# stavke} other {# stavki}} u album",
+  "assets_merged_into_album_count": "{count, plural, one {Spojena je # stavka} few {Spojene su # stavke} other {Spojeno je # stavki}} u {album}",
+  "assets_moved_to_album_archived_count": "{count, plural, one {Premještena je # stavka} few {Premještene su # stavke} other {Premješteno je # stavki}} u {album}. {count, plural, =1 {Arhivirana je pa se više ne prikazuje u Fotografijama.} other {Arhivirane su pa se više ne prikazuju u Fotografijama.}}",
+  "assets_moved_to_album_archived_title": "Premješteno u {album}",
   "assets_moved_to_album_count": "{count, plural, one {Premještena # stavka} few {Premještene # stavke} other {Premješteno # stavki}} u album",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {Premještena je # stavka} few {Premještene su # stavke} other {Premješteno je # stavki}} u album. {skipped, plural, one {Preskočena je {skipped} stavka koja je već bila tamo} few {Preskočene su {skipped} stavke koje su već bile tamo} other {Preskočeno je {skipped} stavki koje su već bile tamo}}.",
   "assets_removed_already_in_album_count": "{count, plural, one {Uklonjena je # stavka} few {Uklonjene su # stavke} other {Uklonjeno je # stavki}} iz ovog albuma. {count, plural, =1 {I dalje je} other {I dalje su}} u albumu {album}.",
   "assets_skipped_already_in_album_count": "{count, plural, one {Preskočena je # stavka koja je već bila tamo.} few {Preskočene su # stavke koje su već bile tamo.} other {Preskočeno je # stavki koje su već bile tamo.}}",
+  "cleanup_kept_unconfirmed_assets": "{count, plural, one {Zadržana je # stavka} few {Zadržane su # stavke} other {Zadržano je # stavki}} na ovom uređaju jer server nije mogao potvrditi kopiju",
+  "cleanup_nothing_removed": "Ništa nije uklonjeno",
   "errors": {
-    "error_moving_assets_to_album": "Greška pri premještanju stavki u album"
+    "error_moving_assets_to_album": "Greška pri premještanju stavki u album",
+    "failed_to_stack_raw_jpeg": "Pokretanje slaganja RAW i JPEG parova nije uspjelo"
   },
+  "merge_into_another_album": "Spoji s drugim albumom",
   "move_to_album": "Premjesti u album",
   "move_to_album_duplicates_all_description": "{count, plural, =1 {Uklonite je iz ovog albuma ili je zadržite u oba albuma.} other {Uklonite ih iz ovog albuma ili ih zadržite u oba albuma.}}",
   "move_to_album_duplicates_all_title": "{count, plural, =1 {Ova stavka je već} one {# stavka je već} few {Sve # stavke su već} other {Svih # stavki je već}} u albumu {album}",
@@ -17,5 +33,20 @@
   "move_to_album_duplicates_remove": "Ukloni",
   "move_to_album_duplicates_skip": "{count, plural, =1 {Preskoči je} other {Preskoči ih}}",
   "move_to_album_duplicates_some_description": "{count, plural, =1 {„Premjesti sve“ je uklanja i iz ovog albuma. „Preskoči je“ je ostavlja u oba albuma.} other {„Premjesti sve“ ih uklanja i iz ovog albuma. „Preskoči ih“ ih ostavlja u oba albuma.}}",
-  "move_to_album_duplicates_some_title": "{count, plural, one {# stavka je već} few {# stavke su već} other {# stavki je već}} u albumu {album}"
+  "move_to_album_duplicates_some_title": "{count, plural, one {# stavka je već} few {# stavke su već} other {# stavki je već}} u albumu {album}",
+  "no_location": "Bez lokacije",
+  "several_places": "Više mjesta",
+  "sorted_by_relevance": "Poredano po relevantnosti",
+  "stack_raw_jpeg_automatically": "Automatski složi RAW i JPEG parove",
+  "stack_raw_jpeg_automatically_description": "Složi novoučitanu RAW datoteku s JPEG ili HEIC datotekom iste fotografije, s JPEG ili HEIC na vrhu. Obje moraju imati isto ime datoteke i istu kameru, a vremena snimanja smiju se razlikovati najviše 2 sekunde.",
+  "stack_raw_jpeg_existing": "Složi postojeće parove",
+  "stack_raw_jpeg_library": "Već učitane fotografije",
+  "stack_raw_jpeg_library_description": "Složi RAW i JPEG ili HEIC parove koje ste već učitali, uključujući i one koje ste ranije razdvojili. Postojeće složene grupe i vanjske biblioteke se ne mijenjaju.",
+  "stack_raw_jpeg_queued": "RAW i JPEG parovi se slažu u pozadini",
+  "stacks_settings": "Složene grupe",
+  "stacks_settings_description": "Upravljajte slaganjem fotografija",
+  "support_fork_button": "Podrži {product}",
+  "support_fork_donate": "Doniraj putem Buy Me a Coffee",
+  "support_fork_panel_info_1": "{product} je nezavisni fork Immicha. Donacija pomaže da se i dalje testira, ažurira i objavljuje.",
+  "support_fork_panel_info_2": "Doniranje je dobrovoljno i sve funkcije ostaju besplatne. Vaša donacija ide održavaocu ovog forka, a ne timu Immicha."
 }

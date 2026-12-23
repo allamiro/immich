@@ -1,0 +1,278 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Ši nuostata nustatyta konfigūracijos faile"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Ši nuostata nustatyta aplinkos kintamuoju"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Konfigūracijos ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Neprivaloma. „Apprise“ konfigūracija, kuriai priklauso naudotojo vardas ir slaptažodis. Prisijungiant kaip administratoriui nereikalinga."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Neprivaloma. „Apprise API“ serverio slaptažodis. Jį galima naudoti ir be naudotojo vardo."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Patikrinti ryšį ir išsaugoti"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "„Apprise API“ serverio, siunčiančio pranešimus į naudotojų savo nustatymuose įvestus URL, nustatymai"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Nepavyko prisijungti prie „Apprise“ serverio, patikrinkite savo nustatymus"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Prisijungta prie „Apprise“ serverio"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Laiko limitas"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Kiek sekundžių laukti „Apprise API“ serverio atsakymo"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "„Apprise API“ serverio adresas, pavyzdžiui, http://apprise:8000 arba https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Neprivaloma. „Apprise API“ serverio naudotojo vardas"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Įgalinti „Apprise“ pranešimus"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "Išorinio domeno URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "Išorinėms nuorodoms naudojamas URL, pvz., https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Gauti „Apprise“ pranešimą, kai esate pridedami prie bendrinamo albumo"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Gauti „Apprise“ pranešimą, kai bendrinamas albumas turi naujų elementų"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "„Apprise“ pranešimai"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Siųsti į"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Jūsų „Apprise“ URL arba administratoriaus nustatyta žyma. Pasirinkite žymą iš sąrašo arba įveskite ją."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Įgalinti „Apprise“ pranešimus"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "„Apprise“ URL"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Kur siųsti pranešimus, pavyzdžiui, discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Nepavyko įkelti „Apprise“ žymų"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "platuma, ilguma"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Jūsų įvestas adresas „{from}“ nukreipė į „{to}“. Ar norite prisijungti prie šio naujo URL?"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Ar tikrai norite pakeisti pasirinktų elementų ({count}) žymas?"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# asmuo} few {# asmenys} other {# asmenų}}"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Nustatykite prieigos raktą naršyklėje"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Prisegti albumą"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Prisegtas albumas"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Pašalintas prieigos raktas: {name}"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "Ar tikrai norite pakeisti šį API raktą nauju? Dabartinis raktas iškart nustos veikti."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Pakeisti raktą nauju"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Išsaugoti žymas"
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "Pasirinktinis"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "Filtruokite pagal nuotraukų darymo laiką naudodami iš anksto nustatytą arba pasirinktinį datų intervalą."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "Filtruokite pagal žymas, kurias pridėjote bibliotekai tvarkyti."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Pasirinkite, kaip Immich supranta jūsų paiešką: pagal vaizdo turinį, failo informaciją ar įterptą tekstą."
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "Bendrinti atgal"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Bendrinti visus asmenis"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Bendrinti žurnalą"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "Bendrinama mano"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Pagal numatytuosius nustatymus rodyti elementų skydelį"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Nebebendrinti šio asmens su šiuo naudotoju"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "Naudojama {used}"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Prieš kreipdamiesi oficialiais Immich pagalbos kanalais, įsitikinkite, kad naudojate <link>naujausią Immich versiją</link>."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Pridėti / redaguoti žymas"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Visas kelias: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Žymos pavadinimas"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Nerandate žymos? <link>Sukurkite naują žymą.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Žyma yra visuose pasirinktuose elementuose ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Žymą turi {count} iš {total} pasirinktų elementų"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# žyma} few {# žymos} other {# žymų}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Velkant slinkties juostą slinkti tolygiai, o ne šokinėti per mėnesius"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Sklandus slinkimas laiko skalėje"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Elemento OCR ištraukimas"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Suaktyvinama, kai iš elemento ištraukiamas OCR tekstas"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Elemento pažymėjimas žyma"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Suaktyvinama, kai prie elemento pridedama žyma"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Atsegti albumą"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Laukiama prieigos rakto…"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "Išjungti registravimą"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Šios darbo eigos registravimas šiuo metu išjungtas."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "Įjungti registravimą"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "Sustabdyta"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "Sustabdyta ties žingsniu #{step}"
+  }
+}

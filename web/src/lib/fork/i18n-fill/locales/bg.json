@@ -1,0 +1,142 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Тази настройка се задава чрез конфигурационен файл"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Тази настройка се задава чрез променлива на средата"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID на конфигурацията"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "По избор. Конфигурацията на Apprise, към която принадлежат потребителското име и паролата. Не е нужна при вход като администратор."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "По избор. Парола за Apprise API сървъра. Може да се използва без потребителско име."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Провери връзката и запази"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Настройки за Apprise API сървъра, който изпраща известия до URL адресите, въведени от потребителите в техните настройки"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Неуспешно свързване с Apprise сървъра, проверете настройките"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Свързано с Apprise сървъра"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Време на изчакване"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Колко секунди да се чака Apprise API сървърът, преди опитът да се прекрати"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Адрес на Apprise API сървъра, например http://apprise:8000 или https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "По избор. Потребителско име за Apprise API сървъра"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Включване на Apprise известията"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL адрес на външен домейн"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL адрес за външни връзки, напр. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Получавайте Apprise известие, когато ви добавят в споделен албум"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Получавайте Apprise известие, когато споделен албум има нови файлове"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise известия"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Изпращане до"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Вашите собствени Apprise URL адреси или етикет, настроен от администратора. Изберете етикет от списъка или въведете такъв."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Включване на Apprise известията"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL адреси"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Къде да се изпращат известията, например discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Неуспешно зареждане на етикетите на Apprise"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Сигурни ли сте, че искате да промените етикетите на {count} избрани обекта?"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Закачи албума"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Закачен албум"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Запази етикетите"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "Използвани {used}"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Добавяне/редактиране на етикети"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Етикетът е на всички {total} избрани обекта"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Етикетът е на {count} от {total} избрани обекта"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Откачи албума"
+  }
+}

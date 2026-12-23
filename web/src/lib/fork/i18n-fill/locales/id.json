@@ -1,0 +1,350 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Pengaturan ini ditetapkan melalui file konfigurasi"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Pengaturan ini ditetapkan melalui variabel lingkungan"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "Tingkat upaya"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Tingkat upaya yang lebih tinggi menghasilkan file lebih kecil dengan kualitas yang sama, tetapi pengodeannya lebih lama. Ini tidak berpengaruh pada JPEG."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "Tinggi"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "Rendah"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "Maksimum"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "Sedang"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID konfigurasi"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Opsional. Konfigurasi Apprise tempat nama pengguna dan sandi ini berada. Tidak diperlukan untuk login admin."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Opsional. Sandi untuk server Apprise API. Dapat digunakan tanpa nama pengguna."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Uji koneksi dan simpan"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Pengaturan untuk server Apprise API yang mengirim notifikasi ke URL yang dimasukkan pengguna di pengaturan mereka sendiri"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Tidak dapat terhubung ke server Apprise, periksa kembali nilai pengaturannya"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Terhubung ke server Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Batas waktu"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Lama menunggu server Apprise API sebelum menyerah, dalam detik"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Alamat server Apprise API, misalnya http://apprise:8000 atau https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opsional. Nama pengguna untuk server Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Aktifkan notifikasi Apprise"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "Domain tambahan"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "Domain tepercaya tambahan (related origin requests). Domain ini hanya berfungsi jika domain kunci sandi juga dapat diakses."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "Domain kunci sandi"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "Domain yang digunakan untuk kunci sandi (relying party). Kosongkan untuk menyimpulkannya dari header origin. Mengubah nilai ini akan membuat kunci sandi yang ada tidak berfungsi lagi."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "Masuk dengan kunci sandi"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "Masuk dengan Kunci Sandi"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "Kelola pengaturan masuk dengan kunci sandi"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL domain eksternal"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL yang digunakan untuk tautan eksternal, mis. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Terima notifikasi Apprise ketika Anda ditambahkan ke album bersama"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Terima notifikasi Apprise ketika album bersama memiliki aset baru"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Notifikasi Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Kirim ke"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "URL Apprise milik Anda, atau tag yang disiapkan oleh administrator. Pilih tag dari daftar atau ketikkan sendiri."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Aktifkan notifikasi Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Tujuan pengiriman notifikasi Anda, misalnya discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "Ulang tahun {name} · {age, plural, other {# tahun}}"
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "Hapus kunci sandi"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "Yakin ingin menghapus kunci sandi ini?"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "Edit kunci sandi"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "Gagal memuat cadangan basis data"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Tidak dapat memuat tag Apprise"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "Terakhir digunakan"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "lintang, bujur"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Alamat yang Anda masukkan, \"{from}\", dialihkan ke \"{to}\". Apakah Anda ingin terhubung ke URL baru ini?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "Masuk dengan kunci sandi"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "Memulihkan dari Cadangan"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "Kami akan memulihkan basis data Anda dari cadangan terbaru. Anda juga dapat memilih cadangan lain."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "Memuat cadangan…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "Tidak ada cadangan basis data."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "Pilih cadangan lain"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "Cadangan Basis Data"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "Dari mana Anda ingin memulihkan?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "Unggah cadangan"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "Beri pengguna lain akses ke {count, plural, =1 {orang ini} other {orang-orang Anda}} agar mereka dapat melihat atau mengelolanya atas nama Anda. Tindakan ini tidak membagikan aset apa pun."
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "Kelola kunci sandi Anda"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Yakin ingin mengubah tag untuk {count} aset yang dipilih?"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "Kunci sandi baru"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Siapkan kunci sandi Anda di browser"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "Tanpa GPS"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, other {Kunci sandi}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "Kunci sandi tidak didukung oleh browser ini"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Kunci sandi yang terdaftar di server Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "Catatan: Menghapus kunci sandi dari server Immich tidak menghapusnya dari perangkat Anda"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Sematkan album"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Album yang disematkan"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Kunci produk mendukung pengembangan Immich dan memberi Anda lencana pendukung."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Kunci produk tidak mencakup FUTO Backups."
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Kunci sandi dihapus: {name}"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Simpan tag"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "Lokasi yang Dipilih"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Bagikan Log"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} digunakan"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Sebelum menghubungi saluran dukungan resmi Immich, pastikan Anda menggunakan <link>versi terbaru</link> Immich."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Tambah/Edit tag"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Nama tag"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Ada pada semua {total} aset yang dipilih"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Ada pada {count} dari {total} aset yang dipilih"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Gulir terus-menerus saat menyeret bilah gulir alih-alih melompat per bulan"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Pengguliran linimasa yang mulus"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Ekstraksi OCR Aset"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Terpicu saat teks OCR suatu aset diekstrak"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Lepas sematan album"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Tampilkan lebih banyak"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Menunggu kunci sandi…"
+  }
+}

@@ -10,6 +10,7 @@ import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/extensions/theme_extensions.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/models/albums/album_search.model.dart';
+import 'package:immich_mobile/presentation/utils/window_layout.dart';
 import 'package:immich_mobile/presentation/widgets/album/album_tile.dart';
 import 'package:immich_mobile/presentation/widgets/album/new_album_name_modal.widget.dart';
 import 'package:immich_mobile/presentation/widgets/images/thumbnail.widget.dart';
@@ -343,15 +344,21 @@ class _SortButtonState extends ConsumerState<_SortButton> {
           )
           .toList(),
       builder: (context, controller, child) {
-        return GestureDetector(
-          onTap: () {
+        return TextButton(
+          onPressed: () {
             if (controller.isOpen) {
               controller.close();
             } else {
               controller.open();
             }
           },
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.only(right: 12),
+            minimumSize: const Size(48, 48),
+            iconSize: 24,
+          ),
           child: Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Padding(
                 padding: const EdgeInsets.only(right: 5),
@@ -551,6 +558,7 @@ class _QuickSortAndViewMode extends StatelessWidget {
               initialIsReverse: currentIsReverse,
             ),
             IconButton(
+              tooltip: isGrid ? context.t.list : context.t.covers,
               icon: Icon(
                 isGrid ? Icons.view_list_outlined : Icons.grid_view_outlined,
                 size: 24,
@@ -572,6 +580,42 @@ class _AlbumList extends ConsumerWidget {
   final String? userId;
   final AlbumSelectorCallback onAlbumSelected;
 
+  Widget _buildAlbum(BuildContext context, WidgetRef ref, RemoteAlbum album) {
+    final isOwner = album.ownerId == userId;
+    final tile = AlbumTile(album: album, isOwner: isOwner, onAlbumSelected: onAlbumSelected);
+    if (!isOwner) {
+      return tile;
+    }
+
+    return ClipRect(
+      child: Dismissible(
+        key: ValueKey(album.id),
+        background: Container(
+          color: context.colorScheme.error,
+          alignment: Alignment.centerRight,
+          padding: const EdgeInsets.only(right: 16),
+          child: Icon(Icons.delete, color: context.colorScheme.onError),
+        ),
+        direction: DismissDirection.endToStart,
+        confirmDismiss: (direction) {
+          return showDialog<bool>(
+            context: context,
+            builder: (context) => ConfirmDialog(
+              onOk: () => true,
+              title: context.t.delete_album,
+              content: context.t.album_delete_confirmation(album: album.name),
+              ok: context.t.delete,
+            ),
+          );
+        },
+        onDismissed: (direction) async {
+          await ref.read(remoteAlbumProvider.notifier).deleteAlbum(album.id);
+        },
+        child: tile,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (albums.isEmpty) {
@@ -584,48 +628,33 @@ class _AlbumList extends ConsumerWidget {
 
     return SliverPadding(
       padding: const EdgeInsets.only(left: 16.0, right: 16, bottom: 64),
-      sliver: SliverList.builder(
-        itemBuilder: (_, index) {
-          final album = albums[index];
-          final isOwner = album.ownerId == userId;
+      sliver: SliverLayoutBuilder(
+        builder: (context, constraints) {
+          final columnCount = albumColumnCount(constraints.crossAxisExtent);
 
-          if (isOwner) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: Dismissible(
-                key: ValueKey(album.id),
-                background: Container(
-                  color: context.colorScheme.error,
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.only(right: 16),
-                  child: Icon(Icons.delete, color: context.colorScheme.onError),
+          return SliverList.builder(
+            itemBuilder: (_, row) {
+              final firstIndex = row * columnCount;
+
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 16,
+                  children: [
+                    for (var index = firstIndex; index < firstIndex + columnCount; index++)
+                      Expanded(
+                        child: index < albums.length
+                            ? _buildAlbum(context, ref, albums[index])
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
                 ),
-                direction: DismissDirection.endToStart,
-                confirmDismiss: (direction) {
-                  return showDialog<bool>(
-                    context: context,
-                    builder: (context) => ConfirmDialog(
-                      onOk: () => true,
-                      title: context.t.delete_album,
-                      content: context.t.album_delete_confirmation(album: album.name),
-                      ok: context.t.delete,
-                    ),
-                  );
-                },
-                onDismissed: (direction) async {
-                  await ref.read(remoteAlbumProvider.notifier).deleteAlbum(album.id);
-                },
-                child: AlbumTile(album: album, isOwner: isOwner, onAlbumSelected: onAlbumSelected),
-              ),
-            );
-          } else {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: AlbumTile(album: album, isOwner: isOwner, onAlbumSelected: onAlbumSelected),
-            );
-          }
+              );
+            },
+            itemCount: (albums.length / columnCount).ceil(),
+          );
         },
-        itemCount: albums.length,
       ),
     );
   }
@@ -777,8 +806,9 @@ class AddToAlbumHeader extends ConsumerWidget {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       sliver: SliverToBoxAdapter(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(context.t.add_to_album, style: context.textTheme.titleSmall),
             TextButton.icon(
@@ -836,8 +866,9 @@ class MoveToAlbumHeader extends ConsumerWidget {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       sliver: SliverToBoxAdapter(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(context.t.move_to_album, style: context.textTheme.titleSmall),
             TextButton.icon(
@@ -905,8 +936,9 @@ class CreateAlbumButton extends ConsumerWidget {
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       sliver: SliverToBoxAdapter(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(context.t.add_to_album, style: context.textTheme.titleSmall),
             TextButton.icon(

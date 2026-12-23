@@ -26,6 +26,7 @@ import 'package:immich_mobile/routing/router.dart';
 
 class FixedSegment extends Segment {
   final double tileHeight;
+  @override
   final int columnCount;
   final double mainAxisExtend;
 

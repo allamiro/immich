@@ -1,0 +1,98 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Konfiguratsiooni ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Valikuline. Apprise'i konfiguratsioon, kuhu kasutajanimi ja parool kuuluvad. Administraatorina sisselogimisel pole vajalik."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Valikuline. Apprise API serveri parool. Seda saab kasutada ka ilma kasutajanimeta."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testi ühendust ja salvesta"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Apprise API serveri seaded. Server saadab teavitusi URL-idele, mille kasutajad oma seadetes sisestavad"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Apprise'i serveriga ei õnnestunud ühendust luua, kontrolli seadistust"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Ühendus Apprise'i serveriga on loodud"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Ajalõpp"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Mitu sekundit Apprise API serveri vastust oodata"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API serveri aadress, näiteks http://apprise:8000 või https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Valikuline. Apprise API serveri kasutajanimi"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Luba Apprise'i teavitused"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "Välise domeeni URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "Väliste linkide jaoks kasutatav URL, nt https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Saa Apprise'i teavitus, kui sind lisatakse jagatud albumisse"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Saa Apprise'i teavitus, kui jagatud albumis on uusi üksuseid"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise'i teavitused"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Saada"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Sinu enda Apprise'i URL-id või administraatori seadistatud silt. Vali silt nimekirjast või sisesta see."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Luba Apprise'i teavitused"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise'i URL-id"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Kuhu teavitused saata, näiteks discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Apprise'i siltide laadimine ebaõnnestus"
+  }
+}

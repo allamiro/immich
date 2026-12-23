@@ -1,14 +1,30 @@
 {
+  "admin": {
+    "map_fork_implications": "Ramani iliyojengewa ndani hutolewa na seva hii na haitumi maombi yoyote nje. URL maalum ya mtindo, ikiwekwa, hupakiwa kutoka kwa mwenyeji wa URL hiyo.",
+    "map_fork_style_description": "URL ya mandhari ya ramani ya style.json. Chaguo-msingi ni ramani ya dunia iliyojengewa ndani, inayofanya kazi bila mtandao."
+  },
+  "album_merge_confirm_delete": "Kisha {source} itafutwa, na hili haliwezi kutenduliwa. Vipengee vitabaki kwenye maktaba yako na kwenye albamu zao nyingine.",
+  "album_merge_confirm_move": "{count, plural, one {Kipengee # kilicho kwenye {source} kitahamishiwa {target}.} other {Vipengee vyote # vilivyo kwenye {source} vitahamishiwa {target}.}}",
+  "album_merge_confirm_title": "Ungependa kuunganisha na {album}?",
+  "album_merge_partial_description": "{count, plural, =0 {Hakuna kilichohamishwa} one {Kipengee # kimehamishiwa {target}} other {Vipengee # vimehamishiwa {target}}}. {source} imebakizwa.",
+  "album_merge_source_not_empty": "{album} bado ina vipengee",
   "assets_added_to_album_skipped_count": "{added, plural, one {Kipengee # kimeongezwa} other {Vipengee # vimeongezwa}} kwenye albamu. {skipped, plural, one {# kilikuwa tayari kipo humo} other {# vilikuwa tayari vipo humo}}.",
   "assets_already_in_album_nothing_changed_count": "{count, plural, =1 {Kipengee kilikuwa tayari kipo humo} other {Vipengee vyote # vilikuwa tayari vipo humo}}, kwa hiyo hakuna kilichobadilika.",
   "assets_cannot_be_moved_to_album_count": "Imeshindikana kuhamisha {count, plural, one {kipengee #} other {vipengee #}} kwenye albamu",
+  "assets_merged_into_album_count": "{count, plural, one {Kipengee # kimeunganishwa} other {Vipengee # vimeunganishwa}} na {album}",
+  "assets_moved_to_album_archived_count": "{count, plural, one {Kipengee # kimehamishiwa} other {Vipengee # vimehamishiwa}} {album}. {count, plural, =1 {Kimewekwa kwenye kumbukumbu, kwa hivyo hakionekani tena kwenye Picha.} other {Vimewekwa kwenye kumbukumbu, kwa hivyo havionekani tena kwenye Picha.}}",
+  "assets_moved_to_album_archived_title": "Imehamishiwa {album}",
   "assets_moved_to_album_count": "{count, plural, one {Kipengee # kimehamishwa} other {Vipengee # vimehamishwa}} kwenye albamu",
   "assets_moved_to_album_skipped_count": "{moved, plural, one {Kipengee # kimehamishwa} other {Vipengee # vimehamishwa}} kwenye albamu. {skipped, plural, one {Kipengee # ambacho kilikuwa tayari kipo humo kimerukwa} other {Vipengee # ambavyo vilikuwa tayari vipo humo vimerukwa}}.",
   "assets_removed_already_in_album_count": "{count, plural, one {Kipengee # kimeondolewa} other {Vipengee # vimeondolewa}} kwenye albamu hii. {count, plural, =1 {Bado kipo} other {Bado vipo}} kwenye {album}.",
   "assets_skipped_already_in_album_count": "{count, plural, one {Kipengee # ambacho kilikuwa tayari kipo humo kimerukwa.} other {Vipengee # ambavyo vilikuwa tayari vipo humo vimerukwa.}}",
+  "cleanup_kept_unconfirmed_assets": "{count, plural, one {Kipengee # kimebakizwa} other {Vipengee # vimebakizwa}} kwenye kifaa hiki kwa sababu seva haikuweza kuthibitisha nakala",
+  "cleanup_nothing_removed": "Hakuna kilichoondolewa",
   "errors": {
-    "error_moving_assets_to_album": "Hitilafu wakati wa kuhamisha vipengee kwenye albamu"
+    "error_moving_assets_to_album": "Hitilafu wakati wa kuhamisha vipengee kwenye albamu",
+    "failed_to_stack_raw_jpeg": "Imeshindwa kuanza kupanga jozi za RAW na JPEG kwa rundo"
   },
+  "merge_into_another_album": "Unganisha na albamu nyingine",
   "move_to_album": "Hamisha kwenye albamu",
   "move_to_album_duplicates_all_description": "{count, plural, =1 {Kiondoe kwenye albamu hii, au kiweke kwenye albamu zote mbili.} other {Viondoe kwenye albamu hii, au viweke kwenye albamu zote mbili.}}",
   "move_to_album_duplicates_all_title": "{count, plural, =1 {Kipengee hiki tayari kipo} other {Vipengee vyote # tayari vipo}} kwenye {album}",
@@ -17,5 +33,20 @@
   "move_to_album_duplicates_remove": "Ondoa",
   "move_to_album_duplicates_skip": "{count, plural, =1 {Ruka hiki} other {Ruka hivi}}",
   "move_to_album_duplicates_some_description": "{count, plural, =1 {“Hamisha vyote” pia hukiondoa kwenye albamu hii. “Ruka hiki” hukiacha kwenye albamu zote mbili.} other {“Hamisha vyote” pia huviondoa kwenye albamu hii. “Ruka hivi” huviacha kwenye albamu zote mbili.}}",
-  "move_to_album_duplicates_some_title": "{count, plural, one {Kipengee # tayari kipo} other {Vipengee # tayari vipo}} kwenye {album}"
+  "move_to_album_duplicates_some_title": "{count, plural, one {Kipengee # tayari kipo} other {Vipengee # tayari vipo}} kwenye {album}",
+  "no_location": "Hakuna mahali",
+  "several_places": "Mahali kadhaa",
+  "sorted_by_relevance": "Imepangwa kwa umuhimu",
+  "stack_raw_jpeg_automatically": "Panga jozi za RAW na JPEG kwa rundo kiotomatiki",
+  "stack_raw_jpeg_automatically_description": "Huweka faili mpya ya RAW iliyopakiwa kwenye rundo moja na JPEG au HEIC ya picha hiyo hiyo, JPEG au HEIC ikiwa juu. Zote mbili lazima ziwe na jina la faili na kamera sawa, na ziwe zimepigwa ndani ya sekunde 2.",
+  "stack_raw_jpeg_existing": "Panga jozi zilizopo kwa rundo",
+  "stack_raw_jpeg_library": "Picha zilizopakiwa tayari",
+  "stack_raw_jpeg_library_description": "Huweka kwenye rundo jozi za RAW na JPEG au HEIC ulizopakia tayari, pamoja na zile ulizotenganisha awali. Marundo yaliyopo na maktaba za nje hazibadilishwi.",
+  "stack_raw_jpeg_queued": "Jozi za RAW na JPEG zinapangwa kwa rundo chinichini",
+  "stacks_settings": "Marundo",
+  "stacks_settings_description": "Dhibiti jinsi picha zinavyopangwa kwa rundo",
+  "support_fork_button": "Saidia {product}",
+  "support_fork_donate": "Changia kupitia Buy Me a Coffee",
+  "support_fork_panel_info_1": "{product} ni tawi huru (fork) la Immich. Mchango husaidia kuendelea kuijaribu, kuisasisha na kuitoa.",
+  "support_fork_panel_info_2": "Kuchangia ni kwa hiari na kila kipengele kinabaki bila malipo. Mchango wako unaenda kwa mtunzaji wa tawi hili, si kwa timu ya Immich."
 }
