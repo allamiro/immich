@@ -85,7 +85,7 @@ class _RemoteAlbumBottomSheetState extends ConsumerState<RemoteAlbumBottomSheet>
       shouldCloseOnMinExtent: false,
       actions: <ActionColumnButton>[
         ActionColumnButton(
-          action: MoveToAlbumAction(source: .timeline, albumId: widget.album.id, ownsAlbum: ownsAlbum),
+          action: MoveToAlbumAction(source: .timeline, albumId: widget.album.id, canEditAlbum: canEdit),
         ),
         const .new(action: AssetDebugAction(source: .timeline)),
         const .new(action: ShareAction(source: .timeline)),

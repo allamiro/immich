@@ -9,7 +9,7 @@ import {
   moveTimelineAssetsToAlbumMutation,
 } from '#lib/queries/album-move.query.ts';
 import { executeMutation } from '#lib/queries/client.ts';
-import { isAlbumOwner } from '#lib/services/album.service.ts';
+import { isAlbumEditor } from '#lib/services/album.service.ts';
 import { handleError } from '#lib/utils/handle-error.ts';
 import { AssetVisibility, type AlbumResponseDto, type AssetResponseDto } from '@immich/sdk';
 import { modalManager, toastManager, type ActionItem } from '@immich/ui';
@@ -107,12 +107,11 @@ export const moveAssetsToAlbum = async (
 
 export const getMoveToAlbumAction = ($t: MessageFormatter, album?: AlbumResponseDto): ActionItem => {
   const assetIds = assetMultiSelectManager.assets.map((asset) => asset.id);
-  const ownsAlbum = !!album && isAlbumOwner(album);
 
   return {
     title: $t('move_to_album'),
     icon: mdiTransferRight,
-    $if: () => !!album && (ownsAlbum || assetMultiSelectManager.isAllUserOwned),
+    $if: () => !!album && isAlbumEditor(album),
     onAction: async () => {
       if (await moveAssetsToAlbum($t, album!, assetIds)) {
         assetMultiSelectManager.clear();
@@ -157,7 +156,7 @@ export const getViewerMoveToAlbumAction = (
   getShownAsset: () => AssetResponseDto = () => asset,
 ): ActionItem => {
   const ownsAsset = authManager.authenticated && authManager.user.id === asset.ownerId;
-  const canMoveFromAlbum = () => !!album && authManager.authenticated && (isAlbumOwner(album) || ownsAsset);
+  const canMoveFromAlbum = () => !!album && authManager.authenticated && isAlbumEditor(album);
   const canMoveFromPhotos = () =>
     ownsAsset && page.route.id === photosRouteId && asset.visibility === AssetVisibility.Timeline && !asset.isTrashed;
 

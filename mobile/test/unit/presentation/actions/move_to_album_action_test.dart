@@ -69,7 +69,7 @@ void main() {
   Future<void> pumpAction(
     WidgetTester tester, {
     Set<BaseAsset>? selection,
-    bool ownsAlbum = true,
+    bool canEditAlbum = true,
     bool showAction = true,
   }) {
     return tester.pumpTestWidget(
@@ -77,7 +77,7 @@ void main() {
       Center(
         child: showAction
             ? ActionColumnButton(
-                action: MoveToAlbumAction(source: .timeline, albumId: sourceAlbum.id, ownsAlbum: ownsAlbum),
+                action: MoveToAlbumAction(source: .timeline, albumId: sourceAlbum.id, canEditAlbum: canEditAlbum),
               )
             : const SizedBox.shrink(),
       ),
@@ -148,14 +148,14 @@ void main() {
       expect(find.byIcon(Icons.drive_file_move_outline), findsOneWidget);
     });
 
-    testWidgets('is shown for owned assets in an album of another user', (tester) async {
-      await pumpAction(tester, ownsAlbum: false);
+    testWidgets('is shown to an editor for an asset of another user', (tester) async {
+      await pumpAction(tester, selection: {RemoteAssetFactory.create()});
 
       expect(find.byType(ImmichColumnButton), findsOneWidget);
     });
 
-    testWidgets('is hidden when the user owns neither the album nor every selected asset', (tester) async {
-      await pumpAction(tester, selection: {selectedAssets.first, RemoteAssetFactory.create()}, ownsAlbum: false);
+    testWidgets('is hidden from a viewer of the album, even for their own assets', (tester) async {
+      await pumpAction(tester, canEditAlbum: false);
 
       expect(find.byType(ImmichColumnButton), findsNothing);
     });

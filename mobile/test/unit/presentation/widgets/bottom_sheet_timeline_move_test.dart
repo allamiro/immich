@@ -21,6 +21,7 @@ import 'package:immich_mobile/presentation/widgets/bottom_sheet/remote_album_bot
 import 'package:immich_mobile/presentation/widgets/timeline/timeline.state.dart';
 import 'package:immich_mobile/providers/album/album_sort_by_options.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/album.provider.dart';
+import 'package:immich_mobile/providers/infrastructure/remote_album.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/settings.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/timeline.provider.dart';
 import 'package:immich_ui/immich_ui.dart';
@@ -64,6 +65,7 @@ void main() {
       overrides: [
         ...context.selected(selection),
         timelineServiceProvider.overrideWithValue(timeline),
+        canEditAlbumProvider(album.id).overrideWith((_) => true),
         remoteAlbumServiceProvider.overrideWithValue(
           RemoteAlbumService(context.repository.remoteAlbum, context.repository.albumApi, context.service.upload),
         ),
@@ -152,7 +154,7 @@ void main() {
 
     testWidgets('keeps the height in an album on a phone held upright', (tester) async {
       useScreen(tester, phoneUpright);
-      await pumpSheet(tester, RemoteAlbumBottomSheet(album: RemoteAlbumFactory.create()));
+      await pumpSheet(tester, RemoteAlbumBottomSheet(album: album));
 
       expect(sheetHeight(tester), moreOrLessEquals(phoneUpright.height * 0.22, epsilon: 0.5));
     });
@@ -171,7 +173,7 @@ void main() {
 
     testWidgets('fits the labels again after the phone is turned', (tester) async {
       useScreen(tester, phoneUpright);
-      await pumpSheet(tester, RemoteAlbumBottomSheet(album: RemoteAlbumFactory.create()));
+      await pumpSheet(tester, RemoteAlbumBottomSheet(album: album));
 
       tester.view.physicalSize = phoneSideways;
       await tester.pumpAndSettle();
