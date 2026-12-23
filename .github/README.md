@@ -48,13 +48,13 @@ In `docker-compose.yml`, the server image:
 
 ```yaml
 immich-server:
-  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.2-fork.12
+  image: ghcr.io/allamiro/allamiro-photos-server:v3.4.3-fork.1
 ```
 
 In `.env`, the upstream release that fork release is built on:
 
 ```dotenv
-IMMICH_VERSION=v3.4.2
+IMMICH_VERSION=v3.4.3
 ```
 
 Both are needed because only the server comes from this fork: the machine-learning container is upstream's image, and it must run the same upstream version.
