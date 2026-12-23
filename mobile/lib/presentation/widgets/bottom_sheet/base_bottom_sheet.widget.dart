@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/extensions/theme_extensions.dart';
+import 'package:immich_mobile/presentation/widgets/bottom_sheet/height_reporter.widget.dart';
 import 'package:immich_mobile/presentation/widgets/timeline/timeline.state.dart';
 
 class BaseBottomSheet extends ConsumerStatefulWidget {
@@ -40,11 +42,21 @@ class BaseBottomSheet extends ConsumerStatefulWidget {
 
 class _BaseDraggableScrollableSheetState extends ConsumerState<BaseBottomSheet> {
   late DraggableScrollableController _controller;
+  double _actionsHeight = 0;
 
   @override
   void initState() {
     super.initState();
     _controller = widget.controller ?? DraggableScrollableController();
+  }
+
+  double _sizeThatShowsActions(double availableHeight) {
+    if (_actionsHeight == 0) {
+      return 0;
+    }
+    final gestureBarHeight = MediaQueryData.fromView(View.of(context)).viewPadding.bottom;
+    final neededHeight = _DragHandle.height + _actionsHeight + gestureBarHeight;
+    return min(neededHeight / availableHeight, 1);
   }
 
   @override
@@ -65,11 +77,17 @@ class _BaseDraggableScrollableSheetState extends ConsumerState<BaseBottomSheet> 
       }
     });
 
+    return LayoutBuilder(builder: (_, constraints) => _buildSheet(constraints.maxHeight));
+  }
+
+  Widget _buildSheet(double availableHeight) {
+    final sizeThatShowsActions = _sizeThatShowsActions(availableHeight);
+
     return DraggableScrollableSheet(
       controller: _controller,
-      initialChildSize: widget.initialChildSize,
-      minChildSize: widget.minChildSize,
-      maxChildSize: widget.maxChildSize,
+      initialChildSize: max(widget.initialChildSize, sizeThatShowsActions),
+      minChildSize: max(widget.minChildSize, sizeThatShowsActions),
+      maxChildSize: max(widget.maxChildSize, sizeThatShowsActions),
       snap: false,
       expand: widget.expand,
       shouldCloseOnMinExtent: widget.shouldCloseOnMinExtent,
@@ -90,9 +108,12 @@ class _BaseDraggableScrollableSheetState extends ConsumerState<BaseBottomSheet> 
                       SliverToBoxAdapter(
                         child: Column(
                           children: [
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: widget.actions),
+                            HeightReporter(
+                              onHeightChanged: (height) => setState(() => _actionsHeight = height),
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: widget.actions),
+                              ),
                             ),
                             const Divider(indent: 16, endIndent: 16),
                             const SizedBox(height: 16),
@@ -113,12 +134,14 @@ class _BaseDraggableScrollableSheetState extends ConsumerState<BaseBottomSheet> 
 }
 
 class _DragHandle extends StatelessWidget {
+  static const double height = 38;
+
   const _DragHandle();
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 38,
+      height: height,
       child: Center(
         child: SizedBox(
           width: 32,
