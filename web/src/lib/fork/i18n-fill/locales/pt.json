@@ -1,0 +1,150 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Esta definição é definida através de um ficheiro de configuração"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Esta definição é definida através da variável de ambiente"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID da configuração"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Opcional. A configuração do Apprise a que pertencem o nome de utilizador e a palavra-passe. Não é necessária para iniciar sessão como administrador."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Opcional. Palavra-passe do servidor da API do Apprise. Pode ser usada sem nome de utilizador."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testar ligação e gravar"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Definições do servidor da API do Apprise que envia notificações para os URLs que os utilizadores indicam nas suas próprias definições"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Não foi possível ligar ao servidor do Apprise, verifique os valores"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Ligado ao servidor do Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Tempo limite"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Segundos de espera pelo servidor da API do Apprise antes de desistir"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Endereço do servidor da API do Apprise, por exemplo http://apprise:8000 ou https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opcional. Nome de utilizador do servidor da API do Apprise"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Ativar notificações do Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL do domínio externo"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL utilizado para ligações externas, por exemplo https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Receber uma notificação do Apprise quando for adicionado a um álbum partilhado"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Receber uma notificação do Apprise quando um álbum partilhado tiver novos ficheiros"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Notificações do Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Enviar para"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Os seus próprios URLs do Apprise ou uma etiqueta configurada pelo administrador. Escolha uma etiqueta da lista ou escreva uma."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Ativar notificações do Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URLs do Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Para onde enviar as suas notificações, por exemplo discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Não foi possível carregar as etiquetas do Apprise"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Tem a certeza de que quer modificar as etiquetas de {count} ficheiros selecionados?"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Configure a sua chave de acesso no navegador"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fixar álbum"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Álbum fixado"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Gravar etiquetas"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "Utilizado {used}"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Adicionar/editar etiquetas"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Presente em todos os {total} ficheiros selecionados"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Presente em {count} de {total} ficheiros selecionados"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Desafixar álbum"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "A aguardar a chave de acesso…"
+  }
+}

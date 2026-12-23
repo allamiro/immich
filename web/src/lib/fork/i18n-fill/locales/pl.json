@@ -1,0 +1,94 @@
+{
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Ustawienia serwera Apprise API, który wysyła powiadomienia na adresy URL podane przez użytkowników w ich ustawieniach"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Nie udało się połączyć z serwerem Apprise, sprawdź poprawność wprowadzonych danych"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Połączono z serwerem Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Limit czasu"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Ile sekund czekać na serwer Apprise API przed rezygnacją"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adres serwera Apprise API, na przykład http://apprise:8000 lub https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opcjonalne. Nazwa użytkownika serwera Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Włącz powiadomienia Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL domeny zewnętrznej"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL używany do linków zewnętrznych, np. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Otrzymaj powiadomienie Apprise, gdy ktoś doda Cię do udostępnionego albumu"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Otrzymaj powiadomienie Apprise, gdy do udostępnionego albumu zostaną dodane nowe zasoby"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Powiadomienia Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Wyślij do"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Twoje własne adresy URL Apprise lub etykieta skonfigurowana przez administratora. Wybierz etykietę z listy lub wpisz ją."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Włącz powiadomienia Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Adresy URL Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Dokąd wysyłać powiadomienia, na przykład discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Nie można wczytać etykiet Apprise"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Przypnij album"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Przypięty album"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Odepnij album"
+  }
+}

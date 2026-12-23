@@ -1,0 +1,670 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "تم ضبط هذا الإعداد عبر ملف إعدادات"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "تم ضبط هذا الإعداد عبر متغير البيئة"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "معرّف الإعداد"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "اختياري. إعداد Apprise الذي ينتمي إليه اسم المستخدم وكلمة المرور. غير مطلوب عند تسجيل الدخول كمسؤول."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "اختياري. كلمة المرور لخادم Apprise API. يمكن استخدامها بدون اسم مستخدم."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "اختبار الاتصال والحفظ"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "إعدادات خادم Apprise API الذي يرسل الإشعارات إلى عناوين URL التي يدخلها المستخدمون في إعداداتهم"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "تعذر الاتصال بخادم Apprise، تحقق من القيم التي أدخلتها"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "تم الاتصال بخادم Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "مهلة الانتظار"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "عدد الثواني لانتظار خادم Apprise API قبل التوقف عن المحاولة"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "عنوان خادم Apprise API، على سبيل المثال http://apprise:8000 أو https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "اختياري. اسم المستخدم لخادم Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "تفعيل إشعارات Apprise"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "نطاقات إضافية موثوقة (related origin requests). لن تعمل هذه النطاقات إلا إذا كان نطاق مفاتيح المرور متاحًا أيضًا."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "نطاق مفاتيح المرور"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "النطاق المستخدم لمفاتيح المرور (relying party). اتركه فارغًا لاستنتاجه من ترويسة origin. سيؤدي تغيير هذه القيمة إلى توقف مفاتيح المرور الحالية عن العمل."
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "عنوان URL للنطاق الخارجي"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "عنوان URL المستخدم للروابط الخارجية، مثل https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "تتيح لك قوالب التخزين تحديد هيكل مجلدات مخصص على القرص للأصول التي ترفعها. يمكن تغيير ذلك لاحقًا في أي وقت."
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "يُعرف أيضًا باسم"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "تلقي إشعار عبر Apprise عند إضافتك إلى ألبوم مشترك"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "تلقي إشعار عبر Apprise عندما يحتوي ألبوم مشترك على أصول جديدة"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "إشعارات Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "إرسال إلى"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "عناوين URL الخاصة بك في Apprise، أو علامة أعدّها المسؤول. اختر علامة من القائمة أو اكتب واحدة."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "تفعيل إشعارات Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "عناوين URL لـ Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "الوجهة التي تُرسل إليها إشعاراتك، على سبيل المثال discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "عيد الميلاد رقم {age, selectordinal, other {#}}"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "عيد ميلاد {name}"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "عيد ميلاد {name} · {age, plural, zero {# سنة} one {سنة واحدة} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "فشل مسح ذاكرة التخزين المؤقت للملفات"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "تم مسح ذاكرة التخزين المؤقت للملفات"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "يتم التعرف على الأشخاص في صور جميع أعضاء المجموعة"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "إعادة تعيين التعرف على الوجوه"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "ستؤدي إعادة تعيين التعرف على الوجوه إلى حذف جميع الأشخاص لدى جميع المستخدمين في هذه المجموعة. ستُفقد الأسماء وتواريخ الميلاد المحددة مسبقًا. هل أنت متأكد أنك تريد المتابعة؟"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "تمت دعوتك للانضمام إلى مجموعة التعرف المشتركة هذه."
+  },
+  "decline": {
+    "english": "58eaef39",
+    "value": "رفض"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "سيتم حذف هذه العناصر من تطبيق \"الصور\"، لكنها ستظل متاحة على خادم Immich. وستبقى في \"المحذوفة مؤخرًا\" لمدة 30 يومًا."
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "حذف مفتاح المرور"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "هل أنت متأكد أنك تريد حذف مفتاح المرور هذا؟"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "جاري تنزيل الأرشيف {filename} (حوالي {size})"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "جاري تنزيل {filename}"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "تعديل مفتاح المرور"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "تعديل الشخص"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "فشل تحميل النسخ الاحتياطية لقاعدة البيانات"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "تعذرت مغادرة مجموعة التعرف المشتركة"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "تعذر تحميل علامات Apprise"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "تعذر تحميل مجموعة التعرف المشتركة"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "تعذر تحميل الخريطة"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "تتطلب الخريطة WebGL لتعمل بشكل صحيح."
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "تصفية حسب"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "مخفي"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "إخفاء مالكي الأصول"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "آخر استخدام"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "خط العرض، خط الطول"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "مغادرة المجموعة"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "لن يتم بعد الآن التعرف على الأشخاص في صور جميع أعضاء المجموعة. هل أنت متأكد أنك تريد المتابعة؟"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "العنوان الذي أدخلته، \"{from}\"، أعاد التوجيه إلى \"{to}\". هل تريد الاتصال بعنوان URL الجديد هذا؟"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "تسجيل الدخول باستخدام مفتاح المرور"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "جارٍ الاستعادة من النسخة الاحتياطية"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "سنستعيد قاعدة بياناتك من أحدث نسخة احتياطية. يمكنك أيضًا اختيار نسخة أخرى."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "جارٍ تحميل النسخ الاحتياطية…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "لا توجد نسخ احتياطية لقاعدة البيانات."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "اختيار نسخة احتياطية أخرى"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "نسخة احتياطية لقاعدة البيانات"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "من أين تريد الاستعادة؟"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "رفع نسخة احتياطية"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "إدارة حساب OAuth"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "إدارة الأشخاص"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "امنح مستخدمين آخرين حق الوصول إلى {count, plural, one {هذا الشخص، مما يتيح لهم عرضه أو إدارته} other {الأشخاص لديك، مما يتيح لهم عرضهم أو إدارتهم}} نيابةً عنك. لا يؤدي هذا الإجراء إلى مشاركة أي أصول."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "إدارة الوصول"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "إدارة المشاركة مع مستخدمين آخرين"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "إدارة مفاتيح المرور الخاصة بك"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {لا توجد صور في هذه المنطقة} one {صورة واحدة} two {صورتان} few {# صور} many {# صورة} other {# صورة}}"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "الوسائط"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "عرض الصور فقط أو مقاطع الفيديو فقط من مكتبتك."
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "الحالية"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "عرض الذكريات القادمة"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "القادمة"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "هل أنت متأكد أنك تريد تعديل علامات الأصول المحددة وعددها {count}؟"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "تمت إضافة {count} إلى المجلد المقفل، وتم الاحتفاظ ببعض النسخ المحلية"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "مفتاح مرور جديد"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "قم بإعداد مفتاح المرور في المتصفح"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "بدون تصفية"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "بدون موقع GPS"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "شارك صورك ومقاطع الفيديو الخاصة بك مع مستخدمين آخرين"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {مفتاح مرور} two {مفتاحا مرور} other {مفاتيح المرور}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "مفاتيح المرور غير مدعومة في هذا المتصفح"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "مفاتيح المرور المسجلة لدى خادم Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "ملاحظة: إزالة مفتاح مرور من خادم Immich لا تزيله من جهازك"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "مجموعة التعرف المشتركة على الأشخاص"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "حدد شخصًا واحدًا أو أكثر للعثور على الصور التي يظهرون فيها."
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "التغيير لي فقط"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "حدد هذا الخيار لتطبيق التغييرات على مستخدمك فقط"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "كل المستخدمين في مجموعة التعرف المشتركة لديك يمكنهم بالفعل الوصول إلى هذا الشخص."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "تطبيق التغييرات على"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "الأشخاص الذين يتم تحديثهم عند تغيير اسم أو تاريخ ميلاد"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "كل من لديه وصول مشترك"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "أنا فقط"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "تثبيت الألبوم"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "ألبوم مثبت"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "الأرشيفات الجاهزة"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "تدعم مفاتيح المنتج تطوير Immich وتمنحك شارة المؤيد."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "لا تشمل مفاتيح المنتج FUTO Backups."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "استخدم المفاتيح من 1 إلى 5 لتقييم الأصل بسرعة، و0 لمسح التقييم"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "تمت إزالة الأصل من الحزمة"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "تمت إزالة مفتاح المرور: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "تمت دعوتك إلى مجموعة أخرى"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "حدث خطأ ما، أعد تعيين قاعدة البيانات المحلية باستخدام الزر أدناه"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "النتيجة"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "إعادة المحاولة"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "هل أنت متأكد أنك تريد استبدال مفتاح API هذا بمفتاح جديد؟ سيتوقف المفتاح الحالي عن العمل فورًا."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "استبدال المفتاح"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "حفظ العلامات"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "صف الصورة التي تريد العثور عليها، مثل \"أطفال يقفزون على الترامبولين\""
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "مخصص"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "قم بالتصفية حسب وقت التقاط صورك باستخدام نطاق جاهز أو فترة تحددها بنفسك."
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "آخر 30 يومًا"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "السنة الماضية"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "هذه السنة"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "ابحث عن الصور الملتقطة في مدينة أو دولة أو موقع محدد."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "قم بالتصفية حسب العلامات التي أضفتها لتنظيم مكتبتك."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "اختر كيف يفسر Immich بحثك: حسب المحتوى المرئي أو تفاصيل الملف أو النص داخل الصورة."
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "المشاركة بالمثل"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "مشاركة جميع الأشخاص"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "امنح {user} حق الوصول إلى جميع الأشخاص لديك."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "مشاركة السجلات"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "مشاركة الوصول مع"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "تمت مشاركتها بواسطتي"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "تمت المشاركة مع"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "تمت مشاركتهم ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "إظهار لوحة الأصول افتراضيًا"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "عرض الصور في هذه المنطقة"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "تم إنشاء الحزمة"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "إيقاف مشاركة هذا الشخص مع هذا المستخدم"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "تم استخدام {used}"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "قبل التواصل عبر قنوات الدعم الرسمية لـ Immich، يرجى التأكد من أنك تستخدم <link>أحدث إصدار</link> من Immich."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "إضافة/تعديل العلامات"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "المسار الكامل: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "اسم العلامة"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "لا يمكنك العثور على علامة؟ <link>أنشئ علامة جديدة.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "موجودة على جميع الأصول المحددة ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "موجودة على {count} من أصل {total} من الأصول المحددة"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {علامة واحدة} two {علامتان} few {# علامات} many {# علامة} other {# علامة}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "التمرير بشكل متواصل عند سحب شريط التمرير بدلًا من الانتقال بين الأشهر"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "تمرير سلس في الخط الزمني"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "استخراج نص الأصل (OCR)"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "يتم تفعيله عند استخراج نص OCR من أصل"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "إضافة علامة إلى أصل"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "يتم تفعيله عند إضافة علامة إلى أصل"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "إلغاء تثبيت الألبوم"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "عرض المجموعة"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "عرض المزيد"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "في انتظار مفتاح المرور…"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "اكتمل"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "تعطيل تسجيل الأحداث"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "تسجيل الأحداث معطل حاليًا لسير العمل هذا."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "تفعيل تسجيل الأحداث"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "خطأ في الخطوة #{step}"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "توقف"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "توقف عند الخطوة #{step}"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "أنت"
+  }
+}

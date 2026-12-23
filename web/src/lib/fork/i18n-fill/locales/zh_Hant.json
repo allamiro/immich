@@ -1,0 +1,258 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "此設定由設定檔指定"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "此設定由環境變數指定"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "壓縮強度"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "強度越高，在相同品質下產生的檔案越小，但編碼時間越長。此設定對 JPEG 無影響。"
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "高"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "低"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "最高"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "中"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "設定 ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "選填。使用者名稱與密碼所屬的 Apprise 設定。以管理員身分登入時不需填寫。"
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "選填。Apprise API 伺服器的密碼。沒有使用者名稱也可使用。"
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "測試連線並儲存"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Apprise API 伺服器的設定，該伺服器會將通知傳送到使用者在各自設定中輸入的網址"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "無法連線到 Apprise 伺服器，請檢查您的設定資訊"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "已連線到 Apprise 伺服器"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "逾時"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "放棄前等待 Apprise API 伺服器的秒數"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API 伺服器的位址，例如 http://apprise:8000 或 https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "選填。Apprise API 伺服器的使用者名稱"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "啟用 Apprise 通知"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "外部網域網址"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "用於外部連結的網址，例如 https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "當您被加入共享相簿時用 Apprise 通知我"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "當共享相簿有新項目時用 Apprise 通知我"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise 通知"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "傳送至"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "您自己的 Apprise 網址，或由管理員設定的標籤。請從清單中選擇標籤，或直接輸入。"
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "啟用 Apprise 通知"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise 網址"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "通知的傳送目的地，例如 discord://webhook_id/webhook_token。"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "無法載入資料庫備份"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "無法載入 Apprise 標籤"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "緯度、經度"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "您輸入的位址「{from}」已重新導向至「{to}」。您要連線到這個新網址嗎？"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "正在從備份還原"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "我們將使用最新的備份還原您的資料庫。您也可以選擇其他備份。"
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "正在載入備份…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "沒有資料庫備份。"
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "選擇其他備份"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "資料庫備份"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "您想從何處還原？"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "上傳備份"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "確定要修改 {count} 個選取項目的標籤嗎？"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "在瀏覽器中設定您的通行密鑰"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "無 GPS"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "已在 Immich 伺服器註冊的通行密鑰"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "注意：從 Immich 伺服器移除通行密鑰，並不會將其從您的裝置中移除"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "釘選相簿"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "已釘選的相簿"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "產品金鑰可支持 Immich 的開發，並為您提供支持者徽章。"
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "產品金鑰不包含 FUTO Backups。"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "儲存標籤"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "已選取的位置"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "已使用 {used}"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "透過 Immich 官方支援管道尋求協助之前，請先確認您使用的是 Immich 的<link>最新版本</link>。"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "新增／編輯標籤"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "標籤名稱"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "全部 {total} 個選取的項目皆有此標籤"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "{total} 個選取的項目中有 {count} 個有此標籤"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "項目 OCR 擷取"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "在擷取項目的 OCR 文字時觸發"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "取消釘選相簿"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "正在等待通行密鑰…"
+  }
+}

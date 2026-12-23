@@ -1,0 +1,142 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Denne innstillingen er satt via en konfigurasjonsfil"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Denne innstillingen er satt via miljøvariabelen"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Konfigurasjons-ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Valgfritt. Apprise-konfigurasjonen brukernavnet og passordet hører til. Ikke nødvendig ved administratorinnlogging."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Valgfritt. Passord for Apprise API-tjeneren. Det kan brukes uten brukernavn."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Test tilkoblingen og lagre"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Innstillinger for Apprise API-tjeneren, som sender varsler til URL-ene brukerne oppgir i sine egne innstillinger"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Kunne ikke koble til Apprise-tjeneren, sjekk innstillingene"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Koblet til Apprise-tjeneren"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Tidsavbrudd"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Antall sekunder å vente på Apprise API-tjeneren før forsøket avbrytes"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adressen til Apprise API-tjeneren, for eksempel http://apprise:8000 eller https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Valgfritt. Brukernavn for Apprise API-tjeneren"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Aktiver Apprise-varsler"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL for eksternt domene"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL brukt for eksterne lenker, f.eks. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Motta et Apprise-varsel når du blir lagt til i et delt album"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Motta et Apprise-varsel når et delt album får nye filer"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise-varsler"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Send til"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Dine egne Apprise-URL-er, eller en etikett satt opp av administratoren. Velg en etikett fra listen eller skriv inn en."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Aktiver Apprise-varsler"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise-URL-er"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Hvor varslene dine skal sendes, for eksempel discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Kunne ikke laste inn Apprise-etiketter"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Er du sikker på at du vil endre etikettene for {count} valgte elementer?"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fest album"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Festet album"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Lagre etiketter"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} brukt"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Legg til / rediger etiketter"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Brukt på alle {total} valgte elementer"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Brukt på {count} av {total} valgte elementer"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Løsne album"
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Αυτή η ρύθμιση ορίζεται μέσω αρχείου ρυθμίσεων"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Αυτή η ρύθμιση ορίζεται μέσω της μεταβλητής περιβάλλοντος"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Η μεγαλύτερη προσπάθεια παράγει μικρότερα αρχεία με την ίδια ποιότητα, αλλά η κωδικοποίηση διαρκεί περισσότερο. Δεν επηρεάζει τα JPEG."
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Αναγνωριστικό ρύθμισης"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Προαιρετικό. Η ρύθμιση του Apprise στην οποία ανήκουν το όνομα χρήστη και ο κωδικός πρόσβασης. Δεν χρειάζεται για σύνδεση διαχειριστή."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Προαιρετικό. Κωδικός πρόσβασης για τον διακομιστή Apprise API. Μπορεί να χρησιμοποιηθεί χωρίς όνομα χρήστη."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Δοκιμή σύνδεσης και αποθήκευση"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Ρυθμίσεις για τον διακομιστή Apprise API που στέλνει ειδοποιήσεις στις διευθύνσεις URL που εισάγουν οι χρήστες στις δικές τους ρυθμίσεις"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Αποτυχία σύνδεσης με τον διακομιστή Apprise, ελέγξτε τις ρυθμίσεις"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Συνδέθηκε με τον διακομιστή Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Χρονικό όριο"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Δευτερόλεπτα αναμονής για τον διακομιστή Apprise API πριν από τη διακοπή της προσπάθειας"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Διεύθυνση του διακομιστή Apprise API, για παράδειγμα http://apprise:8000 ή https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Προαιρετικό. Όνομα χρήστη για τον διακομιστή Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Ενεργοποίηση ειδοποιήσεων Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL εξωτερικού τομέα"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL που χρησιμοποιείται για εξωτερικούς συνδέσμους, π.χ. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Λάβετε ειδοποίηση Apprise όταν σας προσθέτουν σε ένα κοινόχρηστο άλμπουμ"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Λάβετε ειδοποίηση Apprise όταν ένα κοινόχρηστο άλμπουμ έχει νέα αρχεία"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Ειδοποιήσεις Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Αποστολή σε"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Οι δικές σας διευθύνσεις URL του Apprise ή μια ετικέτα που έχει ορίσει ο διαχειριστής σας. Επιλέξτε μια ετικέτα από τη λίστα ή πληκτρολογήστε μία."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Ενεργοποίηση ειδοποιήσεων Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Διευθύνσεις URL του Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Πού θα στέλνονται οι ειδοποιήσεις σας, για παράδειγμα discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#α}} γενέθλια"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "Γενέθλια: {name} · {age, plural, one {# έτους} other {# ετών}}"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "Δεν ήταν δυνατή η αποχώρηση από την ομάδα αναγνώρισης"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Δεν ήταν δυνατή η φόρτωση των ετικετών του Apprise"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "Δεν ήταν δυνατή η φόρτωση της ομάδας αναγνώρισης"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "Απόκρυψη κατόχων στοιχείων"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Η διεύθυνση που εισαγάγατε, \"{from}\", ανακατευθύνθηκε στη διεύθυνση \"{to}\". Θέλετε να συνδεθείτε σε αυτή τη νέα διεύθυνση URL;"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "Δώστε σε άλλους χρήστες πρόσβαση {count, plural, one {σε αυτό το άτομο} other {στα άτομά σας}}, ώστε να μπορούν να τα προβάλλουν ή να τα διαχειρίζονται εκ μέρους σας. Αυτή η ενέργεια δεν μοιράζεται κανένα στοιχείο."
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {Δεν υπάρχουν φωτογραφίες σε αυτή την περιοχή} one {# φωτογραφία} other {# φωτογραφίες}}"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "Πολυμέσα"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Είστε σίγουροι ότι θέλετε να τροποποιήσετε τις ετικέτες των επιλεγμένων στοιχείων ({count});"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "Προστέθηκαν {count} στον κλειδωμένο φάκελο, ορισμένα τοπικά αντίγραφα διατηρήθηκαν"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# άτομο} other {# άτομα}}"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {Κλειδί πρόσβασης} other {Κλειδιά πρόσβασης}}"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "Ομάδα αναγνώρισης ατόμων"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# άτομο} other {# άτομα}}"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "Ποια άτομα θα ενημερώνονται όταν αλλάζετε ένα όνομα ή μια ημερομηνία γέννησης"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "Όλοι όσοι έχουν κοινή πρόσβαση"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Καρφίτσωμα άλμπουμ"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Καρφιτσωμένο άλμπουμ"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "Προετοιμασμένα αρχεία λήψης"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Τα κλειδιά προϊόντος στηρίζουν την ανάπτυξη του Immich και σας δίνουν ένα σήμα υποστηρικτή."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Τα κλειδιά προϊόντος δεν περιλαμβάνουν το FUTO Backups."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "Χρησιμοποιήστε τα πλήκτρα από το 1 έως το 5 για να αξιολογήσετε γρήγορα ένα στοιχείο και το 0 για να εκκαθαρίσετε την αξιολόγηση"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "Το στοιχείο αφαιρέθηκε από τη στοίβα"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Αφαιρέθηκε το κλειδί πρόσβασης: {name}"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "Είστε σίγουροι ότι θέλετε να αντικαταστήσετε αυτό το κλειδί API; Το τρέχον κλειδί θα σταματήσει να λειτουργεί αμέσως."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Αντικατάσταση κλειδιού"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Αποθήκευση ετικετών"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Κοινή χρήση όλων των ατόμων"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "Δώστε στον χρήστη {user} πρόσβαση σε όλα τα άτομά σας."
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "Σε κοινή χρήση ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Εμφάνιση του πίνακα στοιχείων από προεπιλογή"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "Η στοίβα δημιουργήθηκε"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Διακοπή κοινής χρήσης αυτού του ατόμου με αυτόν τον χρήστη"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} σε χρήση"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Πριν επικοινωνήσετε με τα επίσημα κανάλια υποστήριξης του Immich, βεβαιωθείτε ότι χρησιμοποιείτε την <link>τελευταία έκδοση</link> του Immich."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Προσθήκη/Επεξεργασία ετικετών"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Πλήρης διαδρομή: {tag}"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Δεν βρίσκετε μια ετικέτα; <link>Δημιουργήστε μια νέα ετικέτα.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Υπάρχει σε όλα τα {total} επιλεγμένα στοιχεία"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Υπάρχει σε {count} από τα {total} επιλεγμένα στοιχεία"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# ετικέτα} other {# ετικέτες}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Συνεχής κύλιση κατά το σύρσιμο της γραμμής κύλισης αντί για μετάβαση ανά μήνα"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Ομαλή κύλιση στο χρονολόγιο"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Εξαγωγή κειμένου OCR στοιχείου"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Ενεργοποιείται όταν εξάγεται το κείμενο OCR ενός στοιχείου"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Προσθήκη ετικέτας σε στοιχείο"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Ενεργοποιείται όταν προστίθεται ετικέτα σε ένα στοιχείο"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Ξεκαρφίτσωμα άλμπουμ"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "Προβολή ομάδας"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Προβολή περισσότερων"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Αναμονή για κλειδί πρόσβασης…"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "Ολοκληρώθηκε"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "Απενεργοποίηση καταγραφής"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Η καταγραφή είναι προς το παρόν απενεργοποιημένη για αυτή τη ροή εργασίας."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "Ενεργοποίηση καταγραφής"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "Σφάλμα στο βήμα #{step}"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "Διακόπηκε"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "Διακόπηκε στο βήμα #{step}"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "Εσείς"
+  }
+}

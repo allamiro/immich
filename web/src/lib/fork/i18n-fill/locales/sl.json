@@ -1,0 +1,142 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Ta nastavitev je določena s konfiguracijsko datoteko"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Ta nastavitev je določena s spremenljivko okolja"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID konfiguracije"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Neobvezno. Konfiguracija Apprise, ki ji pripadata uporabniško ime in geslo. Za skrbniško prijavo ni potrebna."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Neobvezno. Geslo za strežnik Apprise API. Uporabite ga lahko brez uporabniškega imena."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Preizkusi povezavo in shrani"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Nastavitve strežnika Apprise API, ki pošilja obvestila na URL-je, ki jih uporabniki vnesejo v svojih nastavitvah"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Povezava s strežnikom Apprise ni uspela, preverite svoje podatke"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Povezano s strežnikom Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Časovna omejitev"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Koliko sekund se čaka na strežnik Apprise API"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Naslov strežnika Apprise API, na primer http://apprise:8000 ali https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Neobvezno. Uporabniško ime za strežnik Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Omogoči obvestila Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL zunanje domene"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL, uporabljen za zunanje povezave, npr. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Prejmite obvestilo Apprise, ko vas dodajo v album v skupni rabi"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Prejmite obvestilo Apprise, ko ima album v skupni rabi nova sredstva"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Obvestila Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Pošlji na"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Vaši lastni URL-ji Apprise ali oznaka, ki jo je nastavil skrbnik. Izberite oznako s seznama ali jo vnesite."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Omogoči obvestila Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL-ji Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Kam naj se pošiljajo obvestila, na primer discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Oznak Apprise ni mogoče naložiti"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Ali ste prepričani, da želite spremeniti oznake izbranih sredstev ({count})?"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Pripni album"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Pripeti album"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Shrani oznake"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "Uporabljeno {used}"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Dodaj/uredi oznake"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Oznaka je na vseh izbranih sredstvih ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Oznaka je na {count} od {total} izbranih sredstev"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Odpni album"
+  }
+}

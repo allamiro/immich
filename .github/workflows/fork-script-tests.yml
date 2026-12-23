@@ -9,6 +9,7 @@ on:
       - 'i18n/**'
       - 'web/package.json'
       - 'web/src/lib/fork/i18n-brand/**'
+      - 'web/src/lib/fork/i18n-fill/**'
       - 'web/static/fork/map/**'
   push:
     branches: [main]
@@ -19,6 +20,7 @@ on:
       - 'i18n/**'
       - 'web/package.json'
       - 'web/src/lib/fork/i18n-brand/**'
+      - 'web/src/lib/fork/i18n-fill/**'
       - 'web/static/fork/map/**'
 
 permissions: {}
@@ -52,6 +54,7 @@ jobs:
             .github
             i18n
             web/src/lib/fork/i18n-brand
+            web/src/lib/fork/i18n-fill
             web/static/fork/map
 
       - name: Set up mise

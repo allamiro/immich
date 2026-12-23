@@ -1,0 +1,110 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID конфигурации"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Необязательно. Конфигурация Apprise, к которой относятся имя пользователя и пароль. Не требуется при входе администратора."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Необязательно. Пароль сервера Apprise API. Можно использовать без имени пользователя."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Проверить подключение и сохранить"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Настройки сервера Apprise API, который отправляет уведомления на URL-адреса, указанные пользователями в своих настройках"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Не удалось подключиться к серверу Apprise, проверьте ваши параметры"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Подключение к серверу Apprise установлено"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Таймаут"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Сколько секунд ждать ответа сервера Apprise API"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Адрес сервера Apprise API, например http://apprise:8000 или https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Необязательно. Имя пользователя для сервера Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Включить уведомления Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL-адрес внешнего домена"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL-адрес для публичных ссылок, например https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Получать уведомление Apprise при добавлении вас в общий альбом"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Получать уведомление Apprise при добавлении новых объектов в общий альбом"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Уведомления Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Отправлять на"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Ваши собственные URL-адреса Apprise или тег, настроенный администратором. Выберите тег из списка или введите его."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Включить уведомления Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL-адреса Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Куда отправлять уведомления, например discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Не удалось загрузить теги Apprise"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Закрепить альбом"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Закреплённый альбом"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Открепить альбом"
+  }
+}

@@ -1,0 +1,726 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Ova je postavka zadana u konfiguracijskoj datoteci"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Ova je postavka zadana varijablom okruženja"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "Napor kodiranja"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Veći napor daje manje datoteke iste kvalitete, ali kodiranje traje dulje. Ovo nema utjecaja na JPEG."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "Visok"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "Nizak"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "Najviši"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "Srednji"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID konfiguracije"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Neobavezno. Apprise konfiguracija kojoj pripadaju korisničko ime i lozinka. Nije potrebno za prijavu administratora."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Neobavezno. Lozinka za Apprise API poslužitelj. Može se koristiti i bez korisničkog imena."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testiraj vezu i spremi"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Postavke Apprise API poslužitelja koji šalje obavijesti na URL-ove koje korisnici unesu u svojim postavkama"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Povezivanje s Apprise poslužiteljem nije uspjelo, provjerite unesene vrijednosti"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Povezano s Apprise poslužiteljem"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Vrijeme čekanja"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Broj sekundi čekanja na odgovor Apprise API poslužitelja prije odustajanja"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adresa Apprise API poslužitelja, na primjer http://apprise:8000 ili https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Neobavezno. Korisničko ime za Apprise API poslužitelj"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Omogući Apprise obavijesti"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "Dodatne domene"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "Dodatne pouzdane domene (related origin requests). Radit će samo ako je dostupna i domena pristupnog ključa."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "Domena pristupnog ključa"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "Domena koja se koristi za pristupne ključeve (relying party). Ostavite prazno da se odredi iz zaglavlja Origin. Ako promijenite ovu vrijednost, postojeći pristupni ključevi više neće raditi."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "Prijava pomoću pristupnog ključa"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "Prijava pristupnim ključem"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "Upravljanje postavkama za prijavu pristupnim ključem"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL vanjske domene"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL koji se koristi za vanjske poveznice, npr. https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "Predlošci za pohranu omogućuju vam da odredite vlastitu strukturu mapa na disku za prenesene stavke. To uvijek možete kasnije promijeniti."
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "Prilagođeno"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "Izradite vlastitu strukturu mapa pomoću varijabli predloška"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "Razvrstaj datoteke u mape po godini, mjesecu i danu"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "Bez predloška"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "Zadrži strukturu mapa koju Immich koristi prema zadanim postavkama"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "Varijable predloška"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "alias"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Primite Apprise obavijest kada ste dodani u dijeljeni album"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Primite Apprise obavijest kada dijeljeni album ima nove stavke"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise obavijesti"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Pošalji na"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Vaši Apprise URL-ovi ili oznaka koju je postavio administrator. Odaberite oznaku s popisa ili je upišite."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Omogući Apprise obavijesti"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL-ovi"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Kamo se šalju vaše obavijesti, na primjer discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#.}} rođendan"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "Rođendan: {name}"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "Rođendan: {name} · {age, plural, one {# godina} few {# godine} other {# godina}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "Čišćenje predmemorije datoteka nije uspjelo"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "Predmemorija datoteka je očišćena"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "Resetiraj prepoznavanje lica"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "Resetiranjem prepoznavanja lica izbrisat će se sve osobe za sve korisnike u ovoj grupi. Već postavljena imena i datumi rođenja bit će izgubljeni. Jeste li sigurni da želite nastaviti?"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "Ove stavke bit će izbrisane iz aplikacije Fotografije, ali će i dalje biti dostupne na Immich poslužitelju. Ostat će 30 dana u albumu „Nedavno izbrisano”."
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "Izbriši pristupni ključ"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "Jeste li sigurni da želite izbrisati ovaj pristupni ključ?"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "Preuzimanje arhive {filename} (približno {size})"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "Preuzimanje datoteke {filename}"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "Uredi pristupni ključ"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "Uredi osobu"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "Učitavanje sigurnosnih kopija baze podataka nije uspjelo"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "Nije moguće napustiti grupu za prepoznavanje osoba"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Nije moguće učitati Apprise oznake"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "Nije moguće učitati grupu za prepoznavanje osoba"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "Nije moguće učitati kartu"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "Za ispravan rad karte potreban je WebGL."
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "Filtriraj po"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "Skriveno"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "Sakrij vlasnike stavki"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "Zadnje korišteno"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "zemljopisna širina, zemljopisna dužina"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "Napusti grupu"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "Osobe se više neće prepoznavati na fotografijama svih članova grupe. Jeste li sigurni da želite nastaviti?"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Adresa koju ste unijeli, „{from}”, preusmjerava na „{to}”. Želite li se povezati s tim novim URL-om?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "Prijava pristupnim ključem"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "Vraćanje iz sigurnosne kopije"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "Baza podataka vratit će se iz najnovije sigurnosne kopije. Možete odabrati i neku drugu."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "Učitavanje sigurnosnih kopija…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "Nema sigurnosnih kopija baze podataka."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "Odaberi drugu sigurnosnu kopiju"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "Sigurnosna kopija baze podataka"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "Odakle želite vratiti podatke?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "Prenesi sigurnosnu kopiju"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "Upravljaj OAuth računom"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "Upravljaj osobama"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "Omogućite drugim korisnicima pristup {count, plural, =1 {ovoj osobi} other {vašim osobama}} radi pregleda ili upravljanja u vaše ime. Ovom se radnjom ne dijele nikakve stavke."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "Upravljaj pristupom"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "Upravljajte dijeljenjem s drugim korisnicima"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "Upravljajte svojim pristupnim ključevima"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {Nema fotografija na ovom području} one {# fotografija} few {# fotografije} other {# fotografija}}"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "Mediji"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "Prikaži samo fotografije ili samo videozapise iz biblioteke."
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "Trenutne"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "Prikaži nadolazeće uspomene"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "Nadolazeće"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Jeste li sigurni da želite izmijeniti oznake odabranih stavki ({count})?"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count} dodano u zaključanu mapu, neke lokalne kopije su zadržane"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# osoba} few {# osobe} other {# osoba}}"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "Novi pristupni ključ"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Postavite pristupni ključ u pregledniku"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "Bez filtra"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "Nema GPS podataka"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "Dijelite svoje fotografije i videozapise s drugim korisnicima"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, =1 {Pristupni ključ} other {Pristupni ključevi}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "Ovaj preglednik ne podržava pristupne ključeve"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Pristupni ključevi registrirani na Immich poslužitelju"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "Napomena: Uklanjanje pristupnog ključa s Immich poslužitelja ne uklanja ga s vašeg uređaja"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "Grupa za prepoznavanje osoba"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# osoba} few {# osobe} other {# osoba}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "Odaberite jednu ili više osoba da biste pronašli fotografije na kojima se pojavljuju."
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "Promijeni samo za mene"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "Označite da se promjene primijene samo na vašeg korisnika"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "Svi korisnici u vašoj grupi za prepoznavanje osoba već imaju pristup ovoj osobi."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "Primijeni promjene za"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "Koje osobe ažurirati kada promijenite ime ili datum rođenja"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "Sve s dijeljenim pristupom"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "Samo mene"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Prikvači album"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Prikvačen album"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "Pripremljene arhive"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Ključevi proizvoda podržavaju razvoj Immicha i donose vam značku podržavatelja."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Ključevi proizvoda ne uključuju FUTO Backups."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "Tipkama od 1 do 5 brzo ocijenite stavku, a tipkom 0 obrišite ocjenu"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "Stavka je uklonjena iz skupa"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Uklonjen pristupni ključ: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "Pozvani ste u drugu grupu"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "Nešto je pošlo krivo, resetirajte lokalnu bazu podataka pomoću gumba ispod"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "Rezultat"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "Pokušaj ponovno"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "Jeste li sigurni da želite zamijeniti ovaj API ključ novim? Trenutni ključ odmah će prestati raditi."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Zamijeni ključ"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Spremi oznake"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "Opišite fotografiju koju želite pronaći, npr. „Djeca skaču na trampolinu”"
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "Prilagođeno"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "Filtrirajte prema vremenu snimanja fotografija, uz ponuđeno ili prilagođeno razdoblje."
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "Posljednjih 30 dana"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "Prošla godina"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "Ova godina"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "Tražite fotografije snimljene u određenom gradu, državi ili na određenoj lokaciji."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "Filtrirajte po oznakama koje ste dodali kako biste uredili biblioteku."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Odaberite kako Immich tumači vašu pretragu: po vizualnom sadržaju, podacima o datoteci ili ugrađenom tekstu."
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "Odabrana lokacija"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "Uzvrati dijeljenje"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Podijeli sve osobe"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "Omogućite korisniku {user} pristup svim svojim osobama."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Podijeli zapise"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "Podijeli pristup s"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "Moja dijeljenja"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "Dijeljeno s"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "Dijeljeno ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Prema zadanim postavkama prikaži ploču sa stavkama"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "Prikaži fotografije na ovom području"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "Skup je stvoren"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Prestani dijeliti ovu osobu s ovim korisnikom"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} iskorišteno"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Prije nego što se obratite službenim Immich kanalima podrške, provjerite koristite li <link>najnoviju verziju</link> Immicha."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Dodaj/uredi oznake"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Puna putanja: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Naziv oznake"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Ne možete pronaći oznaku? <link>Stvorite novu oznaku.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Oznaka je na svim odabranim stavkama ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Oznaka je na {count} od {total} odabranih stavki"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# oznaka} few {# oznake} other {# oznaka}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "Pri povlačenju klizača neprekidno pomiči prikaz umjesto da skače s mjeseca na mjesec"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Glatko pomicanje vremenske crte"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Ekstrakcija OCR teksta iz stavke"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Pokrene se kada se izdvoji OCR tekst stavke"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Stavka označena"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Pokrene se kada se stavci doda oznaka"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Otkvači album"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "Prikaži grupu"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Prikaži više"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Čeka se pristupni ključ…"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "Dovršeno"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "Onemogući zapisivanje"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Zapisivanje je trenutno onemogućeno za ovaj radni proces."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "Omogući zapisivanje"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "Pogreška u koraku #{step}"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "Zaustavljeno"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "Zaustavljeno u koraku #{step}"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "Vi"
+  }
+}

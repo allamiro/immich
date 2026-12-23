@@ -53,6 +53,7 @@ on:
       - 'packages/sdk/src/fetch-client.ts'
       - 'i18n/**'
       - 'web/src/lib/fork/i18n-brand/**'
+      - 'web/src/lib/fork/i18n-fill/**'
       - 'web/vite.config.ts'
       - 'mobile/mise.toml'
       - '.github/fork/assert-vitest-tests.sh'
@@ -92,6 +93,7 @@ env:
   WEB_VIEWER_MOVE_ACTION_TESTS: 13
   WEB_MEDIUM_MOVE_TESTS: 18
   WEB_I18N_BRAND_TESTS: 40
+  WEB_I18N_FILL_TESTS: 100
   MOBILE_MOVE_TESTS: 39
   E2E_MOVE_TESTS: 71
   E2E_TIMELINE_MOVE_TESTS: 36
@@ -314,6 +316,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: mise exec -- node web/src/lib/fork/i18n-brand/cli.ts check i18n
 
+      - name: Check that the i18n fill fits upstream's translations
+        if: ${{ !cancelled() }}
+        run: mise exec -- node web/src/lib/fork/i18n-fill/cli.ts check i18n
+
       - name: Lint the feature files
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         working-directory: web
@@ -332,15 +338,16 @@ jobs:
           pnpm exec eslint --max-warnings 0 "${files[@]}"
           exit "$missing"
 
-      - name: Run the move and i18n brand unit specs
+      - name: Run the move, i18n brand and i18n fill unit specs
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           mise run //web:test --run src/lib/queries/album-move.query.spec.ts src/lib/services/album-move.service.spec.ts \
             src/lib/modals/AssetMoveDuplicatesModal.spec.ts src/lib/queries/album-add-notice.spec.ts \
             src/lib/fork/i18n-brand/i18n-brand.spec.ts \
+            src/lib/fork/i18n-fill/i18n-fill.spec.ts \
             --reporter=default --reporter=json --outputFile.json="${RUNNER_TEMP}/web-unit.json"
 
-      - name: Check the move and i18n brand tests ran
+      - name: Check the move, i18n brand and i18n fill tests ran
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           status=0
@@ -353,6 +360,8 @@ jobs:
             "$WEB_ADD_DUPLICATE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" 'i18n brand overlay' "$WEB_I18N_BRAND_TESTS" \
             'brands the en messages it loads' || status=1
+          .github/fork/assert-vitest-tests.sh "$report" 'i18n fill' "$WEB_I18N_FILL_TESTS" \
+            'names Allamiro Photos in a filled text' || status=1
           .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbumMutation "$WEB_TIMELINE_MOVE_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" moveTimelineAssetsToAlbum "$WEB_TIMELINE_MOVE_FLOW_TESTS" || status=1
           .github/fork/assert-vitest-tests.sh "$report" getTimelineMoveToAlbumAction "$WEB_TIMELINE_MOVE_ACTION_TESTS" || status=1

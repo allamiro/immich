@@ -1,0 +1,338 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "הגדרה זו נקבעת באמצעות קובץ תצורה"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "הגדרה זו נקבעת באמצעות משתנה הסביבה"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "מאמץ דחיסה"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "מאמץ גבוה יותר יוצר קבצים קטנים יותר באותה איכות, אך הקידוד נמשך זמן רב יותר. אין לכך השפעה על JPEG."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "גבוה"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "נמוך"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "מרבי"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "בינוני"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "מזהה תצורה"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "אופציונלי. תצורת Apprise ששם המשתמש והסיסמה שייכים אליה. לא נדרש לכניסת מנהל מערכת."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "אופציונלי. סיסמה לשרת Apprise API. ניתן להשתמש בה ללא שם משתמש."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "בדוק חיבור ושמור"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "הגדרות לשרת Apprise API ששולח התראות לכתובות שהמשתמשים מזינים בהגדרות שלהם"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "לא ניתן היה להתחבר לשרת Apprise, בדוק את הערכים שלך"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "מחובר לשרת Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "זמן קצוב"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "מספר השניות להמתנה לשרת Apprise API לפני ויתור"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "כתובת שרת Apprise API, לדוגמה http://apprise:8000 או https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "אופציונלי. שם משתמש לשרת Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "אפשר התראות Apprise"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "דומיינים נוספים"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "דומיינים מהימנים נוספים (related origin requests). הם יפעלו רק אם גם הדומיין של מפתחות הגישה נגיש."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "דומיין מפתחות גישה"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "הדומיין שמשמש למפתחות גישה (relying party). השאר ריק כדי להסיק אותו מהכותרת origin. שינוי הערך הזה יגרום לכך שמפתחות גישה קיימים יפסיקו לעבוד."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "התחברות עם מפתח גישה"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "התחברות עם מפתח גישה"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "נהל הגדרות התחברות עם מפתח גישה"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "כתובת דומיין חיצוני"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "כתובת המשמשת לקישורים חיצוניים, למשל https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "קבל התראת Apprise כאשר מוסיפים אותך לאלבום משותף"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "קבל התראת Apprise כאשר לאלבום משותף יש תמונות חדשות"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "התראות Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "שלח אל"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "כתובות Apprise משלך, או תג שהגדיר מנהל המערכת. בחר תג מהרשימה או הקלד אחד."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "אפשר התראות Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "כתובות Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "לאן לשלוח את ההתראות שלך, לדוגמה discord://webhook_id/webhook_token."
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "מחק מפתח גישה"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "האם באמת ברצונך למחוק את מפתח הגישה הזה?"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "ערוך מפתח גישה"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "טעינת גיבויי מסד הנתונים נכשלה"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "לא ניתן לטעון תגי Apprise"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "שימוש אחרון"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "קו רוחב, קו אורך"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "הכתובת שהזנת, \"{from}\", הפנתה אל \"{to}\". האם ברצונך להתחבר לכתובת החדשה הזאת?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "התחבר עם מפתח גישה"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "משחזר מגיבוי"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "נשחזר את מסד הנתונים שלך מהגיבוי האחרון. ניתן גם לבחור גיבוי אחר."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "טוען גיבויים…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "אין גיבויים של מסד הנתונים."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "בחר גיבוי אחר"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "גיבוי מסד נתונים"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "מהיכן ברצונך לשחזר?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "העלה גיבוי"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "נהל את מפתחות הגישה שלך"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "האם באמת ברצונך לשנות את התגים של {count} תמונות שנבחרו?"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "מפתח גישה חדש"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "הגדר את מפתח הגישה שלך בדפדפן"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "אין GPS"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {מפתח גישה} other {מפתחות גישה}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "הדפדפן הזה אינו תומך במפתחות גישה"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "מפתחות גישה הרשומים בשרת Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "הערה: הסרת מפתח גישה משרת Immich אינה מסירה אותו מהמכשיר שלך"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "הצמד אלבום"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "אלבום מוצמד"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "מפתחות מוצר תומכים בפיתוח של Immich ומעניקים לך תג תומך."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "מפתחות מוצר אינם כוללים את FUTO Backups."
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "מפתח הגישה הוסר: {name}"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "שמור תגים"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "מיקום נבחר"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "שתף יומנים"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} בשימוש"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "לפני פנייה לערוצי התמיכה הרשמיים של Immich, אנא ודא שמותקנת אצלך <link>הגרסה האחרונה</link> של Immich."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "הוסף/ערוך תגים"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "שם תג"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "מתויג בכל {total} התמונות שנבחרו"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "מתויג ב-{count} מתוך {total} תמונות שנבחרו"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "גלילה רציפה בעת גרירת פס הגלילה במקום קפיצה בין חודשים"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "גלילה חלקה בציר הזמן"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "חילוץ OCR מתמונה"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "מופעל כאשר טקסט ה-OCR של תמונה חולץ"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "בטל הצמדת אלבום"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "ממתין למפתח גישה…"
+  }
+}
