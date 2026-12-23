@@ -1,0 +1,1522 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "यह सेटिंग कॉन्फ़िगरेशन फ़ाइल के ज़रिए सेट की गई है"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "यह सेटिंग एनवायरनमेंट वेरिएबल के ज़रिए सेट की गई है"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "एन्कोडिंग प्रयास"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "अधिक प्रयास से उसी गुणवत्ता पर छोटी फ़ाइलें बनती हैं, लेकिन एन्कोड करने में ज़्यादा समय लगता है। JPEG पर इसका कोई असर नहीं होता।"
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "उच्च"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "कम"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "अधिकतम"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "मध्यम"
+  },
+  "admin.integrity_checks_checksum_files_percentage_limit_description": {
+    "english": "1f7d1e97",
+    "value": "सेट करें कि हर अंतराल में चेकसम जांच अधिकतम कितने प्रतिशत चले (0.01 से 1 के बीच)।"
+  },
+  "admin.integrity_checks_checksum_files_time_limit_description": {
+    "english": "d5afbe5b",
+    "value": "सेट करें कि हर अंतराल में चेकसम जांच अधिकतम कितनी देर चले। (ms)"
+  },
+  "admin.integrity_checks_missing_files": {
+    "english": "fe865750",
+    "value": "गुम फ़ाइलें"
+  },
+  "admin.integrity_checks_missing_files_description": {
+    "english": "27571a33",
+    "value": "गुम फ़ाइलों की जांच की आवृत्ति कॉन्फ़िगर करें और उसे चालू या बंद करें"
+  },
+  "admin.integrity_checks_missing_files_enable_description": {
+    "english": "88e72cb6",
+    "value": "गुम फ़ाइलों की जांच चालू करें"
+  },
+  "admin.integrity_checks_settings": {
+    "english": "e4f0967d",
+    "value": "इंटीग्रिटी जांच"
+  },
+  "admin.integrity_checks_settings_description": {
+    "english": "77e56200",
+    "value": "इंटीग्रिटी जांच के अंतराल प्रबंधित करें"
+  },
+  "admin.integrity_checks_untracked_files": {
+    "english": "11f32e3f",
+    "value": "अनट्रैक्ड फ़ाइलें"
+  },
+  "admin.integrity_checks_untracked_files_description": {
+    "english": "b7e7ea08",
+    "value": "अनट्रैक्ड फ़ाइलों की जांच की आवृत्ति कॉन्फ़िगर करें और उसे चालू या बंद करें"
+  },
+  "admin.integrity_checks_untracked_files_enable_description": {
+    "english": "67ef716d",
+    "value": "अनट्रैक्ड फ़ाइलों की जांच चालू करें"
+  },
+  "admin.maintenance_backup_management": {
+    "english": "6a536b7e",
+    "value": "बैकअप प्रबंधन"
+  },
+  "admin.maintenance_integrity_check": {
+    "english": "592c8de7",
+    "value": "जांचें"
+  },
+  "admin.maintenance_integrity_check_all": {
+    "english": "9c0c4ee4",
+    "value": "सभी जांचें"
+  },
+  "admin.maintenance_integrity_checksum_mismatch": {
+    "english": "c81b174a",
+    "value": "बेमेल चेकसम"
+  },
+  "admin.maintenance_integrity_checksum_mismatch_description": {
+    "english": "cebe64d8",
+    "value": "वे फ़ाइलें जिनका डिस्क पर मौजूद चेकसम Immich के डेटाबेस में सहेजे गए चेकसम से मेल नहीं खाता।"
+  },
+  "admin.maintenance_integrity_checksum_mismatch_job": {
+    "english": "5cfff671",
+    "value": "बेमेल चेकसम की जांच करें"
+  },
+  "admin.maintenance_integrity_checksum_mismatch_refresh_job": {
+    "english": "8460f7ca",
+    "value": "बेमेल चेकसम की रिपोर्ट ताज़ा करें"
+  },
+  "admin.maintenance_integrity_missing_file": {
+    "english": "a441c8f0",
+    "value": "गुम फ़ाइलें"
+  },
+  "admin.maintenance_integrity_missing_file_description": {
+    "english": "3d79a307",
+    "value": "वे फ़ाइलें जो Immich के डेटाबेस में दर्ज हैं, लेकिन फ़ाइल सिस्टम पर मौजूद नहीं हैं।"
+  },
+  "admin.maintenance_integrity_missing_file_job": {
+    "english": "32ae454f",
+    "value": "गुम फ़ाइलों की जांच करें"
+  },
+  "admin.maintenance_integrity_missing_file_refresh_job": {
+    "english": "6cad6cc5",
+    "value": "गुम फ़ाइलों की रिपोर्ट ताज़ा करें"
+  },
+  "admin.maintenance_integrity_report": {
+    "english": "c399f916",
+    "value": "इंटीग्रिटी रिपोर्ट"
+  },
+  "admin.maintenance_integrity_untracked_file": {
+    "english": "a0dc53df",
+    "value": "अनट्रैक्ड फ़ाइलें"
+  },
+  "admin.maintenance_integrity_untracked_file_description": {
+    "english": "4c1a098d",
+    "value": "Immich की डायरेक्टरी में मौजूद वे फ़ाइलें जिनका Immich के पास कोई रिकॉर्ड नहीं है।"
+  },
+  "admin.maintenance_integrity_untracked_file_job": {
+    "english": "a8725394",
+    "value": "अनट्रैक्ड फ़ाइलों की जांच करें"
+  },
+  "admin.maintenance_integrity_untracked_file_refresh_job": {
+    "english": "ffebfb54",
+    "value": "अनट्रैक्ड फ़ाइलों की रिपोर्ट ताज़ा करें"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "कॉन्फ़िगरेशन ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "वैकल्पिक। वह Apprise कॉन्फ़िगरेशन जिससे उपयोगकर्ता नाम और पासवर्ड जुड़े हैं। एडमिन लॉगिन के लिए इसकी ज़रूरत नहीं है।"
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "वैकल्पिक। Apprise API सर्वर का पासवर्ड। इसे उपयोगकर्ता नाम के बिना भी इस्तेमाल किया जा सकता है।"
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "कनेक्शन जांचें और सहेजें"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "उस Apprise API सर्वर की सेटिंग्स जो उपयोगकर्ताओं की अपनी सेटिंग्स में दर्ज किए गए URL पर सूचनाएं भेजता है"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Apprise सर्वर से कनेक्ट नहीं हो सका, अपने दर्ज किए गए मान जांचें"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Apprise सर्वर से कनेक्ट हो गया"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "समय सीमा"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Apprise API सर्वर के लिए कितने सेकंड प्रतीक्षा करने के बाद प्रयास छोड़ा जाए"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API सर्वर का पता, उदाहरण के लिए http://apprise:8000 या https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "वैकल्पिक। Apprise API सर्वर का उपयोगकर्ता नाम"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise सूचनाएं सक्षम करें"
+  },
+  "admin.oauth_account_management_url": {
+    "english": "c8f308a6",
+    "value": "खाता प्रबंधन URL"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "बाहरी पहचान प्रदाता पर वह जगह जहां उपयोगकर्ता अपनी सेटिंग्स या प्रोफ़ाइल प्रबंधित कर सकता है।"
+  },
+  "admin.oauth_allow_insecure_requests": {
+    "english": "89f8daca",
+    "value": "असुरक्षित अनुरोधों की अनुमति दें"
+  },
+  "admin.oauth_allow_insecure_requests_description": {
+    "english": "fb113561",
+    "value": "चेतावनी: इससे OAuth अनुरोधों के लिए TLS प्रमाणपत्र का सत्यापन बंद हो जाता है और आप MITM हमलों की चपेट में आ सकते हैं।"
+  },
+  "admin.oauth_end_session_url_description": {
+    "english": "5bf16cda",
+    "value": "उपयोगकर्ता के लॉग आउट करने पर उसे इस URI पर भेजें।"
+  },
+  "admin.oauth_prompt_description": {
+    "english": "db9c54ae",
+    "value": "Prompt पैरामीटर (जैसे select_account, login, consent)"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "अतिरिक्त डोमेन"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "अतिरिक्त, विश्वसनीय डोमेन (संबंधित ओरिजिन अनुरोध)। ये तभी काम करेंगे जब पासकी डोमेन भी उपलब्ध हो।"
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "पासकी डोमेन"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "पासकी के लिए इस्तेमाल होने वाला डोमेन (relying party)। ओरिजिन हेडर से तय करने के लिए खाली छोड़ें। यह मान बदलने पर मौजूदा पासकी काम करना बंद कर देंगी।"
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "पासकी से लॉगिन करें"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "पासकी लॉगिन"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "पासकी लॉगिन सेटिंग्स प्रबंधित करें"
+  },
+  "admin.release_channel_release_candidate": {
+    "english": "647becfb",
+    "value": "रिलीज़ कैंडिडेट"
+  },
+  "admin.release_channel_stable": {
+    "english": "02b032b6",
+    "value": "स्थिर"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "बाहरी डोमेन URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "बाहरी लिंक के लिए इस्तेमाल होने वाला URL, जैसे https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "भंडारण टेम्पलेट से आप अपलोड की गई संपत्तियों के लिए डिस्क पर अपनी पसंद की फ़ोल्डर संरचना तय कर सकते हैं। इसे बाद में कभी भी बदला जा सकता है।"
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "कस्टम"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "टेम्पलेट वेरिएबल से अपनी फ़ोल्डर संरचना बनाएँ"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "फ़ाइलों को साल, महीने और दिन के फ़ोल्डर में रखें"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "कोई टेम्पलेट नहीं"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "वही फ़ोल्डर संरचना रखें जो Immich डिफ़ॉल्ट रूप से इस्तेमाल करता है"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "टेम्पलेट वेरिएबल"
+  },
+  "admin.transcoding_realtime": {
+    "english": "33e0a009",
+    "value": "रीयल-टाइम ट्रांसकोडिंग [प्रायोगिक]"
+  },
+  "admin.transcoding_realtime_description": {
+    "english": "260c5a9e",
+    "value": "वीडियो स्ट्रीम होते समय ही रीयल-टाइम में ट्रांसकोडिंग करने देता है। इससे गुणवत्ता बदली जा सकती है, लेकिन सर्वर की क्षमता के अनुसार प्लेबैक में ज़्यादा देरी और रुकावट हो सकती है।"
+  },
+  "admin.transcoding_realtime_enabled": {
+    "english": "75b6d514",
+    "value": "रीयल-टाइम ट्रांसकोडिंग सक्षम करें"
+  },
+  "admin.transcoding_realtime_enabled_description": {
+    "english": "261c2de4",
+    "value": "अक्षम होने पर सर्वर नए रीयल-टाइम ट्रांसकोडिंग सत्र शुरू नहीं करेगा।"
+  },
+  "admin.transcoding_realtime_resolutions": {
+    "english": "335f2254",
+    "value": "रिज़ॉल्यूशन"
+  },
+  "admin.transcoding_realtime_resolutions_description": {
+    "english": "0ddaf8e5",
+    "value": "रीयल-टाइम ट्रांसकोडिंग के लिए उपलब्ध रिज़ॉल्यूशन। अगर सर्वर पर्याप्त तेज़ी से ट्रांसकोड नहीं कर पाता, तो ऊंचे रिज़ॉल्यूशन से प्लेबैक में दिक्कत आ सकती है।"
+  },
+  "admin.transcoding_realtime_video_codecs": {
+    "english": "79025edf",
+    "value": "वीडियो कोडेक"
+  },
+  "admin.transcoding_realtime_video_codecs_description": {
+    "english": "a6165baa",
+    "value": "रीयल-टाइम ट्रांसकोडिंग के लिए उपलब्ध वीडियो कोडेक। प्लेबैक के दौरान क्लाइंट अपने लिए समर्थित सबसे अच्छा विकल्प चुनेंगे। AV1, HEVC से ज़्यादा कुशल है और HEVC, H.264 से ज़्यादा कुशल है। हार्डवेयर त्वरण का उपयोग करते समय केवल वही कोडेक चुनें जिन्हें एक्सेलेरेटर एन्कोड कर सकता है। सॉफ़्टवेयर ट्रांसकोडिंग का उपयोग करते समय ध्यान दें कि H.264, AV1 से तेज़ है और AV1, HEVC से तेज़ है।"
+  },
+  "admin.version_check_channel": {
+    "english": "6a7f174d",
+    "value": "रिलीज़ चैनल"
+  },
+  "admin.version_check_channel_description": {
+    "english": "f6053f1a",
+    "value": "वह रिलीज़ चैनल चुनें जिसके नए संस्करणों की घोषणाएं आप पाना चाहते हैं"
+  },
+  "advanced_filters": {
+    "english": "e93832e0",
+    "value": "उन्नत फ़िल्टर"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "उर्फ़"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "जब आपको किसी साझा एल्बम में जोड़ा जाए, तो Apprise सूचना पाएँ"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "जब किसी साझा एल्बम में नई संपत्तियां आएं, तो Apprise सूचना पाएँ"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise सूचनाएं"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "कहां भेजें"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "आपके अपने Apprise URL या आपके एडमिन का सेट किया हुआ टैग। सूची से कोई टैग चुनें या टाइप करें।"
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise सूचनाएं सक्षम करें"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "आपकी सूचनाएं कहां भेजी जाएं, उदाहरण के लिए discord://webhook_id/webhook_token."
+  },
+  "asset_day_count": {
+    "english": "7b4191f9",
+    "value": "{date}: {count, plural, one {# संपत्ति} other {# संपत्तियां}}"
+  },
+  "assets_added_to_album_partial_count": {
+    "english": "c1f87f7c",
+    "value": "{totalCount} में से {successCount} {totalCount, plural, one {संपत्ति} other {संपत्तियां}} एल्बम में जोड़ी गईं"
+  },
+  "battery_optimization_backup_reliability": {
+    "english": "72018bb9",
+    "value": "बैटरी ऑप्टिमाइज़ेशन बंद करने से बैकग्राउंड बैकअप ज़्यादा भरोसेमंद हो सकता है"
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, =1 {#ला} =2 {#रा} =3 {#रा} =4 {#था} =6 {#ठा} other {#वां}} जन्मदिन"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "{name} का जन्मदिन"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "{name} का जन्मदिन · {age, plural, one {# साल} other {# साल}}"
+  },
+  "browse_templates": {
+    "english": "c099f908",
+    "value": "टेम्पलेट देखें"
+  },
+  "change": {
+    "english": "a1de2fdd",
+    "value": "बदलें"
+  },
+  "choose": {
+    "english": "73c66160",
+    "value": "चुनें"
+  },
+  "clear_failed_count": {
+    "english": "c9646fc1",
+    "value": "विफल हटाएँ ({count})"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "फ़ाइल कैश साफ़ करने में विफल"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "फ़ाइल कैश साफ़ किया गया"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "समूह के सभी सदस्यों की फ़ोटो में लोगों को पहचाना जाता है"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "चेहरे की पहचान रीसेट करें"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "चेहरे की पहचान रीसेट करने से इस समूह के सभी उपयोगकर्ताओं के लिए सभी लोग हट जाएंगे। पहले से दिए गए नाम और जन्मतिथियां मिट जाएंगी। क्या आप वाकई जारी रखना चाहते हैं?"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "आपको इस क्लस्टर समूह में शामिल होने के लिए आमंत्रित किया गया है।"
+  },
+  "configuration": {
+    "english": "1a5ee459",
+    "value": "कॉन्फ़िगरेशन"
+  },
+  "control_bottom_app_bar_add_tags": {
+    "english": "6f256525",
+    "value": "टैग जोड़ें"
+  },
+  "copy_json": {
+    "english": "e595bc8e",
+    "value": "JSON कॉपी करें"
+  },
+  "create_person": {
+    "english": "2b3b3e0a",
+    "value": "व्यक्ति बनाएँ"
+  },
+  "create_person_subtitle": {
+    "english": "a84a3e32",
+    "value": "नया व्यक्ति बनाने और उसे टैग करने के लिए चुने गए चेहरे में नाम जोड़ें"
+  },
+  "crop_aspect_ratio_square": {
+    "english": "fac98c66",
+    "value": "वर्गाकार"
+  },
+  "date_of_birth": {
+    "english": "96156047",
+    "value": "जन्मतिथि"
+  },
+  "date_time_original": {
+    "english": "ef9e70f6",
+    "value": "मूल तारीख/समय"
+  },
+  "decline": {
+    "english": "58eaef39",
+    "value": "अस्वीकार करें"
+  },
+  "default_quality_subtitle": {
+    "english": "a351f35e",
+    "value": "शेयर बटन पर टैप करने पर इस्तेमाल होने वाली गुणवत्ता। हर बार चुनने के लिए शेयर बटन को देर तक दबाएँ।"
+  },
+  "default_share_quality": {
+    "english": "c552b298",
+    "value": "शेयर करने की डिफ़ॉल्ट गुणवत्ता"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "ये आइटम Photos से हटा दिए जाएंगे, लेकिन Immich सर्वर पर उपलब्ध रहेंगे। ये 30 दिनों तक “हाल ही में हटाए गए” में रहेंगे।"
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "पासकी हटाएँ"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "क्या आप वाकई यह पासकी हटाना चाहते हैं?"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "पुरालेख {filename} डाउनलोड हो रहा है (लगभग {size})"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "{filename} डाउनलोड हो रहा है"
+  },
+  "drag_to_reorder": {
+    "english": "fce503d3",
+    "value": "क्रम बदलने के लिए खींचें"
+  },
+  "duplicate": {
+    "english": "fc330336",
+    "value": "डुप्लिकेट बनाएँ"
+  },
+  "duplicate_workflow": {
+    "english": "1a264023",
+    "value": "वर्कफ़्लो का डुप्लिकेट बनाएँ"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "पासकी संपादित करें"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "व्यक्ति संपादित करें"
+  },
+  "editor_handle_corner": {
+    "english": "a2f4128c",
+    "value": "{corner, select, top_left {ऊपरी बाएँ} top_right {ऊपरी दाएँ} bottom_left {निचले बाएँ} bottom_right {निचले दाएँ} other {किसी एक}} कोने का हैंडल"
+  },
+  "editor_handle_edge": {
+    "english": "38f1874c",
+    "value": "{edge, select, top {ऊपरी} bottom {निचले} left {बाएँ} right {दाएँ} other {किसी एक}} किनारे का हैंडल"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "डेटाबेस बैकअप लोड करने में विफल"
+  },
+  "errors.failed_to_tag_assets": {
+    "english": "5b81e1be",
+    "value": "संपत्तियों को टैग करने में विफल"
+  },
+  "errors.page_not_found": {
+    "english": "7e991d37",
+    "value": "पेज नहीं मिला"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "क्लस्टर समूह छोड़ने में असमर्थ"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Apprise टैग लोड करने में असमर्थ"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "क्लस्टर समूह लोड करने में असमर्थ"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "मानचित्र लोड करने में असमर्थ"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "मानचित्र के ठीक से काम करने के लिए WebGL ज़रूरी है।"
+  },
+  "exposure_time": {
+    "english": "3cd52c59",
+    "value": "एक्सपोज़र समय"
+  },
+  "f_number": {
+    "english": "d4471eed",
+    "value": "एफ़-नंबर"
+  },
+  "failed_to_delete_file": {
+    "english": "b1bdce12",
+    "value": "फ़ाइल हटाने में विफल"
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "इसके अनुसार फ़िल्टर करें"
+  },
+  "focal_length": {
+    "english": "ae7c52ce",
+    "value": "फ़ोकल लंबाई"
+  },
+  "full_path_or_folder": {
+    "english": "f5ec4514",
+    "value": "पूरा पथ या फ़ोल्डर"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "छिपे हुए"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "संपत्तियों के मालिक छिपाएँ"
+  },
+  "integrity_checks": {
+    "english": "9edd1c5d",
+    "value": "इंटीग्रिटी जांच"
+  },
+  "iso": {
+    "english": "dfe3f42e",
+    "value": "ISO"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "पिछली बार इस्तेमाल"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "अक्षांश, देशांतर"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "समूह छोड़ें"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "समूह के सभी सदस्यों की फ़ोटो में लोगों को अब नहीं पहचाना जाएगा। क्या आप वाकई जारी रखना चाहते हैं?"
+  },
+  "less": {
+    "english": "a197a3d8",
+    "value": "कम"
+  },
+  "light_theme": {
+    "english": "11da010b",
+    "value": "लाइट थीम पर जाएँ"
+  },
+  "link": {
+    "english": "8e08e589",
+    "value": "लिंक"
+  },
+  "link_to_docs": {
+    "english": "d3587e62",
+    "value": "अधिक जानकारी के लिए <link>दस्तावेज़</link> देखें।"
+  },
+  "live": {
+    "english": "881c63cf",
+    "value": "लाइव"
+  },
+  "load_more": {
+    "english": "aba8e45e",
+    "value": "और लोड करें"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "आपके दर्ज किए गए पते “{from}” ने “{to}” पर रीडायरेक्ट किया। क्या आप इस नए URL से कनेक्ट करना चाहते हैं?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "पासकी से लॉगिन करें"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "बैकअप से पुनर्स्थापित किया जा रहा है"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "हम आपके डेटाबेस को सबसे नए बैकअप से पुनर्स्थापित करेंगे। आप कोई दूसरा बैकअप भी चुन सकते हैं।"
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "बैकअप लोड हो रहे हैं…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "कोई डेटाबेस बैकअप नहीं है।"
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "दूसरा बैकअप चुनें"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "डेटाबेस बैकअप"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "आप कहां से पुनर्स्थापित करना चाहते हैं?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "बैकअप अपलोड करें"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "OAuth खाता प्रबंधित करें"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "लोगों को प्रबंधित करें"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "अन्य उपयोगकर्ताओं को {count, plural, =1 {इस व्यक्ति} other {अपने लोगों}} का एक्सेस दें, ताकि वे आपकी ओर से उन्हें देख या प्रबंधित कर सकें। इससे कोई संपत्ति साझा नहीं होती।"
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "एक्सेस प्रबंधित करें"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "अन्य उपयोगकर्ताओं के साथ साझाकरण प्रबंधित करें"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "अपनी पासकी प्रबंधित करें"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {इस क्षेत्र में कोई फ़ोटो नहीं} one {# फ़ोटो} other {# फ़ोटो}}"
+  },
+  "map_marker_for_image": {
+    "english": "3e4f8fb4",
+    "value": "{city}, {country} में ली गई छवि का मानचित्र मार्कर"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "मीडिया"
+  },
+  "media_chrome.auto": {
+    "english": "126befb6",
+    "value": "ऑटो"
+  },
+  "media_chrome.captions": {
+    "english": "6ae821c2",
+    "value": "कैप्शन"
+  },
+  "media_chrome.captions_off": {
+    "english": "0dc6b4aa",
+    "value": "बंद"
+  },
+  "media_chrome.closed_captions": {
+    "english": "92a3e2f4",
+    "value": "क्लोज़्ड कैप्शन"
+  },
+  "media_chrome.decode_error": {
+    "english": "690e0569",
+    "value": "डिकोड त्रुटि"
+  },
+  "media_chrome.disable_captions": {
+    "english": "90a63d9e",
+    "value": "कैप्शन बंद करें"
+  },
+  "media_chrome.enable_captions": {
+    "english": "311c6665",
+    "value": "कैप्शन चालू करें"
+  },
+  "media_chrome.enter_fullscreen_mode": {
+    "english": "de7179d1",
+    "value": "फ़ुल स्क्रीन मोड में जाएँ"
+  },
+  "media_chrome.exit_fullscreen_mode": {
+    "english": "be7748d9",
+    "value": "फ़ुल स्क्रीन मोड से बाहर निकलें"
+  },
+  "media_chrome.loop": {
+    "english": "6095fd8b",
+    "value": "लूप"
+  },
+  "media_chrome.media_error_description": {
+    "english": "66c4b567",
+    "value": "मीडिया त्रुटि के कारण प्लेबैक रुक गया। हो सकता है कि मीडिया खराब हो या आपका ब्राउज़र इस प्रारूप का समर्थन न करता हो।"
+  },
+  "media_chrome.media_loading": {
+    "english": "1226ef0b",
+    "value": "मीडिया लोड हो रहा है"
+  },
+  "media_chrome.mute": {
+    "english": "3f609f74",
+    "value": "म्यूट करें"
+  },
+  "media_chrome.network_error": {
+    "english": "a6af608f",
+    "value": "नेटवर्क त्रुटि"
+  },
+  "media_chrome.network_error_description": {
+    "english": "5775ff1d",
+    "value": "नेटवर्क त्रुटि के कारण मीडिया डाउनलोड विफल हो गया।"
+  },
+  "media_chrome.not_supported_error": {
+    "english": "4995e7f7",
+    "value": "स्रोत समर्थित नहीं है"
+  },
+  "media_chrome.playback_rate": {
+    "english": "a1eb80b6",
+    "value": "प्लेबैक गति"
+  },
+  "media_chrome.playback_rate_current": {
+    "english": "250e9953",
+    "value": "वर्तमान प्लेबैक गति"
+  },
+  "media_chrome.playback_rate_value": {
+    "english": "57640c93",
+    "value": "प्लेबैक गति {playbackRate}"
+  },
+  "media_chrome.playback_time": {
+    "english": "bf0c0ea5",
+    "value": "प्लेबैक समय"
+  },
+  "media_chrome.quality": {
+    "english": "cb7fbec6",
+    "value": "गुणवत्ता"
+  },
+  "media_chrome.second": {
+    "english": "abf8d4dd",
+    "value": "सेकंड"
+  },
+  "media_chrome.seconds": {
+    "english": "66b6cdea",
+    "value": "सेकंड"
+  },
+  "media_chrome.time_value_of_total_time": {
+    "english": "f6c296a1",
+    "value": "{totalTime} में से {currentTime}"
+  },
+  "media_chrome.time_value_remaining": {
+    "english": "95654ab6",
+    "value": "{time} शेष"
+  },
+  "media_chrome.unmute": {
+    "english": "bb6972bb",
+    "value": "अनम्यूट करें"
+  },
+  "media_chrome.unsupported_error_description": {
+    "english": "98419410",
+    "value": "एक असमर्थित त्रुटि हुई। सर्वर या नेटवर्क विफल हो गया, या आपका ब्राउज़र इस प्रारूप का समर्थन नहीं करता।"
+  },
+  "media_chrome.video_not_loaded_unknown_time": {
+    "english": "f569e05d",
+    "value": "वीडियो लोड नहीं हुआ, समय अज्ञात।"
+  },
+  "media_chrome.video_player": {
+    "english": "5ccb2879",
+    "value": "वीडियो प्लेयर"
+  },
+  "media_chrome.volume": {
+    "english": "2ee0698f",
+    "value": "वॉल्यूम"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "अपनी लाइब्रेरी से केवल फ़ोटो या वीडियो दिखाएँ।"
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "वर्तमान"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "आने वाली यादें दिखाएँ"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "आने वाली"
+  },
+  "minFaces": {
+    "english": "1a46338d",
+    "value": "न्यूनतम चेहरे"
+  },
+  "minFaces_description": {
+    "english": "789b840c",
+    "value": "किसी व्यक्ति को दिखाने के लिए पहचाने गए चेहरों की न्यूनतम संख्या"
+  },
+  "modify_date": {
+    "english": "43d57615",
+    "value": "बदलाव की तारीख"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "क्या आप वाकई {count} चुनी गई संपत्तियों के टैग बदलना चाहते हैं?"
+  },
+  "motion": {
+    "english": "aad07647",
+    "value": "मोशन"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count} लॉक किए गए फ़ोल्डर में जोड़े गए, कुछ स्थानीय प्रतियाँ रखी गईं"
+  },
+  "my_immich_description": {
+    "english": "dcdb034e",
+    "value": "वर्तमान पेज को My Immich लिंक के रूप में कॉपी करें"
+  },
+  "my_immich_title": {
+    "english": "a78a2c62",
+    "value": "My Immich लिंक"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# व्यक्ति} other {# लोग}}"
+  },
+  "new_feature": {
+    "english": "45f7e2c7",
+    "value": "नई सुविधा"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "नई पासकी"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "ब्राउज़र में अपनी पासकी सेट करें"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "कोई फ़िल्टर नहीं"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "कोई GPS नहीं"
+  },
+  "no_steps": {
+    "english": "b84a6bf1",
+    "value": "अभी तक कोई चरण नहीं जोड़ा गया"
+  },
+  "not_set": {
+    "english": "d7958fc6",
+    "value": "सेट नहीं है"
+  },
+  "notification_backup_reliability": {
+    "english": "3eec76a5",
+    "value": "बैकग्राउंड बैकअप को ज़्यादा भरोसेमंद बनाने के लिए सूचनाएं सक्षम करें"
+  },
+  "notification_enabled_list_tile_content": {
+    "english": "3766f969",
+    "value": "Immich बैकग्राउंड बैकअप के लिए सूचनाओं का उपयोग करता है। इन्हें अपने डिवाइस की सेटिंग्स में प्रबंधित करें।"
+  },
+  "notification_enabled_list_tile_open_button": {
+    "english": "1336b4d6",
+    "value": "सेटिंग्स खोलें"
+  },
+  "notification_enabled_list_tile_title": {
+    "english": "760aaee6",
+    "value": "सूचनाएं सक्षम हैं"
+  },
+  "ocr_body": {
+    "english": "f8bd0e05",
+    "value": "Immich अब आपकी फ़ोटो के अंदर का टेक्स्ट पढ़ता है, इसलिए आप उन्हें उनमें लिखी बातों से खोज सकते हैं।"
+  },
+  "ocr_title": {
+    "english": "852395bb",
+    "value": "अपनी फ़ोटो में टेक्स्ट खोजें"
+  },
+  "open_in_browser": {
+    "english": "e219a7b0",
+    "value": "ब्राउज़र में खोलें"
+  },
+  "open_in_immich_body": {
+    "english": "7fc478eb",
+    "value": "अन्य ऐप से सीधे फ़ोटो खोलने के लिए Android पर Immich को अपनी गैलरी के रूप में सेट करें।"
+  },
+  "open_in_immich_title": {
+    "english": "a900886c",
+    "value": "फ़ोटो Immich में खोलें"
+  },
+  "orientation": {
+    "english": "c551d9c1",
+    "value": "ओरिएंटेशन"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "अपनी फ़ोटो और वीडियो अन्य उपयोगकर्ताओं के साथ साझा करें"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {पासकी} other {पासकी}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "यह ब्राउज़र पासकी का समर्थन नहीं करता"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Immich सर्वर पर पंजीकृत पासकी"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "नोट: Immich सर्वर से पासकी हटाने पर वह आपके डिवाइस से नहीं हटती"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "लोगों का क्लस्टर समूह"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# व्यक्ति} other {# लोग}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "एक या अधिक लोगों को चुनें और वे फ़ोटो खोजें जिनमें वे दिखाई देते हैं।"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "केवल मेरे लिए बदलें"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "बदलाव केवल अपने उपयोगकर्ता के लिए लागू करने के लिए इसे चुनें"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "आपके क्लस्टर समूह के हर उपयोगकर्ता के पास पहले से ही इस व्यक्ति का एक्सेस है।"
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "बदलाव इन पर लागू करें"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "जब आप नाम या जन्मतिथि बदलें, तो वह बदलाव किसके लिए किया जाए"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "साझा एक्सेस वाले सभी लोग"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "केवल मैं"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "एल्बम पिन करें"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "पिन किया गया एल्बम"
+  },
+  "plugin_method_filter_type": {
+    "english": "f4a9c097",
+    "value": "फ़िल्टर"
+  },
+  "plugin_method_filter_type_description": {
+    "english": "da70b62e",
+    "value": "यह विधि इवेंट फ़िल्टर कर सकती है और शर्तों के अनुसार आगे के चरणों को चलने से रोक सकती है"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "तैयार पुरालेख"
+  },
+  "projection_type": {
+    "english": "5dd42908",
+    "value": "प्रोजेक्शन प्रकार"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "उत्पाद कुंजियाँ Immich के विकास में सहयोग करती हैं और आपको समर्थक बैज देती हैं।"
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "उत्पाद कुंजियों में FUTO Backups शामिल नहीं है।"
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "किसी संपत्ति को तुरंत रेटिंग देने के लिए 1 से 5 तक की कुंजियाँ और रेटिंग हटाने के लिए 0 का उपयोग करें"
+  },
+  "recently_added_body": {
+    "english": "361e366f",
+    "value": "हाल ही में जोड़ी गई सभी चीज़ें एक अलग पेज पर सीधे देखें।"
+  },
+  "recently_added_description": {
+    "english": "e2cb5b70",
+    "value": "अपनी संपत्तियां Immich पर अपलोड किए जाने के समय के क्रम में देखें"
+  },
+  "recently_added_title": {
+    "english": "5bbd0ec3",
+    "value": "हाल ही में डाला गया"
+  },
+  "remove_filter": {
+    "english": "9e8bba61",
+    "value": "फ़िल्टर हटाएँ"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "संपत्ति को स्टैक से हटाया गया"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "पासकी हटाई गई: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "आपको किसी दूसरे समूह में आमंत्रित किया गया है"
+  },
+  "reset_sqlite_clear_app_data": {
+    "english": "9fc113e6",
+    "value": "डेटा साफ़ करें"
+  },
+  "reset_sqlite_confirmation_note": {
+    "english": "a11a0721",
+    "value": "नोट: साफ़ करने के बाद आपको ऐप फिर से शुरू करना होगा।"
+  },
+  "reset_sqlite_done": {
+    "english": "a55a7580",
+    "value": "ऐप डेटा साफ़ कर दिया गया है। कृपया Immich को फिर से शुरू करें और दोबारा लॉग इन करें।"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "कुछ गड़बड़ हो गई, नीचे दिए गए बटन से स्थानीय डेटाबेस रीसेट करें"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "परिणाम"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "फिर से कोशिश करें"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "क्या आप वाकई इस API कुंजी को बदलकर नई कुंजी बनाना चाहते हैं? मौजूदा कुंजी तुरंत काम करना बंद कर देगी।"
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "कुंजी बदलकर नई बनाएँ"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "टैग सहेजें"
+  },
+  "scaffold_body_error_unrecoverable": {
+    "english": "89d26e60",
+    "value": "एक ऐसी त्रुटि हुई जिसे ठीक नहीं किया जा सकता। कृपया त्रुटि और स्टैक ट्रेस Discord या GitHub पर साझा करें ताकि हम मदद कर सकें। सलाह दिए जाने पर आप नीचे ऐप डेटा साफ़ कर सकते हैं।"
+  },
+  "screencast_mode_description": {
+    "english": "cd11fcad",
+    "value": "कीबोर्ड और माउस की गतिविधियों के संकेत स्क्रीन पर दिखाएँ"
+  },
+  "screencast_mode_title": {
+    "english": "f0a6cd27",
+    "value": "स्क्रीनकास्ट मोड चालू/बंद करें"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "जिस फ़ोटो को खोजना चाहते हैं उसका वर्णन करें, जैसे “ट्रैम्पोलिन पर कूदते बच्चे”"
+  },
+  "search_by_full_path": {
+    "english": "364cc209",
+    "value": "पूरे पथ या फ़ोल्डर से खोजें"
+  },
+  "search_by_full_path_example": {
+    "english": "4b08def8",
+    "value": "/John/Projects/3D_Printing/2026-07-01 - आप Projects, 3D, Printing, 2026 आदि खोज सकते हैं"
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "कस्टम"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "पहले से तय अवधि या अपनी चुनी हुई तारीखों के आधार पर फ़ोटो को उनके खींचे जाने के समय से फ़िल्टर करें।"
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "पिछले 30 दिन"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "पिछला साल"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "इस साल"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "किसी खास शहर, देश या स्थान पर ली गई फ़ोटो खोजें।"
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "अपनी लाइब्रेरी को व्यवस्थित करने के लिए जोड़े गए टैग से फ़िल्टर करें।"
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "चुनें कि Immich आपकी खोज को कैसे समझे: दृश्य सामग्री, फ़ाइल विवरण या फ़ोटो में मौजूद टेक्स्ट के आधार पर।"
+  },
+  "select_quality": {
+    "english": "80f8addc",
+    "value": "गुणवत्ता चुनें"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "चुना गया स्थान"
+  },
+  "setting_image_navigation_enable_subtitle": {
+    "english": "e6d3d178",
+    "value": "सक्षम होने पर, आप स्क्रीन के सबसे बाएँ/दाएँ चौथाई हिस्से पर टैप करके पिछली/अगली छवि पर जा सकते हैं।"
+  },
+  "setting_image_navigation_enable_title": {
+    "english": "99c12a6a",
+    "value": "आगे-पीछे जाने के लिए टैप करें"
+  },
+  "setting_image_navigation_title": {
+    "english": "0a02b904",
+    "value": "छवि नेविगेशन"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "बदले में साझा करें"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "सभी लोग साझा करें"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "{user} को अपने सभी लोगों का एक्सेस दें।"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "लॉग्स साझा करें"
+  },
+  "share_original": {
+    "english": "68a0288d",
+    "value": "मूल का उपयोग करें (बड़ा)"
+  },
+  "share_preview": {
+    "english": "3b3d845a",
+    "value": "पूर्वावलोकन का उपयोग करें (छोटा)"
+  },
+  "share_quality_body": {
+    "english": "e046e7c0",
+    "value": "साझा करने से पहले छवि की गुणवत्ता चुनने के लिए शेयर बटन को दबाकर रखें।"
+  },
+  "share_quality_title": {
+    "english": "85287dcd",
+    "value": "शेयर करने की गुणवत्ता चुनें"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "इन्हें एक्सेस दें"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "मेरे द्वारा साझा"
+  },
+  "shared_link_custom_url_title": {
+    "english": "71a7a4f3",
+    "value": "कस्टम URL"
+  },
+  "shared_link_custom_url_warning": {
+    "english": "fea64cff",
+    "value": "चेतावनी: फ़ॉरवर्ड स्लैश वाला कस्टम URL नाम शायद आपकी उम्मीद के मुताबिक काम न करे।"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "इनके साथ साझा"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "साझा किए गए ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "संपत्ति पैनल डिफ़ॉल्ट रूप से दिखाएँ"
+  },
+  "show_less": {
+    "english": "4043bfcd",
+    "value": "कम दिखाएँ"
+  },
+  "show_more_fields": {
+    "english": "ab16c78f",
+    "value": "{count, plural, one {# और फ़ील्ड दिखाएँ} other {# और फ़ील्ड दिखाएँ}}"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "इस क्षेत्र की फ़ोटो दिखाएँ"
+  },
+  "show_slideshow_metadata_overlay": {
+    "english": "a310e0c3",
+    "value": "छवि के ऊपर उसकी जानकारी दिखाएँ"
+  },
+  "skip": {
+    "english": "c197c7e2",
+    "value": "छोड़ें"
+  },
+  "slideshow_body": {
+    "english": "adcecd90",
+    "value": "आराम से बैठें और अपनी फ़ोटो को फ़ुल स्क्रीन स्लाइड शो में देखें।"
+  },
+  "slideshow_metadata_overlay_mode": {
+    "english": "69592d1e",
+    "value": "दिखाई जाने वाली जानकारी"
+  },
+  "slideshow_metadata_overlay_mode_description_only": {
+    "english": "ab4b9785",
+    "value": "केवल विवरण"
+  },
+  "slideshow_metadata_overlay_mode_full": {
+    "english": "7fa5ff5c",
+    "value": "पूरी"
+  },
+  "slideshow_title": {
+    "english": "0d3a774b",
+    "value": "स्लाइड शो"
+  },
+  "smart_album": {
+    "english": "9fdc2a45",
+    "value": "स्मार्ट एल्बम"
+  },
+  "some_assets_already_have_a_location_warning": {
+    "english": "57fb6773",
+    "value": "चुनी गई कुछ संपत्तियों में पहले से ही स्थान मौजूद है"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "स्टैक बनाया गया"
+  },
+  "step_delete": {
+    "english": "0b3d58ac",
+    "value": "चरण हटाएँ"
+  },
+  "step_delete_confirm": {
+    "english": "3da627f1",
+    "value": "क्या आप वाकई यह चरण हटाना चाहते हैं?"
+  },
+  "step_details": {
+    "english": "36fdcdcd",
+    "value": "चरण का विवरण"
+  },
+  "steps": {
+    "english": "d46b8bd4",
+    "value": "चरण"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "इस उपयोगकर्ता के साथ इस व्यक्ति को साझा करना बंद करें"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} इस्तेमाल किया गया"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Immich के आधिकारिक सहायता चैनलों से संपर्क करने से पहले, कृपया सुनिश्चित करें कि आप Immich का <link>नवीनतम संस्करण</link> इस्तेमाल कर रहे हैं।"
+  },
+  "system_theme": {
+    "english": "141bdee1",
+    "value": "सिस्टम थीम"
+  },
+  "system_theme_command_description": {
+    "english": "7018be15",
+    "value": "सिस्टम थीम का उपयोग करें ({value})"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "टैग जोड़ें/संपादित करें"
+  },
+  "tag_face": {
+    "english": "b823c9b0",
+    "value": "चेहरा टैग करें"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "पूरा पथ: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "टैग का नाम"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "टैग नहीं मिल रहा? <link>नया टैग बनाएँ।</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "चुनी गई सभी {total} संपत्तियों पर टैग है"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "चुनी गई {total} में से {count} संपत्तियों पर टैग है"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# टैग} other {# टैग}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "स्क्रॉलबार खींचते समय महीनों पर अटकने के बजाय लगातार स्क्रॉल करें"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "टाइमलाइन की सहज स्क्रॉलिंग"
+  },
+  "trigger_asset_metadata_extraction": {
+    "english": "5ac24545",
+    "value": "एसेट का मेटाडेटा निकालना"
+  },
+  "trigger_asset_metadata_extraction_description": {
+    "english": "d619e722",
+    "value": "जब किसी एसेट का EXIF मेटाडेटा निकाला जाता है, तब ट्रिगर होता है"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "एसेट का OCR टेक्स्ट निकालना"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "जब किसी एसेट का OCR टेक्स्ट निकाला जाता है, तब ट्रिगर होता है"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "एसेट टैग किया गया"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "जब किसी एसेट में टैग जोड़ा जाता है, तब ट्रिगर होता है"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "अज्ञात स्कीमा"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "एल्बम अनपिन करें"
+  },
+  "unsupported_file_type": {
+    "english": "71acc67c",
+    "value": "फ़ाइल {file} अपलोड नहीं की जा सकती क्योंकि इसका फ़ाइल प्रकार {type} समर्थित नहीं है।"
+  },
+  "upload_day_count": {
+    "english": "705b9b1d",
+    "value": "{date}: {count, plural, one {# अपलोड} other {# अपलोड}}"
+  },
+  "upload_to_album_body": {
+    "english": "54ad13f8",
+    "value": "जो उपयोगकर्ता मैन्युअल अपलोड सुविधा का इस्तेमाल नहीं करते, वे अब स्थानीय फ़ोटो को अपलोड करते समय ही सीधे किसी एल्बम में जोड़ सकते हैं। पहले अपलोड करके बाद में एल्बम में जोड़ने की अब ज़रूरत नहीं है।"
+  },
+  "upload_to_album_title": {
+    "english": "a1b83d8d",
+    "value": "सीधे एल्बम में अपलोड करें"
+  },
+  "uploads": {
+    "english": "6485049d",
+    "value": "अपलोड"
+  },
+  "uploads_count": {
+    "english": "2a2834cb",
+    "value": "{count, plural, one {# अपलोड} other {# अपलोड}}"
+  },
+  "use_browser_locale": {
+    "english": "3d2e41b6",
+    "value": "ब्राउज़र का लोकेल इस्तेमाल करें"
+  },
+  "use_browser_locale_description": {
+    "english": "6cf3f1fd",
+    "value": "तारीख, समय और संख्याओं को अपने ब्राउज़र के लोकेल के अनुसार दिखाएँ"
+  },
+  "use_template": {
+    "english": "f2f4f786",
+    "value": "टेम्पलेट इस्तेमाल करें"
+  },
+  "video_quality": {
+    "english": "d0231605",
+    "value": "वीडियो गुणवत्ता"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "समूह देखें"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "और देखें"
+  },
+  "visibility": {
+    "english": "4cb08905",
+    "value": "दृश्यता"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "पासकी की प्रतीक्षा है…"
+  },
+  "whats_new": {
+    "english": "091ebd33",
+    "value": "नया क्या है"
+  },
+  "whats_new_settings_subtitle": {
+    "english": "9e6050f4",
+    "value": "देखें कि Immich में नया क्या है"
+  },
+  "whats_new_version": {
+    "english": "d7f94491",
+    "value": "संस्करण {version}"
+  },
+  "when": {
+    "english": "021e3a39",
+    "value": "जब"
+  },
+  "workflow": {
+    "english": "fe3110c8",
+    "value": "वर्कफ़्लो"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "पूरा हुआ"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "लॉगिंग अक्षम करें"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "इस वर्कफ़्लो के लिए लॉगिंग अभी अक्षम है।"
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "लॉगिंग सक्षम करें"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "चरण #{step} पर त्रुटि"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "रुका हुआ"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "चरण #{step} पर रुका"
+  },
+  "workflow_templates": {
+    "english": "2d19bca3",
+    "value": "वर्कफ़्लो टेम्पलेट"
+  },
+  "x_of_total": {
+    "english": "7468c3ba",
+    "value": "{x}/{total}"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "आप"
+  }
+}

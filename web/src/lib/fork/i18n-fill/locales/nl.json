@@ -1,0 +1,134 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Configuratie-ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Optioneel. De Apprise-configuratie waar de gebruikersnaam en het wachtwoord bij horen. Niet nodig bij inloggen als beheerder."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Optioneel. Wachtwoord voor de Apprise API-server. Kan zonder gebruikersnaam worden gebruikt."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Verbinding testen en opslaan"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Instellingen voor de Apprise API-server die meldingen verstuurt naar de URL's die gebruikers in hun eigen instellingen invoeren"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Kan geen verbinding maken met de Apprise-server, controleer je instellingen"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Verbonden met de Apprise-server"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Time-out"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Aantal seconden dat op de Apprise API-server wordt gewacht"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adres van de Apprise API-server, bijvoorbeeld http://apprise:8000 of https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Optioneel. Gebruikersnaam voor de Apprise API-server"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise-meldingen inschakelen"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL van extern domein"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL voor externe links, bijvoorbeeld https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Ontvang een Apprise-melding wanneer je aan een gedeeld album wordt toegevoegd"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Ontvang een Apprise-melding wanneer een gedeeld album nieuwe items heeft"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise-meldingen"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Versturen naar"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Je eigen Apprise-URL's of een tag die door je beheerder is ingesteld. Kies een tag uit de lijst of typ er een."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise-meldingen inschakelen"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise-URL's"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Waar je meldingen naartoe gaan, bijvoorbeeld discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Kan Apprise-tags niet laden"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Weet je zeker dat je de tags van {count} geselecteerde items wilt wijzigen?"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Album vastzetten"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Vastgezet album"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Tags opslaan"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} gebruikt"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Tags toevoegen/bewerken"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Op alle {total} geselecteerde items"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Op {count} van {total} geselecteerde items"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Album losmaken"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID cấu hình"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Không bắt buộc. Cấu hình Apprise mà tên đăng nhập và mật khẩu này thuộc về. Không cần khi đăng nhập bằng tài khoản quản trị viên."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Không bắt buộc. Mật khẩu của máy chủ Apprise API. Có thể dùng mà không cần tên đăng nhập."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Kiểm tra kết nối và lưu"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Cài đặt cho máy chủ Apprise API, máy chủ này gửi thông báo đến các URL mà người dùng nhập trong cài đặt của họ"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Không thể kết nối với máy chủ Apprise, vui lòng kiểm tra các giá trị của bạn"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Đã kết nối với máy chủ Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Thời gian chờ"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Số giây chờ máy chủ Apprise API phản hồi trước khi dừng"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Địa chỉ của máy chủ Apprise API, ví dụ http://apprise:8000 hoặc https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Không bắt buộc. Tên đăng nhập của máy chủ Apprise API"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Bật thông báo Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL tên miền bên ngoài"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL dùng cho các liên kết bên ngoài, ví dụ https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Nhận thông báo Apprise khi bạn được thêm vào một album chia sẻ"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Nhận thông báo Apprise khi một album chia sẻ có các tài nguyên mới"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Thông báo Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Gửi đến"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Các URL Apprise của riêng bạn, hoặc một thẻ do quản trị viên thiết lập. Chọn thẻ trong danh sách hoặc nhập thẻ."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Bật thông báo Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Nơi nhận thông báo, ví dụ discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Không thể tải các thẻ Apprise"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Ghim album"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Album đã ghim"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Bỏ ghim album"
+  }
+}

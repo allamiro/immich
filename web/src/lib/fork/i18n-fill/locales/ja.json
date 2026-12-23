@@ -1,0 +1,250 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "この設定は設定ファイルで指定されています"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "この設定は環境変数で指定されています"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "圧縮レベル"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "レベルを高くすると、同じ品質のままファイルサイズは小さくなりますが、エンコードに時間がかかります。JPEGには影響しません。"
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "高"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "低"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "最大"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "中"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "設定ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "任意。ユーザー名とパスワードが属するApprise設定です。管理者ログインの場合は不要です。"
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "任意。Apprise APIサーバーのパスワードです。ユーザー名なしでも使用できます。"
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "接続をテストして保存"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "ユーザーが各自の設定で入力したURLへ通知を送信するApprise APIサーバーの設定"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Appriseサーバーに接続できませんでした。設定を確認してください"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Appriseサーバーに接続しました"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "タイムアウト"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Apprise APIサーバーの応答を待つ秒数"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise APIサーバーのアドレス（例: http://apprise:8000 または https://example.com/apprise ）"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "任意。Apprise APIサーバーのユーザー名です"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise通知を有効にします"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "外部ドメインのURL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "外部リンクに使用するURL（例: https://photos.example.com ）"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "共有アルバムに追加されたときにApprise通知を受け取る"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "共有アルバムに新しい項目が追加されたときにApprise通知を受け取る"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise通知"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "送信先"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "自分のAppriseのURL、または管理者が設定したタグです。リストからタグを選ぶか、入力してください。"
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise通知を有効にする"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "AppriseのURL"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "通知の送信先（例: discord://webhook_id/webhook_token ）。"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "データベースのバックアップを読み込めませんでした"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Appriseのタグを読み込めません"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "緯度、経度"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "入力したアドレス「{from}」は「{to}」にリダイレクトされました。この新しいURLに接続しますか？"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "バックアップから復元中"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "最新のバックアップからデータベースを復元します。別のバックアップを選ぶこともできます。"
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "バックアップを読み込み中…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "データベースのバックアップはありません。"
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "別のバックアップを選択"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "データベースのバックアップ"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "どこから復元しますか？"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "バックアップをアップロード"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "選択した {count} 項目のタグを変更しますか？"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "ブラウザーでパスキーを設定してください"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "GPS情報なし"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Immich サーバーに登録されているパスキー"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "注意: Immich サーバーからパスキーを削除しても、デバイスからは削除されません"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "アルバムをピン留め"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "ピン留めしたアルバム"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "プロダクトキーの購入はImmichの開発を支援するもので、サポーターバッジが付与されます。"
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "プロダクトキーにFUTO Backupsは含まれません。"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "タグを保存"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "選択した位置情報"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} 使用中"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Immichの公式サポート窓口に問い合わせる前に、Immichの<link>最新バージョン</link>を使用していることを確認してください。"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "タグを追加/編集"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "タグ名"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "選択した {total} 項目すべてに付いています"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "選択した {total} 項目のうち {count} 項目に付いています"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "アルバムのピン留めを解除"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "パスキーを待っています…"
+  }
+}

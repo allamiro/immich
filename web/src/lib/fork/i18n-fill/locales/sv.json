@@ -1,0 +1,110 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Konfigurations-ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Valfritt. Den Apprise-konfiguration som användarnamnet och lösenordet hör till. Behövs inte för en administratörsinloggning."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Valfritt. Lösenord för Apprise API-servern. Det kan användas utan användarnamn."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testa anslutningen och spara"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Inställningar för Apprise API-servern som skickar aviseringar till de URL:er som användarna anger i sina egna inställningar"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Det gick inte att ansluta till Apprise-servern. Kontrollera värdena"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Ansluten till Apprise-servern"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Tidsgräns"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Antal sekunder att vänta på Apprise API-servern innan försöket avbryts"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adress till Apprise API-servern, till exempel http://apprise:8000 eller https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Valfritt. Användarnamn för Apprise API-servern"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Aktivera Apprise-aviseringar"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL för extern domän"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL som används för externa länkar, t.ex. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Få en Apprise-avisering när du läggs till i ett delat album"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Få en Apprise-avisering när ett delat album har nya objekt"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise-aviseringar"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Skicka till"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Dina egna Apprise-URL:er eller en etikett som administratören har lagt upp. Välj en etikett i listan eller skriv in en."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Aktivera Apprise-aviseringar"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise-URL:er"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Vart dina aviseringar ska skickas, till exempel discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Det gick inte att läsa in Apprise-etiketter"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fäst albumet"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Fäst album"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Lossa albumet"
+  }
+}

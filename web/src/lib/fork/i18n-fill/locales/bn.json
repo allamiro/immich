@@ -1,0 +1,526 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "এই সেটিংটি একটি কনফিগ ফাইলের মাধ্যমে নির্ধারিত"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "এই সেটিংটি এনভায়রনমেন্ট ভেরিয়েবলের মাধ্যমে নির্ধারিত"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "এনকোডিং প্রচেষ্টা"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "প্রচেষ্টা বেশি হলে একই গুণমানে ছোট ফাইল তৈরি হয়, তবে এনকোড করতে বেশি সময় লাগে। JPEG-এর ক্ষেত্রে এর কোনো প্রভাব নেই।"
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "উচ্চ"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "কম"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "সর্বোচ্চ"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "মাঝারি"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "কনফিগ ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "ঐচ্ছিক। ব্যবহারকারীর নাম ও পাসওয়ার্ড যে Apprise কনফিগারেশনের অন্তর্ভুক্ত। অ্যাডমিন লগইনের জন্য প্রয়োজন নেই।"
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "ঐচ্ছিক। Apprise API সার্ভারের পাসওয়ার্ড। এটি ব্যবহারকারীর নাম ছাড়াও ব্যবহার করা যায়।"
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "সংযোগ পরীক্ষা করে সংরক্ষণ করুন"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "ব্যবহারকারীরা নিজেদের সেটিংসে যে URL দেন, সেখানে নোটিফিকেশন পাঠানো Apprise API সার্ভারের সেটিংস"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Apprise সার্ভারের সাথে সংযোগ করা যায়নি, আপনার দেওয়া মানগুলো যাচাই করুন"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Apprise সার্ভারের সাথে সংযুক্ত হয়েছে"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "সময়সীমা"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "চেষ্টা বন্ধ করার আগে Apprise API সার্ভারের জন্য কত সেকেন্ড অপেক্ষা করা হবে"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API সার্ভারের ঠিকানা, যেমন http://apprise:8000 অথবা https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "ঐচ্ছিক। Apprise API সার্ভারের ব্যবহারকারীর নাম"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise নোটিফিকেশন চালু করুন"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "পাসকি লগইন"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "পাসকি লগইনের সেটিংস পরিচালনা করুন"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "বহিরাগত ডোমেইন URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "বহিরাগত লিংকের জন্য ব্যবহৃত URL, যেমন https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "স্টোরেজ টেমপ্লেটের সাহায্যে আপনি আপলোড করা অ্যাসেটের জন্য ডিস্কে নিজের মতো ফোল্ডার কাঠামো ঠিক করতে পারেন। এটি পরে যেকোনো সময় পরিবর্তন করা যায়।"
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "কাস্টম"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "টেমপ্লেট ভেরিয়েবল দিয়ে নিজের ফোল্ডার কাঠামো তৈরি করুন"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "ফাইলগুলো বছর, মাস ও দিনের ফোল্ডারে সাজান"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "কোনো টেমপ্লেট নয়"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "Immich ডিফল্টভাবে যে ফোল্ডার কাঠামো ব্যবহার করে সেটিই রাখুন"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "টেমপ্লেট ভেরিয়েবল"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "ওরফে"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "শেয়ার করা অ্যালবামে যুক্ত হলে Apprise নোটিফিকেশন পান"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "শেয়ার করা অ্যালবামে নতুন অ্যাসেট যুক্ত হলে Apprise নোটিফিকেশন পান"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise নোটিফিকেশন"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "যেখানে পাঠাবেন"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "আপনার নিজের Apprise URL অথবা আপনার অ্যাডমিনের তৈরি করা কোনো ট্যাগ। তালিকা থেকে একটি ট্যাগ বেছে নিন অথবা টাইপ করুন।"
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise নোটিফিকেশন চালু করুন"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "আপনার নোটিফিকেশন কোথায় পাঠানো হবে, যেমন discord://webhook_id/webhook_token."
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, =2 {#য়} =3 {#য়} =4 {#র্থ} =6 {#ষ্ঠ} =1 {#ম} =5 {#ম} =7 {#ম} =8 {#ম} =9 {#ম} =10 {#ম} other {#তম}} জন্মদিন"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "{name}-এর জন্মদিন"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "{name}-এর জন্মদিন · {age, plural, one {# বছর} other {# বছর}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "ফাইল ক্যাশ পরিষ্কার করতে ব্যর্থ হয়েছে"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "ফাইল ক্যাশ পরিষ্কার করা হয়েছে"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "ফেসিয়াল রিকগনিশন রিসেট করুন"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "ফেসিয়াল রিকগনিশন রিসেট করলে এই গ্রুপের সব ব্যবহারকারীর জন্য সব ব্যক্তি মুছে যাবে। আগে দেওয়া নাম ও জন্ম তারিখ হারিয়ে যাবে। আপনি কি নিশ্চিত যে আপনি চালিয়ে যেতে চান?"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "এই আইটেমগুলো Photos থেকে মুছে যাবে, কিন্তু Immich সার্ভারে থেকে যাবে। এগুলো ৩০ দিন “সম্প্রতি মুছে ফেলা” অংশে থাকবে।"
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "পাসকি মুছুন"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "আপনি কি নিশ্চিত যে আপনি এই পাসকিটি মুছে ফেলতে চান?"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "পাসকি সম্পাদনা করুন"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "ব্যক্তি সম্পাদনা করুন"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "ডেটাবেস ব্যাকআপ লোড করতে ব্যর্থ হয়েছে"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Apprise ট্যাগ লোড করা যায়নি"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "লুকানো"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "অ্যাসেটের মালিকদের লুকান"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "সর্বশেষ ব্যবহার"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "অক্ষাংশ, দ্রাঘিমাংশ"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "আপনার দেওয়া ঠিকানা “{from}” থেকে “{to}” ঠিকানায় রিডাইরেক্ট করা হয়েছে। আপনি কি এই নতুন URL-এ সংযোগ করতে চান?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "পাসকি দিয়ে লগইন করুন"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "ব্যাকআপ থেকে পুনরুদ্ধার করা হচ্ছে"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "আমরা সবচেয়ে সাম্প্রতিক ব্যাকআপ থেকে আপনার ডেটাবেস পুনরুদ্ধার করব। আপনি অন্য কোনো ব্যাকআপও বেছে নিতে পারেন।"
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "ব্যাকআপ লোড হচ্ছে…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "কোনো ডেটাবেস ব্যাকআপ নেই।"
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "অন্য ব্যাকআপ নির্বাচন করুন"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "ডেটাবেস ব্যাকআপ"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "আপনি কোথা থেকে পুনরুদ্ধার করতে চান?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "ব্যাকআপ আপলোড করুন"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "ব্যক্তিদের পরিচালনা করুন"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "অন্য ব্যবহারকারীদের {count, plural, =1 {এই ব্যক্তির} other {আপনার ব্যক্তিদের}} অ্যাক্সেস দিন, যাতে তারা আপনার পক্ষ থেকে তাদের দেখতে বা পরিচালনা করতে পারেন। এতে কোনো অ্যাসেট শেয়ার হয় না।"
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "অ্যাক্সেস পরিচালনা করুন"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "আপনার পাসকি পরিচালনা করুন"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {এই এলাকায় কোনো ছবি নেই} one {#টি ছবি} other {#টি ছবি}}"
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "বর্তমান"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "আসন্ন স্মৃতি দেখান"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "আসন্ন"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "আপনি কি নিশ্চিত যে আপনি নির্বাচিত {count}টি অ্যাসেটের ট্যাগ পরিবর্তন করতে চান?"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count}টি লক করা ফোল্ডারে যোগ করা হয়েছে, কিছু স্থানীয় কপি রেখে দেওয়া হয়েছে"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "নতুন পাসকি"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "ব্রাউজারে আপনার পাসকি সেট আপ করুন"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "কোনো ফিল্টার নেই"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "GPS নেই"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "আপনার ছবি ও ভিডিও অন্য ব্যবহারকারীদের সাথে শেয়ার করুন"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {পাসকি} other {পাসকি}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "এই ব্রাউজারে পাসকি সমর্থিত নয়"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Immich সার্ভারে নিবন্ধিত পাসকি"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "দ্রষ্টব্য: Immich সার্ভার থেকে পাসকি সরালে তা আপনার ডিভাইস থেকে সরে যায় না"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "ব্যক্তিদের ক্লাস্টার গ্রুপ"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "শুধু আমার জন্য পরিবর্তন করুন"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "শুধু আপনার ব্যবহারকারীর জন্য পরিবর্তন প্রয়োগ করতে এটি বেছে নিন"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "আপনার ক্লাস্টার গ্রুপের প্রত্যেক ব্যবহারকারীর ইতিমধ্যেই এই ব্যক্তির অ্যাক্সেস আছে।"
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "যাদের জন্য পরিবর্তন প্রয়োগ হবে"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "আপনি নাম বা জন্ম তারিখ পরিবর্তন করলে কাদের জন্য তা আপডেট হবে"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "শেয়ার করা অ্যাক্সেস আছে এমন সবাই"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "শুধু আমি"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "অ্যালবাম পিন করুন"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "পিন করা অ্যালবাম"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "প্রোডাক্ট কী Immich ডেভেলপমেন্টে সহায়তা করে এবং আপনাকে একটি সাপোর্টার ব্যাজ দেয়।"
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "প্রোডাক্ট কী-তে FUTO Backups অন্তর্ভুক্ত নয়।"
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "দ্রুত কোনো অ্যাসেটে রেটিং দিতে 1 থেকে 5 পর্যন্ত কী এবং রেটিং মুছতে 0 ব্যবহার করুন"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "স্ট্যাক থেকে অ্যাসেট সরানো হয়েছে"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "পাসকি সরানো হয়েছে: {name}"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "কিছু একটা ভুল হয়েছে, নিচের বোতাম দিয়ে স্থানীয় ডেটাবেস রিসেট করুন"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "ট্যাগ সংরক্ষণ করুন"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "নির্বাচিত অবস্থান"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "আপনিও শেয়ার করুন"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "সব ব্যক্তিকে শেয়ার করুন"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "{user}-কে আপনার সব ব্যক্তির অ্যাক্সেস দিন।"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "লগ শেয়ার করুন"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "যাদের অ্যাক্সেস দেবেন"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "আমার শেয়ার করা"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "যাদের সাথে শেয়ার করা হয়েছে"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "শেয়ার করা ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "ডিফল্টভাবে অ্যাসেট প্যানেল দেখান"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "এই এলাকার ছবি দেখান"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "স্ট্যাক তৈরি হয়েছে"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "এই ব্যবহারকারীর সাথে এই ব্যক্তিকে শেয়ার করা বন্ধ করুন"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} ব্যবহৃত"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Immich-এর অফিসিয়াল সাপোর্ট চ্যানেলে যোগাযোগ করার আগে অনুগ্রহ করে নিশ্চিত করুন যে আপনি Immich-এর <link>সর্বশেষ সংস্করণ</link> ব্যবহার করছেন।"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "ট্যাগ যোগ/সম্পাদনা করুন"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "ট্যাগের নাম"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "নির্বাচিত {total}টি অ্যাসেটের সবগুলোতে ট্যাগ আছে"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "নির্বাচিত {total}টির মধ্যে {count}টি অ্যাসেটে ট্যাগ আছে"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "স্ক্রলবার টানার সময় মাসে মাসে আটকে না গিয়ে একটানা স্ক্রল করুন"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "টাইমলাইনে মসৃণ স্ক্রলিং"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "অ্যাসেটের OCR এক্সট্র্যাকশন"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "একটি অ্যাসেটের OCR টেক্সট এক্সট্র্যাক্ট করা হলে ট্রিগার হয়"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "অ্যালবাম আনপিন করুন"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "আরও দেখুন"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "পাসকির জন্য অপেক্ষা করা হচ্ছে…"
+  }
+}

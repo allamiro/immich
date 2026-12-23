@@ -1,0 +1,134 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID da configuração"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Opcional. A configuração do Apprise à qual o nome de usuário e a senha pertencem. Não é necessária para login de administrador."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Opcional. Senha do servidor da API do Apprise. Pode ser usada sem um nome de usuário."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testar conexão e salvar"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Configurações do servidor da API do Apprise que envia notificações para os URLs que os usuários informam em suas próprias configurações"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Não foi possível conectar ao servidor do Apprise. Verifique seus valores"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Conectado ao servidor do Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Tempo limite"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Segundos de espera pelo servidor da API do Apprise antes de desistir"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Endereço do servidor da API do Apprise, por exemplo http://apprise:8000 ou https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opcional. Nome de usuário do servidor da API do Apprise"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Habilitar notificações do Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL do domínio externo"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL utilizada para links externos, por exemplo https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Receba uma notificação do Apprise quando você for adicionado a um álbum compartilhado"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Receba uma notificação do Apprise quando um álbum compartilhado tiver novas mídias"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Notificações do Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Enviar para"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Seus próprios URLs do Apprise ou um marcador configurado pelo administrador. Escolha um marcador na lista ou digite um."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Habilitar notificações do Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URLs do Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Para onde enviar suas notificações, por exemplo discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Não foi possível carregar os marcadores do Apprise"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Tem certeza de que deseja modificar os marcadores de {count} arquivos selecionados?"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fixar álbum"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Álbum fixado"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Salvar marcadores"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} em uso"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Adicionar/editar marcadores"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Presente em todos os {total} arquivos selecionados"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Presente em {count} de {total} arquivos selecionados"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Desafixar álbum"
+  }
+}

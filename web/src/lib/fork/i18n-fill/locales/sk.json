@@ -1,0 +1,10 @@
+{
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL externej domény"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL používaná pre externé odkazy, napr. https://photos.example.com"
+  }
+}

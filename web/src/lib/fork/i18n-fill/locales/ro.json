@@ -1,0 +1,150 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Această setare este stabilită printr-un fișier de configurare"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Această setare este stabilită prin variabila de mediu"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID configurație"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Opțional. Configurația Apprise căreia îi aparțin numele de utilizator și parola. Nu este necesară la autentificarea ca administrator."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Opțional. Parola pentru serverul API Apprise. Poate fi folosită fără nume de utilizator."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Testează conexiunea și salvează"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Setări pentru serverul API Apprise care trimite notificări către URL-urile introduse de utilizatori în propriile setări"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Conectarea la serverul Apprise a eșuat, verificați setările"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Conectat la serverul Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Timp limită"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Câte secunde se așteaptă serverul API Apprise înainte de a renunța"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adresa serverului API Apprise, de exemplu http://apprise:8000 sau https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opțional. Numele de utilizator pentru serverul API Apprise"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Activare notificări Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL-ul domeniului extern"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL utilizat pentru link-uri externe, de ex. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Primiți o notificare Apprise când sunteți adăugat la un album partajat"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Primiți o notificare Apprise când un album partajat are elemente noi"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Notificări Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Trimite la"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Propriile URL-uri Apprise sau o etichetă configurată de administrator. Alegeți o etichetă din listă sau scrieți una."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Activează notificările Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL-uri Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Unde se trimit notificările, de exemplu discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Etichetele Apprise nu au putut fi încărcate"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Ești sigur că vrei să modifici etichetele resurselor selectate ({count})?"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Configurați cheia de acces în browser"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fixează albumul"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Album fixat"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Salvează etichetele"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} utilizați"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Adaugă/editează etichete"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Etichetă prezentă pe toate resursele selectate ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Etichetă prezentă pe {count} din {total} resurse selectate"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Anulează fixarea albumului"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Se așteaptă cheia de acces…"
+  }
+}

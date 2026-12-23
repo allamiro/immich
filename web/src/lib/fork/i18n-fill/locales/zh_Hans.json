@@ -1,0 +1,150 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "此设置由配置文件指定"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "此设置由环境变量指定"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "配置ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "可选。用户名和密码所属的Apprise配置。以管理员身份登录时无需填写。"
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "可选。Apprise API服务器的密码。可以在没有用户名的情况下使用。"
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "测试连接并保存"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Apprise API服务器的设置，该服务器会将通知发送到用户在各自设置中填写的URL"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "无法连接到Apprise服务器，请检查您的配置信息"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "已连接到Apprise服务器"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "超时"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "放弃前等待Apprise API服务器的秒数"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API服务器的地址，例如 http://apprise:8000 或 https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "可选。Apprise API服务器的用户名"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "启用Apprise通知"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "外部域名URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "用于外部链接的URL，例如 https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "当您被添加到共享相册时，通过Apprise通知"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "当共享相册有新内容时，通过Apprise通知"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise通知"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "发送至"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "您自己的Apprise URL，或由管理员设置的标签。请从列表中选择标签或直接输入。"
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "启用Apprise通知"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "通知的发送目标，例如 discord://webhook_id/webhook_token。"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "无法加载Apprise标签"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "您确定要修改所选{count}个项目的标签吗？"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "请在浏览器中设置您的通行密钥"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "置顶相册"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "已置顶相册"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "保存标签"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "已用：{used}"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "添加/编辑标签"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "所选的{total}个项目均已添加此标签"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "所选的{total}个项目中有{count}个已添加此标签"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "取消置顶相册"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "正在等待通行密钥…"
+  }
+}

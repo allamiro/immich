@@ -1,0 +1,10 @@
+{
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL til eksternt domæne"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL, der bruges til eksterne links, f.eks. https://photos.example.com"
+  }
+}

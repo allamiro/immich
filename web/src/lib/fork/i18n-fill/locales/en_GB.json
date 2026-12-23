@@ -1,0 +1,134 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Config ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Optional. The Apprise configuration the username and password belong to. Not needed for an admin login."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Optional. Password for the Apprise API server. It can be used without a username."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Test connection and save"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Settings for the Apprise API server that sends notifications to the URLs users enter in their own settings"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Could not connect to the Apprise server, check your values"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Connected to the Apprise server"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Timeout"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Seconds to wait for the Apprise API server before giving up"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Address of the Apprise API server, for example http://apprise:8000 or https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Optional. Username for the Apprise API server"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Enable Apprise notifications"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "External domain URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL used for external links, e.g. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Receive an Apprise notification when you are added to a shared album"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Receive an Apprise notification when a shared album has new assets"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise notifications"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Send to"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Your own Apprise URLs, or a tag set up by your administrator. Pick a tag from the list or type one."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Enable Apprise notifications"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URLs"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Where to send your notifications, for example discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Unable to load Apprise tags"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Are you sure you want to modify tags for {count} selected assets?"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Pin album"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Pinned album"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Save tags"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} used"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Add/Edit tags"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Tagged on all {total} selected assets"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Tagged on {count} of {total} selected assets"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Unpin album"
+  }
+}
