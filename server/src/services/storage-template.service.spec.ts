@@ -25,6 +25,8 @@ describe(StorageTemplateService.name, () => {
 
     mocks.systemMetadata.get.mockResolvedValue({ storageTemplate: { enabled: true } });
 
+    mocks.move.getPathClaim.mockResolvedValue({ isCurrent: true, isShared: false });
+
     sut.onConfigInit({ newConfig: defaults });
   });
 

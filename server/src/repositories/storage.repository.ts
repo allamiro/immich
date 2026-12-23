@@ -49,6 +49,12 @@ export interface DiskUsage {
   total: number;
 }
 
+const ignoreMissingPath = (error: NodeJS.ErrnoException) => {
+  if (error.code !== 'ENOENT') {
+    throw error;
+  }
+};
+
 @Injectable()
 export class StorageRepository {
   constructor(private logger: LoggingRepository) {
@@ -187,7 +193,9 @@ export class StorageRepository {
     }
 
     const files = await fs.readdir(directory);
-    await Promise.all(files.map((file) => this.removeEmptyDirs(path.join(directory, file), true)));
+    await Promise.all(
+      files.map((file) => this.removeEmptyDirs(path.join(directory, file), true).catch(ignoreMissingPath)),
+    );
 
     if (!self) {
       return;
@@ -198,7 +206,7 @@ export class StorageRepository {
       try {
         await fs.rmdir(directory);
       } catch (error: Error | any) {
-        if (error.code !== 'ENOTEMPTY') {
+        if (error.code !== 'ENOTEMPTY' && error.code !== 'ENOENT') {
           this.logger.warn(`Attempted to remove directory, but failed: ${error}`);
         }
       }
