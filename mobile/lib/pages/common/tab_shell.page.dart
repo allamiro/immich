@@ -17,6 +17,7 @@ import 'package:immich_mobile/providers/infrastructure/readonly_mode.provider.da
 import 'package:immich_mobile/providers/search/search_input_focus.provider.dart';
 import 'package:immich_mobile/providers/tab.provider.dart';
 import 'package:immich_mobile/routing/router.dart';
+import 'package:immich_mobile/utils/window_layout.dart';
 
 @RoutePage()
 class TabShellPage extends ConsumerStatefulWidget {
@@ -29,7 +30,7 @@ class TabShellPage extends ConsumerStatefulWidget {
 class _TabShellPageState extends ConsumerState<TabShellPage> {
   @override
   Widget build(BuildContext context) {
-    final isScreenLandscape = context.orientation == Orientation.landscape;
+    final hasNavigationRail = usesNavigationRail(context.sizeData);
     final isReadonlyModeEnabled = ref.watch(readonlyModeProvider);
 
     final navigationDestinations = [
@@ -88,7 +89,7 @@ class _TabShellPageState extends ConsumerState<TabShellPage> {
           onPopInvokedWithResult: (didPop, _) => !didPop ? tabsRouter.setActiveIndex(0) : null,
           child: Scaffold(
             resizeToAvoidBottomInset: false,
-            body: isScreenLandscape
+            body: hasNavigationRail
                 ? Row(
                     children: [
                       navigationRail(tabsRouter),
@@ -168,9 +169,7 @@ class _BottomNavigationBarState extends ConsumerState<_BottomNavigationBar> {
 
   @override
   Widget build(BuildContext context) {
-    final isScreenLandscape = context.orientation == Orientation.landscape;
-
-    if (isScreenLandscape || hideNavigationBar) {
+    if (usesNavigationRail(context.sizeData) || hideNavigationBar) {
       return const SizedBox.shrink();
     }
 

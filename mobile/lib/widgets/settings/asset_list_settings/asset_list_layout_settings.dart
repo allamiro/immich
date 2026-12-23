@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/providers/app_settings.provider.dart';
 import 'package:immich_mobile/providers/infrastructure/settings.provider.dart';
+import 'package:immich_mobile/utils/window_layout.dart';
 import 'package:immich_ui/immich_ui.dart';
 
 class LayoutSettings extends HookConsumerWidget {
@@ -18,14 +20,19 @@ class LayoutSettings extends HookConsumerWidget {
       unawaited(ref.read(settingsProvider).write(.timelineTilesPerRow, tilesPerRow.value));
     });
 
+    final columnCount = timelineColumnCount(
+      perRow: tilesPerRow.value,
+      width: usesNavigationRail(context.sizeData) ? context.width - kNavigationRailExtent : context.width,
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SettingGroupTitle(title: context.t.asset_list_layout_sub_title, icon: Icons.view_module_outlined),
         SettingsSliderListTile(
           valueNotifier: tilesPerRow,
-          text: context.t.theme_setting_asset_list_tiles_per_row_title(count: tilesPerRow.value),
-          label: "${tilesPerRow.value}",
+          text: context.t.theme_setting_asset_list_tiles_per_row_title(count: columnCount),
+          label: "$columnCount",
           maxValue: 6,
           minValue: 2,
           noDivisons: 4,

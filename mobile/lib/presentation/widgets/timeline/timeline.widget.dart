@@ -28,6 +28,7 @@ import 'package:immich_mobile/providers/system_occlusions.provider.dart';
 import 'package:immich_mobile/providers/timeline/multiselect.provider.dart';
 import 'package:immich_mobile/routing/app_navigation_observer.dart';
 import 'package:immich_mobile/utils/debounce.dart';
+import 'package:immich_mobile/utils/window_layout.dart';
 import 'package:immich_mobile/widgets/common/immich_sliver_app_bar.dart';
 import 'package:immich_mobile/widgets/common/selection_sliver_app_bar.dart';
 
@@ -63,7 +64,7 @@ class Timeline extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final columnCount = ref.watch(appConfigProvider.select((config) => config.timeline.tilesPerRow));
+    final tilesPerRow = ref.watch(appConfigProvider.select((config) => config.timeline.tilesPerRow));
     final timelineService = ref.watch(timelineServiceProvider);
     return LayoutBuilder(
       builder: (_, constraints) {
@@ -76,7 +77,7 @@ class Timeline extends ConsumerWidget {
               TimelineArgs(
                 maxWidth: constraints.maxWidth,
                 maxHeight: constraints.maxHeight,
-                columnCount: columnCount,
+                columnCount: timelineColumnCount(perRow: tilesPerRow, width: constraints.maxWidth),
                 showStorageIndicator: showStorageIndicator,
                 withStack: withStack,
                 groupBy: groupBy,
