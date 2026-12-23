@@ -86,3 +86,17 @@ retry() {
     delay=$((delay * 2))
   done
 }
+
+tag_points_at() {
+  tag_actual=$(docker buildx imagetools inspect "$1" --format '{{json .Manifest}}' | jq -r .digest) || return 1
+  [[ "$tag_actual" == "$2" ]]
+}
+
+expect_tag_digest() {
+  local tag_actual=''
+  if ! RETRY_ATTEMPTS=${TAG_READ_ATTEMPTS:-7} retry tag_points_at "$1" "$2"; then
+    echo "::error::$1 points at ${tag_actual:-nothing readable}, expected $2."
+    return 1
+  fi
+  echo "$1 -> $2"
+}
