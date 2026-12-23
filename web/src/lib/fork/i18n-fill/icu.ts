@@ -131,24 +131,38 @@ const readMessage = (cursor: Cursor, shape: MessageShape, scope: Scope) => {
     const character = cursor.text[cursor.index];
     const next = cursor.text[cursor.index + 1] ?? '';
 
-    if (character === "'") {
-      skipQuoted(cursor, scope.insidePlural);
-    } else if (character === '{') {
-      readArgument(cursor, shape);
-    } else if (character === '}') {
-      if (scope.insideOption && !scope.tag) {
-        return;
+    switch (character) {
+      case "'": {
+        skipQuoted(cursor, scope.insidePlural);
+        break;
       }
-      fail(cursor, scope.tag ? `</${scope.tag}>` : 'no closing brace');
-    } else if (character === '<' && next === '/') {
-      if (scope.tag) {
-        return;
+      case '{': {
+        readArgument(cursor, shape);
+        break;
       }
-      fail(cursor, 'no closing tag');
-    } else if (character === '<' && startsTag(cursor)) {
-      readTag(cursor, shape, scope);
-    } else {
-      cursor.index++;
+      case '}': {
+        if (scope.insideOption && !scope.tag) {
+          return;
+        }
+        fail(cursor, scope.tag ? `</${scope.tag}>` : 'no closing brace');
+        break;
+      }
+      case '<': {
+        if (next === '/') {
+          if (scope.tag) {
+            return;
+          }
+          fail(cursor, 'no closing tag');
+        } else if (startsTag(cursor)) {
+          readTag(cursor, shape, scope);
+        } else {
+          cursor.index++;
+        }
+        break;
+      }
+      default: {
+        cursor.index++;
+      }
     }
   }
 };
