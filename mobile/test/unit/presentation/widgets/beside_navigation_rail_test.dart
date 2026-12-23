@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:immich_mobile/widgets/common/beside_navigation_rail.dart';
+import 'package:immich_mobile/presentation/widgets/sliver_app_bar/beside_navigation_rail.widget.dart';
 
 void main() {
   const cutouts = EdgeInsets.only(left: 52, top: 24, right: 40, bottom: 16);

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:immich_mobile/widgets/common/app_bar_logo.dart';
+import 'package:immich_mobile/presentation/widgets/sliver_app_bar/app_bar_logo.widget.dart';
 
 void main() {
   const horizontalMargin = 16.0;
