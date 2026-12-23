@@ -25,6 +25,7 @@ import { getUserConfigQuery } from '#lib/queries/config-user.query.ts';
 import { restoreAssetsMutation } from '#lib/queries/trash.query.ts';
 import { Route } from '#lib/route.ts';
 import { getMoveToAlbumAction } from '#lib/services/album-move.service.ts';
+import { isAlbumEditor } from '#lib/services/album.service.ts';
 import { showDeleteModal } from '#lib/stores/preferences.store.ts';
 import { SlideshowState, slideshowStore } from '#lib/stores/slideshow.store.ts';
 import type { LatLng } from '#lib/types.ts';
@@ -88,7 +89,6 @@ import { get } from 'svelte/store';
 export const getAssetBulkActions = ($t: MessageFormatter, album?: AlbumResponseDto) => {
   const assetIds = assetMultiSelectManager.assets.map((asset) => asset.id);
   const ownedAssets = assetMultiSelectManager.ownedAssets;
-  const isAlbumOwner = album?.albumUsers[0].user.id === authManager.user.id;
 
   const onAction = async (name: AssetJobName) => {
     await handleRunAssetJob({ name, assetIds: ownedAssets.map(({ id }) => id) });
@@ -179,7 +179,7 @@ export const getAssetBulkActions = ($t: MessageFormatter, album?: AlbumResponseD
     title: $t('remove_from_album'),
     icon: mdiImageRemoveOutline,
     shortcuts: [{ key: 'l', shift: true }],
-    $if: () => !!album && (isAlbumOwner || assetMultiSelectManager.isAllUserOwned),
+    $if: () => !!album && isAlbumEditor(album),
     onAction: () => handleBulkRemoveAssetsFromAlbum(assetIds, album!),
   };
 
@@ -263,7 +263,6 @@ export const getAssetActions = (
   const sharedLink = getSharedLink();
   const authUser = authManager.authenticated ? authManager.user : undefined;
   const isOwner = !!(authUser && authUser.id === asset.ownerId);
-  const isAlbumOwner = !!(authUser && authUser.id === album?.albumUsers.at(0)?.user.id);
   const userConfig = authUser ? readPreloadedQuery(getUserConfigQuery()) : undefined;
   const smartSearchEnabled = !!userConfig?.machineLearning.clip.enabled;
   const isLocked = asset.visibility === AssetVisibility.Locked;
@@ -357,7 +356,7 @@ export const getAssetActions = (
     title: $t('remove_from_album'),
     icon: mdiImageRemoveOutline,
     shortcuts: [{ key: 'l', shift: true }],
-    $if: () => !!album && (isOwner || isAlbumOwner),
+    $if: () => !!authUser && !!album && isAlbumEditor(album),
     onAction: () => handleRemoveAssetsFromAlbum([asset.id], album!),
   };
 
