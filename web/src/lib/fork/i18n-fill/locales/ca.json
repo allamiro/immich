@@ -1,0 +1,110 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ID de la configuració"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Opcional. La configuració d’Apprise a la qual pertanyen l’usuari i la contrasenya. No cal per a un inici de sessió d’administrador."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Opcional. Contrasenya del servidor de l’API d’Apprise. Es pot utilitzar sense nom d’usuari."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Prova la connexió i desa"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Configuració del servidor de l’API d’Apprise que envia les notificacions als URL que els usuaris introdueixen a la seva configuració"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "No s’ha pogut connectar amb el servidor d’Apprise, reviseu els valors introduïts"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "S’ha connectat amb el servidor d’Apprise"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Temps d’espera"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Segons que s’espera el servidor de l’API d’Apprise abans de desistir"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Adreça del servidor de l’API d’Apprise, per exemple http://apprise:8000 o https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Opcional. Nom d’usuari del servidor de l’API d’Apprise"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Activa les notificacions d’Apprise"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL del domini extern"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL utilitzat per als enllaços externs, p. ex. https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Rebeu una notificació d’Apprise quan us afegeixin a un àlbum compartit"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Rebeu una notificació d’Apprise quan un àlbum compartit tingui recursos nous"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Notificacions d’Apprise"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Envia a"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Els vostres URL d’Apprise o una etiqueta configurada per l’administrador. Trieu una etiqueta de la llista o escriviu-ne una."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Activa les notificacions d’Apprise"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "URL d’Apprise"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "On s’envien les notificacions, per exemple discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "No s’han pogut carregar les etiquetes d’Apprise"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Fixa l’àlbum"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Àlbum fixat"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Desfixa l’àlbum"
+  }
+}

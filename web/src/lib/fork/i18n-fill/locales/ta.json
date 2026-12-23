@@ -1,0 +1,1454 @@
+{
+  "add_to_album_item_count": {
+    "english": "0dbb5bc2",
+    "value": "ஆல்பத்தில் {count, plural, one {# உருப்படியைச்} other {# உருப்படிகளைச்}} சேர்க்கவும்"
+  },
+  "add_user": {
+    "english": "8ab2a15f",
+    "value": "பயனரைச் சேர்க்கவும்"
+  },
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "இந்த அமைப்பு உள்ளமைவுக் கோப்பு மூலம் அமைக்கப்பட்டுள்ளது"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "இந்த அமைப்பு சூழல் மாறி மூலம் அமைக்கப்பட்டுள்ளது"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "முயற்சி"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "அதிக முயற்சி அதே தரத்தில் சிறிய கோப்புகளை உருவாக்கும், ஆனால் குறியாக்கம் செய்ய அதிக நேரம் எடுக்கும். இது JPEG இல் எந்த விளைவையும் ஏற்படுத்தாது."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "அதிகம்"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "குறைவு"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "அதிகபட்சம்"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "நடுத்தரம்"
+  },
+  "admin.integrity_checks_checksum_files": {
+    "english": "6512e239",
+    "value": "சரிபார்ப்பு எண் கோப்புகள்"
+  },
+  "admin.integrity_checks_checksum_files_description": {
+    "english": "323a8e0b",
+    "value": "சரிபார்ப்பு எண் சோதனையை உள்ளமைக்கவும்"
+  },
+  "admin.integrity_checks_checksum_files_enable_description": {
+    "english": "049c8838",
+    "value": "சரிபார்ப்பு எண் சோதனையை இயக்கவும்"
+  },
+  "admin.integrity_checks_checksum_files_percentage_limit": {
+    "english": "9fe4a7da",
+    "value": "சதவீத வரம்பு"
+  },
+  "admin.integrity_checks_checksum_files_percentage_limit_description": {
+    "english": "1f7d1e97",
+    "value": "ஒவ்வொரு இடைவெளியிலும் சரிபார்ப்பு எண் சோதனை எவ்வளவு இயங்க வேண்டும் என்பதற்கான அதிகபட்ச சதவீதத்தை 0.01 முதல் 1 வரை உள்ளமைக்கவும்."
+  },
+  "admin.integrity_checks_checksum_files_time_limit": {
+    "english": "45d2d64f",
+    "value": "நேர வரம்பு"
+  },
+  "admin.integrity_checks_checksum_files_time_limit_description": {
+    "english": "d5afbe5b",
+    "value": "ஒவ்வொரு இடைவெளியிலும் சரிபார்ப்பு எண் சோதனை இயங்க வேண்டிய அதிகபட்ச கால அளவை உள்ளமைக்கவும். (ms)"
+  },
+  "admin.integrity_checks_missing_files": {
+    "english": "fe865750",
+    "value": "காணாமல் போன கோப்புகள்"
+  },
+  "admin.integrity_checks_missing_files_description": {
+    "english": "27571a33",
+    "value": "காணாமல் போன கோப்புகளுக்கான சோதனையின் இடைவெளியை உள்ளமைத்து, அதை இயக்கவும் அல்லது முடக்கவும்"
+  },
+  "admin.integrity_checks_missing_files_enable_description": {
+    "english": "88e72cb6",
+    "value": "காணாமல் போன கோப்புகளுக்கான சோதனையை இயக்கவும்"
+  },
+  "admin.integrity_checks_settings": {
+    "english": "e4f0967d",
+    "value": "ஒருமைப்பாடு சோதனைகள்"
+  },
+  "admin.integrity_checks_settings_description": {
+    "english": "77e56200",
+    "value": "ஒருமைப்பாடு சோதனைகளின் இடைவெளிகளை நிர்வகிக்கவும்"
+  },
+  "admin.integrity_checks_untracked_files": {
+    "english": "11f32e3f",
+    "value": "கண்காணிக்கப்படாத கோப்புகள்"
+  },
+  "admin.integrity_checks_untracked_files_description": {
+    "english": "b7e7ea08",
+    "value": "கண்காணிக்கப்படாத கோப்புகளுக்கான சோதனையின் இடைவெளியை உள்ளமைத்து, அதை இயக்கவும் அல்லது முடக்கவும்"
+  },
+  "admin.integrity_checks_untracked_files_enable_description": {
+    "english": "67ef716d",
+    "value": "கண்காணிக்கப்படாத கோப்புகளுக்கான சோதனையை இயக்கவும்"
+  },
+  "admin.maintenance_integrity_checksum_mismatch_refresh_job": {
+    "english": "8460f7ca",
+    "value": "சரிபார்ப்பு எண் பொருந்தாமை அறிக்கைகளைப் புதுப்பிக்கவும்"
+  },
+  "admin.maintenance_integrity_missing_file": {
+    "english": "a441c8f0",
+    "value": "காணாமல் போன கோப்புகள்"
+  },
+  "admin.maintenance_integrity_missing_file_description": {
+    "english": "3d79a307",
+    "value": "Immich தனது தரவுத்தளத்தில் கண்காணித்தாலும் கோப்பு முறைமையில் இல்லாத கோப்புகள்."
+  },
+  "admin.maintenance_integrity_missing_file_job": {
+    "english": "32ae454f",
+    "value": "காணாமல் போன கோப்புகளைச் சரிபார்க்கவும்"
+  },
+  "admin.maintenance_integrity_missing_file_refresh_job": {
+    "english": "6cad6cc5",
+    "value": "காணாமல் போன கோப்பு அறிக்கைகளைப் புதுப்பிக்கவும்"
+  },
+  "admin.maintenance_integrity_report": {
+    "english": "c399f916",
+    "value": "ஒருமைப்பாடு அறிக்கை"
+  },
+  "admin.maintenance_integrity_untracked_file": {
+    "english": "a0dc53df",
+    "value": "கண்காணிக்கப்படாத கோப்புகள்"
+  },
+  "admin.maintenance_integrity_untracked_file_description": {
+    "english": "4c1a098d",
+    "value": "Immich கோப்பகங்களில் உள்ள, ஆனால் Immich இடம் எந்தப் பதிவும் இல்லாத கோப்புகள்."
+  },
+  "admin.maintenance_integrity_untracked_file_job": {
+    "english": "a8725394",
+    "value": "கண்காணிக்கப்படாத கோப்புகளைச் சரிபார்க்கவும்"
+  },
+  "admin.maintenance_integrity_untracked_file_refresh_job": {
+    "english": "ffebfb54",
+    "value": "கண்காணிக்கப்படாத கோப்பு அறிக்கைகளைப் புதுப்பிக்கவும்"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "உள்ளமைவு ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "கட்டாயமில்லை. பயனர்பெயரும் கடவுச்சொல்லும் சேர்ந்த Apprise உள்ளமைவு. நிர்வாகி உள்நுழைவுக்கு இது தேவையில்லை."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "கட்டாயமில்லை. Apprise பநிஇ சேவையகத்திற்கான கடவுச்சொல். பயனர்பெயர் இல்லாமலும் இதைப் பயன்படுத்தலாம்."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "இணைப்பைச் சோதித்துச் சேமிக்கவும்"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "பயனர்கள் தங்கள் அமைப்புகளில் உள்ளிடும் URL களுக்கு அறிவிப்புகளை அனுப்பும் Apprise பநிஇ சேவையகத்திற்கான அமைப்புகள்"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Apprise சேவையகத்துடன் இணைக்க முடியவில்லை, உங்கள் மதிப்புகளைச் சரிபார்க்கவும்"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Apprise சேவையகத்துடன் இணைக்கப்பட்டது"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "காத்திருப்பு நேரம்"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "முயற்சியைக் கைவிடும் முன் Apprise பநிஇ சேவையகத்திற்காகக் காத்திருக்க வேண்டிய விநாடிகள்"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise பநிஇ சேவையகத்தின் முகவரி, எடுத்துக்காட்டாக http://apprise:8000 அல்லது https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "கட்டாயமில்லை. Apprise பநிஇ சேவையகத்திற்கான பயனர்பெயர்"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise அறிவிப்புகளை இயக்கவும்"
+  },
+  "admin.oauth_account_management_url": {
+    "english": "c8f308a6",
+    "value": "கணக்கு மேலாண்மை URL"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "பயனர் தனது அமைப்புகளை அல்லது சுயவிவரத்தை நிர்வகிக்கக்கூடிய, வெளிப்புற அடையாள வழங்குநரில் உள்ள இடம்."
+  },
+  "admin.oauth_end_session_url_description": {
+    "english": "5bf16cda",
+    "value": "பயனர் வெளியேறும்போது அவரை இந்த URI க்குத் திருப்பிவிடவும்."
+  },
+  "admin.oauth_prompt_description": {
+    "english": "db9c54ae",
+    "value": "Prompt அளவுரு (எ.கா. select_account, login, consent)"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "கூடுதல் டொமைன்கள்"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "கூடுதல், நம்பகமான டொமைன்கள் (தொடர்புடைய மூலக் கோரிக்கைகள்). கடவுச்சாவி டொமைனையும் அணுக முடிந்தால் மட்டுமே இவை செயல்படும்."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "கடவுச்சாவி டொமைன்"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "கடவுச்சாவிகளுக்குப் பயன்படுத்தப்படும் டொமைன் (relying party). origin தலைப்பிலிருந்து கண்டறிய காலியாக விடவும். இந்த மதிப்பை மாற்றினால், ஏற்கனவே உள்ள கடவுச்சாவிகள் இனி செயல்படாது."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "கடவுச்சாவி மூலம் உள்நுழையவும்"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "கடவுச்சாவி உள்நுழைவு"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "கடவுச்சாவி உள்நுழைவு அமைப்புகளை நிர்வகிக்கவும்"
+  },
+  "admin.release_channel_release_candidate": {
+    "english": "647becfb",
+    "value": "வெளியீட்டு முன்பதிப்பு"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "வெளிப்புற டொமைன் URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "வெளிப்புற இணைப்புகளுக்குப் பயன்படுத்தப்படும் URL, எ.கா. https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "நீங்கள் பதிவேற்றிய சொத்துக்களுக்கு வட்டில் தனிப்பயன் கோப்புறை அமைப்பை வரையறுக்க சேமிப்பக வார்ப்புருக்கள் உதவுகின்றன. இதைப் பின்னர் எப்போது வேண்டுமானாலும் மாற்றலாம்."
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "தனிப்பயன்"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "வார்ப்புரு மாறிகளைக் கொண்டு உங்கள் சொந்தக் கோப்புறை அமைப்பை உருவாக்கவும்"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "கோப்புகளை ஆண்டு, மாதம், நாள் கோப்புறைகளாக வரிசைப்படுத்தவும்"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "வார்ப்புரு இல்லை"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "Immich இயல்பாகப் பயன்படுத்தும் கோப்புறை அமைப்பை வைத்திருக்கவும்"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "வார்ப்புரு மாறிகள்"
+  },
+  "admin.transcoding_realtime": {
+    "english": "33e0a009",
+    "value": "நிகழ்நேர டிரான்ஸ்கோடிங் [பரிசோதனை]"
+  },
+  "admin.transcoding_realtime_enabled": {
+    "english": "75b6d514",
+    "value": "நிகழ்நேர டிரான்ஸ்கோடிங்கை இயக்கவும்"
+  },
+  "admin.transcoding_realtime_enabled_description": {
+    "english": "261c2de4",
+    "value": "முடக்கப்பட்டிருந்தால், புதிய நிகழ்நேர டிரான்ஸ்கோடிங் அமர்வுகளைத் தொடங்க சேவையகம் மறுக்கும்."
+  },
+  "admin.transcoding_realtime_resolutions": {
+    "english": "335f2254",
+    "value": "தெளிவுத்திறன்கள்"
+  },
+  "admin.transcoding_realtime_resolutions_description": {
+    "english": "0ddaf8e5",
+    "value": "நிகழ்நேர டிரான்ஸ்கோடிங்கிற்கு வழங்கப்படும் தெளிவுத்திறன்கள். சேவையகத்தால் போதுமான வேகத்தில் டிரான்ஸ்கோட் செய்ய முடியாவிட்டால், அதிக தெளிவுத்திறன்கள் பிளேபேக் சிக்கல்களை ஏற்படுத்தலாம்."
+  },
+  "admin.transcoding_realtime_video_codecs": {
+    "english": "79025edf",
+    "value": "வீடியோ கோடெக்குகள்"
+  },
+  "admin.transcoding_realtime_video_codecs_description": {
+    "english": "a6165baa",
+    "value": "நிகழ்நேர டிரான்ஸ்கோடிங்கிற்கு வழங்கப்படும் வீடியோ கோடெக்குகள். பிளேபேக்கின் போது சாதனங்கள் தாங்கள் ஆதரிக்கும் சிறந்த விருப்பத்தைத் தேர்ந்தெடுக்கும். AV1, HEVC ஐ விட திறமையானது; HEVC, H.264 ஐ விட திறமையானது. வன்பொருள் முடுக்கத்தைப் பயன்படுத்தும்போது, முடுக்கியால் குறியாக்கம் செய்யக்கூடிய கோடெக்குகளை மட்டும் தேர்ந்தெடுக்கவும். மென்பொருள் டிரான்ஸ்கோடிங்கைப் பயன்படுத்தும்போது, H.264, AV1 ஐ விட வேகமானது என்பதையும், AV1, HEVC ஐ விட வேகமானது என்பதையும் கவனிக்கவும்."
+  },
+  "admin.version_check_channel": {
+    "english": "6a7f174d",
+    "value": "வெளியீட்டு சேனல்"
+  },
+  "admin.version_check_channel_description": {
+    "english": "f6053f1a",
+    "value": "எந்த வெளியீட்டு சேனலின் பதிப்பு அறிவிப்புகளைப் பெற விரும்புகிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்"
+  },
+  "advanced_filters": {
+    "english": "e93832e0",
+    "value": "மேம்பட்ட வடிப்பான்கள்"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "வேறு பெயர்கள்:"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "பகிரப்பட்ட ஆல்பத்தில் நீங்கள் சேர்க்கப்படும்போது Apprise அறிவிப்பைப் பெறுங்கள்"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "பகிரப்பட்ட ஆல்பத்தில் புதிய சொத்துக்கள் இருக்கும்போது Apprise அறிவிப்பைப் பெறுங்கள்"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise அறிவிப்புகள்"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "இதற்கு அனுப்பவும்"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "உங்கள் சொந்த Apprise URL கள் அல்லது உங்கள் நிர்வாகி அமைத்த குறிச்சொல். பட்டியலிலிருந்து ஒரு குறிச்சொல்லைத் தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு செய்யவும்."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise அறிவிப்புகளை இயக்கவும்"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL கள்"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "உங்கள் அறிவிப்புகளை எங்கு அனுப்ப வேண்டும், எடுத்துக்காட்டாக discord://webhook_id/webhook_token."
+  },
+  "asset_day_count": {
+    "english": "7b4191f9",
+    "value": "{date}: {count, plural, one {# சொத்து} other {# சொத்துக்கள்}}"
+  },
+  "assets_added_to_album_partial_count": {
+    "english": "c1f87f7c",
+    "value": "{totalCount} {totalCount, plural, one {சொத்தில்} other {சொத்துக்களில்}} {successCount} ஆல்பத்தில் சேர்க்கப்பட்டது"
+  },
+  "battery_optimization_backup_reliability": {
+    "english": "72018bb9",
+    "value": "பேட்டரி மேம்படுத்தல்களை முடக்குவது பின்னணி காப்புப்பிரதியின் நம்பகத்தன்மையை மேம்படுத்தலாம்"
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#வது}} பிறந்தநாள்"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "{name} இன் பிறந்தநாள்"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "{name} இன் பிறந்தநாள் · {age, plural, one {# வயது} other {# வயது}}"
+  },
+  "browse_templates": {
+    "english": "c099f908",
+    "value": "வார்ப்புருக்களை உலாவவும்"
+  },
+  "change": {
+    "english": "a1de2fdd",
+    "value": "மாற்றவும்"
+  },
+  "choose": {
+    "english": "73c66160",
+    "value": "தேர்வு செய்யவும்"
+  },
+  "clear_failed_count": {
+    "english": "c9646fc1",
+    "value": "தோல்வியுற்றவற்றை அழிக்கவும் ({count})"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "கோப்பு தற்காலிக சேமிப்பை அழிக்க முடியவில்லை"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "கோப்பு தற்காலிக சேமிப்பு அழிக்கப்பட்டது"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "குழுவில் உள்ள அனைவரின் புகைப்படங்களிலும் நபர்கள் அடையாளம் காணப்படுகிறார்கள்"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "முக அங்கீகாரத்தை மீட்டமைக்கவும்"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "முக அங்கீகாரத்தை மீட்டமைத்தால், இந்தக் குழுவில் உள்ள அனைத்து பயனர்களுக்கும் எல்லா நபர்களும் நீக்கப்படுவார்கள். ஏற்கனவே அமைத்த பெயர்களும் பிறந்த தேதிகளும் இழக்கப்படும். நிச்சயமாகத் தொடர விரும்புகிறீர்களா?"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "இந்த கிளஸ்டர் குழுவில் சேர நீங்கள் அழைக்கப்பட்டுள்ளீர்கள்."
+  },
+  "configuration": {
+    "english": "1a5ee459",
+    "value": "உள்ளமைவு"
+  },
+  "control_bottom_app_bar_add_tags": {
+    "english": "6f256525",
+    "value": "குறிச்சொற்களைச் சேர்க்கவும்"
+  },
+  "copy_json": {
+    "english": "e595bc8e",
+    "value": "JSON ஐ நகலெடுக்கவும்"
+  },
+  "create_person": {
+    "english": "2b3b3e0a",
+    "value": "நபரை உருவாக்கவும்"
+  },
+  "create_person_subtitle": {
+    "english": "a84a3e32",
+    "value": "புதிய நபரை உருவாக்கி குறியிட, தேர்ந்தெடுத்த முகத்திற்குப் பெயரைச் சேர்க்கவும்"
+  },
+  "crop_aspect_ratio_square": {
+    "english": "fac98c66",
+    "value": "சதுரம்"
+  },
+  "date_of_birth": {
+    "english": "96156047",
+    "value": "பிறந்த தேதி"
+  },
+  "date_time_original": {
+    "english": "ef9e70f6",
+    "value": "அசல் தேதி/நேரம்"
+  },
+  "decline": {
+    "english": "58eaef39",
+    "value": "நிராகரிக்கவும்"
+  },
+  "default_quality_subtitle": {
+    "english": "a351f35e",
+    "value": "பகிர் என்பதைத் தட்டும்போது பயன்படுத்தப்படும் தரம். ஒவ்வொரு முறையும் தேர்வு செய்ய பகிர் பொத்தானை நீண்ட நேரம் அழுத்தவும்."
+  },
+  "default_share_quality": {
+    "english": "c552b298",
+    "value": "இயல்புநிலை பகிர்வு தரம்"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "இந்த உருப்படிகள் Photos இலிருந்து நீக்கப்படும், ஆனால் Immich சேவையகத்தில் தொடர்ந்து கிடைக்கும். அவை 30 நாட்களுக்கு சமீபத்தில் நீக்கப்பட்டவை பகுதியில் இருக்கும்."
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "கடவுச்சாவியை நீக்கு"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "இந்த கடவுச்சாவியை நீக்க விரும்புகிறீர்களா?"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "காப்பகம் {filename} பதிவிறக்கப்படுகிறது (தோராயமாக {size})"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "{filename} பதிவிறக்கப்படுகிறது"
+  },
+  "drag_to_reorder": {
+    "english": "fce503d3",
+    "value": "வரிசையை மாற்ற இழுக்கவும்"
+  },
+  "duplicate": {
+    "english": "fc330336",
+    "value": "நகலெடு"
+  },
+  "duplicate_workflow": {
+    "english": "1a264023",
+    "value": "பணிப்பாய்வை நகலெடு"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "கடவுச்சாவியைத் திருத்து"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "நபரைத் திருத்து"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "தரவுத்தள காப்புப்பிரதிகளை ஏற்ற முடியவில்லை"
+  },
+  "errors.failed_to_tag_assets": {
+    "english": "5b81e1be",
+    "value": "சொத்துக்களைக் குறியிட முடியவில்லை"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "கிளஸ்டர் குழுவிலிருந்து வெளியேற முடியவில்லை"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Apprise குறிச்சொற்களை ஏற்ற முடியவில்லை"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "கிளஸ்டர் குழுவை ஏற்ற முடியவில்லை"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "வரைபடத்தை ஏற்ற முடியவில்லை"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "வரைபடம் சரியாகச் செயல்பட WebGL தேவை."
+  },
+  "exposure_time": {
+    "english": "3cd52c59",
+    "value": "வெளிப்பாடு நேரம்"
+  },
+  "f_number": {
+    "english": "d4471eed",
+    "value": "F-எண்"
+  },
+  "failed_to_delete_file": {
+    "english": "b1bdce12",
+    "value": "கோப்பை நீக்க முடியவில்லை"
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "இதன்படி வடிகட்டவும்"
+  },
+  "focal_length": {
+    "english": "ae7c52ce",
+    "value": "குவிய நீளம்"
+  },
+  "full_path_or_folder": {
+    "english": "f5ec4514",
+    "value": "முழு பாதை அல்லது கோப்புறை"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "மறைக்கப்பட்டது"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "சொத்து உரிமையாளர்களை மறைக்கவும்"
+  },
+  "integrity_checks": {
+    "english": "9edd1c5d",
+    "value": "ஒருமைப்பாடு சோதனைகள்"
+  },
+  "iso": {
+    "english": "dfe3f42e",
+    "value": "ISO"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "கடைசியாகப் பயன்படுத்தியது"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "அட்சரேகை, தீர்க்கரேகை"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "குழுவிலிருந்து வெளியேறு"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "குழுவில் உள்ள அனைவரின் புகைப்படங்களிலும் நபர்கள் இனி அடையாளம் காணப்பட மாட்டார்கள். நிச்சயமாகத் தொடர விரும்புகிறீர்களா?"
+  },
+  "less": {
+    "english": "a197a3d8",
+    "value": "குறைவு"
+  },
+  "light_theme": {
+    "english": "11da010b",
+    "value": "ஒளி கருப்பொருளுக்கு மாறவும்"
+  },
+  "link": {
+    "english": "8e08e589",
+    "value": "இணைப்பு"
+  },
+  "link_to_docs": {
+    "english": "d3587e62",
+    "value": "மேலும் தகவலுக்கு, <link>ஆவணத்தைப்</link> பார்க்கவும்."
+  },
+  "live": {
+    "english": "881c63cf",
+    "value": "லைவ்"
+  },
+  "load_more": {
+    "english": "aba8e45e",
+    "value": "மேலும் ஏற்றவும்"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "நீங்கள் உள்ளிட்ட முகவரி \"{from}\", \"{to}\" க்குத் திருப்பிவிடப்பட்டது. இந்தப் புதிய URL உடன் இணைக்க விரும்புகிறீர்களா?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "கடவுச்சாவி மூலம் உள்நுழையவும்"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "காப்புப்பிரதியிலிருந்து மீட்டமைக்கிறது"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "மிகச் சமீபத்திய காப்புப்பிரதியிலிருந்து உங்கள் தரவுத்தளத்தை மீட்டமைப்போம். நீங்கள் வேறொன்றையும் தேர்ந்தெடுக்கலாம்."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "காப்புப்பிரதிகளை ஏற்றுகிறது…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "தரவுத்தள காப்புப்பிரதிகள் எதுவும் இல்லை."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "வேறொரு காப்புப்பிரதியைத் தேர்ந்தெடுக்கவும்"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "தரவுத்தள காப்புப்பிரதி"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "எங்கிருந்து மீட்டமைக்க விரும்புகிறீர்கள்?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "காப்புப்பிரதியைப் பதிவேற்றவும்"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "OAuth கணக்கை நிர்வகிக்கவும்"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "நபர்களை நிர்வகிக்கவும்"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "உங்கள் சார்பாக {count, plural, one {இந்த நபரைப்} other {உங்கள் நபர்களைப்}} பார்க்க அல்லது நிர்வகிக்க மற்ற பயனர்களுக்கு அணுகல் வழங்கவும். இந்தச் செயல் எந்தச் சொத்தையும் பகிராது."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "அணுகலை நிர்வகிக்கவும்"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "மற்ற பயனர்களுடனான பகிர்வை நிர்வகிக்கவும்"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "உங்கள் கடவுச்சாவிகளை நிர்வகிக்கவும்"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {இந்தப் பகுதியில் புகைப்படங்கள் இல்லை} one {# புகைப்படம்} other {# புகைப்படங்கள்}}"
+  },
+  "map_marker_for_image": {
+    "english": "3e4f8fb4",
+    "value": "{city}, {country} இல் எடுக்கப்பட்ட படத்திற்கான வரைபடக் குறிப்பான்"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "ஊடகம்"
+  },
+  "media_chrome.auto": {
+    "english": "126befb6",
+    "value": "தானியங்கு"
+  },
+  "media_chrome.captions": {
+    "english": "6ae821c2",
+    "value": "வசனங்கள்"
+  },
+  "media_chrome.captions_off": {
+    "english": "0dc6b4aa",
+    "value": "முடக்கம்"
+  },
+  "media_chrome.closed_captions": {
+    "english": "92a3e2f4",
+    "value": "மூடிய வசனங்கள்"
+  },
+  "media_chrome.decode_error": {
+    "english": "690e0569",
+    "value": "டிகோட் பிழை"
+  },
+  "media_chrome.disable_captions": {
+    "english": "90a63d9e",
+    "value": "வசனங்களை முடக்கவும்"
+  },
+  "media_chrome.enable_captions": {
+    "english": "311c6665",
+    "value": "வசனங்களை இயக்கவும்"
+  },
+  "media_chrome.enter_fullscreen_mode": {
+    "english": "de7179d1",
+    "value": "முழுத்திரை பயன்முறைக்குச் செல்லவும்"
+  },
+  "media_chrome.exit_fullscreen_mode": {
+    "english": "be7748d9",
+    "value": "முழுத்திரை பயன்முறையிலிருந்து வெளியேறவும்"
+  },
+  "media_chrome.loop": {
+    "english": "6095fd8b",
+    "value": "லூப்"
+  },
+  "media_chrome.media_error_description": {
+    "english": "66c4b567",
+    "value": "ஊடகப் பிழையால் பிளேபேக் நிறுத்தப்பட்டது. ஊடகம் சிதைந்திருக்கலாம் அல்லது உங்கள் உலாவி இந்த வடிவத்தை ஆதரிக்காமல் இருக்கலாம்."
+  },
+  "media_chrome.media_loading": {
+    "english": "1226ef0b",
+    "value": "ஊடகம் ஏற்றப்படுகிறது"
+  },
+  "media_chrome.mute": {
+    "english": "3f609f74",
+    "value": "ஒலியை முடக்கவும்"
+  },
+  "media_chrome.network_error": {
+    "english": "a6af608f",
+    "value": "பிணையப் பிழை"
+  },
+  "media_chrome.network_error_description": {
+    "english": "5775ff1d",
+    "value": "பிணையப் பிழையால் ஊடகப் பதிவிறக்கம் தோல்வியடைந்தது."
+  },
+  "media_chrome.not_supported_error": {
+    "english": "4995e7f7",
+    "value": "மூலம் ஆதரிக்கப்படவில்லை"
+  },
+  "media_chrome.playback_rate": {
+    "english": "a1eb80b6",
+    "value": "பிளேபேக் வேகம்"
+  },
+  "media_chrome.playback_rate_current": {
+    "english": "250e9953",
+    "value": "தற்போதைய பிளேபேக் வேகம்"
+  },
+  "media_chrome.playback_rate_value": {
+    "english": "57640c93",
+    "value": "பிளேபேக் வேகம் {playbackRate}"
+  },
+  "media_chrome.playback_time": {
+    "english": "bf0c0ea5",
+    "value": "பிளேபேக் நேரம்"
+  },
+  "media_chrome.quality": {
+    "english": "cb7fbec6",
+    "value": "தரம்"
+  },
+  "media_chrome.second": {
+    "english": "abf8d4dd",
+    "value": "விநாடி"
+  },
+  "media_chrome.seconds": {
+    "english": "66b6cdea",
+    "value": "விநாடிகள்"
+  },
+  "media_chrome.time_value_of_total_time": {
+    "english": "f6c296a1",
+    "value": "{totalTime} இல் {currentTime}"
+  },
+  "media_chrome.time_value_remaining": {
+    "english": "95654ab6",
+    "value": "{time} மீதமுள்ளது"
+  },
+  "media_chrome.unmute": {
+    "english": "bb6972bb",
+    "value": "ஒலியை இயக்கவும்"
+  },
+  "media_chrome.unsupported_error_description": {
+    "english": "98419410",
+    "value": "ஆதரிக்கப்படாத பிழை ஏற்பட்டது. சேவையகம் அல்லது பிணையம் தோல்வியடைந்தது, அல்லது உங்கள் உலாவி இந்த வடிவத்தை ஆதரிக்கவில்லை."
+  },
+  "media_chrome.video_not_loaded_unknown_time": {
+    "english": "f569e05d",
+    "value": "வீடியோ ஏற்றப்படவில்லை, நேரம் தெரியவில்லை."
+  },
+  "media_chrome.video_player": {
+    "english": "5ccb2879",
+    "value": "வீடியோ பிளேயர்"
+  },
+  "media_chrome.volume": {
+    "english": "2ee0698f",
+    "value": "ஒலியளவு"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "உங்கள் நூலகத்திலிருந்து புகைப்படங்கள் அல்லது வீடியோக்களை மட்டும் காட்டவும்."
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "தற்போதையவை"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "வரவிருக்கும் நினைவுகளைக் காட்டு"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "வரவிருப்பவை"
+  },
+  "minFaces": {
+    "english": "1a46338d",
+    "value": "குறைந்தபட்ச முகங்கள்"
+  },
+  "minFaces_description": {
+    "english": "789b840c",
+    "value": "ஒரு நபர் காட்டப்படுவதற்குத் தேவையான, அடையாளம் காணப்பட்ட முகங்களின் குறைந்தபட்ச எண்ணிக்கை"
+  },
+  "modify_date": {
+    "english": "43d57615",
+    "value": "மாற்றிய தேதி"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "தேர்ந்தெடுத்த {count} சொத்துக்களின் குறிச்சொற்களை மாற்ற விரும்புகிறீர்களா?"
+  },
+  "motion": {
+    "english": "aad07647",
+    "value": "இயக்கம்"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "பூட்டிய கோப்புறையில் {count} சேர்க்கப்பட்டது, சில உள்ளக நகல்கள் வைத்திருக்கப்பட்டன"
+  },
+  "my_immich_description": {
+    "english": "dcdb034e",
+    "value": "தற்போதைய பக்கத்தை My Immich இணைப்பாக நகலெடுக்கவும்"
+  },
+  "my_immich_title": {
+    "english": "a78a2c62",
+    "value": "My Immich இணைப்பு"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# நபர்} other {# பேர்}}"
+  },
+  "new_feature": {
+    "english": "45f7e2c7",
+    "value": "புதிய அம்சம்"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "புதிய கடவுச்சாவி"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "உலாவியில் உங்கள் கடவுச்சாவியை அமைக்கவும்"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "வடிப்பான் இல்லை"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "GPS இல்லை"
+  },
+  "no_steps": {
+    "english": "b84a6bf1",
+    "value": "இன்னும் படிகள் எதுவும் சேர்க்கப்படவில்லை"
+  },
+  "not_set": {
+    "english": "d7958fc6",
+    "value": "அமைக்கப்படவில்லை"
+  },
+  "notification_backup_reliability": {
+    "english": "3eec76a5",
+    "value": "பின்னணி காப்புப்பிரதியின் நம்பகத்தன்மையை மேம்படுத்த அறிவிப்புகளை இயக்கவும்"
+  },
+  "notification_enabled_list_tile_content": {
+    "english": "3766f969",
+    "value": "பின்னணி காப்புப்பிரதிக்கு Immich அறிவிப்புகளைப் பயன்படுத்துகிறது. உங்கள் சாதன அமைப்புகளில் அவற்றை நிர்வகிக்கவும்."
+  },
+  "notification_enabled_list_tile_open_button": {
+    "english": "1336b4d6",
+    "value": "அமைப்புகளைத் திற"
+  },
+  "notification_enabled_list_tile_title": {
+    "english": "760aaee6",
+    "value": "அறிவிப்புகள் இயக்கப்பட்டுள்ளன"
+  },
+  "ocr_body": {
+    "english": "f8bd0e05",
+    "value": "உங்கள் புகைப்படங்களில் உள்ள உரையை Immich இப்போது படிக்கிறது, எனவே அவற்றில் உள்ள சொற்களைக் கொண்டு அவற்றைத் தேடலாம்."
+  },
+  "ocr_title": {
+    "english": "852395bb",
+    "value": "உங்கள் புகைப்படங்களில் உரையைத் தேடுங்கள்"
+  },
+  "open_in_immich_body": {
+    "english": "7fc478eb",
+    "value": "மற்ற பயன்பாடுகளிலிருந்து நேரடியாகப் புகைப்படங்களைத் திறக்க, ஆண்ட்ராய்டில் Immich ஐ உங்கள் கேலரியாக அமைக்கவும்."
+  },
+  "open_in_immich_title": {
+    "english": "a900886c",
+    "value": "புகைப்படங்களை Immich இல் திறக்கவும்"
+  },
+  "orientation": {
+    "english": "c551d9c1",
+    "value": "நோக்குநிலை"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "உங்கள் புகைப்படங்களையும் வீடியோக்களையும் மற்ற பயனர்களுடன் பகிரவும்"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {கடவுச்சாவி} other {கடவுச்சாவிகள்}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "இந்த உலாவி கடவுச்சாவிகளை ஆதரிக்கவில்லை"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Immich சேவையகத்தில் பதிவுசெய்யப்பட்ட கடவுச்சாவிகள்"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "குறிப்பு: Immich சேவையகத்திலிருந்து கடவுச்சாவியை அகற்றினால், அது உங்கள் சாதனத்திலிருந்து அகற்றப்படாது"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "நபர்கள் கிளஸ்டர் குழு"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# நபர்} other {# பேர்}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "ஒன்று அல்லது அதற்கு மேற்பட்ட நபர்களைத் தேர்ந்தெடுத்து, அவர்கள் இடம்பெறும் புகைப்படங்களைக் கண்டறியவும்."
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "எனக்கு மட்டும் மாற்றவும்"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "உங்கள் பயனருக்கு மட்டும் மாற்றங்களைப் பயன்படுத்த இதைத் தேர்வுசெய்யவும்"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "உங்கள் கிளஸ்டர் குழுவில் உள்ள ஒவ்வொரு பயனருக்கும் ஏற்கனவே இந்த நபருக்கான அணுகல் உள்ளது."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "மாற்றங்களை யாருக்குப் பயன்படுத்துவது"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "பெயரையோ பிறந்த தேதியையோ மாற்றும்போது எந்த நபர்களைப் புதுப்பிக்க வேண்டும்"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "பகிரப்பட்ட அணுகல் உள்ள அனைவரும்"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "நான் மட்டும்"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "ஆல்பத்தைப் பின் செய்யவும்"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "பின் செய்யப்பட்ட ஆல்பம்"
+  },
+  "plugin_method_filter_type": {
+    "english": "f4a9c097",
+    "value": "வடிப்பான்"
+  },
+  "plugin_method_filter_type_description": {
+    "english": "da70b62e",
+    "value": "இந்த முறை நிகழ்வுகளை வடிகட்டி, நிபந்தனைகளின் அடிப்படையில் அடுத்த படிகள் இயங்குவதைத் தடுக்கலாம்"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "தயாரான காப்பகங்கள்"
+  },
+  "projection_type": {
+    "english": "5dd42908",
+    "value": "புரொஜெக்ஷன் வகை"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "தயாரிப்பு விசைகள் Immich மேம்பாட்டை ஆதரிக்கின்றன, மேலும் உங்களுக்கு ஆதரவாளர் பேட்ஜை வழங்குகின்றன."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "தயாரிப்பு விசைகளில் FUTO Backups அடங்காது."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "ஒரு சொத்தை விரைவாக மதிப்பிட 1 முதல் 5 வரையிலான விசைகளையும், மதிப்பீட்டை அழிக்க 0 ஐயும் பயன்படுத்தவும்"
+  },
+  "recently_added_body": {
+    "english": "361e366f",
+    "value": "நீங்கள் அண்மையில் சேர்த்த அனைத்தையும் ஒரு தனிப் பக்கத்தில் நேரடியாகக் காணுங்கள்."
+  },
+  "recently_added_description": {
+    "english": "e2cb5b70",
+    "value": "Immich இல் பதிவேற்றப்பட்ட நேரத்தின்படி வரிசைப்படுத்தப்பட்ட உங்கள் சொத்துக்களை உலாவவும்"
+  },
+  "recently_added_title": {
+    "english": "5bbd0ec3",
+    "value": "அண்மைக் காலத்தில் சேர்க்கப்பட்டது"
+  },
+  "remove_filter": {
+    "english": "9e8bba61",
+    "value": "வடிப்பானை அகற்று"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "அடுக்கிலிருந்து சொத்து அகற்றப்பட்டது"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "கடவுச்சாவி அகற்றப்பட்டது: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "நீங்கள் மற்றொரு குழுவிற்கு அழைக்கப்பட்டுள்ளீர்கள்"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "ஏதோ தவறு நடந்தது, கீழே உள்ள பொத்தானைப் பயன்படுத்தி உள்ளக தரவுத்தளத்தை மீட்டமைக்கவும்"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "முடிவு"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "மீண்டும் முயற்சிக்கவும்"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "இந்த பநிஇ விசையை மாற்றியமைக்க விரும்புகிறீர்களா? தற்போதைய விசை உடனடியாகச் செயல்படாமல் போகும்."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "விசையை மாற்றியமை"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "குறிச்சொற்களைச் சேமிக்கவும்"
+  },
+  "screencast_mode_description": {
+    "english": "cd11fcad",
+    "value": "திரையில் விசைப்பலகை மற்றும் சுட்டி நிகழ்வுகளின் குறிகாட்டிகளைக் காட்டவும்"
+  },
+  "screencast_mode_title": {
+    "english": "f0a6cd27",
+    "value": "ஸ்கிரீன்காஸ்ட் பயன்முறையை இயக்கு/முடக்கு"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "நீங்கள் கண்டறிய விரும்பும் புகைப்படத்தை விவரிக்கவும், எ.கா. \"டிராம்போலைனில் குதிக்கும் குழந்தைகள்\""
+  },
+  "search_by_full_path": {
+    "english": "364cc209",
+    "value": "முழு பாதை அல்லது கோப்புறை மூலம் தேடுங்கள்"
+  },
+  "search_by_full_path_example": {
+    "english": "4b08def8",
+    "value": "/John/Projects/3D_Printing/2026-07-01 - நீங்கள் Projects, 3D, Printing, 2026 போன்றவற்றைத் தேடலாம்."
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "தனிப்பயன்"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "முன்னமைக்கப்பட்ட வரம்பு அல்லது தனிப்பயன் தேதி வரம்பைக் கொண்டு, உங்கள் புகைப்படங்கள் எடுக்கப்பட்ட காலத்தின்படி வடிகட்டவும்."
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "கடந்த 30 நாட்கள்"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "கடந்த ஆண்டு"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "இந்த ஆண்டு"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "குறிப்பிட்ட நகரம், நாடு அல்லது இருப்பிடத்தில் எடுக்கப்பட்ட புகைப்படங்களைத் தேடுங்கள்."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "உங்கள் நூலகத்தை ஒழுங்கமைக்க நீங்கள் சேர்த்த குறிச்சொற்களின்படி வடிகட்டவும்."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "உங்கள் தேடலை Immich எவ்வாறு புரிந்துகொள்ள வேண்டும் என்பதைத் தேர்வுசெய்யவும்: காட்சி உள்ளடக்கம், கோப்பு விவரங்கள் அல்லது படத்தில் உள்ள உரை மூலம்."
+  },
+  "select_quality": {
+    "english": "80f8addc",
+    "value": "தரத்தைத் தேர்ந்தெடுக்கவும்"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "தேர்ந்தெடுத்த இருப்பிடம்"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "பதிலுக்குப் பகிரவும்"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "அனைவரையும் பகிரவும்"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "உங்கள் நபர்கள் அனைவருக்குமான அணுகலை {user} க்கு வழங்கவும்."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "பதிவுகளைப் பகிரவும்"
+  },
+  "share_original": {
+    "english": "68a0288d",
+    "value": "அசலைப் பயன்படுத்தவும் (பெரியது)"
+  },
+  "share_preview": {
+    "english": "3b3d845a",
+    "value": "முன்னோட்டத்தைப் பயன்படுத்தவும் (சிறியது)"
+  },
+  "share_quality_body": {
+    "english": "e046e7c0",
+    "value": "பகிர்வதற்கு முன் படத்தின் தரத்தைத் தேர்வுசெய்ய, பகிர் பொத்தானை அழுத்திப் பிடிக்கவும்."
+  },
+  "share_quality_title": {
+    "english": "85287dcd",
+    "value": "உங்கள் பகிர்வு தரத்தைத் தேர்வுசெய்யவும்"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "அணுகலை இவருடன் பகிரவும்"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "நான் பகிர்ந்தவை"
+  },
+  "shared_link_custom_url_title": {
+    "english": "71a7a4f3",
+    "value": "தனிப்பயன் URL"
+  },
+  "shared_link_custom_url_warning": {
+    "english": "fea64cff",
+    "value": "எச்சரிக்கை: முன்சாய்வுக்கோடு (/) உள்ள தனிப்பயன் URL பெயர் நீங்கள் எதிர்பார்ப்பது போல் செயல்படாமல் போகலாம்."
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "இவருடன் பகிரப்பட்டது"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "பகிரப்பட்டது ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "இயல்பாகச் சொத்துப் பலகத்தைக் காட்டு"
+  },
+  "show_less": {
+    "english": "4043bfcd",
+    "value": "குறைவாகக் காட்டு"
+  },
+  "show_more_fields": {
+    "english": "ab16c78f",
+    "value": "{count, plural, one {மேலும் # புலத்தைக் காட்டு} other {மேலும் # புலங்களைக் காட்டு}}"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "இந்தப் பகுதியில் உள்ள புகைப்படங்களைக் காட்டு"
+  },
+  "show_slideshow_metadata_overlay": {
+    "english": "a310e0c3",
+    "value": "படத் தகவல் மேலடுக்கைக் காட்டு"
+  },
+  "skip": {
+    "english": "c197c7e2",
+    "value": "தவிர்க்கவும்"
+  },
+  "slideshow_body": {
+    "english": "adcecd90",
+    "value": "உங்கள் புகைப்படங்கள் முழுத்திரை ஸ்லைடுஷோவில் ஓடுவதை நிதானமாக அமர்ந்து பாருங்கள்."
+  },
+  "slideshow_metadata_overlay_mode": {
+    "english": "69592d1e",
+    "value": "மேலடுக்கு உள்ளடக்கம்"
+  },
+  "slideshow_metadata_overlay_mode_description_only": {
+    "english": "ab4b9785",
+    "value": "விளக்கம் மட்டும்"
+  },
+  "slideshow_metadata_overlay_mode_full": {
+    "english": "7fa5ff5c",
+    "value": "முழுமையானது"
+  },
+  "slideshow_title": {
+    "english": "0d3a774b",
+    "value": "ஸ்லைடுஷோ"
+  },
+  "smart_album": {
+    "english": "9fdc2a45",
+    "value": "ஸ்மார்ட் ஆல்பம்"
+  },
+  "some_assets_already_have_a_location_warning": {
+    "english": "57fb6773",
+    "value": "தேர்ந்தெடுத்த சில சொத்துக்களுக்கு ஏற்கனவே இருப்பிடம் உள்ளது"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "அடுக்கு உருவாக்கப்பட்டது"
+  },
+  "step_delete": {
+    "english": "0b3d58ac",
+    "value": "படியை நீக்கு"
+  },
+  "step_delete_confirm": {
+    "english": "3da627f1",
+    "value": "இந்தப் படியை நீக்க விரும்புகிறீர்களா?"
+  },
+  "step_details": {
+    "english": "36fdcdcd",
+    "value": "படி விவரங்கள்"
+  },
+  "steps": {
+    "english": "d46b8bd4",
+    "value": "படிகள்"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "இந்த நபரை இந்தப் பயனருடன் பகிர்வதை நிறுத்தவும்"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} பயன்படுத்தப்பட்டது"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "அதிகாரப்பூர்வ Immich ஆதரவு சேனல்கள் வழியாகத் தொடர்புகொள்வதற்கு முன், Immich இன் <link>சமீபத்திய பதிப்பைப்</link> பயன்படுத்துகிறீர்கள் என்பதை உறுதிப்படுத்தவும்."
+  },
+  "system_theme": {
+    "english": "141bdee1",
+    "value": "கணினி கருப்பொருள்"
+  },
+  "system_theme_command_description": {
+    "english": "7018be15",
+    "value": "கணினி கருப்பொருளைப் பயன்படுத்தவும் ({value})"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "குறிச்சொற்களைச் சேர்க்கவும்/திருத்தவும்"
+  },
+  "tag_face": {
+    "english": "b823c9b0",
+    "value": "முகத்தைக் குறியிடவும்"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "முழு பாதை: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "குறிச்சொல் பெயர்"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "குறிச்சொல்லைக் கண்டறிய முடியவில்லையா? <link>புதிய குறிச்சொல்லை உருவாக்கவும்.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "தேர்ந்தெடுத்த {total} சொத்துக்களிலும் குறியிடப்பட்டுள்ளது"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "தேர்ந்தெடுத்த {total} சொத்துக்களில் {count} இல் குறியிடப்பட்டுள்ளது"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# குறிச்சொல்} other {# குறிச்சொற்கள்}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "உருள்பட்டையை இழுக்கும்போது மாதங்களுக்குத் தாவுவதற்குப் பதிலாகத் தொடர்ச்சியாக உருட்டவும்"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "சீரான காலவரிசை உருட்டல்"
+  },
+  "trigger_asset_metadata_extraction": {
+    "english": "5ac24545",
+    "value": "சொத்து மெட்டாடேட்டா பிரித்தெடுப்பு"
+  },
+  "trigger_asset_metadata_extraction_description": {
+    "english": "d619e722",
+    "value": "ஒரு சொத்தின் EXIF மெட்டாடேட்டா பிரித்தெடுக்கப்படும்போது தூண்டப்படுகிறது"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "சொத்து OCR பிரித்தெடுப்பு"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "ஒரு சொத்தின் OCR உரை பிரித்தெடுக்கப்படும்போது தூண்டப்படுகிறது"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "சொத்து குறியிடப்பட்டது"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "ஒரு சொத்தில் குறிச்சொல் சேர்க்கப்படும்போது தூண்டப்படுகிறது"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "அறியப்படாத திட்டம்"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "ஆல்பத்தின் பின்னை நீக்கவும்"
+  },
+  "upload_day_count": {
+    "english": "705b9b1d",
+    "value": "{date}: {count, plural, one {# பதிவேற்றம்} other {# பதிவேற்றங்கள்}}"
+  },
+  "upload_to_album_body": {
+    "english": "54ad13f8",
+    "value": "கைமுறை பதிவேற்ற அம்சத்தைப் பயன்படுத்தாத பயனர்கள், இப்போது உள்ளக புகைப்படங்களைப் பதிவேற்றும்போதே நேரடியாக ஒரு ஆல்பத்தில் சேர்க்கலாம். முதலில் பதிவேற்றி, பின்னர் ஆல்பத்தில் சேர்க்க வேண்டிய அவசியம் இனி இல்லை."
+  },
+  "upload_to_album_title": {
+    "english": "a1b83d8d",
+    "value": "நேரடியாக ஆல்பத்தில் பதிவேற்றவும்"
+  },
+  "uploads": {
+    "english": "6485049d",
+    "value": "பதிவேற்றங்கள்"
+  },
+  "uploads_count": {
+    "english": "2a2834cb",
+    "value": "{count, plural, one {# பதிவேற்றம்} other {# பதிவேற்றங்கள்}}"
+  },
+  "use_template": {
+    "english": "f2f4f786",
+    "value": "வார்ப்புருவைப் பயன்படுத்தவும்"
+  },
+  "video_quality": {
+    "english": "d0231605",
+    "value": "வீடியோ தரம்"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "குழுவைக் காண்க"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "மேலும் காண்க"
+  },
+  "visibility": {
+    "english": "4cb08905",
+    "value": "தெரிவுநிலை"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "கடவுச்சாவிக்காகக் காத்திருக்கிறது…"
+  },
+  "whats_new": {
+    "english": "091ebd33",
+    "value": "புதியவை என்ன"
+  },
+  "whats_new_settings_subtitle": {
+    "english": "9e6050f4",
+    "value": "Immich இல் புதியவை என்ன என்பதைப் பாருங்கள்"
+  },
+  "whats_new_version": {
+    "english": "d7f94491",
+    "value": "பதிப்பு {version}"
+  },
+  "when": {
+    "english": "021e3a39",
+    "value": "எப்போது"
+  },
+  "workflow": {
+    "english": "fe3110c8",
+    "value": "பணிப்பாய்வு"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "முடிந்தது"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "பதிவு செய்வதை முடக்கு"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "இந்தப் பணிப்பாய்வுக்கு பதிவு செய்தல் தற்போது முடக்கப்பட்டுள்ளது."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "பதிவு செய்வதை இயக்கு"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "படி #{step} இல் பிழை"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "நிறுத்தப்பட்டது"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "படி #{step} இல் நிறுத்தப்பட்டது"
+  },
+  "workflow_templates": {
+    "english": "2d19bca3",
+    "value": "பணிப்பாய்வு வார்ப்புருக்கள்"
+  },
+  "x_of_total": {
+    "english": "7468c3ba",
+    "value": "{x}/{total}"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "நீங்கள்"
+  }
+}

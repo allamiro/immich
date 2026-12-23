@@ -1,0 +1,3618 @@
+{
+  "add_to_album_item_count": {
+    "english": "0dbb5bc2",
+    "value": "ಆಲ್ಬಮ್‌ಗೆ {count, plural, one {# ಐಟಂ ಅನ್ನು} other {# ಐಟಂಗಳನ್ನು}} ಸೇರಿಸಿ"
+  },
+  "add_user": {
+    "english": "8ab2a15f",
+    "value": "ಬಳಕೆದಾರರನ್ನು ಸೇರಿಸಿ"
+  },
+  "admin.add_exclusion_pattern_description": {
+    "english": "ff1d2a04",
+    "value": "ಹೊರಗಿಡುವಿಕೆ ಮಾದರಿಗಳನ್ನು ಸೇರಿಸಿ. *, **, ಮತ್ತು ? ಬಳಸುವ ಗ್ಲಾಬಿಂಗ್ ಬೆಂಬಲಿತವಾಗಿದೆ. \"Raw\" ಹೆಸರಿನ ಯಾವುದೇ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿರುವ ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಲು \"**/Raw/**\" ಬಳಸಿ. \".tif\" ನಿಂದ ಕೊನೆಗೊಳ್ಳುವ ಎಲ್ಲಾ ಫೈಲ್‌ಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸಲು \"**/*.tif\" ಬಳಸಿ. ಸಂಪೂರ್ಣ ಮಾರ್ಗವನ್ನು ನಿರ್ಲಕ್ಷಿಸಲು \"/path/to/ignore/**\" ಬಳಸಿ."
+  },
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "ಈ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಕಾನ್ಫಿಗರೇಶನ್ ಫೈಲ್ ಮೂಲಕ ಹೊಂದಿಸಲಾಗಿದೆ"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "ಈ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಪರಿಸರ ವೇರಿಯೇಬಲ್ ಮೂಲಕ ಹೊಂದಿಸಲಾಗಿದೆ"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "ಪ್ರಯತ್ನ"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "ಹೆಚ್ಚಿನ ಪ್ರಯತ್ನವು ಅದೇ ಗುಣಮಟ್ಟದಲ್ಲಿ ಚಿಕ್ಕ ಫೈಲ್‌ಗಳನ್ನು ಉತ್ಪಾದಿಸುತ್ತದೆ, ಆದರೆ ಎನ್‌ಕೋಡ್ ಮಾಡಲು ಹೆಚ್ಚು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ಇದು JPEG ಮೇಲೆ ಯಾವುದೇ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "ಹೆಚ್ಚು"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "ಕಡಿಮೆ"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "ಗರಿಷ್ಠ"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "ಮಧ್ಯಮ"
+  },
+  "admin.integrity_checks_missing_files": {
+    "english": "fe865750",
+    "value": "ಕಾಣೆಯಾದ ಫೈಲ್‌ಗಳು"
+  },
+  "admin.jobs_failed": {
+    "english": "9e9bb7c5",
+    "value": "{jobCount, plural, other {# ವಿಫಲವಾಗಿದೆ}}"
+  },
+  "admin.maintenance_integrity_missing_file": {
+    "english": "a441c8f0",
+    "value": "ಕಾಣೆಯಾದ ಫೈಲ್‌ಗಳು"
+  },
+  "admin.maintenance_integrity_untracked_file": {
+    "english": "a0dc53df",
+    "value": "ಟ್ರ್ಯಾಕ್ ಮಾಡದ ಫೈಲ್‌ಗಳು"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ಕಾನ್ಫಿಗರೇಶನ್ ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "ಐಚ್ಛಿಕ. ಬಳಕೆದಾರಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿರುವ Apprise ಕಾನ್ಫಿಗರೇಶನ್. ನಿರ್ವಾಹಕ ಲಾಗಿನ್‌ಗೆ ಇದರ ಅಗತ್ಯವಿಲ್ಲ."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "ಐಚ್ಛಿಕ. Apprise API ಸರ್ವರ್‌ನ ಪಾಸ್‌ವರ್ಡ್. ಇದನ್ನು ಬಳಕೆದಾರಹೆಸರು ಇಲ್ಲದೆಯೂ ಬಳಸಬಹುದು."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "ಸಂಪರ್ಕವನ್ನು ಪರೀಕ್ಷಿಸಿ ಮತ್ತು ಉಳಿಸಿ"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "ಬಳಕೆದಾರರು ತಮ್ಮ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಮೂದಿಸುವ URL ಗಳಿಗೆ ಅಧಿಸೂಚನೆಗಳನ್ನು ಕಳುಹಿಸುವ Apprise API ಸರ್ವರ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Apprise ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ನಿಮ್ಮ ಮೌಲ್ಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Apprise ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲಾಗಿದೆ"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "ಸಮಯ ಮಿತಿ"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "ಪ್ರಯತ್ನವನ್ನು ಕೈಬಿಡುವ ಮೊದಲು Apprise API ಸರ್ವರ್‌ಗಾಗಿ ಎಷ್ಟು ಸೆಕೆಂಡುಗಳು ಕಾಯಬೇಕು"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API ಸರ್ವರ್‌ನ ವಿಳಾಸ, ಉದಾಹರಣೆಗೆ http://apprise:8000 ಅಥವಾ https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "ಐಚ್ಛಿಕ. Apprise API ಸರ್ವರ್‌ನ ಬಳಕೆದಾರಹೆಸರು"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "admin.oauth_account_management_url": {
+    "english": "c8f308a6",
+    "value": "ಖಾತೆ ನಿರ್ವಹಣೆ URL"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "ಬಳಕೆದಾರರು ತಮ್ಮ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಅಥವಾ ಪ್ರೊಫೈಲ್ ಅನ್ನು ನಿರ್ವಹಿಸಬಹುದಾದ ಬಾಹ್ಯ ಗುರುತಿನ ಪೂರೈಕೆದಾರರ ಸ್ಥಳ."
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "ಹೆಚ್ಚುವರಿ ಡೊಮೇನ್‌ಗಳು"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "ಹೆಚ್ಚುವರಿ, ವಿಶ್ವಾಸಾರ್ಹ ಡೊಮೇನ್‌ಗಳು (ಸಂಬಂಧಿತ ಮೂಲ ವಿನಂತಿಗಳು). ಪಾಸ್‌ಕೀ ಡೊಮೇನ್ ಅನ್ನು ಸಹ ಪ್ರವೇಶಿಸಲು ಸಾಧ್ಯವಿದ್ದರೆ ಮಾತ್ರ ಇವು ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆ."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "ಪಾಸ್‌ಕೀ ಡೊಮೇನ್"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "ಪಾಸ್‌ಕೀಗಳಿಗೆ ಬಳಸುವ ಡೊಮೇನ್ (relying party). origin ಹೆಡರ್‌ನಿಂದ ನಿರ್ಧರಿಸಲು ಖಾಲಿ ಬಿಡಿ. ಈ ಮೌಲ್ಯವನ್ನು ಬದಲಾಯಿಸಿದರೆ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಪಾಸ್‌ಕೀಗಳು ಇನ್ನು ಮುಂದೆ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದಿಲ್ಲ."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "ಪಾಸ್‌ಕೀ ಬಳಸಿ ಲಾಗಿನ್ ಮಾಡಿ"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "ಪಾಸ್‌ಕೀ ಲಾಗಿನ್"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "ಪಾಸ್‌ಕೀ ಲಾಗಿನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "ಬಾಹ್ಯ ಡೊಮೇನ್ URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳಿಗೆ ಬಳಸುವ URL, ಉದಾ. https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "ನೀವು ಅಪ್‌ಲೋಡ್ ಮಾಡಿದ ಸ್ವತ್ತುಗಳಿಗಾಗಿ ಡಿಸ್ಕ್‌ನಲ್ಲಿ ಕಸ್ಟಮ್ ಫೋಲ್ಡರ್ ರಚನೆಯನ್ನು ವ್ಯಾಖ್ಯಾನಿಸಲು ಸಂಗ್ರಹಣೆ ಟೆಂಪ್ಲೇಟ್‌ಗಳು ಅನುವು ಮಾಡಿಕೊಡುತ್ತವೆ. ಇದನ್ನು ನಂತರ ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಾಯಿಸಬಹುದು."
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "ಕಸ್ಟಮ್"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "ಟೆಂಪ್ಲೇಟ್ ವೇರಿಯೇಬಲ್‌ಗಳೊಂದಿಗೆ ನಿಮ್ಮದೇ ಫೋಲ್ಡರ್ ರಚನೆಯನ್ನು ನಿರ್ಮಿಸಿ"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "ಫೈಲ್‌ಗಳನ್ನು ವರ್ಷ, ತಿಂಗಳು ಮತ್ತು ದಿನದ ಫೋಲ್ಡರ್‌ಗಳಾಗಿ ವಿಂಗಡಿಸಿ"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "ಟೆಂಪ್ಲೇಟ್ ಇಲ್ಲ"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "ಇಮ್ಮಿಚ್ ಡೀಫಾಲ್ಟ್ ಆಗಿ ಬಳಸುವ ಫೋಲ್ಡರ್ ರಚನೆಯನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "ಟೆಂಪ್ಲೇಟ್ ವೇರಿಯೇಬಲ್‌ಗಳು"
+  },
+  "admin.transcoding_realtime_enabled_description": {
+    "english": "261c2de4",
+    "value": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿದರೆ, ಹೊಸ ನೈಜ-ಸಮಯದ ಟ್ರಾನ್ಸ್‌ಕೋಡಿಂಗ್ ಸೆಷನ್‌ಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸರ್ವರ್ ನಿರಾಕರಿಸುತ್ತದೆ."
+  },
+  "advanced_filters": {
+    "english": "e93832e0",
+    "value": "ಸುಧಾರಿತ ಫಿಲ್ಟರ್‌ಗಳು"
+  },
+  "albums_count": {
+    "english": "36c98d23",
+    "value": "{count, plural, one {{count, number} ಆಲ್ಬಮ್} other {{count, number} ಆಲ್ಬಮ್‌ಗಳು}}"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "ಅಲಿಯಾಸ್"
+  },
+  "api_key": {
+    "english": "4ef4c78c",
+    "value": "API ಕೀ"
+  },
+  "api_keys": {
+    "english": "4a56d66d",
+    "value": "API ಕೀಗಳು"
+  },
+  "app_architecture_variant": {
+    "english": "b19eac58",
+    "value": "ರೂಪಾಂತರ (ಆರ್ಕಿಟೆಕ್ಚರ್)"
+  },
+  "apply_count": {
+    "english": "55e85854",
+    "value": "ಅನ್ವಯಿಸಿ ({count, number})"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "ನಿಮ್ಮನ್ನು ಹಂಚಿಕೊಂಡ ಆಲ್ಬಮ್‌ಗೆ ಸೇರಿಸಿದಾಗ Apprise ಅಧಿಸೂಚನೆಯನ್ನು ಸ್ವೀಕರಿಸಿ"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "ಹಂಚಿಕೊಂಡ ಆಲ್ಬಮ್ ಹೊಸ ಸ್ವತ್ತುಗಳನ್ನು ಹೊಂದಿರುವಾಗ Apprise ಅಧಿಸೂಚನೆಯನ್ನು ಸ್ವೀಕರಿಸಿ"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise ಅಧಿಸೂಚನೆಗಳು"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "ಇಲ್ಲಿಗೆ ಕಳುಹಿಸಿ"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "ನಿಮ್ಮದೇ Apprise URL ಗಳು ಅಥವಾ ನಿಮ್ಮ ನಿರ್ವಾಹಕರು ಹೊಂದಿಸಿರುವ ಟ್ಯಾಗ್. ಪಟ್ಟಿಯಿಂದ ಟ್ಯಾಗ್ ಆರಿಸಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL ಗಳು"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "ನಿಮ್ಮ ಅಧಿಸೂಚನೆಗಳನ್ನು ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕು, ಉದಾಹರಣೆಗೆ discord://webhook_id/webhook_token."
+  },
+  "archive_action_prompt": {
+    "english": "97220e55",
+    "value": "ಆರ್ಕೈವ್‌ಗೆ {count} ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "archived_count": {
+    "english": "ddaf382f",
+    "value": "{count, plural, other {# ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ}}"
+  },
+  "asset_day_count": {
+    "english": "7b4191f9",
+    "value": "{date}: {count, plural, one {# ಸ್ವತ್ತು} other {# ಸ್ವತ್ತುಗಳು}}"
+  },
+  "assets_added_to_album_count": {
+    "english": "d5f061a6",
+    "value": "ಆಲ್ಬಮ್‌ಗೆ {count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "assets_added_to_album_partial_count": {
+    "english": "c1f87f7c",
+    "value": "{totalCount} {totalCount, plural, one {ಸ್ವತ್ತಿನಲ್ಲಿ} other {ಸ್ವತ್ತುಗಳಲ್ಲಿ}} {successCount} ಅನ್ನು ಆಲ್ಬಮ್‌ಗೆ ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "assets_added_to_albums_count": {
+    "english": "3ce1d127",
+    "value": "{albumTotal, plural, one {# ಆಲ್ಬಮ್‌ಗೆ} other {# ಆಲ್ಬಮ್‌ಗಳಿಗೆ}} {assetTotal, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "assets_cannot_be_added_to_album_count": {
+    "english": "a96ad7aa",
+    "value": "{count, plural, one {ಸ್ವತ್ತನ್ನು} other {ಸ್ವತ್ತುಗಳನ್ನು}} ಆಲ್ಬಮ್‌ಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "assets_cannot_be_added_to_albums": {
+    "english": "8f1ae782",
+    "value": "{count, plural, one {ಸ್ವತ್ತನ್ನು} other {ಸ್ವತ್ತುಗಳನ್ನು}} ಯಾವುದೇ ಆಲ್ಬಮ್‌ಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "assets_count": {
+    "english": "fedac957",
+    "value": "{count, plural, one {# ಸ್ವತ್ತು} other {# ಸ್ವತ್ತುಗಳು}}"
+  },
+  "assets_moved_to_trash_count": {
+    "english": "71af8fab",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಅನುಪಯುಕ್ತಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ"
+  },
+  "assets_permanently_deleted_count": {
+    "english": "d980d59b",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "assets_removed_count": {
+    "english": "0643647b",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "assets_restored_count": {
+    "english": "71e018bf",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ"
+  },
+  "assets_trashed_count": {
+    "english": "61fa5ae0",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಅನುಪಯುಕ್ತಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ"
+  },
+  "assets_were_part_of_album_count": {
+    "english": "795dde47",
+    "value": "{count, plural, one {ಸ್ವತ್ತು ಈಗಾಗಲೇ ಆಲ್ಬಮ್‌ನ ಭಾಗವಾಗಿತ್ತು} other {ಸ್ವತ್ತುಗಳು ಈಗಾಗಲೇ ಆಲ್ಬಮ್‌ನ ಭಾಗವಾಗಿದ್ದವು}}"
+  },
+  "assets_were_part_of_albums_count": {
+    "english": "42c4cbdc",
+    "value": "{count, plural, one {ಸ್ವತ್ತು ಈಗಾಗಲೇ ಆಲ್ಬಮ್‌ಗಳ ಭಾಗವಾಗಿತ್ತು} other {ಸ್ವತ್ತುಗಳು ಈಗಾಗಲೇ ಆಲ್ಬಮ್‌ಗಳ ಭಾಗವಾಗಿದ್ದವು}}"
+  },
+  "backup_controller_page_albums": {
+    "english": "3f4686b5",
+    "value": "ಬ್ಯಾಕಪ್ ಆಲ್ಬಮ್‌ಗಳು"
+  },
+  "backup_controller_page_backup_selected": {
+    "english": "f4f282fe",
+    "value": "ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ: "
+  },
+  "backup_controller_page_excluded": {
+    "english": "664a0195",
+    "value": "ಹೊರಗಿಡಲಾಗಿದೆ: "
+  },
+  "backup_controller_page_storage_format": {
+    "english": "7fb8c5d4",
+    "value": "{total} ರಲ್ಲಿ {used} ಬಳಸಲಾಗಿದೆ"
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#ನೇ}} ಜನ್ಮದಿನ"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "{name} ಅವರ ಜನ್ಮದಿನ"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "{name} ಅವರ ಜನ್ಮದಿನ · {age, plural, one {# ವರ್ಷ} other {# ವರ್ಷ}}"
+  },
+  "browse_templates": {
+    "english": "c099f908",
+    "value": "ಟೆಂಪ್ಲೇಟ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ"
+  },
+  "change": {
+    "english": "a1de2fdd",
+    "value": "ಬದಲಾಯಿಸಿ"
+  },
+  "change_your_password": {
+    "english": "58198c6d",
+    "value": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಿ"
+  },
+  "changed_visibility_successfully": {
+    "english": "b33c8092",
+    "value": "ಗೋಚರತೆಯನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಬದಲಾಯಿಸಲಾಗಿದೆ"
+  },
+  "charging": {
+    "english": "238b7be2",
+    "value": "ಚಾರ್ಜ್ ಆಗುತ್ತಿದೆ"
+  },
+  "check_logs": {
+    "english": "3526a826",
+    "value": "ಲಾಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"
+  },
+  "checksum": {
+    "english": "59e723b2",
+    "value": "ಚೆಕ್ಸಮ್"
+  },
+  "choose": {
+    "english": "73c66160",
+    "value": "ಆರಿಸಿ"
+  },
+  "cleanup_preview_title": {
+    "english": "02885ed9",
+    "value": "ತೆಗೆದುಹಾಕಬೇಕಾದ ಸ್ವತ್ತುಗಳು ({count})"
+  },
+  "clear_failed_count": {
+    "english": "c9646fc1",
+    "value": "ವಿಫಲವಾದವುಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ ({count})"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "ಫೈಲ್ ಸಂಗ್ರಹವನ್ನು ತೆರವುಗೊಳಿಸಲು ವಿಫಲವಾಗಿದೆ"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "ಫೈಲ್ ಸಂಗ್ರಹವನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರ ಫೋಟೋಗಳಲ್ಲಿ ಜನರನ್ನು ಗುರುತಿಸಲಾಗುತ್ತದೆ"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "ಮುಖ ಗುರುತಿಸುವಿಕೆಯನ್ನು ಮರುಹೊಂದಿಸಿ"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "ಮುಖ ಗುರುತಿಸುವಿಕೆಯನ್ನು ಮರುಹೊಂದಿಸಿದರೆ ಈ ಗುಂಪಿನ ಎಲ್ಲಾ ಬಳಕೆದಾರರಿಗೆ ಎಲ್ಲಾ ಜನರನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. ಈಗಾಗಲೇ ಹೊಂದಿಸಿರುವ ಹೆಸರುಗಳು ಮತ್ತು ಜನ್ಮ ದಿನಾಂಕಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ. ನೀವು ಖಚಿತವಾಗಿ ಮುಂದುವರಿಯಲು ಬಯಸುವಿರಾ?"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "ಈ ಕ್ಲಸ್ಟರ್ ಗುಂಪಿಗೆ ಸೇರಲು ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸಲಾಗಿದೆ."
+  },
+  "command_palette_to_select": {
+    "english": "1eef38b4",
+    "value": "ಆಯ್ಕೆಮಾಡಲು"
+  },
+  "command_palette_to_show_all": {
+    "english": "b91a502a",
+    "value": "ಎಲ್ಲವನ್ನೂ ತೋರಿಸಲು"
+  },
+  "comment_deleted": {
+    "english": "e442d3f3",
+    "value": "ಕಾಮೆಂಟ್ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "comment_options": {
+    "english": "4513f8d4",
+    "value": "ಕಾಮೆಂಟ್ ಆಯ್ಕೆಗಳು"
+  },
+  "comments_and_likes": {
+    "english": "deb791e1",
+    "value": "ಕಾಮೆಂಟ್‌ಗಳು ಮತ್ತು ಲೈಕ್‌ಗಳು"
+  },
+  "comments_are_disabled": {
+    "english": "3e876e77",
+    "value": "ಕಾಮೆಂಟ್‌ಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "completed": {
+    "english": "ec88aab2",
+    "value": "ಪೂರ್ಣಗೊಂಡಿದೆ"
+  },
+  "configuration": {
+    "english": "1a5ee459",
+    "value": "ಕಾನ್ಫಿಗರೇಶನ್"
+  },
+  "confirm_admin_password": {
+    "english": "1e5b2265",
+    "value": "ನಿರ್ವಾಹಕ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ"
+  },
+  "confirm_new_pin_code": {
+    "english": "0560093b",
+    "value": "ಹೊಸ ಪಿನ್ ಕೋಡ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ"
+  },
+  "confirm_password": {
+    "english": "5ad9dc20",
+    "value": "ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ದೃಢೀಕರಿಸಿ"
+  },
+  "connected_device": {
+    "english": "811d54ba",
+    "value": "ಸಂಪರ್ಕಿತ ಸಾಧನ"
+  },
+  "connected_to": {
+    "english": "42123399",
+    "value": "ಇದಕ್ಕೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+  },
+  "control_bottom_app_bar_add_tags": {
+    "english": "6f256525",
+    "value": "ಟ್ಯಾಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ"
+  },
+  "control_bottom_app_bar_delete_from_local": {
+    "english": "9b217030",
+    "value": "ಸಾಧನದಿಂದ ಅಳಿಸಿ"
+  },
+  "control_bottom_app_bar_edit_location": {
+    "english": "a3c6d494",
+    "value": "ಸ್ಥಳ ಸಂಪಾದಿಸಿ"
+  },
+  "copy_json": {
+    "english": "e595bc8e",
+    "value": "JSON ನಕಲಿಸಿ"
+  },
+  "create_person": {
+    "english": "2b3b3e0a",
+    "value": "ವ್ಯಕ್ತಿಯನ್ನು ರಚಿಸಿ"
+  },
+  "cutoff_day": {
+    "english": "81a7d567",
+    "value": "{count, plural, one {ದಿನ} other {ದಿನಗಳು}}"
+  },
+  "cutoff_year": {
+    "english": "8ac6cff9",
+    "value": "{count, plural, one {ವರ್ಷ} other {ವರ್ಷಗಳು}}"
+  },
+  "date_after": {
+    "english": "96f96ef3",
+    "value": "ಈ ದಿನಾಂಕದ ನಂತರ"
+  },
+  "date_of_birth": {
+    "english": "96156047",
+    "value": "ಜನ್ಮ ದಿನಾಂಕ"
+  },
+  "date_time_original": {
+    "english": "ef9e70f6",
+    "value": "ಮೂಲ ದಿನಾಂಕ/ಸಮಯ"
+  },
+  "decline": {
+    "english": "58eaef39",
+    "value": "ನಿರಾಕರಿಸಿ"
+  },
+  "default_share_quality": {
+    "english": "c552b298",
+    "value": "ಡೀಫಾಲ್ಟ್ ಹಂಚಿಕೆ ಗುಣಮಟ್ಟ"
+  },
+  "delete_action_prompt": {
+    "english": "d1168479",
+    "value": "{count} ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "ಈ ಐಟಂಗಳನ್ನು Photos ನಿಂದ ಅಳಿಸಲಾಗುತ್ತದೆ, ಆದರೆ Immich ಸರ್ವರ್‌ನಲ್ಲಿ ಅವು ಲಭ್ಯವಿರುತ್ತವೆ. ಅವು 30 ದಿನಗಳವರೆಗೆ ಇತ್ತೀಚೆಗೆ ಅಳಿಸಿದವುಗಳಲ್ಲಿ ಇರುತ್ತವೆ."
+  },
+  "delete_dialog_title": {
+    "english": "f78d1fe3",
+    "value": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ"
+  },
+  "delete_face": {
+    "english": "514dd7e7",
+    "value": "ಮುಖವನ್ನು ಅಳಿಸಿ"
+  },
+  "delete_key": {
+    "english": "17b867e5",
+    "value": "ಕೀಲಿಯನ್ನು ಅಳಿಸಿ"
+  },
+  "delete_library": {
+    "english": "0a5555d1",
+    "value": "ಗ್ರಂಥಾಲಯವನ್ನು ಅಳಿಸಿ"
+  },
+  "delete_link": {
+    "english": "50c92856",
+    "value": "ಲಿಂಕ್ ಅಳಿಸಿ"
+  },
+  "delete_local_action_prompt": {
+    "english": "54ae2691",
+    "value": "{count} ಸ್ಥಳೀಯವಾಗಿ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "delete_local_dialog_ok_force": {
+    "english": "80f0ddbf",
+    "value": "ಹೇಗಾದರೂ ಅಳಿಸಿ"
+  },
+  "delete_others": {
+    "english": "aef82d3d",
+    "value": "ಇತರವುಗಳನ್ನು ಅಳಿಸಿ"
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "ಪಾಸ್‌ಕೀ ಅಳಿಸಿ"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "ಈ ಪಾಸ್‌ಕೀಯನ್ನು ಅಳಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?"
+  },
+  "delete_permanently": {
+    "english": "d8100383",
+    "value": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ"
+  },
+  "delete_permanently_action_prompt": {
+    "english": "b1e564dc",
+    "value": "{count} ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "delete_shared_link": {
+    "english": "2f41395d",
+    "value": "ಹಂಚಿಕೊಂಡ ಲಿಂಕ್ ಅಳಿಸಿ"
+  },
+  "delete_shared_link_dialog_title": {
+    "english": "d3f1a41d",
+    "value": "ಹಂಚಿಕೊಂಡ ಲಿಂಕ್ ಅಳಿಸಿ"
+  },
+  "delete_tag": {
+    "english": "5b3fe0de",
+    "value": "ಟ್ಯಾಗ್ ಅಳಿಸಿ"
+  },
+  "delete_user": {
+    "english": "fda2ecb1",
+    "value": "ಬಳಕೆದಾರರನ್ನು ಅಳಿಸಿ"
+  },
+  "deleted_shared_link": {
+    "english": "03d7467d",
+    "value": "ಹಂಚಿಕೊಂಡ ಲಿಂಕ್ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "deselect_all": {
+    "english": "e042f6fd",
+    "value": "ಎಲ್ಲದರ ಆಯ್ಕೆ ರದ್ದುಮಾಡಿ"
+  },
+  "disable": {
+    "english": "fe508d03",
+    "value": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "discovered_devices": {
+    "english": "86fac7f8",
+    "value": "ಪತ್ತೆಯಾದ ಸಾಧನಗಳು"
+  },
+  "dismiss_all_errors": {
+    "english": "ca8a137f",
+    "value": "ಎಲ್ಲಾ ದೋಷಗಳನ್ನು ವಜಾಗೊಳಿಸಿ"
+  },
+  "display_options": {
+    "english": "424c296b",
+    "value": "ಪ್ರದರ್ಶನ ಆಯ್ಕೆಗಳು"
+  },
+  "display_order": {
+    "english": "bc9d0881",
+    "value": "ಪ್ರದರ್ಶನ ಕ್ರಮ"
+  },
+  "display_original_photos": {
+    "english": "5c4987e9",
+    "value": "ಮೂಲ ಫೋಟೋಗಳನ್ನು ಪ್ರದರ್ಶಿಸಿ"
+  },
+  "download_canceled": {
+    "english": "0bdf8424",
+    "value": "ಡೌನ್‌ಲೋಡ್ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "download_complete": {
+    "english": "463b8fc8",
+    "value": "ಡೌನ್‌ಲೋಡ್ ಪೂರ್ಣಗೊಂಡಿದೆ"
+  },
+  "download_enqueue": {
+    "english": "cc773055",
+    "value": "ಡೌನ್‌ಲೋಡ್ ಸರತಿಯಲ್ಲಿದೆ"
+  },
+  "download_failed": {
+    "english": "6e2ce5d6",
+    "value": "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ"
+  },
+  "download_finished": {
+    "english": "a97467b5",
+    "value": "ಡೌನ್‌ಲೋಡ್ ಮುಗಿದಿದೆ"
+  },
+  "download_include_embedded_motion_videos": {
+    "english": "5e7d8f55",
+    "value": "ಎಂಬೆಡ್ ಮಾಡಿದ ವೀಡಿಯೊಗಳು"
+  },
+  "download_notfound": {
+    "english": "d63a3fb8",
+    "value": "ಡೌನ್‌ಲೋಡ್ ಕಂಡುಬಂದಿಲ್ಲ"
+  },
+  "download_original": {
+    "english": "af27c160",
+    "value": "ಮೂಲವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "download_paused": {
+    "english": "30fc6295",
+    "value": "ಡೌನ್‌ಲೋಡ್ ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "ಆರ್ಕೈವ್ {filename} ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ (ಅಂದಾಜು {size})"
+  },
+  "downloading_asset_filename": {
+    "english": "5aa65b22",
+    "value": "ಸ್ವತ್ತು {filename} ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "{filename} ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "downloading_media": {
+    "english": "0f52c4e3",
+    "value": "ಮಾಧ್ಯಮವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "drag_to_reorder": {
+    "english": "fce503d3",
+    "value": "ಮರುಕ್ರಮಗೊಳಿಸಲು ಎಳೆಯಿರಿ"
+  },
+  "duplicate": {
+    "english": "fc330336",
+    "value": "ನಕಲು ರಚಿಸಿ"
+  },
+  "duplicate_workflow": {
+    "english": "1a264023",
+    "value": "ಕೆಲಸದ ಹರಿವಿನ ನಕಲು ರಚಿಸಿ"
+  },
+  "edit_album": {
+    "english": "d8d5bdda",
+    "value": "ಆಲ್ಬಮ್ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_avatar": {
+    "english": "1b6f070a",
+    "value": "ಅವತಾರ್ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_birthday": {
+    "english": "2dc82bc2",
+    "value": "ಜನ್ಮದಿನ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_date": {
+    "english": "b828be37",
+    "value": "ದಿನಾಂಕ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_description": {
+    "english": "fca06577",
+    "value": "ವಿವರಣೆಯನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_exclusion_pattern": {
+    "english": "c589b3ef",
+    "value": "ಹೊರಗಿಡುವಿಕೆ ಮಾದರಿಯನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_faces": {
+    "english": "3eed694b",
+    "value": "ಮುಖಗಳನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_key": {
+    "english": "0dabcefa",
+    "value": "ಕೀಲಿಯನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_link": {
+    "english": "3f7f9b87",
+    "value": "ಲಿಂಕ್ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_location": {
+    "english": "ad50be74",
+    "value": "ಸ್ಥಳ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_location_action_prompt": {
+    "english": "0432250c",
+    "value": "{count} ಸ್ಥಳವನ್ನು ಸಂಪಾದಿಸಲಾಗಿದೆ"
+  },
+  "edit_location_dialog_title": {
+    "english": "5bc08dc6",
+    "value": "ಸ್ಥಳ"
+  },
+  "edit_name": {
+    "english": "701eaa88",
+    "value": "ಹೆಸರು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "ಪಾಸ್‌ಕೀ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_people": {
+    "english": "9b4593d8",
+    "value": "ಜನರನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "ವ್ಯಕ್ತಿಯನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_tag": {
+    "english": "82fd7fa1",
+    "value": "ಟ್ಯಾಗ್ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_title": {
+    "english": "152d9493",
+    "value": "ಶೀರ್ಷಿಕೆ ಸಂಪಾದಿಸಿ"
+  },
+  "edit_user": {
+    "english": "187c4780",
+    "value": "ಬಳಕೆದಾರರನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "edit_workflow": {
+    "english": "41f6264a",
+    "value": "ಕೆಲಸದ ಹರಿವನ್ನು ಸಂಪಾದಿಸಿ"
+  },
+  "editor_discard_edits_confirm": {
+    "english": "f7471734",
+    "value": "ಸಂಪಾದನೆಗಳನ್ನು ತ್ಯಜಿಸಿ"
+  },
+  "editor_discard_edits_title": {
+    "english": "4fe94651",
+    "value": "ಸಂಪಾದನೆಗಳನ್ನು ತ್ಯಜಿಸುವುದೇ?"
+  },
+  "editor_flip_horizontal": {
+    "english": "d54edc1e",
+    "value": "ಅಡ್ಡಲಾಗಿ ಫ್ಲಿಪ್ ಮಾಡಿ"
+  },
+  "editor_flip_vertical": {
+    "english": "d7048ef8",
+    "value": "ಲಂಬವಾಗಿ ಫ್ಲಿಪ್ ಮಾಡಿ"
+  },
+  "editor_handle_corner": {
+    "english": "a2f4128c",
+    "value": "{corner, select, top_left {ಮೇಲಿನ ಎಡ} top_right {ಮೇಲಿನ ಬಲ} bottom_left {ಕೆಳಗಿನ ಎಡ} bottom_right {ಕೆಳಗಿನ ಬಲ} other {ಒಂದು}} ಮೂಲೆಯ ಹಿಡಿಕೆ"
+  },
+  "editor_handle_edge": {
+    "english": "38f1874c",
+    "value": "{edge, select, top {ಮೇಲಿನ} bottom {ಕೆಳಗಿನ} left {ಎಡ} right {ಬಲ} other {ಒಂದು}} ಅಂಚಿನ ಹಿಡಿಕೆ"
+  },
+  "editor_orientation": {
+    "english": "c551d9c1",
+    "value": "ಓರಿಯೆಂಟೇಶನ್"
+  },
+  "editor_reset_all_changes": {
+    "english": "178b11b1",
+    "value": "ಬದಲಾವಣೆಗಳನ್ನು ಮರುಹೊಂದಿಸಿ"
+  },
+  "editor_rotate_left": {
+    "english": "6b7fb5d9",
+    "value": "ಅಪ್ರದಕ್ಷಿಣಾಕಾರವಾಗಿ 90° ತಿರುಗಿಸಿ"
+  },
+  "editor_rotate_right": {
+    "english": "57ec1eeb",
+    "value": "ಪ್ರದಕ್ಷಿಣಾಕಾರವಾಗಿ 90° ತಿರುಗಿಸಿ"
+  },
+  "email_notifications": {
+    "english": "0690d26f",
+    "value": "ಇಮೇಲ್ ಅಧಿಸೂಚನೆಗಳು"
+  },
+  "empty_trash": {
+    "english": "0b071990",
+    "value": "ಅನುಪಯುಕ್ತವನ್ನು ಖಾಲಿ ಮಾಡಿ"
+  },
+  "enable_backup": {
+    "english": "7e40da9c",
+    "value": "ಬ್ಯಾಕಪ್ ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "end_date": {
+    "english": "4408c3ca",
+    "value": "ಅಂತಿಮ ದಿನಾಂಕ"
+  },
+  "enqueued": {
+    "english": "f215bbdb",
+    "value": "ಸರತಿಯಲ್ಲಿದೆ"
+  },
+  "error_loading_albums": {
+    "english": "5b5d58df",
+    "value": "ಆಲ್ಬಮ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡುವಲ್ಲಿ ದೋಷ"
+  },
+  "error_loading_image": {
+    "english": "1721cd94",
+    "value": "ಚಿತ್ರವನ್ನು ಲೋಡ್ ಮಾಡುವಲ್ಲಿ ದೋಷ"
+  },
+  "error_loading_partners": {
+    "english": "eae79be2",
+    "value": "ಪಾಲುದಾರರನ್ನು ಲೋಡ್ ಮಾಡುವಲ್ಲಿ ದೋಷ: {error}"
+  },
+  "error_saving_image": {
+    "english": "056370c9",
+    "value": "ದೋಷ: {error}"
+  },
+  "errors.cant_apply_changes": {
+    "english": "db5f0cfb",
+    "value": "ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "errors.cant_change_activity": {
+    "english": "6e6316d5",
+    "value": "ಚಟುವಟಿಕೆಯನ್ನು {enabled, select, true {ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು} other {ಸಕ್ರಿಯಗೊಳಿಸಲು}} ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "errors.cant_change_metadata_assets_count": {
+    "english": "404d416c",
+    "value": "{count, plural, one {# ಸ್ವತ್ತಿನ} other {# ಸ್ವತ್ತುಗಳ}} ಮೆಟಾಡೇಟಾವನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "errors.error_downloading": {
+    "english": "5d9dc730",
+    "value": "{filename} ಡೌನ್‌ಲೋಡ್ ಮಾಡುವಲ್ಲಿ ದೋಷ"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "ಡೇಟಾಬೇಸ್ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ"
+  },
+  "errors.paths_validation_failed": {
+    "english": "b8899ab6",
+    "value": "{paths, plural, one {# ಮಾರ್ಗದ} other {# ಮಾರ್ಗಗಳ}} ಮೌಲ್ಯೀಕರಣ ವಿಫಲವಾಗಿದೆ"
+  },
+  "errors.something_went_wrong": {
+    "english": "76fc465e",
+    "value": "ಏನೋ ತಪ್ಪಾಗಿದೆ"
+  },
+  "errors.unable_to_add_remove_archive": {
+    "english": "3d0a1341",
+    "value": "{archived, select, true {ಸ್ವತ್ತನ್ನು ಆರ್ಕೈವ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲು} other {ಸ್ವತ್ತನ್ನು ಆರ್ಕೈವ್‌ಗೆ ಸೇರಿಸಲು}} ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_add_remove_favorites": {
+    "english": "7c749a60",
+    "value": "{favorite, select, true {ಸ್ವತ್ತನ್ನು ಮೆಚ್ಚಿನವುಗಳಿಗೆ ಸೇರಿಸಲು} other {ಸ್ವತ್ತನ್ನು ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಲು}} ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_archive_unarchive": {
+    "english": "e9822094",
+    "value": "{archived, select, true {ಆರ್ಕೈವ್ ಮಾಡಲು} other {ಅನ್‌ಆರ್ಕೈವ್ ಮಾಡಲು}} ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_change_visibility": {
+    "english": "2c90266e",
+    "value": "{count, plural, one {# ವ್ಯಕ್ತಿಯ} other {# ಜನರ}} ಗೋಚರತೆಯನ್ನು ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_connect": {
+    "english": "9f876341",
+    "value": "ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "ಕ್ಲಸ್ಟರ್ ಗುಂಪನ್ನು ತೊರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Apprise ಟ್ಯಾಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "ಕ್ಲಸ್ಟರ್ ಗುಂಪನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "ನಕ್ಷೆಯನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "ನಕ್ಷೆಯು ಸರಿಯಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸಲು WebGL ಅಗತ್ಯವಿದೆ."
+  },
+  "errors.unable_to_reassign_assets_existing_person": {
+    "english": "f7400097",
+    "value": "ಸ್ವತ್ತುಗಳನ್ನು {name, select, null {ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ವ್ಯಕ್ತಿಗೆ} other {{name} ಅವರಿಗೆ}} ಮರು ನಿಯೋಜಿಸಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ"
+  },
+  "errors_text": {
+    "english": "e9ed60a6",
+    "value": "ದೋಷಗಳು"
+  },
+  "exclusion_pattern": {
+    "english": "c4b9fe8d",
+    "value": "ಹೊರಗಿಡುವಿಕೆ ಮಾದರಿ"
+  },
+  "exif_bottom_sheet_description": {
+    "english": "d0fb43b4",
+    "value": "ವಿವರಣೆಯನ್ನು ಸೇರಿಸಿ..."
+  },
+  "exif_bottom_sheet_description_error": {
+    "english": "ba1cee93",
+    "value": "ವಿವರಣೆಯನ್ನು ನವೀಕರಿಸುವಲ್ಲಿ ದೋಷ"
+  },
+  "exif_bottom_sheet_no_description": {
+    "english": "9c7619b0",
+    "value": "ವಿವರಣೆ ಇಲ್ಲ"
+  },
+  "exit_slideshow": {
+    "english": "7d4208b9",
+    "value": "ಸ್ಲೈಡ್‌ಶೋನಿಂದ ನಿರ್ಗಮಿಸಿ"
+  },
+  "expand": {
+    "english": "e7d05501",
+    "value": "ವಿಸ್ತರಿಸಿ"
+  },
+  "expand_all": {
+    "english": "71c52e06",
+    "value": "ಎಲ್ಲವನ್ನೂ ವಿಸ್ತರಿಸಿ"
+  },
+  "expire_after": {
+    "english": "714fa5ec",
+    "value": "ಇದರ ನಂತರ ಅವಧಿ ಮುಗಿಯುತ್ತದೆ"
+  },
+  "expires_date": {
+    "english": "2431b6dd",
+    "value": "{date} ರಂದು ಅವಧಿ ಮುಗಿಯುತ್ತದೆ"
+  },
+  "export_as_json": {
+    "english": "17cb7691",
+    "value": "JSON ಆಗಿ ರಫ್ತು ಮಾಡಿ"
+  },
+  "export_database": {
+    "english": "202795a4",
+    "value": "ಡೇಟಾಬೇಸ್ ರಫ್ತು ಮಾಡಿ"
+  },
+  "exposure_time": {
+    "english": "3cd52c59",
+    "value": "ಎಕ್ಸ್‌ಪೋಶರ್ ಸಮಯ"
+  },
+  "external_libraries": {
+    "english": "3b18df8d",
+    "value": "ಬಾಹ್ಯ ಗ್ರಂಥಾಲಯಗಳು"
+  },
+  "external_network": {
+    "english": "6df16f5c",
+    "value": "ಬಾಹ್ಯ ನೆಟ್‌ವರ್ಕ್"
+  },
+  "f_number": {
+    "english": "d4471eed",
+    "value": "F-ಸಂಖ್ಯೆ"
+  },
+  "failed": {
+    "english": "5579c3d4",
+    "value": "ವಿಫಲವಾಗಿದೆ"
+  },
+  "failed_count": {
+    "english": "885cce81",
+    "value": "ವಿಫಲವಾಗಿದೆ: {count}"
+  },
+  "failed_to_authenticate": {
+    "english": "2a1c2756",
+    "value": "ದೃಢೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ"
+  },
+  "favorite_action_prompt": {
+    "english": "4f9fbfea",
+    "value": "ಮೆಚ್ಚಿನವುಗಳಿಗೆ {count} ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "file_name_text": {
+    "english": "b0672212",
+    "value": "ಫೈಲ್ ಹೆಸರು"
+  },
+  "file_size": {
+    "english": "d98edd68",
+    "value": "ಫೈಲ್ ಗಾತ್ರ"
+  },
+  "filter": {
+    "english": "f4a9c097",
+    "value": "ಫಿಲ್ಟರ್"
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "ಇದರ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ"
+  },
+  "filter_people": {
+    "english": "cf3a3cbe",
+    "value": "ಜನರನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ"
+  },
+  "filter_places": {
+    "english": "b08ad0ed",
+    "value": "ಸ್ಥಳಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ"
+  },
+  "filter_tags": {
+    "english": "ce14fc30",
+    "value": "ಟ್ಯಾಗ್‌ಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ"
+  },
+  "filters": {
+    "english": "0b3aa6ec",
+    "value": "ಫಿಲ್ಟರ್‌ಗಳು"
+  },
+  "first": {
+    "english": "ee3d49e1",
+    "value": "ಮೊದಲನೆಯದು"
+  },
+  "focal_length": {
+    "english": "ae7c52ce",
+    "value": "ಫೋಕಲ್ ಲೆಂತ್"
+  },
+  "folder": {
+    "english": "06357afd",
+    "value": "ಫೋಲ್ಡರ್"
+  },
+  "folder_not_found": {
+    "english": "a913202c",
+    "value": "ಫೋಲ್ಡರ್ ಕಂಡುಬಂದಿಲ್ಲ"
+  },
+  "forgot_pin_code_question": {
+    "english": "987a959b",
+    "value": "ನಿಮ್ಮ ಪಿನ್ ಮರೆತಿರಾ?"
+  },
+  "full_path": {
+    "english": "288ac8a8",
+    "value": "ಪೂರ್ಣ ಮಾರ್ಗ: {path}"
+  },
+  "gcast_enabled": {
+    "english": "34448ea1",
+    "value": "Google Cast"
+  },
+  "get_help": {
+    "english": "c9f2892a",
+    "value": "ಸಹಾಯ ಪಡೆಯಿರಿ"
+  },
+  "getting_started": {
+    "english": "d7ac78be",
+    "value": "ಪ್ರಾರಂಭಿಸುವುದು"
+  },
+  "go_back": {
+    "english": "628e5a9e",
+    "value": "ಹಿಂದಕ್ಕೆ ಹೋಗಿ"
+  },
+  "go_to_folder": {
+    "english": "52243e14",
+    "value": "ಫೋಲ್ಡರ್‌ಗೆ ಹೋಗಿ"
+  },
+  "go_to_search": {
+    "english": "c48e8d2c",
+    "value": "ಹುಡುಕಾಟಕ್ಕೆ ಹೋಗಿ"
+  },
+  "gps": {
+    "english": "8415fec3",
+    "value": "GPS"
+  },
+  "gps_missing": {
+    "english": "58b354f6",
+    "value": "GPS ಇಲ್ಲ"
+  },
+  "grant_permission": {
+    "english": "7cbe7c28",
+    "value": "ಅನುಮತಿ ನೀಡಿ"
+  },
+  "group_albums_by": {
+    "english": "5da734a1",
+    "value": "ಆಲ್ಬಮ್‌ಗಳನ್ನು ಈ ಪ್ರಕಾರ ಗುಂಪು ಮಾಡಿ..."
+  },
+  "group_no": {
+    "english": "2ab2ef1f",
+    "value": "ಗುಂಪು ಮಾಡಬೇಡಿ"
+  },
+  "group_owner": {
+    "english": "1b6b3b16",
+    "value": "ಮಾಲೀಕರ ಪ್ರಕಾರ ಗುಂಪು ಮಾಡಿ"
+  },
+  "group_year": {
+    "english": "38da7c46",
+    "value": "ವರ್ಷದ ಪ್ರಕಾರ ಗುಂಪು ಮಾಡಿ"
+  },
+  "haptic_feedback_title": {
+    "english": "b8b02bd5",
+    "value": "ಹ್ಯಾಪ್ಟಿಕ್ ಪ್ರತಿಕ್ರಿಯೆ"
+  },
+  "has_quota": {
+    "english": "1c9e6c4f",
+    "value": "ಕೋಟಾ ಇದೆ"
+  },
+  "hash_asset": {
+    "english": "261568b5",
+    "value": "ಸ್ವತ್ತನ್ನು ಹ್ಯಾಶ್ ಮಾಡಿ"
+  },
+  "hashed_assets": {
+    "english": "59ceab11",
+    "value": "ಹ್ಯಾಶ್ ಮಾಡಿದ ಸ್ವತ್ತುಗಳು"
+  },
+  "hashing": {
+    "english": "ba1236ef",
+    "value": "ಹ್ಯಾಶ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "header_settings_add_header_tip": {
+    "english": "529b9e89",
+    "value": "ಹೆಡರ್ ಸೇರಿಸಿ"
+  },
+  "header_settings_header_name_input": {
+    "english": "20090e63",
+    "value": "ಹೆಡರ್ ಹೆಸರು"
+  },
+  "header_settings_header_value_input": {
+    "english": "bd0ae271",
+    "value": "ಹೆಡರ್ ಮೌಲ್ಯ"
+  },
+  "headers_settings_tile_title": {
+    "english": "eabd2128",
+    "value": "ಕಸ್ಟಮ್ ಪ್ರಾಕ್ಸಿ ಹೆಡರ್‌ಗಳು"
+  },
+  "height": {
+    "english": "1bd13562",
+    "value": "ಎತ್ತರ"
+  },
+  "hi_user": {
+    "english": "b97572da",
+    "value": "ನಮಸ್ಕಾರ {name} ({email})"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "ಮರೆಮಾಡಲಾಗಿದೆ"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "ಸ್ವತ್ತಿನ ಮಾಲೀಕರನ್ನು ಮರೆಮಾಡಿ"
+  },
+  "hide_gallery": {
+    "english": "597ce13b",
+    "value": "ಗ್ಯಾಲರಿಯನ್ನು ಮರೆಮಾಡಿ"
+  },
+  "hide_named_person": {
+    "english": "89a864c3",
+    "value": "{name} ಅವರನ್ನು ಮರೆಮಾಡಿ"
+  },
+  "hide_password": {
+    "english": "cd577cde",
+    "value": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ"
+  },
+  "hide_person": {
+    "english": "fddb6a1a",
+    "value": "ವ್ಯಕ್ತಿಯನ್ನು ಮರೆಮಾಡಿ"
+  },
+  "hide_schema": {
+    "english": "960f0598",
+    "value": "ಸ್ಕೀಮಾವನ್ನು ಮರೆಮಾಡಿ"
+  },
+  "hide_unnamed_people": {
+    "english": "01a02a4c",
+    "value": "ಹೆಸರಿಸದ ಜನರನ್ನು ಮರೆಮಾಡಿ"
+  },
+  "hours": {
+    "english": "ab34e1d4",
+    "value": "ಗಂಟೆಗಳು"
+  },
+  "id": {
+    "english": "56e8eb60",
+    "value": "ID"
+  },
+  "idle": {
+    "english": "45aa17b3",
+    "value": "ನಿಷ್ಕ್ರಿಯ"
+  },
+  "image_alt_text_date": {
+    "english": "0a1c0584",
+    "value": "{date} ರಂದು ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_1_person": {
+    "english": "34e81908",
+    "value": "{date} ರಂದು {person1} ಅವರೊಂದಿಗೆ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_2_people": {
+    "english": "72609c94",
+    "value": "{date} ರಂದು {person1} ಮತ್ತು {person2} ಅವರೊಂದಿಗೆ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_3_people": {
+    "english": "cd833f56",
+    "value": "{date} ರಂದು {person1}, {person2} ಮತ್ತು {person3} ಅವರೊಂದಿಗೆ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_4_or_more_people": {
+    "english": "b2fb59dc",
+    "value": "{date} ರಂದು {person1}, {person2} ಮತ್ತು ಇತರ {additionalCount, number} ಜನರೊಂದಿಗೆ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_place": {
+    "english": "8296a0a2",
+    "value": "{date} ರಂದು {city}, {country} ನಲ್ಲಿ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_place_1_person": {
+    "english": "da05052a",
+    "value": "{date} ರಂದು {city}, {country} ನಲ್ಲಿ {person1} ಅವರೊಂದಿಗೆ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_place_2_people": {
+    "english": "0df6983a",
+    "value": "{date} ರಂದು {city}, {country} ನಲ್ಲಿ {person1} ಮತ್ತು {person2} ಅವರೊಂದಿಗೆ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "image_alt_text_date_place_3_people": {
+    "english": "d589056c",
+    "value": "{date} ರಂದು {city}, {country} ನಲ್ಲಿ {person1}, {person2} ಮತ್ತು {person3} ಅವರೊಂದಿಗೆ ತೆಗೆದ {isVideo, select, true {ವೀಡಿಯೊ} other {ಚಿತ್ರ}}"
+  },
+  "immich_logo": {
+    "english": "193fb481",
+    "value": "Immich ಲೋಗೋ"
+  },
+  "import_path": {
+    "english": "c0cbe5db",
+    "value": "ಆಮದು ಮಾರ್ಗ"
+  },
+  "in_albums": {
+    "english": "94067b52",
+    "value": "{count, plural, one {# ಆಲ್ಬಮ್‌ನಲ್ಲಿ} other {# ಆಲ್ಬಮ್‌ಗಳಲ್ಲಿ}}"
+  },
+  "in_archive": {
+    "english": "96101760",
+    "value": "ಆರ್ಕೈವ್‌ನಲ್ಲಿದೆ"
+  },
+  "in_year": {
+    "english": "553ad311",
+    "value": "{year} ರಲ್ಲಿ"
+  },
+  "in_year_selector": {
+    "english": "40e8c8be",
+    "value": "ವರ್ಷ"
+  },
+  "include_archived": {
+    "english": "fe1c0413",
+    "value": "ಆರ್ಕೈವ್ ಮಾಡಿರುವುದನ್ನು ಸೇರಿಸಿ"
+  },
+  "individual_share": {
+    "english": "6f15aa69",
+    "value": "ವೈಯಕ್ತಿಕ ಹಂಚಿಕೆ"
+  },
+  "individual_shares": {
+    "english": "f91ac6ee",
+    "value": "ವೈಯಕ್ತಿಕ ಹಂಚಿಕೆಗಳು"
+  },
+  "integrity_checks": {
+    "english": "9edd1c5d",
+    "value": "ಸಮಗ್ರತೆ ಪರಿಶೀಲನೆಗಳು"
+  },
+  "interval.hours": {
+    "english": "76e08814",
+    "value": "ಪ್ರತಿ {hours, plural, =1 {ಗಂಟೆಗೆ} other {{hours, number} ಗಂಟೆಗಳಿಗೊಮ್ಮೆ}}"
+  },
+  "invalid_date": {
+    "english": "ad4d5404",
+    "value": "ಅಮಾನ್ಯ ದಿನಾಂಕ"
+  },
+  "invite_people": {
+    "english": "5b3ed693",
+    "value": "ಜನರನ್ನು ಆಹ್ವಾನಿಸಿ"
+  },
+  "invite_to_album": {
+    "english": "05e28da2",
+    "value": "ಆಲ್ಬಮ್‌ಗೆ ಆಹ್ವಾನಿಸಿ"
+  },
+  "iso": {
+    "english": "dfe3f42e",
+    "value": "ISO"
+  },
+  "items_count": {
+    "english": "2a903e37",
+    "value": "{count, plural, one {# ಐಟಂ} other {# ಐಟಂಗಳು}}"
+  },
+  "keep_albums": {
+    "english": "3e9668ac",
+    "value": "ಆಲ್ಬಮ್‌ಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ"
+  },
+  "keep_albums_count": {
+    "english": "00b3a6c3",
+    "value": "{count} {count, plural, one {ಆಲ್ಬಮ್ ಅನ್ನು} other {ಆಲ್ಬಮ್‌ಗಳನ್ನು}} ಇರಿಸಿಕೊಳ್ಳಲಾಗುತ್ತದೆ"
+  },
+  "keep_all": {
+    "english": "433da1fb",
+    "value": "ಎಲ್ಲವನ್ನೂ ಇರಿಸಿಕೊಳ್ಳಿ"
+  },
+  "keep_favorites": {
+    "english": "ef0a1c15",
+    "value": "ಮೆಚ್ಚಿನವುಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ"
+  },
+  "keep_on_device": {
+    "english": "95c81039",
+    "value": "ಸಾಧನದಲ್ಲಿ ಇರಿಸಿಕೊಳ್ಳಿ"
+  },
+  "keeping": {
+    "english": "0ddc41f8",
+    "value": "ಇರಿಸಿಕೊಳ್ಳುವುದು: {items}"
+  },
+  "kept_this_deleted_others": {
+    "english": "2d1ff6fb",
+    "value": "ಈ ಸ್ವತ್ತನ್ನು ಇರಿಸಿಕೊಂಡು {count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "keyboard_shortcuts": {
+    "english": "31eaddb7",
+    "value": "ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು"
+  },
+  "language_search_hint": {
+    "english": "546b1018",
+    "value": "ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ..."
+  },
+  "large_files": {
+    "english": "baba921b",
+    "value": "ದೊಡ್ಡ ಫೈಲ್‌ಗಳು"
+  },
+  "last": {
+    "english": "e40e2439",
+    "value": "ಕೊನೆಯದು"
+  },
+  "last_months": {
+    "english": "c9f629ac",
+    "value": "{count, plural, =1 {ಕಳೆದ ತಿಂಗಳು} other {ಕಳೆದ # ತಿಂಗಳುಗಳು}}"
+  },
+  "last_seen": {
+    "english": "54877718",
+    "value": "ಕೊನೆಯದಾಗಿ ನೋಡಿದ್ದು"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "ಕೊನೆಯದಾಗಿ ಬಳಸಿದ್ದು"
+  },
+  "latest_version": {
+    "english": "b3b6b7de",
+    "value": "ಇತ್ತೀಚಿನ ಆವೃತ್ತಿ"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "ಅಕ್ಷಾಂಶ, ರೇಖಾಂಶ"
+  },
+  "leave_album": {
+    "english": "52b2dbaf",
+    "value": "ಆಲ್ಬಮ್ ತೊರೆಯಿರಿ"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "ಗುಂಪನ್ನು ತೊರೆಯಿರಿ"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "ಗುಂಪಿನಲ್ಲಿರುವ ಪ್ರತಿಯೊಬ್ಬರ ಫೋಟೋಗಳಲ್ಲಿ ಜನರನ್ನು ಇನ್ನು ಮುಂದೆ ಗುರುತಿಸಲಾಗುವುದಿಲ್ಲ. ನೀವು ಖಚಿತವಾಗಿ ಮುಂದುವರಿಯಲು ಬಯಸುವಿರಾ?"
+  },
+  "lens_model": {
+    "english": "23598294",
+    "value": "ಲೆನ್ಸ್ ಮಾದರಿ"
+  },
+  "less": {
+    "english": "a197a3d8",
+    "value": "ಕಡಿಮೆ"
+  },
+  "let_others_respond": {
+    "english": "ec248e4c",
+    "value": "ಇತರರು ಪ್ರತಿಕ್ರಿಯಿಸಲು ಅನುಮತಿಸಿ"
+  },
+  "library_add_folder": {
+    "english": "de73bb88",
+    "value": "ಫೋಲ್ಡರ್ ಸೇರಿಸಿ"
+  },
+  "library_edit_folder": {
+    "english": "3bd99627",
+    "value": "ಫೋಲ್ಡರ್ ಸಂಪಾದಿಸಿ"
+  },
+  "licenses": {
+    "english": "2abbf7b5",
+    "value": "ಪರವಾನಗಿಗಳು"
+  },
+  "like": {
+    "english": "8c141b56",
+    "value": "ಲೈಕ್"
+  },
+  "like_deleted": {
+    "english": "711e9bdb",
+    "value": "ಲೈಕ್ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "link": {
+    "english": "8e08e589",
+    "value": "ಲಿಂಕ್"
+  },
+  "link_to_docs": {
+    "english": "d3587e62",
+    "value": "ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ, <link>ದಸ್ತಾವೇಜನ್ನು</link> ನೋಡಿ."
+  },
+  "live": {
+    "english": "881c63cf",
+    "value": "ಲೈವ್"
+  },
+  "load_more": {
+    "english": "aba8e45e",
+    "value": "ಇನ್ನಷ್ಟು ಲೋಡ್ ಮಾಡಿ"
+  },
+  "local": {
+    "english": "28b223a8",
+    "value": "ಸ್ಥಳೀಯ"
+  },
+  "local_assets": {
+    "english": "4bf6bb91",
+    "value": "ಸ್ಥಳೀಯ ಸ್ವತ್ತುಗಳು"
+  },
+  "local_id": {
+    "english": "11c62d45",
+    "value": "ಸ್ಥಳೀಯ ID"
+  },
+  "local_media_summary": {
+    "english": "ad2cf2ec",
+    "value": "ಸ್ಥಳೀಯ ಮಾಧ್ಯಮ ಸಾರಾಂಶ"
+  },
+  "local_network": {
+    "english": "7363d9be",
+    "value": "ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್"
+  },
+  "location": {
+    "english": "5bc08dc6",
+    "value": "ಸ್ಥಳ"
+  },
+  "location_permission": {
+    "english": "cb130405",
+    "value": "ಸ್ಥಳ ಅನುಮತಿ"
+  },
+  "location_picker_choose_on_map": {
+    "english": "d442a1db",
+    "value": "ನಕ್ಷೆಯಲ್ಲಿ ಆರಿಸಿ"
+  },
+  "lock": {
+    "english": "71b42d62",
+    "value": "ಲಾಕ್ ಮಾಡಿ"
+  },
+  "locked_folder": {
+    "english": "55500ba9",
+    "value": "ಲಾಕ್ ಮಾಡಿದ ಫೋಲ್ಡರ್"
+  },
+  "log_detail_title": {
+    "english": "2f562c52",
+    "value": "ಲಾಗ್ ವಿವರ"
+  },
+  "log_out": {
+    "english": "88c6d8b5",
+    "value": "ಲಾಗ್ ಔಟ್ ಮಾಡಿ"
+  },
+  "logged_in_as": {
+    "english": "9cff2913",
+    "value": "{user} ಆಗಿ ಲಾಗಿನ್ ಆಗಿದ್ದೀರಿ"
+  },
+  "logged_out_device": {
+    "english": "d82eb237",
+    "value": "ಸಾಧನವನ್ನು ಲಾಗ್ ಔಟ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "login_form_email_hint": {
+    "english": "00839dfd",
+    "value": "youremail@email.com"
+  },
+  "login_form_endpoint_hint": {
+    "english": "a3cb37a3",
+    "value": "http://your-server-ip:port"
+  },
+  "login_form_err_invalid_email": {
+    "english": "8d17d798",
+    "value": "ಅಮಾನ್ಯ ಇಮೇಲ್"
+  },
+  "login_form_err_invalid_url": {
+    "english": "b7b897e1",
+    "value": "ಅಮಾನ್ಯ URL"
+  },
+  "login_form_err_leading_whitespace": {
+    "english": "fe4c737a",
+    "value": "ಆರಂಭದಲ್ಲಿ ಖಾಲಿ ಜಾಗವಿದೆ"
+  },
+  "login_form_err_trailing_whitespace": {
+    "english": "d590979e",
+    "value": "ಕೊನೆಯಲ್ಲಿ ಖಾಲಿ ಜಾಗವಿದೆ"
+  },
+  "login_form_password_hint": {
+    "english": "364b5f18",
+    "value": "ಪಾಸ್‌ವರ್ಡ್"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "ನೀವು ನಮೂದಿಸಿದ ವಿಳಾಸ \"{from}\", \"{to}\" ಗೆ ಮರುನಿರ್ದೇಶಿಸಿದೆ. ಈ ಹೊಸ URL ಗೆ ಸಂಪರ್ಕಿಸಲು ನೀವು ಬಯಸುವಿರಾ?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "ಪಾಸ್‌ಕೀ ಬಳಸಿ ಲಾಗಿನ್ ಮಾಡಿ"
+  },
+  "logs": {
+    "english": "51a96da6",
+    "value": "ಲಾಗ್‌ಗಳು"
+  },
+  "loop_videos": {
+    "english": "0f5ee759",
+    "value": "ವೀಡಿಯೊಗಳನ್ನು ಲೂಪ್ ಮಾಡಿ"
+  },
+  "main_menu": {
+    "english": "e0ccc31f",
+    "value": "ಮುಖ್ಯ ಮೆನು"
+  },
+  "maintenance_action_restore": {
+    "english": "c9aee36b",
+    "value": "ಡೇಟಾಬೇಸ್ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "ಬ್ಯಾಕಪ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ"
+  },
+  "maintenance_end": {
+    "english": "59f6575c",
+    "value": "ನಿರ್ವಹಣಾ ಮೋಡ್ ಅನ್ನು ಕೊನೆಗೊಳಿಸಿ"
+  },
+  "maintenance_restore_from_backup": {
+    "english": "ce1fe2b7",
+    "value": "ಬ್ಯಾಕಪ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಿ"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "ನಾವು ನಿಮ್ಮ ಡೇಟಾಬೇಸ್ ಅನ್ನು ಇತ್ತೀಚಿನ ಬ್ಯಾಕಪ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸುತ್ತೇವೆ. ನೀವು ಬೇರೊಂದನ್ನು ಸಹ ಆರಿಸಬಹುದು."
+  },
+  "maintenance_restore_library_description": {
+    "english": "c9aee36b",
+    "value": "ಡೇಟಾಬೇಸ್ ಮರುಸ್ಥಾಪಿಸಲಾಗುತ್ತಿದೆ"
+  },
+  "maintenance_restore_library_folder_has_files": {
+    "english": "63d6a83e",
+    "value": "{folder} ನಲ್ಲಿ {count} ಫೋಲ್ಡರ್(ಗಳು) ಇವೆ"
+  },
+  "maintenance_restore_library_folder_no_files": {
+    "english": "49b5397f",
+    "value": "{folder} ನಲ್ಲಿ ಫೈಲ್‌ಗಳು ಕಾಣೆಯಾಗಿವೆ!"
+  },
+  "maintenance_restore_library_folder_read_fail": {
+    "english": "0070071a",
+    "value": "ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "maintenance_restore_library_folder_write_fail": {
+    "english": "03b64a6a",
+    "value": "ಬರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ"
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "ಯಾವುದೇ ಡೇಟಾಬೇಸ್ ಬ್ಯಾಕಪ್‌ಗಳಿಲ್ಲ."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "ಬೇರೊಂದು ಬ್ಯಾಕಪ್ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "ಡೇಟಾಬೇಸ್ ಬ್ಯಾಕಪ್"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "ನೀವು ಎಲ್ಲಿಂದ ಮರುಸ್ಥಾಪಿಸಲು ಬಯಸುತ್ತೀರಿ?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "ಬ್ಯಾಕಪ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "maintenance_task_migrations": {
+    "english": "9023b74a",
+    "value": "ಡೇಟಾಬೇಸ್ ವಲಸೆಗಳನ್ನು ಚಲಾಯಿಸಲಾಗುತ್ತಿದೆ…"
+  },
+  "maintenance_title": {
+    "english": "f92be2cd",
+    "value": "ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "manage_geolocation": {
+    "english": "0e3cbde1",
+    "value": "ಸ್ಥಳವನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "manage_media_access_settings": {
+    "english": "1336b4d6",
+    "value": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "OAuth ಖಾತೆಯನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "ಜನರನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "ನಿಮ್ಮ ಪರವಾಗಿ {count, plural, =1 {ಈ ವ್ಯಕ್ತಿಯನ್ನು} other {ನಿಮ್ಮ ಜನರನ್ನು}} ವೀಕ್ಷಿಸಲು ಅಥವಾ ನಿರ್ವಹಿಸಲು ಇತರ ಬಳಕೆದಾರರಿಗೆ ಪ್ರವೇಶ ನೀಡಿ. ಈ ಕ್ರಿಯೆಯು ಯಾವುದೇ ಸ್ವತ್ತುಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "ಪ್ರವೇಶವನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "ಇತರ ಬಳಕೆದಾರರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳುವಿಕೆಯನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "ನಿಮ್ಮ ಪಾಸ್‌ಕೀಗಳನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {ಈ ಪ್ರದೇಶದಲ್ಲಿ ಫೋಟೋಗಳಿಲ್ಲ} one {# ಫೋಟೋ} other {# ಫೋಟೋಗಳು}}"
+  },
+  "map_marker_for_image": {
+    "english": "3e4f8fb4",
+    "value": "{city}, {country} ನಲ್ಲಿ ತೆಗೆದ ಚಿತ್ರಕ್ಕಾಗಿ ನಕ್ಷೆ ಗುರುತು"
+  },
+  "map_settings": {
+    "english": "ffc6b22e",
+    "value": "ನಕ್ಷೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "map_settings_dark_mode": {
+    "english": "149f6ed8",
+    "value": "ಡಾರ್ಕ್ ಮೋಡ್"
+  },
+  "map_settings_date_range_option_days": {
+    "english": "325e9011",
+    "value": "ಕಳೆದ {days} ದಿನಗಳು"
+  },
+  "map_settings_date_range_option_year": {
+    "english": "ae8a0c82",
+    "value": "ಕಳೆದ ವರ್ಷ"
+  },
+  "map_settings_date_range_option_years": {
+    "english": "afcfff73",
+    "value": "ಕಳೆದ {years} ವರ್ಷಗಳು"
+  },
+  "map_settings_include_show_archived": {
+    "english": "c79f67f3",
+    "value": "ಆರ್ಕೈವ್ ಮಾಡಿರುವುದನ್ನು ಸೇರಿಸಿ"
+  },
+  "map_settings_include_show_partners": {
+    "english": "3ad9f97e",
+    "value": "ಪಾಲುದಾರರನ್ನು ಸೇರಿಸಿ"
+  },
+  "map_settings_theme_settings": {
+    "english": "d9b5fd7c",
+    "value": "ನಕ್ಷೆ ಥೀಮ್"
+  },
+  "matching_assets": {
+    "english": "46bb9f5b",
+    "value": "ಹೊಂದಿಕೆಯಾಗುವ ಸ್ವತ್ತುಗಳು"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "ಮಾಧ್ಯಮ"
+  },
+  "media_chrome.auto": {
+    "english": "126befb6",
+    "value": "ಸ್ವಯಂ"
+  },
+  "media_chrome.captions": {
+    "english": "6ae821c2",
+    "value": "ಶೀರ್ಷಿಕೆಗಳು"
+  },
+  "media_chrome.captions_off": {
+    "english": "0dc6b4aa",
+    "value": "ಆಫ್"
+  },
+  "media_chrome.closed_captions": {
+    "english": "92a3e2f4",
+    "value": "ಮುಚ್ಚಿದ ಶೀರ್ಷಿಕೆಗಳು"
+  },
+  "media_chrome.decode_error": {
+    "english": "690e0569",
+    "value": "ಡಿಕೋಡ್ ದೋಷ"
+  },
+  "media_chrome.disable_captions": {
+    "english": "90a63d9e",
+    "value": "ಶೀರ್ಷಿಕೆಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "media_chrome.enable_captions": {
+    "english": "311c6665",
+    "value": "ಶೀರ್ಷಿಕೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "media_chrome.enter_fullscreen_mode": {
+    "english": "de7179d1",
+    "value": "ಪೂರ್ಣಪರದೆ ಮೋಡ್‌ಗೆ ಹೋಗಿ"
+  },
+  "media_chrome.loop": {
+    "english": "6095fd8b",
+    "value": "ಲೂಪ್"
+  },
+  "media_chrome.media_loading": {
+    "english": "1226ef0b",
+    "value": "ಮಾಧ್ಯಮ ಲೋಡ್ ಆಗುತ್ತಿದೆ"
+  },
+  "media_chrome.mute": {
+    "english": "3f609f74",
+    "value": "ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "media_chrome.network_error": {
+    "english": "a6af608f",
+    "value": "ನೆಟ್‌ವರ್ಕ್ ದೋಷ"
+  },
+  "media_chrome.not_supported_error": {
+    "english": "4995e7f7",
+    "value": "ಮೂಲ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ"
+  },
+  "media_chrome.playback_rate": {
+    "english": "a1eb80b6",
+    "value": "ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ"
+  },
+  "media_chrome.playback_rate_current": {
+    "english": "250e9953",
+    "value": "ಪ್ರಸ್ತುತ ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ"
+  },
+  "media_chrome.playback_rate_value": {
+    "english": "57640c93",
+    "value": "ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ {playbackRate}"
+  },
+  "media_chrome.playback_time": {
+    "english": "bf0c0ea5",
+    "value": "ಪ್ಲೇಬ್ಯಾಕ್ ಸಮಯ"
+  },
+  "media_chrome.quality": {
+    "english": "cb7fbec6",
+    "value": "ಗುಣಮಟ್ಟ"
+  },
+  "media_chrome.second": {
+    "english": "abf8d4dd",
+    "value": "ಸೆಕೆಂಡ್"
+  },
+  "media_chrome.seconds": {
+    "english": "66b6cdea",
+    "value": "ಸೆಕೆಂಡುಗಳು"
+  },
+  "media_chrome.time_value_of_total_time": {
+    "english": "f6c296a1",
+    "value": "{totalTime} ರಲ್ಲಿ {currentTime}"
+  },
+  "media_chrome.time_value_remaining": {
+    "english": "95654ab6",
+    "value": "{time} ಉಳಿದಿದೆ"
+  },
+  "media_chrome.unmute": {
+    "english": "bb6972bb",
+    "value": "ಅನ್‌ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "media_chrome.video_player": {
+    "english": "5ccb2879",
+    "value": "ವೀಡಿಯೊ ಪ್ಲೇಯರ್"
+  },
+  "media_chrome.volume": {
+    "english": "2ee0698f",
+    "value": "ವಾಲ್ಯೂಮ್"
+  },
+  "media_type": {
+    "english": "f4adc231",
+    "value": "ಮಾಧ್ಯಮ ಪ್ರಕಾರ"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "ನಿಮ್ಮ ಗ್ರಂಥಾಲಯದಿಂದ ಫೋಟೋಗಳು ಅಥವಾ ವೀಡಿಯೊಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ."
+  },
+  "memories_all_caught_up": {
+    "english": "3f053735",
+    "value": "ಎಲ್ಲವನ್ನೂ ನೋಡಿದ್ದೀರಿ"
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "ಪ್ರಸ್ತುತ"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "ಮುಂಬರುವ ನೆನಪುಗಳನ್ನು ತೋರಿಸಿ"
+  },
+  "memories_start_over": {
+    "english": "a455e487",
+    "value": "ಮೊದಲಿನಿಂದ ಪ್ರಾರಂಭಿಸಿ"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "ಮುಂಬರುವ"
+  },
+  "memory_lane_title": {
+    "english": "9004ef50",
+    "value": "ನೆನಪುಗಳ ಹಾದಿ {title}"
+  },
+  "merge_people": {
+    "english": "b4139ece",
+    "value": "ಜನರನ್ನು ವಿಲೀನಗೊಳಿಸಿ"
+  },
+  "merge_people_successfully": {
+    "english": "8582a177",
+    "value": "ಜನರನ್ನು ಯಶಸ್ವಿಯಾಗಿ ವಿಲೀನಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "merged_people_count": {
+    "english": "31605bfe",
+    "value": "{count, plural, one {# ವ್ಯಕ್ತಿಯನ್ನು} other {# ಜನರನ್ನು}} ವಿಲೀನಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "minFaces": {
+    "english": "1a46338d",
+    "value": "ಕನಿಷ್ಠ ಮುಖಗಳು"
+  },
+  "minutes": {
+    "english": "36d9968e",
+    "value": "ನಿಮಿಷಗಳು"
+  },
+  "mobile_app": {
+    "english": "0b6e3dbc",
+    "value": "ಮೊಬೈಲ್ ಅಪ್ಲಿಕೇಶನ್"
+  },
+  "modify_date": {
+    "english": "43d57615",
+    "value": "ಮಾರ್ಪಡಿಸಿದ ದಿನಾಂಕ"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "ಆಯ್ಕೆಮಾಡಿದ {count} ಸ್ವತ್ತುಗಳ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಮಾರ್ಪಡಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ?"
+  },
+  "motion": {
+    "english": "aad07647",
+    "value": "ಚಲನೆ"
+  },
+  "move": {
+    "english": "7f2c2a34",
+    "value": "ಸರಿಸಿ"
+  },
+  "move_to": {
+    "english": "ef356dd5",
+    "value": "ಇಲ್ಲಿಗೆ ಸರಿಸಿ"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "ಲಾಕ್ ಮಾಡಲಾದ ಫೋಲ್ಡರ್‌ಗೆ {count} ಸೇರಿಸಲಾಗಿದೆ, ಕೆಲವು ಸ್ಥಳೀಯ ಪ್ರತಿಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲಾಗಿದೆ"
+  },
+  "mute_memories": {
+    "english": "ca7d5977",
+    "value": "ನೆನಪುಗಳನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ"
+  },
+  "my_albums": {
+    "english": "bc54e3f9",
+    "value": "ನನ್ನ ಆಲ್ಬಮ್‌ಗಳು"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# ವ್ಯಕ್ತಿ} other {# ಜನರು}}"
+  },
+  "navigate": {
+    "english": "79f11ca6",
+    "value": "ನ್ಯಾವಿಗೇಟ್ ಮಾಡಿ"
+  },
+  "network_requirements": {
+    "english": "34ef818b",
+    "value": "ನೆಟ್‌ವರ್ಕ್ ಅವಶ್ಯಕತೆಗಳು"
+  },
+  "networking_settings": {
+    "english": "9917381b",
+    "value": "ನೆಟ್‌ವರ್ಕಿಂಗ್"
+  },
+  "never": {
+    "english": "b2ff2b29",
+    "value": "ಎಂದಿಗೂ ಇಲ್ಲ"
+  },
+  "new_album": {
+    "english": "f67a517a",
+    "value": "ಹೊಸ ಆಲ್ಬಮ್"
+  },
+  "new_feature": {
+    "english": "45f7e2c7",
+    "value": "ಹೊಸ ವೈಶಿಷ್ಟ್ಯ"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "ಹೊಸ ಪಾಸ್‌ಕೀ"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಪಾಸ್‌ಕೀಯನ್ನು ಹೊಂದಿಸಿ"
+  },
+  "new_password": {
+    "english": "6a3aaab2",
+    "value": "ಹೊಸ ಪಾಸ್‌ವರ್ಡ್"
+  },
+  "new_person": {
+    "english": "da6f4bbe",
+    "value": "ಹೊಸ ವ್ಯಕ್ತಿ"
+  },
+  "new_update": {
+    "english": "9753cc62",
+    "value": "ಹೊಸ ನವೀಕರಣ"
+  },
+  "new_user_created": {
+    "english": "f7743460",
+    "value": "ಹೊಸ ಬಳಕೆದಾರರನ್ನು ರಚಿಸಲಾಗಿದೆ"
+  },
+  "new_version_available": {
+    "english": "e75a7476",
+    "value": "ಹೊಸ ಆವೃತ್ತಿ ಲಭ್ಯವಿದೆ"
+  },
+  "newest_first": {
+    "english": "d714b9c5",
+    "value": "ಹೊಸದು ಮೊದಲು"
+  },
+  "next": {
+    "english": "dce2da08",
+    "value": "ಮುಂದೆ"
+  },
+  "next_memory": {
+    "english": "6bdc6edb",
+    "value": "ಮುಂದಿನ ನೆನಪು"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "ಫಿಲ್ಟರ್ ಇಲ್ಲ"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "GPS ಇಲ್ಲ"
+  },
+  "no_name": {
+    "english": "f4b3b4cd",
+    "value": "ಹೆಸರಿಲ್ಲ"
+  },
+  "no_notifications": {
+    "english": "2599c762",
+    "value": "ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ"
+  },
+  "no_places": {
+    "english": "f98dbb26",
+    "value": "ಸ್ಥಳಗಳಿಲ್ಲ"
+  },
+  "no_results": {
+    "english": "dd4785bc",
+    "value": "ಫಲಿತಾಂಶಗಳಿಲ್ಲ"
+  },
+  "none": {
+    "english": "304ff7fb",
+    "value": "ಯಾವುದೂ ಇಲ್ಲ"
+  },
+  "not_allowed": {
+    "english": "89af3e62",
+    "value": "ಅನುಮತಿಸಲಾಗಿಲ್ಲ"
+  },
+  "not_available": {
+    "english": "79db7a01",
+    "value": "ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "not_selected": {
+    "english": "1e693887",
+    "value": "ಆಯ್ಕೆಮಾಡಿಲ್ಲ"
+  },
+  "not_set": {
+    "english": "d7958fc6",
+    "value": "ಹೊಂದಿಸಿಲ್ಲ"
+  },
+  "nothing_here_yet": {
+    "english": "c652a1ba",
+    "value": "ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ"
+  },
+  "notification_enabled_list_tile_open_button": {
+    "english": "1336b4d6",
+    "value": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ"
+  },
+  "notification_enabled_list_tile_title": {
+    "english": "760aaee6",
+    "value": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "notification_permission_list_tile_enable_button": {
+    "english": "c9a928fe",
+    "value": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "notification_permission_list_tile_title": {
+    "english": "1fb9b105",
+    "value": "ಅಧಿಸೂಚನೆ ಅನುಮತಿ"
+  },
+  "notification_toggle_setting_description": {
+    "english": "3296deb6",
+    "value": "ಇಮೇಲ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "notifications_setting_description": {
+    "english": "a152d196",
+    "value": "ಅಧಿಸೂಚನೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "oauth": {
+    "english": "22077a14",
+    "value": "OAuth"
+  },
+  "obtainium_configurator": {
+    "english": "92e3354a",
+    "value": "Obtainium ಕಾನ್ಫಿಗರೇಟರ್"
+  },
+  "ocr": {
+    "english": "f421768f",
+    "value": "OCR"
+  },
+  "official_immich_resources": {
+    "english": "512fb9aa",
+    "value": "ಅಧಿಕೃತ ಇಮ್ಮಿಚ್ ಸಂಪನ್ಮೂಲಗಳು"
+  },
+  "offset": {
+    "english": "8995c7ea",
+    "value": "ಆಫ್‌ಸೆಟ್"
+  },
+  "oldest_first": {
+    "english": "e606cbf0",
+    "value": "ಹಳೆಯದು ಮೊದಲು"
+  },
+  "on_this_device": {
+    "english": "28e7f8a6",
+    "value": "ಈ ಸಾಧನದಲ್ಲಿ"
+  },
+  "onboarding_welcome_user": {
+    "english": "9fd97dee",
+    "value": "ಸ್ವಾಗತ, {user}"
+  },
+  "only_favorites": {
+    "english": "8dc8b84a",
+    "value": "ಮೆಚ್ಚಿನವುಗಳು ಮಾತ್ರ"
+  },
+  "open": {
+    "english": "538b10e9",
+    "value": "ತೆರೆಯಿರಿ"
+  },
+  "open_calendar": {
+    "english": "563a1e09",
+    "value": "ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯಿರಿ"
+  },
+  "open_in_browser": {
+    "english": "e219a7b0",
+    "value": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ"
+  },
+  "organize_your_library": {
+    "english": "a71371b8",
+    "value": "ನಿಮ್ಮ ಗ್ರಂಥಾಲಯವನ್ನು ಸಂಘಟಿಸಿ"
+  },
+  "orientation": {
+    "english": "c551d9c1",
+    "value": "ಓರಿಯೆಂಟೇಶನ್"
+  },
+  "other_devices": {
+    "english": "9e7d8362",
+    "value": "ಇತರ ಸಾಧನಗಳು"
+  },
+  "other_variables": {
+    "english": "7f2a7f30",
+    "value": "ಇತರ ವೇರಿಯೇಬಲ್‌ಗಳು"
+  },
+  "page": {
+    "english": "e83d9196",
+    "value": "ಪುಟ"
+  },
+  "partner_can_access": {
+    "english": "ed954e19",
+    "value": "{partner} ಇವುಗಳನ್ನು ಪ್ರವೇಶಿಸಬಹುದು"
+  },
+  "partner_list_user_photos": {
+    "english": "b5b82ea7",
+    "value": "{user} ಅವರ ಫೋಟೋಗಳು"
+  },
+  "partner_page_select_partner": {
+    "english": "c7d0c07b",
+    "value": "ಪಾಲುದಾರರನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "partner_sharing": {
+    "english": "00138eb5",
+    "value": "ಪಾಲುದಾರ ಹಂಚಿಕೆ"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "ನಿಮ್ಮ ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳನ್ನು ಇತರ ಬಳಕೆದಾರರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {ಪಾಸ್‌ಕೀ} other {ಪಾಸ್‌ಕೀಗಳು}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "ಈ ಬ್ರೌಸರ್ ಪಾಸ್‌ಕೀಗಳನ್ನು ಬೆಂಬಲಿಸುವುದಿಲ್ಲ"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Immich ಸರ್ವರ್‌ನಲ್ಲಿ ನೋಂದಾಯಿಸಲಾದ ಪಾಸ್‌ಕೀಗಳು"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "ಗಮನಿಸಿ: Immich ಸರ್ವರ್‌ನಿಂದ ಪಾಸ್‌ಕೀಯನ್ನು ತೆಗೆದುಹಾಕಿದರೆ ಅದು ನಿಮ್ಮ ಸಾಧನದಿಂದ ತೆಗೆದುಹೋಗುವುದಿಲ್ಲ"
+  },
+  "password_required": {
+    "english": "61aa76a1",
+    "value": "ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯವಿದೆ"
+  },
+  "password_reset_success": {
+    "english": "dbaf4960",
+    "value": "ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಮರುಹೊಂದಿಸಲಾಗಿದೆ"
+  },
+  "past_durations.days": {
+    "english": "e32b7e76",
+    "value": "ಕಳೆದ {days, plural, =1 {ದಿನ} other {# ದಿನಗಳು}}"
+  },
+  "past_durations.hours": {
+    "english": "5adfcdc8",
+    "value": "ಕಳೆದ {hours, plural, =1 {ಗಂಟೆ} other {# ಗಂಟೆಗಳು}}"
+  },
+  "past_durations.years": {
+    "english": "bd733805",
+    "value": "ಕಳೆದ {years, plural, =1 {ವರ್ಷ} other {# ವರ್ಷಗಳು}}"
+  },
+  "pause_memories": {
+    "english": "a3e17984",
+    "value": "ನೆನಪುಗಳನ್ನು ವಿರಾಮಗೊಳಿಸಿ"
+  },
+  "paused": {
+    "english": "de281feb",
+    "value": "ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "ಜನರ ಕ್ಲಸ್ಟರ್ ಗುಂಪು"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# ವ್ಯಕ್ತಿ} other {# ಜನರು}}"
+  },
+  "people_edits_count": {
+    "english": "44f61769",
+    "value": "{count, plural, one {# ವ್ಯಕ್ತಿಯನ್ನು} other {# ಜನರನ್ನು}} ಸಂಪಾದಿಸಲಾಗಿದೆ"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "ಒಬ್ಬ ಅಥವಾ ಹೆಚ್ಚಿನ ಜನರನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಅವರು ಕಾಣಿಸಿಕೊಳ್ಳುವ ಫೋಟೋಗಳನ್ನು ಹುಡುಕಿ."
+  },
+  "permanent_deletion_warning": {
+    "english": "0e4c5025",
+    "value": "ಶಾಶ್ವತ ಅಳಿಸುವಿಕೆ ಎಚ್ಚರಿಕೆ"
+  },
+  "permanently_delete": {
+    "english": "39538dbd",
+    "value": "ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ"
+  },
+  "permanently_delete_assets_count": {
+    "english": "648e2c95",
+    "value": "{count, plural, one {ಸ್ವತ್ತನ್ನು} other {ಸ್ವತ್ತುಗಳನ್ನು}} ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ"
+  },
+  "permanently_deleted_asset": {
+    "english": "58eb24df",
+    "value": "ಸ್ವತ್ತನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "permanently_deleted_assets_count": {
+    "english": "d980d59b",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗಿದೆ"
+  },
+  "permission": {
+    "english": "9bc44a22",
+    "value": "ಅನುಮತಿ"
+  },
+  "person_age_months": {
+    "english": "01fae5fa",
+    "value": "{months, plural, one {# ತಿಂಗಳ} other {# ತಿಂಗಳುಗಳ}} ವಯಸ್ಸು"
+  },
+  "person_age_year_months": {
+    "english": "29eb029e",
+    "value": "1 ವರ್ಷ, {months, plural, one {# ತಿಂಗಳ} other {# ತಿಂಗಳುಗಳ}} ವಯಸ್ಸು"
+  },
+  "person_age_years": {
+    "english": "3f878cc5",
+    "value": "{years, plural, one {# ವರ್ಷ} other {# ವರ್ಷ}} ವಯಸ್ಸು"
+  },
+  "person_birthdate": {
+    "english": "92becc4d",
+    "value": "{date} ರಂದು ಜನನ"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "ನನಗೆ ಮಾತ್ರ ಬದಲಾಯಿಸಿ"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "ನಿಮ್ಮ ಬಳಕೆದಾರ ಖಾತೆಗೆ ಮಾತ್ರ ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಲು ಗುರುತಿಸಿ"
+  },
+  "person_hidden": {
+    "english": "71383703",
+    "value": "{name}{hidden, select, true { (ಮರೆಮಾಡಲಾಗಿದೆ)} other {}}"
+  },
+  "person_recognized": {
+    "english": "fa107b6c",
+    "value": "ವ್ಯಕ್ತಿಯನ್ನು ಗುರುತಿಸಲಾಗಿದೆ"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "ನಿಮ್ಮ ಕ್ಲಸ್ಟರ್ ಗುಂಪಿನ ಪ್ರತಿಯೊಬ್ಬ ಬಳಕೆದಾರರೂ ಈಗಾಗಲೇ ಈ ವ್ಯಕ್ತಿಗೆ ಪ್ರವೇಶ ಹೊಂದಿದ್ದಾರೆ."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "ಬದಲಾವಣೆಗಳನ್ನು ಯಾರಿಗೆ ಅನ್ವಯಿಸಬೇಕು"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "ನೀವು ಹೆಸರು ಅಥವಾ ಜನ್ಮ ದಿನಾಂಕವನ್ನು ಬದಲಾಯಿಸಿದಾಗ ಯಾವ ಜನರನ್ನು ನವೀಕರಿಸಬೇಕು"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "ಹಂಚಿಕೊಂಡ ಪ್ರವೇಶವಿರುವ ಎಲ್ಲರೂ"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "ನಾನು ಮಾತ್ರ"
+  },
+  "photos_and_videos": {
+    "english": "2dda96d2",
+    "value": "ಫೋಟೋಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು"
+  },
+  "pick_a_location": {
+    "english": "67f80b8a",
+    "value": "ಸ್ಥಳವನ್ನು ಆರಿಸಿ"
+  },
+  "pick_custom_range": {
+    "english": "1ad98857",
+    "value": "ಕಸ್ಟಮ್ ಶ್ರೇಣಿ"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "ಆಲ್ಬಮ್ ಪಿನ್ ಮಾಡಿ"
+  },
+  "pin_verification": {
+    "english": "d5f929b4",
+    "value": "ಪಿನ್ ಕೋಡ್ ಪರಿಶೀಲನೆ"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "ಪಿನ್ ಮಾಡಿದ ಆಲ್ಬಮ್"
+  },
+  "places_count": {
+    "english": "6005cc77",
+    "value": "{count, plural, one {{count, number} ಸ್ಥಳ} other {{count, number} ಸ್ಥಳಗಳು}}"
+  },
+  "play_memories": {
+    "english": "80aa0422",
+    "value": "ನೆನಪುಗಳನ್ನು ಪ್ಲೇ ಮಾಡಿ"
+  },
+  "play_original_video": {
+    "english": "2673dda9",
+    "value": "ಮೂಲ ವೀಡಿಯೊವನ್ನು ಪ್ಲೇ ಮಾಡಿ"
+  },
+  "please_auth_to_access": {
+    "english": "771900c9",
+    "value": "ಪ್ರವೇಶಿಸಲು ದಯವಿಟ್ಟು ದೃಢೀಕರಿಸಿ"
+  },
+  "plugin_method_filter_type": {
+    "english": "f4a9c097",
+    "value": "ಫಿಲ್ಟರ್"
+  },
+  "preferences_settings_title": {
+    "english": "b6e5d7dd",
+    "value": "ಆದ್ಯತೆಗಳು"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "ಸಿದ್ಧಪಡಿಸಿದ ಆರ್ಕೈವ್‌ಗಳು"
+  },
+  "preparing": {
+    "english": "98bfff6f",
+    "value": "ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ"
+  },
+  "previous_memory": {
+    "english": "f1944f9b",
+    "value": "ಹಿಂದಿನ ನೆನಪು"
+  },
+  "previous_or_next_day": {
+    "english": "5dab090e",
+    "value": "ಮುಂದಿನ/ಹಿಂದಿನ ದಿನ"
+  },
+  "previous_or_next_month": {
+    "english": "a18e5bf6",
+    "value": "ಮುಂದಿನ/ಹಿಂದಿನ ತಿಂಗಳು"
+  },
+  "previous_or_next_photo": {
+    "english": "802eb984",
+    "value": "ಮುಂದಿನ/ಹಿಂದಿನ ಫೋಟೋ"
+  },
+  "previous_or_next_year": {
+    "english": "01c01d61",
+    "value": "ಮುಂದಿನ/ಹಿಂದಿನ ವರ್ಷ"
+  },
+  "profile": {
+    "english": "cd17328e",
+    "value": "ಪ್ರೊಫೈಲ್"
+  },
+  "profile_drawer_app_logs": {
+    "english": "51a96da6",
+    "value": "ಲಾಗ್‌ಗಳು"
+  },
+  "profile_drawer_github": {
+    "english": "b22dd5f2",
+    "value": "GitHub"
+  },
+  "projection_type": {
+    "english": "5dd42908",
+    "value": "ಪ್ರೊಜೆಕ್ಷನ್ ಪ್ರಕಾರ"
+  },
+  "public_album": {
+    "english": "dd4e796f",
+    "value": "ಸಾರ್ವಜನಿಕ ಆಲ್ಬಮ್"
+  },
+  "public_share": {
+    "english": "7eae18cb",
+    "value": "ಸಾರ್ವಜನಿಕ ಹಂಚಿಕೆ"
+  },
+  "purchase_activated_time": {
+    "english": "aec436f7",
+    "value": "{date} ರಂದು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "purchase_button_activate": {
+    "english": "3b8f0190",
+    "value": "ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "purchase_button_buy_immich": {
+    "english": "2ced7466",
+    "value": "ಇಮ್ಮಿಚ್ ಖರೀದಿಸಿ"
+  },
+  "purchase_button_never_show_again": {
+    "english": "875f47ea",
+    "value": "ಮತ್ತೆ ಎಂದಿಗೂ ತೋರಿಸಬೇಡಿ"
+  },
+  "purchase_button_remove_key": {
+    "english": "8be4effe",
+    "value": "ಕೀಲಿಯನ್ನು ತೆಗೆದುಹಾಕಿ"
+  },
+  "purchase_individual_description_1": {
+    "english": "b02c9316",
+    "value": "ಒಬ್ಬ ವ್ಯಕ್ತಿಗೆ"
+  },
+  "purchase_individual_description_2": {
+    "english": "dace1177",
+    "value": "ಬೆಂಬಲಿಗ ಸ್ಥಾನಮಾನ"
+  },
+  "purchase_lifetime_description": {
+    "english": "d13b05a1",
+    "value": "ಜೀವಮಾನದ ಖರೀದಿ"
+  },
+  "purchase_option_title": {
+    "english": "4370d128",
+    "value": "ಖರೀದಿ ಆಯ್ಕೆಗಳು"
+  },
+  "purchase_panel_title": {
+    "english": "edf21102",
+    "value": "ಯೋಜನೆಯನ್ನು ಬೆಂಬಲಿಸಿ"
+  },
+  "purchase_per_server": {
+    "english": "1b1042af",
+    "value": "ಪ್ರತಿ ಸರ್ವರ್‌ಗೆ"
+  },
+  "purchase_per_user": {
+    "english": "64e6cccf",
+    "value": "ಪ್ರತಿ ಬಳಕೆದಾರರಿಗೆ"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "ಉತ್ಪನ್ನ ಕೀಲಿಗಳು ಇಮ್ಮಿಚ್ ಅಭಿವೃದ್ಧಿಯನ್ನು ಬೆಂಬಲಿಸುತ್ತವೆ ಮತ್ತು ನಿಮಗೆ ಬೆಂಬಲಿಗ ಬ್ಯಾಡ್ಜ್ ನೀಡುತ್ತವೆ."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "ಉತ್ಪನ್ನ ಕೀಲಿಗಳು FUTO Backups ಅನ್ನು ಒಳಗೊಂಡಿಲ್ಲ."
+  },
+  "purchase_server_description_2": {
+    "english": "dace1177",
+    "value": "ಬೆಂಬಲಿಗ ಸ್ಥಾನಮಾನ"
+  },
+  "queue_status": {
+    "english": "2101ff2b",
+    "value": "ಸರತಿಗೆ ಸೇರಿಸಲಾಗುತ್ತಿದೆ {count}/{total}"
+  },
+  "rate_asset": {
+    "english": "61aab53b",
+    "value": "ಸ್ವತ್ತಿಗೆ ರೇಟಿಂಗ್ ನೀಡಿ"
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "ಸ್ವತ್ತಿಗೆ ತ್ವರಿತವಾಗಿ ರೇಟಿಂಗ್ ನೀಡಲು 1 ರಿಂದ 5 ರವರೆಗಿನ ಕೀಗಳನ್ನು ಮತ್ತು ರೇಟಿಂಗ್ ತೆರವುಗೊಳಿಸಲು 0 ಬಳಸಿ"
+  },
+  "rating": {
+    "english": "0f87d11a",
+    "value": "ನಕ್ಷತ್ರ ರೇಟಿಂಗ್"
+  },
+  "rating_clear": {
+    "english": "0479d557",
+    "value": "ರೇಟಿಂಗ್ ತೆರವುಗೊಳಿಸಿ"
+  },
+  "rating_count": {
+    "english": "d7904ea5",
+    "value": "{count, plural, =0 {ರೇಟಿಂಗ್ ಇಲ್ಲ} one {# ನಕ್ಷತ್ರ} other {# ನಕ್ಷತ್ರಗಳು}}"
+  },
+  "reaction_options": {
+    "english": "5fdeef90",
+    "value": "ಪ್ರತಿಕ್ರಿಯೆ ಆಯ್ಕೆಗಳು"
+  },
+  "read_changelog": {
+    "english": "8b84328b",
+    "value": "ಬದಲಾವಣೆಗಳ ಪಟ್ಟಿಯನ್ನು ಓದಿ"
+  },
+  "readonly_mode_enabled": {
+    "english": "67244664",
+    "value": "ಓದಲು-ಮಾತ್ರ ಮೋಡ್ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "reassigned_assets_to_new_person": {
+    "english": "a8eeadf6",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಹೊಸ ವ್ಯಕ್ತಿಗೆ ಮರು ನಿಯೋಜಿಸಲಾಗಿದೆ"
+  },
+  "recent": {
+    "english": "50e888fe",
+    "value": "ಇತ್ತೀಚಿನ"
+  },
+  "recent_searches": {
+    "english": "e8d581b2",
+    "value": "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು"
+  },
+  "recently_added": {
+    "english": "5bbd0ec3",
+    "value": "ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು"
+  },
+  "recently_added_page_title": {
+    "english": "b6019d23",
+    "value": "ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು"
+  },
+  "recently_added_title": {
+    "english": "5bbd0ec3",
+    "value": "ಇತ್ತೀಚೆಗೆ ಸೇರಿಸಿದವು"
+  },
+  "recently_taken": {
+    "english": "e389e0de",
+    "value": "ಇತ್ತೀಚೆಗೆ ತೆಗೆದವು"
+  },
+  "refresh_faces": {
+    "english": "9414741a",
+    "value": "ಮುಖಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ"
+  },
+  "refresh_metadata": {
+    "english": "7b918439",
+    "value": "ಮೆಟಾಡೇಟಾವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ"
+  },
+  "refresh_thumbnails": {
+    "english": "e35efc61",
+    "value": "ಥಂಬ್‌ನೇಲ್‌ಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ"
+  },
+  "refreshing_encoded_video": {
+    "english": "580207d1",
+    "value": "ಎನ್‌ಕೋಡ್ ಮಾಡಿದ ವೀಡಿಯೊವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "refreshing_faces": {
+    "english": "b0e5f7ea",
+    "value": "ಮುಖಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "refreshing_metadata": {
+    "english": "80da1709",
+    "value": "ಮೆಟಾಡೇಟಾವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "regenerating_thumbnails": {
+    "english": "eb7b5f55",
+    "value": "ಥಂಬ್‌ನೇಲ್‌ಗಳನ್ನು ಮರುರಚಿಸಲಾಗುತ್ತಿದೆ"
+  },
+  "remote": {
+    "english": "0da0f373",
+    "value": "ರಿಮೋಟ್"
+  },
+  "remote_assets": {
+    "english": "bca7d4ec",
+    "value": "ರಿಮೋಟ್ ಸ್ವತ್ತುಗಳು"
+  },
+  "remote_media_summary": {
+    "english": "ce193b93",
+    "value": "ರಿಮೋಟ್ ಮಾಧ್ಯಮ ಸಾರಾಂಶ"
+  },
+  "remove_assets_title": {
+    "english": "2f9db2fb",
+    "value": "ಸ್ವತ್ತುಗಳನ್ನು ತೆಗೆದುಹಾಕುವುದೇ?"
+  },
+  "remove_filter": {
+    "english": "9e8bba61",
+    "value": "ಫಿಲ್ಟರ್ ತೆಗೆದುಹಾಕಿ"
+  },
+  "remove_from_favorites": {
+    "english": "c23fbb86",
+    "value": "ಮೆಚ್ಚಿನವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ"
+  },
+  "remove_memory": {
+    "english": "a77498a0",
+    "value": "ನೆನಪನ್ನು ತೆಗೆದುಹಾಕಿ"
+  },
+  "remove_tag": {
+    "english": "a038e50d",
+    "value": "ಟ್ಯಾಗ್ ತೆಗೆದುಹಾಕಿ"
+  },
+  "remove_user": {
+    "english": "803633f4",
+    "value": "ಬಳಕೆದಾರರನ್ನು ತೆಗೆದುಹಾಕಿ"
+  },
+  "removed_from_archive": {
+    "english": "54858ac3",
+    "value": "ಆರ್ಕೈವ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "removed_from_favorites_count": {
+    "english": "b417f9f6",
+    "value": "ಮೆಚ್ಚಿನವುಗಳಿಂದ {count, plural, other {# ತೆಗೆದುಹಾಕಲಾಗಿದೆ}}"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "ಸ್ವತ್ತನ್ನು ಸ್ಟ್ಯಾಕ್‌ನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "removed_memory": {
+    "english": "61add85a",
+    "value": "ನೆನಪನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "ಪಾಸ್‌ಕೀ ತೆಗೆದುಹಾಕಲಾಗಿದೆ: {name}"
+  },
+  "removed_tagged_assets": {
+    "english": "071d9335",
+    "value": "{count, plural, one {# ಸ್ವತ್ತಿನಿಂದ} other {# ಸ್ವತ್ತುಗಳಿಂದ}} ಟ್ಯಾಗ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "ನಿಮ್ಮನ್ನು ಮತ್ತೊಂದು ಗುಂಪಿಗೆ ಆಹ್ವಾನಿಸಲಾಗಿದೆ"
+  },
+  "require_password": {
+    "english": "f617eb7d",
+    "value": "ಪಾಸ್‌ವರ್ಡ್ ಅಗತ್ಯ"
+  },
+  "rescan": {
+    "english": "50e15249",
+    "value": "ಮರುಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+  },
+  "reset_password": {
+    "english": "679a51e9",
+    "value": "ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ"
+  },
+  "reset_people_visibility": {
+    "english": "1d46b581",
+    "value": "ಜನರ ಗೋಚರತೆಯನ್ನು ಮರುಹೊಂದಿಸಿ"
+  },
+  "reset_pin_code": {
+    "english": "39fbda9c",
+    "value": "ಪಿನ್ ಕೋಡ್ ಮರುಹೊಂದಿಸಿ"
+  },
+  "reset_sqlite": {
+    "english": "282f5ac9",
+    "value": "SQLite ಡೇಟಾಬೇಸ್ ಮರುಹೊಂದಿಸಿ"
+  },
+  "reset_sqlite_clear_app_data": {
+    "english": "9fc113e6",
+    "value": "ಡೇಟಾ ತೆರವುಗೊಳಿಸಿ"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "ಏನೋ ತಪ್ಪಾಗಿದೆ, ಕೆಳಗಿನ ಬಟನ್ ಬಳಸಿ ಸ್ಥಳೀಯ ಡೇಟಾಬೇಸ್ ಅನ್ನು ಮರುಹೊಂದಿಸಿ"
+  },
+  "reset_to_default": {
+    "english": "0db9f7dc",
+    "value": "ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ"
+  },
+  "resolution": {
+    "english": "aee818af",
+    "value": "ರೆಸಲ್ಯೂಶನ್"
+  },
+  "resolve_duplicates": {
+    "english": "5fbc59eb",
+    "value": "ನಕಲುಗಳನ್ನು ಪರಿಹರಿಸಿ"
+  },
+  "restore_all": {
+    "english": "ec190cf6",
+    "value": "ಎಲ್ಲವನ್ನೂ ಮರುಸ್ಥಾಪಿಸಿ"
+  },
+  "restore_user": {
+    "english": "6054b0c0",
+    "value": "ಬಳಕೆದಾರರನ್ನು ಮರುಸ್ಥಾಪಿಸಿ"
+  },
+  "restored_asset": {
+    "english": "2345de63",
+    "value": "ಸ್ವತ್ತನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "ಫಲಿತಾಂಶ"
+  },
+  "resume_paused_jobs": {
+    "english": "ad1ce57e",
+    "value": "{count, plural, one {ವಿರಾಮಗೊಳಿಸಿದ # ಕೆಲಸವನ್ನು} other {ವಿರಾಮಗೊಳಿಸಿದ # ಕೆಲಸಗಳನ್ನು}} ಪುನರಾರಂಭಿಸಿ"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "ಮರುಪ್ರಯತ್ನಿಸಿ"
+  },
+  "review_duplicates": {
+    "english": "660c0ec5",
+    "value": "ನಕಲುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ"
+  },
+  "role_editor": {
+    "english": "4968bf98",
+    "value": "ಸಂಪಾದಕ"
+  },
+  "role_viewer": {
+    "english": "8d4262ef",
+    "value": "ವೀಕ್ಷಕ"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "ಈ API ಕೀಯನ್ನು ಬದಲಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ? ಪ್ರಸ್ತುತ ಕೀ ತಕ್ಷಣವೇ ಕಾರ್ಯನಿರ್ವಹಿಸುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "ಕೀ ಬದಲಿಸಿ"
+  },
+  "running": {
+    "english": "452925ec",
+    "value": "ಚಾಲನೆಯಲ್ಲಿದೆ"
+  },
+  "save": {
+    "english": "4d2d5d68",
+    "value": "ಉಳಿಸಿ"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "ಟ್ಯಾಗ್‌ಗಳನ್ನು ಉಳಿಸಿ"
+  },
+  "saved": {
+    "english": "8a6979e4",
+    "value": "ಉಳಿಸಲಾಗಿದೆ"
+  },
+  "saved_api_key": {
+    "english": "0532823b",
+    "value": "API ಕೀ ಉಳಿಸಲಾಗಿದೆ"
+  },
+  "saved_profile": {
+    "english": "878a8f19",
+    "value": "ಪ್ರೊಫೈಲ್ ಉಳಿಸಲಾಗಿದೆ"
+  },
+  "saved_settings": {
+    "english": "e07c7f51",
+    "value": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ"
+  },
+  "say_something": {
+    "english": "a7fac1f4",
+    "value": "ಏನಾದರೂ ಹೇಳಿ"
+  },
+  "scaffold_body_error_occurred": {
+    "english": "f74e262c",
+    "value": "ದೋಷ ಸಂಭವಿಸಿದೆ"
+  },
+  "scan": {
+    "english": "6d148508",
+    "value": "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+  },
+  "scan_all_libraries": {
+    "english": "49caa078",
+    "value": "ಎಲ್ಲಾ ಗ್ರಂಥಾಲಯಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+  },
+  "scan_library": {
+    "english": "6d148508",
+    "value": "ಸ್ಕ್ಯಾನ್ ಮಾಡಿ"
+  },
+  "scanning": {
+    "english": "96ca474e",
+    "value": "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+  },
+  "scanning_for_album": {
+    "english": "c2186e70",
+    "value": "ಆಲ್ಬಮ್‌ಗಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ..."
+  },
+  "screencast_mode_title": {
+    "english": "f0a6cd27",
+    "value": "ಸ್ಕ್ರೀನ್‌ಕಾಸ್ಟ್ ಮೋಡ್ ಆನ್/ಆಫ್ ಮಾಡಿ"
+  },
+  "search": {
+    "english": "c646a2c9",
+    "value": "ಹುಡುಕಿ"
+  },
+  "search_albums": {
+    "english": "fba95cd3",
+    "value": "ಆಲ್ಬಮ್‌ಗಳನ್ನು ಹುಡುಕಿ"
+  },
+  "search_by_context": {
+    "english": "5124e2ad",
+    "value": "ಸಂದರ್ಭದ ಮೂಲಕ ಹುಡುಕಿ"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "ನೀವು ಹುಡುಕಲು ಬಯಸುವ ಫೋಟೋವನ್ನು ವಿವರಿಸಿ, ಉದಾ. \"ಟ್ರ್ಯಾಂಪೊಲಿನ್ ಮೇಲೆ ಜಿಗಿಯುತ್ತಿರುವ ಮಕ್ಕಳು\""
+  },
+  "search_by_description": {
+    "english": "e47b2034",
+    "value": "ವಿವರಣೆಯ ಮೂಲಕ ಹುಡುಕಿ"
+  },
+  "search_by_full_path_example": {
+    "english": "4b08def8",
+    "value": "/John/Projects/3D_Printing/2026-07-01 - ನೀವು Projects, 3D, Printing, 2026 ಇತ್ಯಾದಿಗಳನ್ನು ಹುಡುಕಬಹುದು."
+  },
+  "search_by_ocr_example": {
+    "english": "1ccb8481",
+    "value": "ಲಾಟೆ"
+  },
+  "search_camera_lens_model": {
+    "english": "377c0bd4",
+    "value": "ಲೆನ್ಸ್ ಮಾದರಿಯನ್ನು ಹುಡುಕಿ..."
+  },
+  "search_camera_make": {
+    "english": "6b145b6c",
+    "value": "ಕ್ಯಾಮೆರಾ ಬ್ರ್ಯಾಂಡ್ ಹುಡುಕಿ..."
+  },
+  "search_city": {
+    "english": "96338e1a",
+    "value": "ನಗರವನ್ನು ಹುಡುಕಿ..."
+  },
+  "search_country": {
+    "english": "9ccb541f",
+    "value": "ದೇಶವನ್ನು ಹುಡುಕಿ..."
+  },
+  "search_filter_apply": {
+    "english": "cc97eab3",
+    "value": "ಫಿಲ್ಟರ್ ಅನ್ವಯಿಸಿ"
+  },
+  "search_filter_date": {
+    "english": "3b527379",
+    "value": "ದಿನಾಂಕ"
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "ಕಸ್ಟಮ್"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "ಪೂರ್ವನಿಗದಿ ಶ್ರೇಣಿ ಅಥವಾ ಕಸ್ಟಮ್ ದಿನಾಂಕ ಅವಧಿಯನ್ನು ಬಳಸಿ ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ತೆಗೆದ ಸಮಯದ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ."
+  },
+  "search_filter_date_interval": {
+    "english": "b8ba004b",
+    "value": "{start} ರಿಂದ {end}"
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "ಕಳೆದ 30 ದಿನಗಳು"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "ಕಳೆದ ವರ್ಷ"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "ಈ ವರ್ಷ"
+  },
+  "search_filter_display_option_not_in_album": {
+    "english": "6fee4eca",
+    "value": "ಆಲ್ಬಮ್‌ನಲ್ಲಿ ಇಲ್ಲ"
+  },
+  "search_filter_display_options": {
+    "english": "1cb7310b",
+    "value": "ಪ್ರದರ್ಶನ ಆಯ್ಕೆಗಳು"
+  },
+  "search_filter_location": {
+    "english": "5bc08dc6",
+    "value": "ಸ್ಥಳ"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "ನಿರ್ದಿಷ್ಟ ನಗರ, ದೇಶ ಅಥವಾ ಸ್ಥಳದಲ್ಲಿ ತೆಗೆದ ಫೋಟೋಗಳನ್ನು ಹುಡುಕಿ."
+  },
+  "search_filter_location_title": {
+    "english": "436b77e0",
+    "value": "ಸ್ಥಳವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "search_filter_media_type": {
+    "english": "74817611",
+    "value": "ಮಾಧ್ಯಮ ಪ್ರಕಾರ"
+  },
+  "search_filter_media_type_title": {
+    "english": "21a0d213",
+    "value": "ಮಾಧ್ಯಮ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "search_filter_people_title": {
+    "english": "5c09cc6c",
+    "value": "ಜನರನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "search_filter_star_rating": {
+    "english": "1fb22afa",
+    "value": "ನಕ್ಷತ್ರ ರೇಟಿಂಗ್"
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "ನಿಮ್ಮ ಗ್ರಂಥಾಲಯವನ್ನು ಸಂಘಟಿಸಲು ನೀವು ಸೇರಿಸಿದ ಟ್ಯಾಗ್‌ಗಳ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ."
+  },
+  "search_filter_tags_title": {
+    "english": "1c68476a",
+    "value": "ಟ್ಯಾಗ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "search_for": {
+    "english": "957ea1ae",
+    "value": "ಇದಕ್ಕಾಗಿ ಹುಡುಕಿ:"
+  },
+  "search_no_more_result": {
+    "english": "a3c462ad",
+    "value": "ಇನ್ನು ಫಲಿತಾಂಶಗಳಿಲ್ಲ"
+  },
+  "search_no_people": {
+    "english": "2a6ee1bd",
+    "value": "ಜನರಿಲ್ಲ"
+  },
+  "search_options": {
+    "english": "bb4e4fef",
+    "value": "ಹುಡುಕಾಟ ಆಯ್ಕೆಗಳು"
+  },
+  "search_page_view_all_button": {
+    "english": "4a4ffecb",
+    "value": "ಎಲ್ಲವನ್ನೂ ವೀಕ್ಷಿಸಿ"
+  },
+  "search_people": {
+    "english": "d8adfd00",
+    "value": "ಜನರನ್ನು ಹುಡುಕಿ"
+  },
+  "search_places": {
+    "english": "9ecc0c63",
+    "value": "ಸ್ಥಳಗಳನ್ನು ಹುಡುಕಿ"
+  },
+  "search_rating": {
+    "english": "1889ce37",
+    "value": "ರೇಟಿಂಗ್ ಮೂಲಕ ಹುಡುಕಿ..."
+  },
+  "search_settings": {
+    "english": "c0ae2136",
+    "value": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹುಡುಕಿ"
+  },
+  "search_state": {
+    "english": "588c73c2",
+    "value": "ರಾಜ್ಯವನ್ನು ಹುಡುಕಿ..."
+  },
+  "search_tags": {
+    "english": "eab26bfc",
+    "value": "ಟ್ಯಾಗ್‌ಗಳನ್ನು ಹುಡುಕಿ..."
+  },
+  "search_timezone": {
+    "english": "708b0352",
+    "value": "ಸಮಯ ವಲಯವನ್ನು ಹುಡುಕಿ..."
+  },
+  "search_type": {
+    "english": "eb35e653",
+    "value": "ಹುಡುಕಾಟ ಪ್ರಕಾರ"
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Immich ನಿಮ್ಮ ಹುಡುಕಾಟವನ್ನು ಹೇಗೆ ಅರ್ಥೈಸಬೇಕು ಎಂಬುದನ್ನು ಆರಿಸಿ: ದೃಶ್ಯ ವಿಷಯ, ಫೈಲ್ ವಿವರಗಳು ಅಥವಾ ಚಿತ್ರದಲ್ಲಿರುವ ಪಠ್ಯದ ಮೂಲಕ."
+  },
+  "searching_locales": {
+    "english": "da143bb2",
+    "value": "ಭಾಷೆಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ..."
+  },
+  "second": {
+    "english": "f486b7fd",
+    "value": "ಸೆಕೆಂಡ್"
+  },
+  "see_all_people": {
+    "english": "47c7e3a2",
+    "value": "ಎಲ್ಲಾ ಜನರನ್ನು ನೋಡಿ"
+  },
+  "select": {
+    "english": "3e892b4d",
+    "value": "ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_album": {
+    "english": "c5a3ba0e",
+    "value": "ಆಲ್ಬಮ್ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_album_cover": {
+    "english": "c51f45b9",
+    "value": "ಆಲ್ಬಮ್ ಕವರ್ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_albums": {
+    "english": "9dbe92c7",
+    "value": "ಆಲ್ಬಮ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_all": {
+    "english": "6af21072",
+    "value": "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_count": {
+    "english": "0a3f317c",
+    "value": "{count, plural, one {# ಆಯ್ಕೆಮಾಡಿ} other {# ಆಯ್ಕೆಮಾಡಿ}}"
+  },
+  "select_face": {
+    "english": "1f13ed8e",
+    "value": "ಮುಖವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_featured_photo": {
+    "english": "b63a6ad1",
+    "value": "ವೈಶಿಷ್ಟ್ಯಗೊಳಿಸಿದ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_from_computer": {
+    "english": "7bc2458c",
+    "value": "ಕಂಪ್ಯೂಟರ್‌ನಿಂದ ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_people": {
+    "english": "5c09cc6c",
+    "value": "ಜನರನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_person": {
+    "english": "bbad7c9a",
+    "value": "ವ್ಯಕ್ತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_photos": {
+    "english": "a1e861b6",
+    "value": "ಫೋಟೋಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "select_quality": {
+    "english": "80f8addc",
+    "value": "ಗುಣಮಟ್ಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "selected": {
+    "english": "ef233294",
+    "value": "ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ"
+  },
+  "selected_count": {
+    "english": "7e069c7e",
+    "value": "{count, plural, other {# ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ}}"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "ಆಯ್ಕೆಮಾಡಿದ ಸ್ಥಳ"
+  },
+  "send_message": {
+    "english": "d97db31c",
+    "value": "ಸಂದೇಶ ಕಳುಹಿಸಿ"
+  },
+  "send_welcome_email": {
+    "english": "abeae7e3",
+    "value": "ಸ್ವಾಗತ ಇಮೇಲ್ ಕಳುಹಿಸಿ"
+  },
+  "server_endpoint": {
+    "english": "34b7599b",
+    "value": "ಸರ್ವರ್ ಎಂಡ್‌ಪಾಯಿಂಟ್"
+  },
+  "server_info_box_app_version": {
+    "english": "1ccc12d8",
+    "value": "ಅಪ್ಲಿಕೇಶನ್ ಆವೃತ್ತಿ"
+  },
+  "server_info_box_server_url": {
+    "english": "74398dc7",
+    "value": "ಸರ್ವರ್ URL"
+  },
+  "server_offline": {
+    "english": "739b67b9",
+    "value": "ಸರ್ವರ್ ಆಫ್‌ಲೈನ್"
+  },
+  "server_online": {
+    "english": "0e172fcd",
+    "value": "ಸರ್ವರ್ ಆನ್‌ಲೈನ್"
+  },
+  "server_privacy": {
+    "english": "51c45f2e",
+    "value": "ಸರ್ವರ್ ಗೌಪ್ಯತೆ"
+  },
+  "server_stats": {
+    "english": "6ff197ed",
+    "value": "ಸರ್ವರ್ ಅಂಕಿಅಂಶಗಳು"
+  },
+  "server_version": {
+    "english": "9ee80f7a",
+    "value": "ಸರ್ವರ್ ಆವೃತ್ತಿ"
+  },
+  "set": {
+    "english": "28b19ea3",
+    "value": "ಹೊಂದಿಸಿ"
+  },
+  "setting_image_navigation_title": {
+    "english": "0a02b904",
+    "value": "ಚಿತ್ರ ನ್ಯಾವಿಗೇಶನ್"
+  },
+  "setting_image_viewer_original_title": {
+    "english": "612a9a0d",
+    "value": "ಮೂಲ ಚಿತ್ರವನ್ನು ಲೋಡ್ ಮಾಡಿ"
+  },
+  "setting_languages_apply": {
+    "english": "ca77bbdb",
+    "value": "ಅನ್ವಯಿಸಿ"
+  },
+  "setting_notifications_notify_minutes": {
+    "english": "4a69f9cd",
+    "value": "{count} ನಿಮಿಷಗಳು"
+  },
+  "setting_notifications_notify_seconds": {
+    "english": "34c73a31",
+    "value": "{count} ಸೆಕೆಂಡುಗಳು"
+  },
+  "setting_video_viewer_auto_play_title": {
+    "english": "03255c44",
+    "value": "ವೀಡಿಯೊಗಳನ್ನು ಸ್ವಯಂ ಪ್ಲೇ ಮಾಡಿ"
+  },
+  "setting_video_viewer_looping_title": {
+    "english": "343782cd",
+    "value": "ಲೂಪಿಂಗ್"
+  },
+  "settings": {
+    "english": "4b058728",
+    "value": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "settings_saved": {
+    "english": "0cf7e9c3",
+    "value": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ"
+  },
+  "share": {
+    "english": "4f856dd8",
+    "value": "ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "ಮರಳಿ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "share_dialog_preparing": {
+    "english": "708885cb",
+    "value": "ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ..."
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "ಎಲ್ಲರನ್ನೂ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "{user} ಅವರಿಗೆ ನಿಮ್ಮ ಎಲ್ಲಾ ಜನರ ಪ್ರವೇಶ ನೀಡಿ."
+  },
+  "share_link": {
+    "english": "cb7bf418",
+    "value": "ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "ಲಾಗ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "share_original": {
+    "english": "68a0288d",
+    "value": "ಮೂಲವನ್ನು ಬಳಸಿ (ದೊಡ್ಡದು)"
+  },
+  "share_preview": {
+    "english": "3b3d845a",
+    "value": "ಪೂರ್ವವೀಕ್ಷಣೆ ಬಳಸಿ (ಚಿಕ್ಕದು)"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "ಇವರೊಂದಿಗೆ ಪ್ರವೇಶ ಹಂಚಿಕೊಳ್ಳಿ"
+  },
+  "shared": {
+    "english": "eb0bbef4",
+    "value": "ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ"
+  },
+  "shared_album_activities_input_disable": {
+    "english": "04418702",
+    "value": "ಕಾಮೆಂಟ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "shared_album_activity_remove_title": {
+    "english": "5c7a0303",
+    "value": "ಚಟುವಟಿಕೆಯನ್ನು ಅಳಿಸಿ"
+  },
+  "shared_album_section_people_title": {
+    "english": "2644afae",
+    "value": "ಜನರು"
+  },
+  "shared_by": {
+    "english": "72aaaab9",
+    "value": "ಹಂಚಿಕೊಂಡವರು"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "ನಾನು ಹಂಚಿಕೊಂಡಿದ್ದು"
+  },
+  "shared_by_user": {
+    "english": "f3a869ba",
+    "value": "{user} ಹಂಚಿಕೊಂಡಿದ್ದಾರೆ"
+  },
+  "shared_from_partner": {
+    "english": "eb6a4cd8",
+    "value": "{partner} ಅವರ ಫೋಟೋಗಳು"
+  },
+  "shared_link_app_bar_title": {
+    "english": "59f4078d",
+    "value": "ಹಂಚಿಕೊಂಡ ಲಿಂಕ್‌ಗಳು"
+  },
+  "shared_link_clipboard_copied_massage": {
+    "english": "bd385078",
+    "value": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಲಾಗಿದೆ"
+  },
+  "shared_link_custom_url_title": {
+    "english": "71a7a4f3",
+    "value": "ಕಸ್ಟಮ್ URL"
+  },
+  "shared_link_edit_expire_after_option_day": {
+    "english": "db83588e",
+    "value": "1 ದಿನ"
+  },
+  "shared_link_edit_expire_after_option_days": {
+    "english": "2a7dbeef",
+    "value": "{count} ದಿನಗಳು"
+  },
+  "shared_link_edit_expire_after_option_hour": {
+    "english": "0c43fb4a",
+    "value": "1 ಗಂಟೆ"
+  },
+  "shared_link_edit_expire_after_option_hours": {
+    "english": "5b4592c3",
+    "value": "{count} ಗಂಟೆಗಳು"
+  },
+  "shared_link_edit_expire_after_option_minute": {
+    "english": "983277c4",
+    "value": "1 ನಿಮಿಷ"
+  },
+  "shared_link_edit_expire_after_option_minutes": {
+    "english": "4a69f9cd",
+    "value": "{count} ನಿಮಿಷಗಳು"
+  },
+  "shared_link_edit_expire_after_option_months": {
+    "english": "62743f73",
+    "value": "{count} ತಿಂಗಳುಗಳು"
+  },
+  "shared_link_edit_expire_after_option_year": {
+    "english": "20b963ad",
+    "value": "{count} ವರ್ಷ"
+  },
+  "shared_link_edit_submit_button": {
+    "english": "a23c91ec",
+    "value": "ಲಿಂಕ್ ನವೀಕರಿಸಿ"
+  },
+  "shared_link_expires_never": {
+    "english": "88a61daf",
+    "value": "ಅವಧಿ ಮುಕ್ತಾಯ ∞"
+  },
+  "shared_link_individual_shared": {
+    "english": "ec1ab277",
+    "value": "ವೈಯಕ್ತಿಕವಾಗಿ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ"
+  },
+  "shared_link_info_chip_metadata": {
+    "english": "8783770f",
+    "value": "EXIF"
+  },
+  "shared_link_manage_links": {
+    "english": "2e6f596e",
+    "value": "ಹಂಚಿಕೊಂಡ ಲಿಂಕ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ"
+  },
+  "shared_link_options": {
+    "english": "343934ba",
+    "value": "ಹಂಚಿಕೊಂಡ ಲಿಂಕ್ ಆಯ್ಕೆಗಳು"
+  },
+  "shared_links": {
+    "english": "ffaf792d",
+    "value": "ಹಂಚಿಕೊಂಡ ಲಿಂಕ್‌ಗಳು"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "ಇವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ ({count})"
+  },
+  "shared_with_partner": {
+    "english": "11d2c1cc",
+    "value": "{partner} ಅವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ"
+  },
+  "sharing": {
+    "english": "c3fd1573",
+    "value": "ಹಂಚಿಕೆ"
+  },
+  "show_album_options": {
+    "english": "7daff2e1",
+    "value": "ಆಲ್ಬಮ್ ಆಯ್ಕೆಗಳನ್ನು ತೋರಿಸಿ"
+  },
+  "show_albums": {
+    "english": "2b3957d0",
+    "value": "ಆಲ್ಬಮ್‌ಗಳನ್ನು ತೋರಿಸಿ"
+  },
+  "show_all_people": {
+    "english": "535aa326",
+    "value": "ಎಲ್ಲಾ ಜನರನ್ನು ತೋರಿಸಿ"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಸ್ವತ್ತು ಫಲಕವನ್ನು ತೋರಿಸಿ"
+  },
+  "show_gallery": {
+    "english": "a84aa5ba",
+    "value": "ಗ್ಯಾಲರಿಯನ್ನು ತೋರಿಸಿ"
+  },
+  "show_hidden_people": {
+    "english": "80d3b34b",
+    "value": "ಮರೆಮಾಡಿದ ಜನರನ್ನು ತೋರಿಸಿ"
+  },
+  "show_in_timeline": {
+    "english": "c80f2712",
+    "value": "ಟೈಮ್‌ಲೈನ್‌ನಲ್ಲಿ ತೋರಿಸಿ"
+  },
+  "show_keyboard_shortcuts": {
+    "english": "0f90ddbe",
+    "value": "ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ತೋರಿಸಿ"
+  },
+  "show_less": {
+    "english": "4043bfcd",
+    "value": "ಕಡಿಮೆ ತೋರಿಸಿ"
+  },
+  "show_metadata": {
+    "english": "301f05e1",
+    "value": "ಮೆಟಾಡೇಟಾ ತೋರಿಸಿ"
+  },
+  "show_more_fields": {
+    "english": "ab16c78f",
+    "value": "{count, plural, one {ಇನ್ನೂ # ಕ್ಷೇತ್ರವನ್ನು ತೋರಿಸಿ} other {ಇನ್ನೂ # ಕ್ಷೇತ್ರಗಳನ್ನು ತೋರಿಸಿ}}"
+  },
+  "show_password": {
+    "english": "500e3555",
+    "value": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ"
+  },
+  "show_person_options": {
+    "english": "d79cd0e7",
+    "value": "ವ್ಯಕ್ತಿಯ ಆಯ್ಕೆಗಳನ್ನು ತೋರಿಸಿ"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "ಈ ಪ್ರದೇಶದ ಫೋಟೋಗಳನ್ನು ತೋರಿಸಿ"
+  },
+  "show_progress_bar": {
+    "english": "a7a27c52",
+    "value": "ಪ್ರಗತಿ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಿ"
+  },
+  "show_schema": {
+    "english": "56a3cc6f",
+    "value": "ಸ್ಕೀಮಾವನ್ನು ತೋರಿಸಿ"
+  },
+  "show_slideshow_metadata_overlay": {
+    "english": "a310e0c3",
+    "value": "ಚಿತ್ರದ ಮಾಹಿತಿ ಓವರ್‌ಲೇ ತೋರಿಸಿ"
+  },
+  "show_supporter_badge": {
+    "english": "faacc610",
+    "value": "ಬೆಂಬಲಿಗ ಬ್ಯಾಡ್ಜ್"
+  },
+  "show_text_recognition": {
+    "english": "9048d194",
+    "value": "ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆಯನ್ನು ತೋರಿಸಿ"
+  },
+  "shuffle": {
+    "english": "92e2b8ee",
+    "value": "ಷಫಲ್"
+  },
+  "sidebar": {
+    "english": "a2e5d767",
+    "value": "ಸೈಡ್‌ಬಾರ್"
+  },
+  "sign_out": {
+    "english": "28c4a4d0",
+    "value": "ಸೈನ್ ಔಟ್ ಮಾಡಿ"
+  },
+  "sign_up": {
+    "english": "6a7d7331",
+    "value": "ಸೈನ್ ಅಪ್ ಮಾಡಿ"
+  },
+  "size": {
+    "english": "a6478e7c",
+    "value": "ಗಾತ್ರ"
+  },
+  "skip": {
+    "english": "c197c7e2",
+    "value": "ಬಿಟ್ಟುಬಿಡಿ"
+  },
+  "skip_to_content": {
+    "english": "c7af44e6",
+    "value": "ವಿಷಯಕ್ಕೆ ಹೋಗಿ"
+  },
+  "skip_to_folders": {
+    "english": "121eaab6",
+    "value": "ಫೋಲ್ಡರ್‌ಗಳಿಗೆ ಹೋಗಿ"
+  },
+  "skip_to_tags": {
+    "english": "4c3f47ac",
+    "value": "ಟ್ಯಾಗ್‌ಗಳಿಗೆ ಹೋಗಿ"
+  },
+  "slideshow": {
+    "english": "0d3a774b",
+    "value": "ಸ್ಲೈಡ್‌ಶೋ"
+  },
+  "slideshow_metadata_overlay_mode": {
+    "english": "69592d1e",
+    "value": "ಓವರ್‌ಲೇ ವಿಷಯ"
+  },
+  "slideshow_metadata_overlay_mode_description_only": {
+    "english": "ab4b9785",
+    "value": "ವಿವರಣೆ ಮಾತ್ರ"
+  },
+  "slideshow_metadata_overlay_mode_full": {
+    "english": "7fa5ff5c",
+    "value": "ಪೂರ್ಣ"
+  },
+  "slideshow_repeat": {
+    "english": "2a914eb6",
+    "value": "ಸ್ಲೈಡ್‌ಶೋ ಪುನರಾವರ್ತಿಸಿ"
+  },
+  "slideshow_settings": {
+    "english": "aef4387c",
+    "value": "ಸ್ಲೈಡ್‌ಶೋ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "slideshow_title": {
+    "english": "0d3a774b",
+    "value": "ಸ್ಲೈಡ್‌ಶೋ"
+  },
+  "smart_album": {
+    "english": "9fdc2a45",
+    "value": "ಸ್ಮಾರ್ಟ್ ಆಲ್ಬಮ್"
+  },
+  "sort_albums_by": {
+    "english": "8c82a816",
+    "value": "ಆಲ್ಬಮ್‌ಗಳನ್ನು ಈ ಪ್ರಕಾರ ವಿಂಗಡಿಸಿ..."
+  },
+  "source": {
+    "english": "61e2a3f8",
+    "value": "ಮೂಲ ಕೋಡ್"
+  },
+  "stack_action_prompt": {
+    "english": "046f8ee5",
+    "value": "{count} ಸ್ಟ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "ಸ್ಟ್ಯಾಕ್ ರಚಿಸಲಾಗಿದೆ"
+  },
+  "stacked_assets_count": {
+    "english": "a4a972ea",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಸ್ಟ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "step_delete": {
+    "english": "0b3d58ac",
+    "value": "ಹಂತವನ್ನು ಅಳಿಸಿ"
+  },
+  "step_details": {
+    "english": "36fdcdcd",
+    "value": "ಹಂತದ ವಿವರಗಳು"
+  },
+  "steps": {
+    "english": "d46b8bd4",
+    "value": "ಹಂತಗಳು"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "ಈ ಬಳಕೆದಾರರೊಂದಿಗೆ ಈ ವ್ಯಕ್ತಿಯನ್ನು ಹಂಚಿಕೊಳ್ಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ"
+  },
+  "storage_usage": {
+    "english": "1d7c7101",
+    "value": "{available} ರಲ್ಲಿ {used} ಬಳಸಲಾಗಿದೆ"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} ಬಳಸಲಾಗಿದೆ"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "ಅಧಿಕೃತ ಇಮ್ಮಿಚ್ ಬೆಂಬಲ ಚಾನಲ್‌ಗಳ ಮೂಲಕ ಸಂಪರ್ಕಿಸುವ ಮೊದಲು, ನೀವು ಇಮ್ಮಿಚ್‌ನ <link>ಇತ್ತೀಚಿನ ಆವೃತ್ತಿಯನ್ನು</link> ಬಳಸುತ್ತಿರುವಿರಿ ಎಂದು ದಯವಿಟ್ಟು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+  },
+  "system_theme": {
+    "english": "141bdee1",
+    "value": "ಸಿಸ್ಟಮ್ ಥೀಮ್"
+  },
+  "system_theme_command_description": {
+    "english": "7018be15",
+    "value": "ಸಿಸ್ಟಮ್ ಥೀಮ್ ಬಳಸಿ ({value})"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "ಟ್ಯಾಗ್‌ಗಳನ್ನು ಸೇರಿಸಿ/ಸಂಪಾದಿಸಿ"
+  },
+  "tag_created": {
+    "english": "c758aedd",
+    "value": "ಟ್ಯಾಗ್ ರಚಿಸಲಾಗಿದೆ: {tag}"
+  },
+  "tag_face": {
+    "english": "b823c9b0",
+    "value": "ಮುಖವನ್ನು ಟ್ಯಾಗ್ ಮಾಡಿ"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "ಪೂರ್ಣ ಮಾರ್ಗ: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "ಟ್ಯಾಗ್ ಹೆಸರು"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "ಟ್ಯಾಗ್ ಸಿಗುತ್ತಿಲ್ಲವೇ? <link>ಹೊಸ ಟ್ಯಾಗ್ ರಚಿಸಿ.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "ಆಯ್ಕೆಮಾಡಿದ ಎಲ್ಲಾ {total} ಸ್ವತ್ತುಗಳಿಗೆ ಟ್ಯಾಗ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "ಆಯ್ಕೆಮಾಡಿದ {total} ಸ್ವತ್ತುಗಳಲ್ಲಿ {count} ಕ್ಕೆ ಟ್ಯಾಗ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# ಟ್ಯಾಗ್} other {# ಟ್ಯಾಗ್‌ಗಳು}}"
+  },
+  "tag_updated": {
+    "english": "5c0ef964",
+    "value": "ಟ್ಯಾಗ್ ನವೀಕರಿಸಲಾಗಿದೆ: {tag}"
+  },
+  "tagged_assets": {
+    "english": "fca640fd",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಟ್ಯಾಗ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "ಸ್ಕ್ರಾಲ್‌ಬಾರ್ ಎಳೆಯುವಾಗ ತಿಂಗಳಿಂದ ತಿಂಗಳಿಗೆ ಜಿಗಿಯುವ ಬದಲು ನಿರಂತರವಾಗಿ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "ಸುಗಮ ಟೈಮ್‌ಲೈನ್ ಸ್ಕ್ರಬ್ಬಿಂಗ್"
+  },
+  "trash_action_prompt": {
+    "english": "343c2dc6",
+    "value": "ಅನುಪಯುಕ್ತಕ್ಕೆ {count} ಸರಿಸಲಾಗಿದೆ"
+  },
+  "trash_count": {
+    "english": "e3e34351",
+    "value": "ಅನುಪಯುಕ್ತಕ್ಕೆ {count, number} ಸರಿಸಿ"
+  },
+  "trashed_items_will_be_permanently_deleted_after": {
+    "english": "4d4a5a6f",
+    "value": "ಅನುಪಯುಕ್ತಕ್ಕೆ ಸೇರಿಸಿದ ಐಟಂಗಳನ್ನು {days, plural, one {# ದಿನದ} other {# ದಿನಗಳ}} ನಂತರ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ."
+  },
+  "trigger_asset_metadata_extraction": {
+    "english": "5ac24545",
+    "value": "ಸ್ವತ್ತಿನ ಮೆಟಾಡೇಟಾ ಹೊರತೆಗೆಯುವಿಕೆ"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "ಸ್ವತ್ತಿನ OCR ಹೊರತೆಗೆಯುವಿಕೆ"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "ಸ್ವತ್ತಿನ OCR ಪಠ್ಯವನ್ನು ಹೊರತೆಗೆದಾಗ ಪ್ರಚೋದಿಸಲಾಗುತ್ತದೆ"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "ಸ್ವತ್ತನ್ನು ಟ್ಯಾಗ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "ಸ್ವತ್ತಿಗೆ ಟ್ಯಾಗ್ ಸೇರಿಸಿದಾಗ ಪ್ರಚೋದಿಸಲಾಗುತ್ತದೆ"
+  },
+  "unarchive_action_prompt": {
+    "english": "25ead196",
+    "value": "ಆರ್ಕೈವ್‌ನಿಂದ {count} ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "unarchived_count": {
+    "english": "be949c78",
+    "value": "{count, plural, other {# ಅನ್‌ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ}}"
+  },
+  "undo": {
+    "english": "71fd4acf",
+    "value": "ರದ್ದುಗೊಳಿಸಿ"
+  },
+  "unfavorite_action_prompt": {
+    "english": "2f1c4595",
+    "value": "ಮೆಚ್ಚಿನವುಗಳಿಂದ {count} ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "ಅಜ್ಞಾತ ಸ್ಕೀಮಾ"
+  },
+  "unlink_oauth": {
+    "english": "e76ef785",
+    "value": "OAuth ಅನ್‌ಲಿಂಕ್ ಮಾಡಿ"
+  },
+  "unlinked_oauth_account": {
+    "english": "1e6744c7",
+    "value": "OAuth ಖಾತೆಯನ್ನು ಅನ್‌ಲಿಂಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "ಆಲ್ಬಮ್ ಅನ್‌ಪಿನ್ ಮಾಡಿ"
+  },
+  "unstack_action_prompt": {
+    "english": "46a49ad8",
+    "value": "{count} ಅನ್‌ಸ್ಟ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "unstacked_assets_count": {
+    "english": "58908dda",
+    "value": "{count, plural, one {# ಸ್ವತ್ತನ್ನು} other {# ಸ್ವತ್ತುಗಳನ್ನು}} ಅನ್‌ಸ್ಟ್ಯಾಕ್ ಮಾಡಲಾಗಿದೆ"
+  },
+  "upload_day_count": {
+    "english": "705b9b1d",
+    "value": "{date}: {count, plural, one {# ಅಪ್‌ಲೋಡ್} other {# ಅಪ್‌ಲೋಡ್‌ಗಳು}}"
+  },
+  "upload_error_with_count": {
+    "english": "09263aed",
+    "value": "{count, plural, one {# ಸ್ವತ್ತಿಗೆ} other {# ಸ್ವತ್ತುಗಳಿಗೆ}} ಅಪ್‌ಲೋಡ್ ದೋಷ"
+  },
+  "upload_progress": {
+    "english": "fb25bd54",
+    "value": "ಉಳಿದಿದೆ {remaining, number} - ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗಿದೆ {processed, number}/{total, number}"
+  },
+  "upload_skipped_duplicates": {
+    "english": "73fbf7c7",
+    "value": "{count, plural, one {# ನಕಲು ಸ್ವತ್ತನ್ನು} other {# ನಕಲು ಸ್ವತ್ತುಗಳನ್ನು}} ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ"
+  },
+  "uploads": {
+    "english": "6485049d",
+    "value": "ಅಪ್‌ಲೋಡ್‌ಗಳು"
+  },
+  "uploads_count": {
+    "english": "2a2834cb",
+    "value": "{count, plural, one {# ಅಪ್‌ಲೋಡ್} other {# ಅಪ್‌ಲೋಡ್‌ಗಳು}}"
+  },
+  "url": {
+    "english": "7569633e",
+    "value": "URL"
+  },
+  "use_template": {
+    "english": "f2f4f786",
+    "value": "ಟೆಂಪ್ಲೇಟ್ ಬಳಸಿ"
+  },
+  "user_liked": {
+    "english": "2e951740",
+    "value": "{user} {type, select, image {ಈ ಫೋಟೋವನ್ನು} video {ಈ ವೀಡಿಯೊವನ್ನು} other {ಇದನ್ನು}} ಲೈಕ್ ಮಾಡಿದ್ದಾರೆ"
+  },
+  "users_added_to_album_count": {
+    "english": "ea1e435e",
+    "value": "ಆಲ್ಬಮ್‌ಗೆ {count, plural, one {# ಬಳಕೆದಾರರನ್ನು} other {# ಬಳಕೆದಾರರನ್ನು}} ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "video_quality": {
+    "english": "d0231605",
+    "value": "ವೀಡಿಯೊ ಗುಣಮಟ್ಟ"
+  },
+  "videos_count": {
+    "english": "2cc92bdb",
+    "value": "{count, plural, one {# ವೀಡಿಯೊ} other {# ವೀಡಿಯೊಗಳು}}"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "ಗುಂಪನ್ನು ವೀಕ್ಷಿಸಿ"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "ಇನ್ನಷ್ಟು ವೀಕ್ಷಿಸಿ"
+  },
+  "visibility_changed": {
+    "english": "ac63075f",
+    "value": "{count, plural, one {# ವ್ಯಕ್ತಿಯ} other {# ಜನರ}} ಗೋಚರತೆಯನ್ನು ಬದಲಾಯಿಸಲಾಗಿದೆ"
+  },
+  "waiting_count": {
+    "english": "a781e935",
+    "value": "ಕಾಯುತ್ತಿದೆ: {count}"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "ಪಾಸ್‌ಕೀಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…"
+  },
+  "whats_new": {
+    "english": "091ebd33",
+    "value": "ಹೊಸದೇನಿದೆ"
+  },
+  "whats_new_version": {
+    "english": "d7f94491",
+    "value": "ಆವೃತ್ತಿ {version}"
+  },
+  "when": {
+    "english": "021e3a39",
+    "value": "ಯಾವಾಗ"
+  },
+  "workflow": {
+    "english": "fe3110c8",
+    "value": "ಕೆಲಸದ ಹರಿವು"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "ಪೂರ್ಣಗೊಂಡಿದೆ"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "ಲಾಗಿಂಗ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "ಈ ಕೆಲಸದ ಹರಿವಿಗೆ ಲಾಗಿಂಗ್ ಪ್ರಸ್ತುತ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "ಲಾಗಿಂಗ್ ಸಕ್ರಿಯಗೊಳಿಸಿ"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "ಹಂತ #{step} ರಲ್ಲಿ ದೋಷ"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "ಸ್ಥಗಿತಗೊಂಡಿದೆ"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "ಹಂತ #{step} ರಲ್ಲಿ ಸ್ಥಗಿತಗೊಂಡಿದೆ"
+  },
+  "workflow_templates": {
+    "english": "2d19bca3",
+    "value": "ಕೆಲಸದ ಹರಿವಿನ ಟೆಂಪ್ಲೇಟ್‌ಗಳು"
+  },
+  "x_of_total": {
+    "english": "7468c3ba",
+    "value": "{x}/{total}"
+  },
+  "years_ago": {
+    "english": "70097cc9",
+    "value": "{years, plural, one {# ವರ್ಷದ} other {# ವರ್ಷಗಳ}} ಹಿಂದೆ"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "ನೀವು"
+  }
+}

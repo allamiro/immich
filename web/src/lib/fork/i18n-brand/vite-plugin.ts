@@ -5,14 +5,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const overlayFile = fileURLToPath(new URL('overlay.json', import.meta.url));
-const i18nDir = realpathSync(fileURLToPath(new URL('../../../../../i18n', import.meta.url)));
+export const i18nDir = realpathSync(fileURLToPath(new URL('../../../../../i18n', import.meta.url)));
 
 const isLocaleFile = (file: string) =>
   path.extname(file) === '.json' &&
   path.basename(path.dirname(file)) === path.basename(i18nDir) &&
   realpathSync(path.dirname(file)) === i18nDir;
 
-const toLocale = (id: string) => {
+export const toLocale = (id: string) => {
   const [file, query] = id.split('?', 2);
   if (query || !isLocaleFile(file)) {
     return;

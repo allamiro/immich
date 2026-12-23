@@ -1,0 +1,150 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Šis iestatījums ir norādīts konfigurācijas failā"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Šis iestatījums ir norādīts ar vides mainīgo"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Konfigurācijas ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Neobligāti. Apprise konfigurācija, kurai pieder lietotājvārds un parole. Administratora pieteikšanās gadījumā nav vajadzīga."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Neobligāti. Apprise API servera parole. To var izmantot bez lietotājvārda."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Pārbaudīt savienojumu un saglabāt"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Iestatījumi Apprise API serverim, kas sūta paziņojumus uz URL, ko lietotāji ievada savos iestatījumos"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Neizdevās izveidot savienojumu ar Apprise serveri; pārbaudiet ievadītās vērtības"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Savienojums ar Apprise serveri izveidots"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Noildze"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Cik sekundes gaidīt Apprise API serveri, pirms pārtraukt mēģinājumu"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API servera adrese, piemēram, http://apprise:8000 vai https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Neobligāti. Apprise API servera lietotājvārds"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Iespējot Apprise paziņojumus"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "Ārējā domēna URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL, kas tiek izmantots ārējām saitēm, piem., https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Saņemt Apprise paziņojumu, kad jūs pievieno koplietotam albumam"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Saņemt Apprise paziņojumu, kad koplietotam albumam ir jauni vienumi"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise paziņojumi"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Sūtīt uz"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Jūsu Apprise URL vai administratora iestatīta birka. Izvēlieties birku no saraksta vai ierakstiet to."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Iespējot Apprise paziņojumus"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Kur sūtīt paziņojumus, piemēram, discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Neizdevās ielādēt Apprise birkas"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Vai tiešām vēlaties mainīt atlasīto vienumu ({count}) birkas?"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Iestatiet piekļuves atslēgu pārlūkprogrammā"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Piespraust albumu"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Piesprausts albums"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Saglabāt birkas"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "Izmantots {used}"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Pievienot/rediģēt birkas"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Birka ir visiem atlasītajiem vienumiem ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Birka ir {count} no {total} atlasītajiem vienumiem"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Atspraust albumu"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Gaida piekļuves atslēgu…"
+  }
+}

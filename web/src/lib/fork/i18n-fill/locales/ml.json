@@ -1,0 +1,786 @@
+{
+  "add_to_album_item_count": {
+    "english": "0dbb5bc2",
+    "value": "{count, plural, one {# ഇനം} other {# ഇനങ്ങൾ}} ആൽബത്തിലേക്ക് ചേർക്കുക"
+  },
+  "add_user": {
+    "english": "8ab2a15f",
+    "value": "ഉപയോക്താവിനെ ചേർക്കുക"
+  },
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "ഈ ക്രമീകരണം ഒരു കോൺഫിഗറേഷൻ ഫയൽ വഴിയാണ് സജ്ജമാക്കിയിരിക്കുന്നത്"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "ഈ ക്രമീകരണം എൻവയോൺമെന്റ് വേരിയബിൾ വഴിയാണ് സജ്ജമാക്കിയിരിക്കുന്നത്"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "കംപ്രഷൻ നില"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "ഉയർന്ന നില ഒരേ ഗുണമേന്മയിൽ ചെറിയ ഫയലുകൾ നൽകുന്നു, പക്ഷേ എൻകോഡ് ചെയ്യാൻ കൂടുതൽ സമയമെടുക്കും. ഇതിന് JPEG-ൽ യാതൊരു സ്വാധീനവുമില്ല."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "ഉയർന്നത്"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "കുറഞ്ഞത്"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "പരമാവധി"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "ഇടത്തരം"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "കോൺഫിഗറേഷൻ ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "ഐച്ഛികം. ഉപയോക്തൃനാമവും പാസ്‌വേഡും ഏത് Apprise കോൺഫിഗറേഷന്റേതാണോ അതിന്റെ ID. അഡ്മിൻ ലോഗിന് ഇത് ആവശ്യമില്ല."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "ഐച്ഛികം. Apprise API സെർവറിനുള്ള പാസ്‌വേഡ്. ഉപയോക്തൃനാമം ഇല്ലാതെയും ഇത് ഉപയോഗിക്കാം."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "കണക്ഷൻ പരിശോധിച്ച് സേവ് ചെയ്യുക"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "ഉപയോക്താക്കൾ സ്വന്തം ക്രമീകരണങ്ങളിൽ നൽകുന്ന URL-കളിലേക്ക് അറിയിപ്പുകൾ അയക്കുന്ന Apprise API സെർവറിനുള്ള ക്രമീകരണങ്ങൾ"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Apprise സെർവറിലേക്ക് കണക്റ്റുചെയ്യാൻ കഴിഞ്ഞില്ല, നിങ്ങൾ നൽകിയ മൂല്യങ്ങൾ പരിശോധിക്കുക"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Apprise സെർവറിലേക്ക് കണക്റ്റുചെയ്തു"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "സമയപരിധി"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Apprise API സെർവറിന്റെ മറുപടിക്കായി എത്ര സെക്കൻഡ് കാത്തിരിക്കണം"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API സെർവറിന്റെ വിലാസം, ഉദാഹരണത്തിന് http://apprise:8000 അല്ലെങ്കിൽ https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "ഐച്ഛികം. Apprise API സെർവറിനുള്ള ഉപയോക്തൃനാമം"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise അറിയിപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കുക"
+  },
+  "admin.oauth_account_management_url": {
+    "english": "c8f308a6",
+    "value": "അക്കൗണ്ട് മാനേജ്മെന്റ് URL"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "ഉപയോക്താവിന് സ്വന്തം ക്രമീകരണങ്ങളോ പ്രൊഫൈലോ കൈകാര്യം ചെയ്യാൻ കഴിയുന്ന, ബാഹ്യ ഐഡന്റിറ്റി ദാതാവിലെ പേജ്."
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "അധിക ഡൊമെയ്‌നുകൾ"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "അധികമായുള്ള, വിശ്വസനീയ ഡൊമെയ്‌നുകൾ (related origin requests). പാസ്‌കീ ഡൊമെയ്‌നും ലഭ്യമാണെങ്കിൽ മാത്രമേ ഇവ പ്രവർത്തിക്കൂ."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "പാസ്‌കീ ഡൊമെയ്ൻ"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "പാസ്‌കീകൾക്കായി ഉപയോഗിക്കുന്ന ഡൊമെയ്ൻ (relying party). origin ഹെഡറിൽ നിന്ന് കണ്ടെത്താൻ ഇത് ശൂന്യമായി വിടുക. ഈ മൂല്യം മാറ്റിയാൽ നിലവിലുള്ള പാസ്‌കീകൾ പ്രവർത്തിക്കാതാകും."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "പാസ്‌കീ ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "പാസ്‌കീ ലോഗിൻ"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "പാസ്‌കീ ലോഗിൻ ക്രമീകരണങ്ങൾ കൈകാര്യം ചെയ്യുക"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "ബാഹ്യ ഡൊമെയ്ൻ URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "ബാഹ്യ ലിങ്കുകൾക്കായി ഉപയോഗിക്കുന്ന URL, ഉദാ. https://photos.example.com"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "നിങ്ങൾ അപ്‌ലോഡ് ചെയ്യുന്ന അസറ്റുകൾക്കായി ഡിസ്കിൽ ഇഷ്ടാനുസൃത ഫോൾഡർ ഘടന നിർവചിക്കാൻ സ്റ്റോറേജ് ടെംപ്ലേറ്റുകൾ സഹായിക്കുന്നു. ഇത് പിന്നീട് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം."
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "ഇഷ്ടാനുസൃതം"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "ടെംപ്ലേറ്റ് വേരിയബിളുകൾ ഉപയോഗിച്ച് സ്വന്തം ഫോൾഡർ ഘടന നിർമ്മിക്കുക"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "ഫയലുകളെ വർഷം, മാസം, ദിവസം എന്നീ ഫോൾഡറുകളിലായി ക്രമീകരിക്കുക"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "ടെംപ്ലേറ്റ് ഇല്ല"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "Immich ഡിഫോൾട്ടായി ഉപയോഗിക്കുന്ന ഫോൾഡർ ഘടന നിലനിർത്തുക"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "ടെംപ്ലേറ്റ് വേരിയബിളുകൾ"
+  },
+  "admin.transcoding_realtime_resolutions": {
+    "english": "335f2254",
+    "value": "റെസല്യൂഷനുകൾ"
+  },
+  "admin.transcoding_realtime_video_codecs_description": {
+    "english": "a6165baa",
+    "value": "തത്സമയ ട്രാൻസ്കോഡിംഗിനായി നൽകുന്ന വീഡിയോ കോഡെക്കുകൾ. പ്ലേബാക്ക് സമയത്ത് ക്ലയന്റുകൾ തങ്ങൾ പിന്തുണയ്ക്കുന്നതിൽ ഏറ്റവും മികച്ച ഓപ്ഷൻ തിരഞ്ഞെടുക്കും. AV1, HEVC-യേക്കാൾ കാര്യക്ഷമമാണ്; HEVC, H.264-നേക്കാൾ കാര്യക്ഷമമാണ്. ഹാർഡ്‌വെയർ ആക്സിലറേഷൻ ഉപയോഗിക്കുമ്പോൾ, ആക്സിലറേറ്ററിന് എൻകോഡ് ചെയ്യാൻ കഴിയുന്ന കോഡെക്കുകൾ മാത്രം തിരഞ്ഞെടുക്കുക. സോഫ്റ്റ്‌വെയർ ട്രാൻസ്കോഡിംഗ് ഉപയോഗിക്കുമ്പോൾ, H.264, AV1-നേക്കാളും AV1, HEVC-യേക്കാളും വേഗതയേറിയതാണെന്ന് ശ്രദ്ധിക്കുക."
+  },
+  "advanced_filters": {
+    "english": "e93832e0",
+    "value": "വിപുലമായ ഫിൽട്ടറുകൾ"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "മറ്റൊരു പേര്"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "നിങ്ങളെ ഒരു പങ്കിട്ട ആൽബത്തിലേക്ക് ചേർക്കുമ്പോൾ Apprise അറിയിപ്പ് സ്വീകരിക്കുക"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "പങ്കിട്ട ആൽബത്തിൽ പുതിയ അസറ്റുകൾ വരുമ്പോൾ Apprise അറിയിപ്പ് സ്വീകരിക്കുക"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise അറിയിപ്പുകൾ"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "ഇതിലേക്ക് അയക്കുക"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "നിങ്ങളുടെ സ്വന്തം Apprise URL-കൾ, അല്ലെങ്കിൽ നിങ്ങളുടെ അഡ്മിനിസ്ട്രേറ്റർ സജ്ജമാക്കിയ ഒരു ടാഗ്. ലിസ്റ്റിൽ നിന്ന് ഒരു ടാഗ് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise അറിയിപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കുക"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL-കൾ"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "നിങ്ങളുടെ അറിയിപ്പുകൾ എവിടേക്ക് അയക്കണം, ഉദാഹരണത്തിന് discord://webhook_id/webhook_token."
+  },
+  "assets_added_to_album_partial_count": {
+    "english": "c1f87f7c",
+    "value": "{totalCount} {totalCount, plural, one {അസറ്റിൽ} other {അസറ്റുകളിൽ}} {successCount} എണ്ണം ആൽബത്തിലേക്ക് ചേർത്തു"
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#-ാം}} ജന്മദിനം"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "{name}-ന്റെ ജന്മദിനം"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "{name}-ന്റെ ജന്മദിനം · {age, plural, one {# വയസ്സ്} other {# വയസ്സ്}}"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "ഫയൽ കാഷെ ക്ലിയർ ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "ഫയൽ കാഷെ ക്ലിയർ ചെയ്തു"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "ഗ്രൂപ്പിലെ എല്ലാവരുടെയും ഫോട്ടോകളിലുടനീളം ആളുകളെ തിരിച്ചറിയുന്നു"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "മുഖം തിരിച്ചറിയൽ റീസെറ്റ് ചെയ്യുക"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "മുഖം തിരിച്ചറിയൽ റീസെറ്റ് ചെയ്താൽ, ഈ ഗ്രൂപ്പിലെ എല്ലാ ഉപയോക്താക്കളുടെയും എല്ലാ ആളുകളും ഇല്ലാതാകും. ഇതിനകം നൽകിയ പേരുകളും ജനനത്തീയതികളും നഷ്ടപ്പെടും. തുടരണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "ഈ ക്ലസ്റ്റർ ഗ്രൂപ്പിൽ ചേരാൻ നിങ്ങളെ ക്ഷണിച്ചിരിക്കുന്നു."
+  },
+  "decline": {
+    "english": "58eaef39",
+    "value": "നിരസിക്കുക"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "ഈ ഇനങ്ങൾ Photos ആപ്പിൽ നിന്ന് ഇല്ലാതാക്കും, പക്ഷേ Immich സെർവറിൽ തുടർന്നും ലഭ്യമാകും. അവ 30 ദിവസത്തേക്ക് ‘Recently Deleted’ എന്നതിൽ ഉണ്ടാകും."
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "പാസ്‌കീ ഇല്ലാതാക്കുക"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "ഈ പാസ്‌കീ ഇല്ലാതാക്കണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "{filename} എന്ന ആർക്കൈവ് ഡൗൺലോഡ് ചെയ്യുന്നു (ഏകദേശം {size})"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "{filename} ഡൗൺലോഡ് ചെയ്യുന്നു"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "പാസ്‌കീ എഡിറ്റുചെയ്യുക"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "വ്യക്തിയെ എഡിറ്റുചെയ്യുക"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "ഡാറ്റാബേസ് ബാക്കപ്പുകൾ ലോഡുചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "ക്ലസ്റ്റർ ഗ്രൂപ്പ് വിടാൻ കഴിയില്ല"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Apprise ടാഗുകൾ ലോഡുചെയ്യാൻ കഴിയില്ല"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "ക്ലസ്റ്റർ ഗ്രൂപ്പ് ലോഡുചെയ്യാൻ കഴിയില്ല"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "മാപ്പ് ലോഡുചെയ്യാൻ കഴിയില്ല"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "മാപ്പ് ശരിയായി പ്രവർത്തിക്കാൻ WebGL ആവശ്യമാണ്."
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "ഇതനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "മറച്ചത്"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "അസറ്റ് ഉടമകളെ മറയ്ക്കുക"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "അവസാനം ഉപയോഗിച്ചത്"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "അക്ഷാംശം, രേഖാംശം"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "ഗ്രൂപ്പ് വിടുക"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "ഗ്രൂപ്പിലെ എല്ലാവരുടെയും ഫോട്ടോകളിലുടനീളം ഇനി ആളുകളെ തിരിച്ചറിയില്ല. തുടരണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "നിങ്ങൾ നൽകിയ \"{from}\" എന്ന വിലാസം \"{to}\" എന്നതിലേക്ക് റീഡയറക്ട് ചെയ്തു. ഈ പുതിയ URL-ലേക്ക് കണക്റ്റുചെയ്യണോ?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "പാസ്‌കീ ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "ബാക്കപ്പിൽ നിന്ന് പുനഃസ്ഥാപിക്കുന്നു"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "ഏറ്റവും പുതിയ ബാക്കപ്പിൽ നിന്ന് നിങ്ങളുടെ ഡാറ്റാബേസ് പുനഃസ്ഥാപിക്കും. നിങ്ങൾക്ക് മറ്റൊന്ന് തിരഞ്ഞെടുക്കുകയും ചെയ്യാം."
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "ബാക്കപ്പുകൾ ലോഡുചെയ്യുന്നു…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "ഡാറ്റാബേസ് ബാക്കപ്പുകളൊന്നുമില്ല."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "മറ്റൊരു ബാക്കപ്പ് തിരഞ്ഞെടുക്കുക"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "ഡാറ്റാബേസ് ബാക്കപ്പ്"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "എവിടെ നിന്നാണ് പുനഃസ്ഥാപിക്കേണ്ടത്?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "ഒരു ബാക്കപ്പ് അപ്‌ലോഡ് ചെയ്യുക"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "OAuth അക്കൗണ്ട് കൈകാര്യം ചെയ്യുക"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "ആളുകളെ കൈകാര്യം ചെയ്യുക"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "{count, plural, one {ഈ വ്യക്തിയെ} other {നിങ്ങളുടെ ആളുകളെ}} ആക്സസ് ചെയ്യാൻ മറ്റ് ഉപയോക്താക്കളെ അനുവദിക്കുക. ഇതുവഴി അവർക്ക് നിങ്ങൾക്കുവേണ്ടി കാണാനോ കൈകാര്യം ചെയ്യാനോ കഴിയും. ഈ പ്രവൃത്തി അസറ്റുകളൊന്നും പങ്കിടുന്നില്ല."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "ആക്സസ് കൈകാര്യം ചെയ്യുക"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "മറ്റ് ഉപയോക്താക്കളുമായുള്ള പങ്കിടൽ കൈകാര്യം ചെയ്യുക"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "നിങ്ങളുടെ പാസ്‌കീകൾ കൈകാര്യം ചെയ്യുക"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {ഈ പ്രദേശത്ത് ഫോട്ടോകളൊന്നുമില്ല} one {# ഫോട്ടോ} other {# ഫോട്ടോകൾ}}"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "മീഡിയ"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "നിങ്ങളുടെ ലൈബ്രറിയിൽ നിന്ന് ഫോട്ടോകളോ വീഡിയോകളോ മാത്രം കാണിക്കുക."
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "നിലവിലുള്ളവ"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "വരാനിരിക്കുന്ന ഓർമ്മകൾ കാണിക്കുക"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "വരാനിരിക്കുന്നവ"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "തിരഞ്ഞെടുത്ത {count} അസറ്റുകളുടെ ടാഗുകൾ മാറ്റണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ?"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count} എണ്ണം ലോക്ക് ചെയ്ത ഫോൾഡറിലേക്ക് ചേർത്തു, ചില പ്രാദേശിക പകർപ്പുകൾ നിലനിർത്തി"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# വ്യക്തി} other {# ആളുകൾ}}"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "പുതിയ പാസ്‌കീ"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "ബ്രൗസറിൽ നിങ്ങളുടെ പാസ്‌കീ സജ്ജമാക്കുക"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "ഫിൽട്ടർ ഇല്ല"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "GPS ഇല്ല"
+  },
+  "not_set": {
+    "english": "d7958fc6",
+    "value": "സജ്ജമാക്കിയിട്ടില്ല"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "നിങ്ങളുടെ ഫോട്ടോകളും വീഡിയോകളും മറ്റ് ഉപയോക്താക്കളുമായി പങ്കിടുക"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, one {പാസ്‌കീ} other {പാസ്‌കീകൾ}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "ഈ ബ്രൗസർ പാസ്‌കീകളെ പിന്തുണയ്ക്കുന്നില്ല"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Immich സെർവറിൽ രജിസ്റ്റർ ചെയ്ത പാസ്‌കീകൾ"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "കുറിപ്പ്: Immich സെർവറിൽ നിന്ന് ഒരു പാസ്‌കീ നീക്കം ചെയ്യുന്നത് നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് അത് നീക്കം ചെയ്യില്ല"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "ആളുകളുടെ ക്ലസ്റ്റർ ഗ്രൂപ്പ്"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# വ്യക്തി} other {# ആളുകൾ}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "ഒന്നോ അതിലധികമോ ആളുകളെ തിരഞ്ഞെടുത്ത് അവരുള്ള ഫോട്ടോകൾ കണ്ടെത്തുക."
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "എനിക്ക് മാത്രം മാറ്റുക"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "മാറ്റങ്ങൾ നിങ്ങളുടെ അക്കൗണ്ടിൽ മാത്രം പ്രയോഗിക്കാൻ ഇത് തിരഞ്ഞെടുക്കുക"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "നിങ്ങളുടെ ക്ലസ്റ്റർ ഗ്രൂപ്പിലെ എല്ലാ ഉപയോക്താക്കൾക്കും ഇതിനകം ഈ വ്യക്തിയെ ആക്സസ് ചെയ്യാൻ കഴിയും."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "മാറ്റങ്ങൾ ആർക്കെല്ലാം ബാധകമാക്കണം"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "നിങ്ങൾ ഒരു പേരോ ജനനത്തീയതിയോ മാറ്റുമ്പോൾ ആർക്കെല്ലാം അപ്ഡേറ്റ് ചെയ്യണം"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "പങ്കിട്ട ആക്സസ് ഉള്ള എല്ലാവർക്കും"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "എനിക്ക് മാത്രം"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "ആൽബം പിൻ ചെയ്യുക"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "പിൻ ചെയ്ത ആൽബം"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "തയ്യാറായ ആർക്കൈവുകൾ"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "പ്രൊഡക്റ്റ് കീകൾ Immich-ന്റെ വികസനത്തെ പിന്തുണയ്ക്കുകയും നിങ്ങൾക്ക് സഹായിയുടെ ബാഡ്ജ് നൽകുകയും ചെയ്യുന്നു."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "പ്രൊഡക്റ്റ് കീകളിൽ FUTO Backups ഉൾപ്പെടുന്നില്ല."
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "അസറ്റ് വേഗത്തിൽ റേറ്റ് ചെയ്യാൻ 1 മുതൽ 5 വരെയുള്ള കീകളും റേറ്റിംഗ് ക്ലിയർ ചെയ്യാൻ 0-വും ഉപയോഗിക്കുക"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "സ്റ്റാക്കിൽ നിന്ന് അസറ്റ് നീക്കം ചെയ്തു"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "പാസ്‌കീ നീക്കം ചെയ്തു: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "നിങ്ങളെ മറ്റൊരു ഗ്രൂപ്പിലേക്ക് ക്ഷണിച്ചിരിക്കുന്നു"
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "എന്തോ കുഴപ്പം സംഭവിച്ചു, താഴെയുള്ള ബട്ടൺ ഉപയോഗിച്ച് പ്രാദേശിക ഡാറ്റാബേസ് റീസെറ്റ് ചെയ്യുക"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "ഫലം"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "വീണ്ടും ശ്രമിക്കുക"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "ഈ API കീ മാറ്റി പുതിയത് സൃഷ്ടിക്കണമെന്ന് നിങ്ങൾക്ക് ഉറപ്പാണോ? നിലവിലെ കീ ഉടനടി പ്രവർത്തിക്കാതാകും."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "കീ മാറ്റി പുതിയത് സൃഷ്ടിക്കുക"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "ടാഗുകൾ സേവ് ചെയ്യുക"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "നിങ്ങൾ കണ്ടെത്താൻ ആഗ്രഹിക്കുന്ന ഫോട്ടോ വിവരിക്കുക, ഉദാ. \"ട്രാംപോളിനിൽ ചാടുന്ന കുട്ടികൾ\""
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "ഇഷ്ടാനുസൃതം"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "മുൻകൂട്ടി സജ്ജമാക്കിയ പരിധിയോ ഇഷ്ടാനുസൃത തീയതി പരിധിയോ ഉപയോഗിച്ച്, ഫോട്ടോകൾ എടുത്ത സമയം അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക."
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "കഴിഞ്ഞ 30 ദിവസം"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "കഴിഞ്ഞ വർഷം"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "ഈ വർഷം"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "ഒരു പ്രത്യേക നഗരത്തിലോ രാജ്യത്തോ സ്ഥാനത്തോ എടുത്ത ഫോട്ടോകൾ തിരയുക."
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "നിങ്ങളുടെ ലൈബ്രറി ക്രമീകരിക്കാൻ ചേർത്ത ടാഗുകൾ അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക."
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "നിങ്ങളുടെ തിരയൽ Immich എങ്ങനെ മനസ്സിലാക്കണമെന്ന് തിരഞ്ഞെടുക്കുക: ദൃശ്യ ഉള്ളടക്കം, ഫയൽ വിശദാംശങ്ങൾ, അല്ലെങ്കിൽ ചിത്രത്തിലെ ടെക്സ്റ്റ് എന്നിവ അനുസരിച്ച്."
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "തിരഞ്ഞെടുത്ത സ്ഥാനം"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "തിരികെ പങ്കിടുക"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "എല്ലാ ആളുകളെയും പങ്കിടുക"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "നിങ്ങളുടെ എല്ലാ ആളുകളെയും ആക്സസ് ചെയ്യാൻ {user} എന്ന ഉപയോക്താവിനെ അനുവദിക്കുക."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "ലോഗുകൾ പങ്കിടുക"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "ആക്സസ് ആരുമായി പങ്കിടണം"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "ഞാൻ പങ്കിട്ടവ"
+  },
+  "shared_link_custom_url_title": {
+    "english": "71a7a4f3",
+    "value": "കസ്റ്റം URL"
+  },
+  "shared_link_custom_url_warning": {
+    "english": "fea64cff",
+    "value": "മുന്നറിയിപ്പ്: ഫോർവേഡ് സ്ലാഷ് (/) ഉള്ള ഒരു കസ്റ്റം URL പേര് നിങ്ങൾ പ്രതീക്ഷിക്കുന്നതുപോലെ പ്രവർത്തിച്ചേക്കില്ല."
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "ഇവരുമായി പങ്കിട്ടത്"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "പങ്കിട്ടവ ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "അസറ്റ് പാനൽ ഡിഫോൾട്ടായി കാണിക്കുക"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "ഈ പ്രദേശത്തെ ഫോട്ടോകൾ കാണിക്കുക"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "സ്റ്റാക്ക് സൃഷ്ടിച്ചു"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "ഈ വ്യക്തിയെ ഈ ഉപയോക്താവുമായി പങ്കിടുന്നത് നിർത്തുക"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} ഉപയോഗിച്ചു"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "ഔദ്യോഗിക Immich പിന്തുണാ ചാനലുകളെ സമീപിക്കുന്നതിന് മുമ്പ്, നിങ്ങൾ Immich-ന്റെ <link>ഏറ്റവും പുതിയ പതിപ്പ്</link> ആണ് ഉപയോഗിക്കുന്നതെന്ന് ദയവായി ഉറപ്പാക്കുക."
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "ടാഗുകൾ ചേർക്കുക/എഡിറ്റുചെയ്യുക"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "മുഴുവൻ പാത: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "ടാഗിന്റെ പേര്"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "ടാഗ് കണ്ടെത്താൻ കഴിയുന്നില്ലേ? <link>പുതിയ ടാഗ് ഉണ്ടാക്കുക.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "തിരഞ്ഞെടുത്ത {total} അസറ്റുകളിലും ഈ ടാഗ് ഉണ്ട്"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "തിരഞ്ഞെടുത്ത {total} അസറ്റുകളിൽ {count} എണ്ണത്തിൽ ഈ ടാഗ് ഉണ്ട്"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# ടാഗ്} other {# ടാഗുകൾ}}"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "സ്ക്രോൾബാർ വലിക്കുമ്പോൾ മാസങ്ങളിലേക്ക് ചാടുന്നതിന് പകരം തുടർച്ചയായി സ്ക്രോൾ ചെയ്യുക"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "സുഗമമായ ടൈംലൈൻ സ്ക്രോളിംഗ്"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "അസറ്റ് OCR എക്‌സ്‌ട്രാക്ഷൻ"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "ഒരു അസറ്റിന്റെ OCR ടെക്സ്റ്റ് എക്‌സ്‌ട്രാക്‌റ്റ് ചെയ്യുമ്പോൾ ട്രിഗർ ചെയ്യുന്നു"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "അസറ്റ് ടാഗ് ചെയ്തു"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "ഒരു അസറ്റിലേക്ക് ടാഗ് ചേർക്കുമ്പോൾ ട്രിഗർ ചെയ്യുന്നു"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "അജ്ഞാത സ്കീമ"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "ആൽബം അൺപിൻ ചെയ്യുക"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "ഗ്രൂപ്പ് കാണുക"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "കൂടുതൽ കാണുക"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "പാസ്‌കീക്കായി കാത്തിരിക്കുന്നു…"
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "പൂർത്തിയായി"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "ലോഗിംഗ് പ്രവർത്തനരഹിതമാക്കുക"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "ഈ വർക്ക്ഫ്ലോയ്ക്ക് നിലവിൽ ലോഗിംഗ് പ്രവർത്തനരഹിതമാണ്."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "ലോഗിംഗ് പ്രവർത്തനക്ഷമമാക്കുക"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "ഘട്ടം #{step}-ൽ പിശക്"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "നിർത്തി"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "ഘട്ടം #{step}-ൽ നിർത്തി"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "നിങ്ങൾ"
+  }
+}

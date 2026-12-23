@@ -1,0 +1,110 @@
+{
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "Konfiguráció azonosítója"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Nem kötelező. Az az Apprise-konfiguráció, amelyhez a felhasználónév és a jelszó tartozik. Rendszergazdai bejelentkezéshez nem szükséges."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Nem kötelező. Az Apprise API szerver jelszava. Felhasználónév nélkül is használható."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Kapcsolat tesztelése és mentés"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Annak az Apprise API szervernek a beállításai, amely a felhasználók saját beállításaiban megadott URL címekre küldi az értesítéseket"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Nem sikerült csatlakozni az Apprise szerverhez, ellenőrizd a beállításokat"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "A csatlakozás az Apprise szerverhez sikerült"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Időkorlát"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Ennyi másodpercig vár az Apprise API szerverre, mielőtt feladja"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Az Apprise API szerver címe, például http://apprise:8000 vagy https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Nem kötelező. Felhasználónév az Apprise API szerverhez"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise-értesítések engedélyezése"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "Külső domain URL címe"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "A külső linkekhez használt URL cím, például https://photos.example.com"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Apprise-értesítést kapsz, amikor hozzáadnak egy megosztott albumhoz"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Apprise-értesítést kapsz, amikor egy megosztott albumhoz új elemeket adnak hozzá"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise-értesítések"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Küldés ide"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "A saját Apprise URL címeid, vagy egy, a rendszergazda által beállított címke. Válassz címkét a listából, vagy írj be egyet."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise-értesítések engedélyezése"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL címek"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Hová érkezzenek az értesítések, például discord://webhook_id/webhook_token."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Nem sikerült betölteni az Apprise-címkéket"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Album kitűzése"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Kitűzött album"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Album kitűzésének megszüntetése"
+  }
+}

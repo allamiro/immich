@@ -1,0 +1,150 @@
+{
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "이 설정은 구성 파일로 지정되어 있습니다"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "이 설정은 환경 변수로 지정되어 있습니다"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "구성 ID"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "선택 사항입니다. 사용자명과 비밀번호가 속한 Apprise 구성입니다. 관리자 로그인에는 필요하지 않습니다."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "선택 사항입니다. Apprise API 서버의 비밀번호입니다. 사용자명 없이도 사용할 수 있습니다."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "연결 테스트 및 저장"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "사용자가 자신의 설정에 입력한 URL로 알림을 보내는 Apprise API 서버 설정"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Apprise 서버에 연결하지 못했습니다. 입력값을 확인하세요"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Apprise 서버에 연결됨"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "타임아웃"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Apprise API 서버의 응답을 기다리는 시간(초)"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Apprise API 서버 주소(예: http://apprise:8000 또는 https://example.com/apprise)"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "선택 사항입니다. Apprise API 서버의 사용자명입니다."
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Apprise 알림 활성화"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "외부 도메인 URL"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "외부 링크에 사용되는 URL(예: https://photos.example.com)"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "공유 앨범에 추가된 경우 Apprise 알림 받기"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "공유 앨범에 항목이 추가된 경우 Apprise 알림 받기"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise 알림"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "보낼 대상"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "직접 추가한 Apprise URL 또는 관리자가 설정한 태그입니다. 목록에서 태그를 선택하거나 입력하세요."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Apprise 알림 활성화"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "알림을 보낼 위치입니다(예: discord://webhook_id/webhook_token)."
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Apprise 태그를 불러올 수 없습니다."
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "선택한 항목 {count}개의 태그를 수정하시겠습니까?"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "브라우저에서 패스키를 설정하세요"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "앨범 고정"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "고정된 앨범"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "태그 저장"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "{used} 사용"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "태그 추가/편집"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "선택한 항목 {total}개 모두에 태그됨"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "선택한 항목 {total}개 중 {count}개에 태그됨"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "앨범 고정 해제"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "패스키를 기다리는 중…"
+  }
+}

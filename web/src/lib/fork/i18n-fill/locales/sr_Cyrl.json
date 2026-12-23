@@ -1,0 +1,3154 @@
+{
+  "add_to_album_item_count": {
+    "english": "0dbb5bc2",
+    "value": "Додај {count, plural, one {# ставку} few {# ставке} other {# ставки}} у албум"
+  },
+  "admin.backup_onboarding_2_description": {
+    "english": "30dd6619",
+    "value": "локалне копије на различитим уређајима. То обухвата главне датотеке и локалну резервну копију тих датотека."
+  },
+  "admin.backup_onboarding_3_description": {
+    "english": "d15ee1d4",
+    "value": "копије ваших података укупно, укључујући оригиналне датотеке. То обухвата 1 копију изван места и 2 локалне копије."
+  },
+  "admin.backup_onboarding_description": {
+    "english": "167beadc",
+    "value": "За заштиту података препоручује се <backblaze-link>стратегија резервних копија 3-2-1</backblaze-link>. За потпуно решење чувајте копије отпремљених фотографија и видео записа, као и Immich базу података."
+  },
+  "admin.backup_onboarding_footer": {
+    "english": "d2f8f756",
+    "value": "Више информација о прављењу резервних копија за Immich потражите у <link>документацији</link>."
+  },
+  "admin.backup_onboarding_parts_title": {
+    "english": "43db51cb",
+    "value": "Резервна копија 3-2-1 обухвата:"
+  },
+  "admin.config_set_by_config_file": {
+    "english": "3351e518",
+    "value": "Ово подешавање је задато у конфигурационој датотеци"
+  },
+  "admin.config_set_by_env": {
+    "english": "8e4d4ddb",
+    "value": "Ово подешавање је задато променљивом окружења"
+  },
+  "admin.copy_config_to_clipboard_description": {
+    "english": "0965ab49",
+    "value": "Копирајте тренутну конфигурацију система у међуспремник као JSON објекат"
+  },
+  "admin.export_config_as_json_description": {
+    "english": "09e516e5",
+    "value": "Преузмите тренутну конфигурацију система као JSON датотеку"
+  },
+  "admin.external_libraries_page_description": {
+    "english": "b26bebaf",
+    "value": "Администраторска страница за спољне библиотеке"
+  },
+  "admin.image_effort": {
+    "english": "d56430cf",
+    "value": "Напор кодирања"
+  },
+  "admin.image_effort_description": {
+    "english": "4c23645d",
+    "value": "Већи напор даје мање датотеке истог квалитета, али кодирање траје дуже. Ово нема утицаја на JPEG."
+  },
+  "admin.image_effort_high": {
+    "english": "be0a061d",
+    "value": "Висок"
+  },
+  "admin.image_effort_low": {
+    "english": "b1dd9521",
+    "value": "Низак"
+  },
+  "admin.image_effort_max": {
+    "english": "3ca7e3b9",
+    "value": "Највиши"
+  },
+  "admin.image_effort_medium": {
+    "english": "09be5f96",
+    "value": "Средњи"
+  },
+  "admin.image_progressive": {
+    "english": "6dd965fc",
+    "value": "Прогресивно"
+  },
+  "admin.image_progressive_description": {
+    "english": "c8f1ff05",
+    "value": "Кодирајте JPEG слике прогресивно, тако да се при учитавању постепено приказују. Ово нема утицаја на друге формате."
+  },
+  "admin.import_config_from_json_description": {
+    "english": "4fe0abac",
+    "value": "Увезите конфигурацију система отпремањем JSON датотеке са конфигурацијом"
+  },
+  "admin.integrity_checks_checksum_files": {
+    "english": "6512e239",
+    "value": "Контролне суме датотека"
+  },
+  "admin.integrity_checks_checksum_files_description": {
+    "english": "323a8e0b",
+    "value": "Конфигуришите проверу контролних сума"
+  },
+  "admin.integrity_checks_checksum_files_enable_description": {
+    "english": "049c8838",
+    "value": "Омогући проверу контролних сума"
+  },
+  "admin.integrity_checks_checksum_files_percentage_limit_description": {
+    "english": "1f7d1e97",
+    "value": "Подесите највећи удео, између 0,01 и 1, који провера контролних сума треба да обради у сваком интервалу."
+  },
+  "admin.integrity_checks_checksum_files_time_limit_description": {
+    "english": "d5afbe5b",
+    "value": "Подесите најдуже трајање провере контролних сума у сваком интервалу. (ms)"
+  },
+  "admin.integrity_checks_missing_files_description": {
+    "english": "27571a33",
+    "value": "Подесите учесталост провере недостајућих датотека и омогућите је или онемогућите"
+  },
+  "admin.integrity_checks_settings": {
+    "english": "e4f0967d",
+    "value": "Провере интегритета"
+  },
+  "admin.integrity_checks_settings_description": {
+    "english": "77e56200",
+    "value": "Управљајте интервалима провера интегритета"
+  },
+  "admin.integrity_checks_untracked_files": {
+    "english": "11f32e3f",
+    "value": "Непраћене датотеке"
+  },
+  "admin.integrity_checks_untracked_files_description": {
+    "english": "b7e7ea08",
+    "value": "Подесите учесталост провере непраћених датотека и омогућите је или онемогућите"
+  },
+  "admin.integrity_checks_untracked_files_enable_description": {
+    "english": "67ef716d",
+    "value": "Омогући проверу непраћених датотека"
+  },
+  "admin.jobs_over_time": {
+    "english": "35012896",
+    "value": "Послови током времена"
+  },
+  "admin.library_details": {
+    "english": "68acd2e6",
+    "value": "Детаљи библиотеке"
+  },
+  "admin.library_folder_description": {
+    "english": "8b5278ee",
+    "value": "Наведите фасциклу за увоз. У њој и њеним потфасциклама тражиће се слике и видео записи."
+  },
+  "admin.library_remove_exclusion_pattern_prompt": {
+    "english": "7cb5ab52",
+    "value": "Да ли сте сигурни да желите да уклоните овај образац изузимања?"
+  },
+  "admin.library_remove_folder_prompt": {
+    "english": "1cb0b8f9",
+    "value": "Да ли сте сигурни да желите да уклоните ову фасциклу за увоз?"
+  },
+  "admin.library_updated": {
+    "english": "87caa24b",
+    "value": "Библиотека је ажурирана"
+  },
+  "admin.machine_learning_availability_checks_description": {
+    "english": "91c1120a",
+    "value": "Аутоматски откриј доступне сервере за машинско учење и дај им предност"
+  },
+  "admin.machine_learning_ocr": {
+    "english": "f421768f",
+    "value": "OCR"
+  },
+  "admin.machine_learning_ocr_enabled_description": {
+    "english": "805d2547",
+    "value": "Ако је онемогућено, на сликама се неће препознавати текст."
+  },
+  "admin.machine_learning_ocr_max_resolution_description": {
+    "english": "c3c6558c",
+    "value": "Прегледима изнад ове резолуције биће промењена величина уз очување односа ширине и висине. Веће вредности су прецизније, али обрада траје дуже и користи више меморије."
+  },
+  "admin.machine_learning_ocr_min_detection_score": {
+    "english": "5b59b6fe",
+    "value": "Најмања вредност за откривање"
+  },
+  "admin.machine_learning_ocr_min_detection_score_description": {
+    "english": "a1702ba2",
+    "value": "Најмања вредност поузданости за откривање текста, од 0 до 1. Ниже вредности ће открити више текста, али могу довести до лажних позитивних резултата."
+  },
+  "admin.machine_learning_ocr_min_recognition_score": {
+    "english": "b5f90052",
+    "value": "Најмања вредност за препознавање"
+  },
+  "admin.machine_learning_ocr_min_score_recognition_description": {
+    "english": "8feba4d7",
+    "value": "Најмања вредност поузданости за препознавање откривеног текста, од 0 до 1. Ниже вредности ће препознати више текста, али могу довести до лажних позитивних резултата."
+  },
+  "admin.machine_learning_ocr_model": {
+    "english": "f5b042f2",
+    "value": "OCR модел"
+  },
+  "admin.machine_learning_ocr_model_description": {
+    "english": "88a83399",
+    "value": "Серверски модели су прецизнији од мобилних, али обрада траје дуже и користи више меморије."
+  },
+  "admin.maintenance_backup_management": {
+    "english": "6a536b7e",
+    "value": "Управљање резервним копијама"
+  },
+  "admin.maintenance_delete_backup": {
+    "english": "e3148f78",
+    "value": "Обриши резервну копију"
+  },
+  "admin.maintenance_delete_backup_description": {
+    "english": "7605ae6b",
+    "value": "Ова датотека ће бити неповратно обрисана."
+  },
+  "admin.maintenance_delete_error": {
+    "english": "c35841bc",
+    "value": "Брисање резервне копије није успело."
+  },
+  "admin.maintenance_integrity_checksum_mismatch": {
+    "english": "c81b174a",
+    "value": "Неподударање контролне суме"
+  },
+  "admin.maintenance_integrity_checksum_mismatch_description": {
+    "english": "cebe64d8",
+    "value": "Датотеке чија се контролна сума на диску не подудара са контролном сумом коју је Immich сачувао у бази података."
+  },
+  "admin.maintenance_integrity_checksum_mismatch_job": {
+    "english": "5cfff671",
+    "value": "Провери неподударања контролних сума"
+  },
+  "admin.maintenance_integrity_checksum_mismatch_refresh_job": {
+    "english": "8460f7ca",
+    "value": "Освежи извештаје о неподударању контролних сума"
+  },
+  "admin.maintenance_integrity_missing_file_description": {
+    "english": "3d79a307",
+    "value": "Датотеке које Immich прати у својој бази података, али не постоје у систему датотека."
+  },
+  "admin.maintenance_integrity_missing_file_job": {
+    "english": "32ae454f",
+    "value": "Провери недостајуће датотеке"
+  },
+  "admin.maintenance_integrity_missing_file_refresh_job": {
+    "english": "6cad6cc5",
+    "value": "Освежи извештаје о недостајућим датотекама"
+  },
+  "admin.maintenance_integrity_report": {
+    "english": "c399f916",
+    "value": "Извештај о интегритету"
+  },
+  "admin.maintenance_integrity_untracked_file": {
+    "english": "a0dc53df",
+    "value": "Непраћене датотеке"
+  },
+  "admin.maintenance_integrity_untracked_file_description": {
+    "english": "4c1a098d",
+    "value": "Датотеке у директоријумима апликације Immich о којима Immich нема никакву евиденцију."
+  },
+  "admin.maintenance_integrity_untracked_file_job": {
+    "english": "a8725394",
+    "value": "Провери непраћене датотеке"
+  },
+  "admin.maintenance_integrity_untracked_file_refresh_job": {
+    "english": "ffebfb54",
+    "value": "Освежи извештаје о непраћеним датотекама"
+  },
+  "admin.maintenance_restore_backup": {
+    "english": "d4984671",
+    "value": "Врати резервну копију"
+  },
+  "admin.maintenance_restore_backup_description": {
+    "english": "9723d6ad",
+    "value": "Immich ће бити обрисан и враћен из изабране резервне копије. Пре наставка биће направљена резервна копија."
+  },
+  "admin.maintenance_restore_backup_different_version": {
+    "english": "d4b756f1",
+    "value": "Ова резервна копија је направљена другом верзијом апликације Immich!"
+  },
+  "admin.maintenance_restore_backup_unknown_version": {
+    "english": "335d044e",
+    "value": "Није могуће утврдити верзију резервне копије."
+  },
+  "admin.maintenance_restore_database_backup": {
+    "english": "49f9bba4",
+    "value": "Врати резервну копију базе података"
+  },
+  "admin.maintenance_restore_database_backup_description": {
+    "english": "66f741b4",
+    "value": "Вратите базу података на раније стање помоћу датотеке резервне копије"
+  },
+  "admin.maintenance_settings": {
+    "english": "78166b20",
+    "value": "Одржавање"
+  },
+  "admin.maintenance_settings_description": {
+    "english": "2de65455",
+    "value": "Пребаците Immich у режим одржавања."
+  },
+  "admin.maintenance_start": {
+    "english": "b37e4790",
+    "value": "Пређи у режим одржавања"
+  },
+  "admin.maintenance_start_error": {
+    "english": "fa07b0b5",
+    "value": "Покретање режима одржавања није успело."
+  },
+  "admin.maintenance_upload_backup": {
+    "english": "030eb325",
+    "value": "Отпреми датотеку резервне копије базе података"
+  },
+  "admin.maintenance_upload_backup_error": {
+    "english": "f654a6a5",
+    "value": "Није могуће отпремити резервну копију. Да ли је то .sql/.sql.gz датотека?"
+  },
+  "admin.manage_concurrency_description": {
+    "english": "5f2b5d0f",
+    "value": "Идите на страницу са пословима да бисте управљали паралелношћу послова"
+  },
+  "admin.nightly_tasks_cluster_faces_setting_description": {
+    "english": "c734ce55",
+    "value": "Покрени препознавање лица на новооткривеним лицима"
+  },
+  "admin.nightly_tasks_database_cleanup_setting_description": {
+    "english": "fba22771",
+    "value": "Очисти старе, истекле податке из базе података"
+  },
+  "admin.nightly_tasks_start_time_setting_description": {
+    "english": "4b2bbcf3",
+    "value": "Време у које сервер почиње да извршава ноћне задатке"
+  },
+  "admin.nightly_tasks_sync_quota_usage_setting": {
+    "english": "e09e7bed",
+    "value": "Синхронизуј искоришћеност квоте"
+  },
+  "admin.nightly_tasks_sync_quota_usage_setting_description": {
+    "english": "5cd46e58",
+    "value": "Ажурирај квоту за складиштење корисника на основу тренутне употребе"
+  },
+  "admin.notification_apprise_config_id": {
+    "english": "b0ef52e0",
+    "value": "ИД конфигурације"
+  },
+  "admin.notification_apprise_config_id_description": {
+    "english": "fc77c799",
+    "value": "Опционо. Apprise конфигурација којој припадају корисничко име и лозинка. Није потребно за пријаву администратора."
+  },
+  "admin.notification_apprise_password_description": {
+    "english": "f49831e5",
+    "value": "Опционо. Лозинка за Apprise АПИ сервер. Може се користити и без корисничког имена."
+  },
+  "admin.notification_apprise_sent_test_button": {
+    "english": "f225acef",
+    "value": "Тестирај везу и сачувај"
+  },
+  "admin.notification_apprise_setting_description": {
+    "english": "ad54d0d7",
+    "value": "Подешавања за Apprise АПИ сервер који шаље обавештења на URL адресе које корисници унесу у својим подешавањима"
+  },
+  "admin.notification_apprise_test_failed": {
+    "english": "7fe5d3d9",
+    "value": "Повезивање са Apprise сервером није успело, проверите унете вредности"
+  },
+  "admin.notification_apprise_test_sent": {
+    "english": "6576bd37",
+    "value": "Повезано са Apprise сервером"
+  },
+  "admin.notification_apprise_timeout": {
+    "english": "82d97e28",
+    "value": "Време чекања"
+  },
+  "admin.notification_apprise_timeout_description": {
+    "english": "245626cb",
+    "value": "Број секунди чекања на одговор Apprise АПИ сервера пре одустајања"
+  },
+  "admin.notification_apprise_url_description": {
+    "english": "3123cbe3",
+    "value": "Адреса Apprise АПИ сервера, на пример http://apprise:8000 или https://example.com/apprise"
+  },
+  "admin.notification_apprise_username_description": {
+    "english": "4acc982c",
+    "value": "Опционо. Корисничко име за Apprise АПИ сервер"
+  },
+  "admin.notification_enable_apprise_notifications": {
+    "english": "adcaab98",
+    "value": "Омогући Apprise обавештења"
+  },
+  "admin.oauth_account_management_url": {
+    "english": "c8f308a6",
+    "value": "URL за управљање налогом"
+  },
+  "admin.oauth_account_management_url_description": {
+    "english": "c3c29c25",
+    "value": "Локација код спољног провајдера идентитета на којој корисник може да управља својим подешавањима или профилом."
+  },
+  "admin.oauth_allow_insecure_requests": {
+    "english": "89f8daca",
+    "value": "Дозволи небезбедне захтеве"
+  },
+  "admin.oauth_allow_insecure_requests_description": {
+    "english": "fb113561",
+    "value": "УПОЗОРЕЊЕ: Ово онемогућава проверу TLS сертификата за OAuth захтеве и може вас изложити MITM нападима."
+  },
+  "admin.oauth_end_session_url_description": {
+    "english": "5bf16cda",
+    "value": "Преусмери корисника на овај URI када се одјави."
+  },
+  "admin.oauth_prompt_description": {
+    "english": "db9c54ae",
+    "value": "Параметар prompt (нпр. select_account, login, consent)"
+  },
+  "admin.oauth_role_claim": {
+    "english": "6a6145b5",
+    "value": "Захтев за улогу"
+  },
+  "admin.oauth_role_claim_description": {
+    "english": "27cc23a8",
+    "value": "Аутоматски додели администраторски приступ на основу присуства овог захтева. Захтев може имати вредност „user“ или „admin“."
+  },
+  "admin.ocr_job_description": {
+    "english": "a7796182",
+    "value": "Користи машинско учење за препознавање текста на сликама"
+  },
+  "admin.passkey_additional_domains": {
+    "english": "d6cd3809",
+    "value": "Додатни домени"
+  },
+  "admin.passkey_additional_domains_description": {
+    "english": "4e1e8f0b",
+    "value": "Додатни поуздани домени (related origin requests). Они ће радити само ако је доступан и домен приступног кључа."
+  },
+  "admin.passkey_domain": {
+    "english": "d5a0cbf1",
+    "value": "Домен приступног кључа"
+  },
+  "admin.passkey_domain_description": {
+    "english": "91cec990",
+    "value": "Домен који се користи за приступне кључеве (relying party). Оставите празно да би се одредио на основу заглавља Origin. Ако промените ову вредност, постојећи приступни кључеви више неће радити."
+  },
+  "admin.passkey_enable_description": {
+    "english": "63f2e759",
+    "value": "Пријава помоћу приступног кључа"
+  },
+  "admin.passkey_settings": {
+    "english": "a9bc67d2",
+    "value": "Пријава приступним кључем"
+  },
+  "admin.passkey_settings_description": {
+    "english": "a81ebcdc",
+    "value": "Управљајте подешавањима за пријаву приступним кључем"
+  },
+  "admin.queue_details": {
+    "english": "7a122bce",
+    "value": "Детаљи реда"
+  },
+  "admin.queues": {
+    "english": "1b071138",
+    "value": "Редови послова"
+  },
+  "admin.queues_page_description": {
+    "english": "ee633940",
+    "value": "Администраторска страница за редове послова"
+  },
+  "admin.release_channel_release_candidate": {
+    "english": "647becfb",
+    "value": "Кандидат за издање"
+  },
+  "admin.release_channel_stable": {
+    "english": "02b032b6",
+    "value": "Стабилно"
+  },
+  "admin.remove_failed_jobs": {
+    "english": "51abaebe",
+    "value": "Уклони неуспешне послове"
+  },
+  "admin.server_external_domain_url": {
+    "english": "3d7cf797",
+    "value": "URL спољног домена"
+  },
+  "admin.server_external_domain_url_description": {
+    "english": "dfadc3c5",
+    "value": "URL који се користи за спољне везе, нпр. https://photos.example.com"
+  },
+  "admin.server_stats_page_description": {
+    "english": "70df8e9d",
+    "value": "Администраторска страница за статистику сервера"
+  },
+  "admin.settings_page_description": {
+    "english": "ac6bbfc8",
+    "value": "Администраторска страница за подешавања"
+  },
+  "admin.storage_template_onboarding_description_v3": {
+    "english": "7e44b96d",
+    "value": "Шаблони за складиштење вам омогућавају да дефинишете сопствену структуру фасцикли на диску за отпремљене датотеке. Ово увек можете касније да промените."
+  },
+  "admin.storage_template_option_custom": {
+    "english": "9525b78e",
+    "value": "Прилагођено"
+  },
+  "admin.storage_template_option_custom_description": {
+    "english": "0134b8a8",
+    "value": "Направите сопствену структуру фасцикли помоћу променљивих шаблона"
+  },
+  "admin.storage_template_option_date_description": {
+    "english": "005e0901",
+    "value": "Разврстај датотеке у фасцикле по години, месецу и дану"
+  },
+  "admin.storage_template_option_none": {
+    "english": "9e4840a0",
+    "value": "Без шаблона"
+  },
+  "admin.storage_template_option_none_description": {
+    "english": "71ab4c8b",
+    "value": "Задржи структуру фасцикли коју Immich подразумевано користи"
+  },
+  "admin.storage_template_variables": {
+    "english": "6726a6fe",
+    "value": "Променљиве шаблона"
+  },
+  "admin.transcoding_realtime": {
+    "english": "33e0a009",
+    "value": "Транскодирање у реалном времену [ЕКСПЕРИМЕНТАЛНО]"
+  },
+  "admin.transcoding_realtime_description": {
+    "english": "260c5a9e",
+    "value": "Омогућава транскодирање у реалном времену док се видео стримује. Омогућава промену квалитета, али може изазвати веће кашњење и застајкивање репродукције, у зависности од могућности сервера."
+  },
+  "admin.transcoding_realtime_enabled": {
+    "english": "75b6d514",
+    "value": "Омогући транскодирање у реалном времену"
+  },
+  "admin.transcoding_realtime_enabled_description": {
+    "english": "261c2de4",
+    "value": "Ако је онемогућено, сервер ће одбити да покрене нове сесије транскодирања у реалном времену."
+  },
+  "admin.transcoding_realtime_resolutions": {
+    "english": "335f2254",
+    "value": "Резолуције"
+  },
+  "admin.transcoding_realtime_resolutions_description": {
+    "english": "0ddaf8e5",
+    "value": "Резолуције понуђене за транскодирање у реалном времену. Веће резолуције могу изазвати проблеме при репродукцији ако сервер не може довољно брзо да их транскодира."
+  },
+  "admin.transcoding_realtime_video_codecs": {
+    "english": "79025edf",
+    "value": "Видео кодеци"
+  },
+  "admin.transcoding_realtime_video_codecs_description": {
+    "english": "a6165baa",
+    "value": "Видео кодеци понуђени за транскодирање у реалном времену. Клијенти ће при репродукцији изабрати најбољу опцију коју подржавају. AV1 је ефикаснији од кодека HEVC, који је ефикаснији од кодека H.264. Ако користите хардверско убрзање, изаберите само кодеке које акцелератор може да кодира. Ако користите софтверско транскодирање, имајте на уму да је H.264 бржи од кодека AV1, који је бржи од кодека HEVC."
+  },
+  "admin.unlink_all_oauth_accounts": {
+    "english": "d2250542",
+    "value": "Прекини везу са свим OAuth налозима"
+  },
+  "admin.unlink_all_oauth_accounts_description": {
+    "english": "831670ac",
+    "value": "Не заборавите да прекинете везу са свим OAuth налозима пре преласка на новог провајдера."
+  },
+  "admin.unlink_all_oauth_accounts_prompt": {
+    "english": "823b84e8",
+    "value": "Да ли сте сигурни да желите да прекинете везу са свим OAuth налозима? Ово ће ресетовати OAuth ИД за сваког корисника и не може се поништити."
+  },
+  "admin.user_successfully_removed": {
+    "english": "e9a446cf",
+    "value": "Корисник {email} је успешно уклоњен."
+  },
+  "admin.users_page_description": {
+    "english": "6dece927",
+    "value": "Администраторска страница за кориснике"
+  },
+  "admin.version_check_channel": {
+    "english": "6a7f174d",
+    "value": "Канал издања"
+  },
+  "admin.version_check_channel_description": {
+    "english": "f6053f1a",
+    "value": "Изаберите канал издања за који желите да добијате обавештења о верзијама"
+  },
+  "advanced_filters": {
+    "english": "e93832e0",
+    "value": "Напредни филтери"
+  },
+  "advanced_settings_clear_image_cache": {
+    "english": "5d065501",
+    "value": "Обриши кеш слика"
+  },
+  "advanced_settings_clear_image_cache_error": {
+    "english": "508557fb",
+    "value": "Брисање кеша слика није успело"
+  },
+  "advanced_settings_clear_image_cache_success": {
+    "english": "e36781bf",
+    "value": "Успешно обрисано {size}"
+  },
+  "advanced_settings_readonly_mode_subtitle": {
+    "english": "18cea662",
+    "value": "Омогућава режим само за читање, у којем фотографије могу само да се гледају, а избор више слика, дељење, слање на уређај и брисање су онемогућени. Омогућите или онемогућите режим преко аватара корисника на главном екрану"
+  },
+  "advanced_settings_readonly_mode_title": {
+    "english": "f14d2525",
+    "value": "Режим само за читање"
+  },
+  "album": {
+    "english": "0ab69a0c",
+    "value": "Албум"
+  },
+  "album_search_not_found": {
+    "english": "e9148eac",
+    "value": "Нема албума који одговарају вашој претрази"
+  },
+  "album_upload_assets": {
+    "english": "11e70239",
+    "value": "Отпремите датотеке са рачунара и додајте их у албум"
+  },
+  "albums_default_sort_order_description": {
+    "english": "7e19b786",
+    "value": "Почетни редослед датотека при прављењу нових албума."
+  },
+  "albums_feature_description": {
+    "english": "6dfeee7d",
+    "value": "Колекције датотека које можете делити са другим корисницима."
+  },
+  "albums_on_device_count": {
+    "english": "f4ca7e12",
+    "value": "Албуми на уређају ({count})"
+  },
+  "all_photos": {
+    "english": "076d9fa9",
+    "value": "Све фотографије"
+  },
+  "allowed": {
+    "english": "586f52e3",
+    "value": "Дозвољено"
+  },
+  "also_known_as": {
+    "english": "1036902c",
+    "value": "алијас"
+  },
+  "always_keep": {
+    "english": "e712fc7d",
+    "value": "Увек задржи"
+  },
+  "always_keep_photos_hint": {
+    "english": "bacbdfba",
+    "value": "Опција „Ослободи простор“ задржаће све фотографије на овом уређају."
+  },
+  "always_keep_videos_hint": {
+    "english": "e982deff",
+    "value": "Опција „Ослободи простор“ задржаће све видео записе на овом уређају."
+  },
+  "app_download_links": {
+    "english": "92b27d05",
+    "value": "Везе за преузимање апликације"
+  },
+  "apprise": {
+    "english": "edd07871",
+    "value": "Apprise"
+  },
+  "apprise_album_added_description": {
+    "english": "f678b071",
+    "value": "Примајте Apprise обавештење када будете додати у дељени албум"
+  },
+  "apprise_album_updated_description": {
+    "english": "a3c625c8",
+    "value": "Примајте Apprise обавештење када дељени албум добије нове датотеке"
+  },
+  "apprise_notifications": {
+    "english": "3af0f33d",
+    "value": "Apprise обавештења"
+  },
+  "apprise_send_to": {
+    "english": "7a1a59cc",
+    "value": "Пошаљи на"
+  },
+  "apprise_send_to_description": {
+    "english": "fad1b99c",
+    "value": "Ваше Apprise URL адресе или ознака коју је подесио администратор. Изаберите ознаку са листе или је унесите."
+  },
+  "apprise_toggle_setting_description": {
+    "english": "adcaab98",
+    "value": "Омогући Apprise обавештења"
+  },
+  "apprise_urls": {
+    "english": "6b069ae5",
+    "value": "Apprise URL адресе"
+  },
+  "apprise_urls_description": {
+    "english": "161ade7e",
+    "value": "Где се шаљу ваша обавештења, на пример discord://webhook_id/webhook_token."
+  },
+  "asset_created": {
+    "english": "2e2d45af",
+    "value": "Датотека је направљена"
+  },
+  "asset_day_count": {
+    "english": "7b4191f9",
+    "value": "{date}: {count, plural, one {# датотека} few {# датотеке} other {# датотека}}"
+  },
+  "asset_not_found_on_device_android": {
+    "english": "60a8e907",
+    "value": "Датотека није пронађена на уређају"
+  },
+  "asset_not_found_on_device_ios": {
+    "english": "a7f335cf",
+    "value": "Датотека није пронађена на уређају. Ако користите iCloud, датотека можда није доступна због неисправне датотеке сачуване на услузи iCloud"
+  },
+  "asset_not_found_on_icloud": {
+    "english": "f4ee7035",
+    "value": "Датотека није пронађена на услузи iCloud. Можда није доступна због неисправне датотеке сачуване на услузи iCloud"
+  },
+  "asset_troubleshoot": {
+    "english": "439e57a3",
+    "value": "Решавање проблема са датотеком"
+  },
+  "assets_added_to_album_partial_count": {
+    "english": "c1f87f7c",
+    "value": "Додато {successCount} од {totalCount} {totalCount, plural, one {датотеке} few {датотеке} other {датотека}} у албум"
+  },
+  "assets_added_to_albums_count": {
+    "english": "3ce1d127",
+    "value": "Додато {assetTotal, plural, one {# датотека} few {# датотеке} other {# датотека}} у {albumTotal, plural, one {# албум} other {# албума}}"
+  },
+  "assets_cannot_be_added_to_album_count": {
+    "english": "a96ad7aa",
+    "value": "{count, plural, =1 {Датотека се не може} other {Датотеке се не могу}} додати у албум"
+  },
+  "assets_cannot_be_added_to_albums": {
+    "english": "8f1ae782",
+    "value": "{count, plural, =1 {Датотека се не може} other {Датотеке се не могу}} додати ни у један албум"
+  },
+  "assets_were_part_of_albums_count": {
+    "english": "42c4cbdc",
+    "value": "{count, plural, =1 {Датотека је већ била} other {Датотеке су већ биле}} део албума"
+  },
+  "autoplay_slideshow": {
+    "english": "bcc23114",
+    "value": "Аутоматски покрени пројекцију слајдова"
+  },
+  "backup_albums_sync": {
+    "english": "7afdf745",
+    "value": "Синхронизација албума за резервне копије"
+  },
+  "backup_error_sync_failed": {
+    "english": "a765da13",
+    "value": "Синхронизација није успела. Није могуће обрадити резервну копију."
+  },
+  "backup_settings_subtitle": {
+    "english": "949ba278",
+    "value": "Управљајте подешавањима отпремања"
+  },
+  "battery_optimization_backup_reliability": {
+    "english": "72018bb9",
+    "value": "Онемогућавање оптимизације батерије може побољшати поузданост прављења резервних копија у позадини"
+  },
+  "biometric_auth_enabled": {
+    "english": "a8b3acd2",
+    "value": "Биометријска аутентификација је омогућена"
+  },
+  "biometric_locked_out": {
+    "english": "f03b60c9",
+    "value": "Биометријска аутентификација вам је закључана"
+  },
+  "biometric_no_options": {
+    "english": "3ff98f65",
+    "value": "Нема доступних биометријских опција"
+  },
+  "biometric_not_available": {
+    "english": "b3ee9896",
+    "value": "Биометријска аутентификација није доступна на овом уређају"
+  },
+  "birthday_memory_age": {
+    "english": "746ab951",
+    "value": "{age, selectordinal, other {#.}} рођендан"
+  },
+  "birthday_memory_title": {
+    "english": "2b78a9c3",
+    "value": "Рођендан: {name}"
+  },
+  "birthday_memory_title_with_age": {
+    "english": "cf01e2fe",
+    "value": "Рођендан: {name} · {age, plural, one {# година} few {# године} other {# година}}"
+  },
+  "browse_templates": {
+    "english": "c099f908",
+    "value": "Прегледај шаблоне"
+  },
+  "cast_description": {
+    "english": "2f2eed48",
+    "value": "Подесите доступна одредишта за слање на уређај"
+  },
+  "change": {
+    "english": "a1de2fdd",
+    "value": "Промени"
+  },
+  "change_password_form_log_out": {
+    "english": "438d1007",
+    "value": "Одјави све друге уређаје"
+  },
+  "change_password_form_log_out_description": {
+    "english": "eed5912d",
+    "value": "Препоручује се да се одјавите са свих других уређаја"
+  },
+  "charging_requirement_mobile_backup": {
+    "english": "c5f56f43",
+    "value": "За прављење резервних копија у позадини уређај мора да се пуни"
+  },
+  "checksum": {
+    "english": "59e723b2",
+    "value": "Контролна сума"
+  },
+  "choose": {
+    "english": "73c66160",
+    "value": "Изабери"
+  },
+  "cleanup_confirm_description": {
+    "english": "4d6f94ca",
+    "value": "Immich је пронашао датотеке (направљене пре {date}) са безбедном резервном копијом на серверу: {count}. Желите ли да уклоните локалне копије са овог уређаја?"
+  },
+  "cleanup_confirm_prompt_title": {
+    "english": "f5ba0e0e",
+    "value": "Уклонити са овог уређаја?"
+  },
+  "cleanup_deleted_assets": {
+    "english": "252605df",
+    "value": "Број датотека премештених у отпад уређаја: {count}"
+  },
+  "cleanup_deleting": {
+    "english": "683aad24",
+    "value": "Премештање у отпад..."
+  },
+  "cleanup_found_assets": {
+    "english": "651cad48",
+    "value": "Пронађено датотека са резервном копијом: {count}"
+  },
+  "cleanup_found_assets_with_size": {
+    "english": "72b03bca",
+    "value": "Пронађено датотека са резервном копијом: {count} ({size})"
+  },
+  "cleanup_icloud_shared_albums_excluded": {
+    "english": "ff28dc12",
+    "value": "iCloud дељени албуми су изузети из скенирања"
+  },
+  "cleanup_no_assets_found": {
+    "english": "05085dc2",
+    "value": "Нема датотека које одговарају горњим критеријумима. Опција „Ослободи простор“ може да уклони само датотеке које имају резервну копију на серверу"
+  },
+  "cleanup_preview_title": {
+    "english": "02885ed9",
+    "value": "Датотеке за уклањање ({count})"
+  },
+  "cleanup_step3_description": {
+    "english": "cc9d3668",
+    "value": "Потражите датотеке са резервном копијом које одговарају изабраном датуму и подешавањима задржавања."
+  },
+  "cleanup_step4_summary": {
+    "english": "145145cc",
+    "value": "Број датотека (направљених пре {date}) које ће бити уклоњене са локалног уређаја: {count}. Фотографије ће и даље бити доступне у апликацији Immich."
+  },
+  "cleanup_trash_hint": {
+    "english": "1ebeee70",
+    "value": "Да бисте у потпуности ослободили простор, отворите системску апликацију галерије и испразните отпад"
+  },
+  "clear_failed_count": {
+    "english": "c9646fc1",
+    "value": "Уклони неуспеле ({count})"
+  },
+  "clear_file_cache": {
+    "english": "b7ee107a",
+    "value": "Обриши кеш датотека"
+  },
+  "clear_file_cache_error": {
+    "english": "be5fca80",
+    "value": "Брисање кеша датотека није успело"
+  },
+  "clear_file_cache_success": {
+    "english": "79b5e8c5",
+    "value": "Кеш датотека је обрисан"
+  },
+  "client_cert_password_message": {
+    "english": "2b1ce40f",
+    "value": "Унесите лозинку за овај сертификат"
+  },
+  "client_cert_password_title": {
+    "english": "f51f4979",
+    "value": "Лозинка сертификата"
+  },
+  "cluster_group_description": {
+    "english": "a95acab4",
+    "value": "Особе се препознају на фотографијама свих чланова групе"
+  },
+  "cluster_group_facial_recognition": {
+    "english": "1773d02f",
+    "value": "Ресетуј препознавање лица"
+  },
+  "cluster_group_facial_recognition_prompt": {
+    "english": "11dfb906",
+    "value": "Ресетовањем препознавања лица обрисаће се све особе за све кориснике у овој групи. Већ унесена имена и датуми рођења биће изгубљени. Да ли сте сигурни да желите да наставите?"
+  },
+  "cluster_group_invite_description": {
+    "english": "05fdf319",
+    "value": "Позвани сте да се придружите овој групи за препознавање особа."
+  },
+  "command": {
+    "english": "c67c8f52",
+    "value": "Команда"
+  },
+  "command_palette_prompt": {
+    "english": "6ee62152",
+    "value": "Брзо пронађите странице, радње или команде"
+  },
+  "command_palette_to_close": {
+    "english": "19bb67d0",
+    "value": "за затварање"
+  },
+  "command_palette_to_navigate": {
+    "english": "b110dfea",
+    "value": "за отварање"
+  },
+  "command_palette_to_select": {
+    "english": "1eef38b4",
+    "value": "за избор"
+  },
+  "command_palette_to_show_all": {
+    "english": "b91a502a",
+    "value": "за приказ свега"
+  },
+  "configuration": {
+    "english": "1a5ee459",
+    "value": "Конфигурација"
+  },
+  "confirm_tag_face": {
+    "english": "e848c6d1",
+    "value": "Желите ли да означите ово лице као {name}?"
+  },
+  "confirm_tag_face_unnamed": {
+    "english": "b03363b2",
+    "value": "Желите ли да означите ово лице?"
+  },
+  "connected_device": {
+    "english": "811d54ba",
+    "value": "Повезани уређај"
+  },
+  "control_bottom_app_bar_add_tags": {
+    "english": "6f256525",
+    "value": "Додај ознаке"
+  },
+  "copy_json": {
+    "english": "e595bc8e",
+    "value": "Копирај JSON"
+  },
+  "create_api_key": {
+    "english": "6b06f51e",
+    "value": "Направи АПИ кључ"
+  },
+  "create_first_workflow": {
+    "english": "cbcaf72c",
+    "value": "Направи први радни ток"
+  },
+  "create_person": {
+    "english": "2b3b3e0a",
+    "value": "Направи особу"
+  },
+  "create_person_subtitle": {
+    "english": "a84a3e32",
+    "value": "Додајте име изабраном лицу да бисте направили и означили нову особу"
+  },
+  "create_shared_link": {
+    "english": "4441f662",
+    "value": "Направи дељену везу"
+  },
+  "create_workflow": {
+    "english": "290f288e",
+    "value": "Направи радни ток"
+  },
+  "creating_linked_albums": {
+    "english": "b571f225",
+    "value": "Прављење повезаних албума..."
+  },
+  "crop_aspect_ratio_free": {
+    "english": "1c5c36fb",
+    "value": "Слободно"
+  },
+  "crop_aspect_ratio_original": {
+    "english": "a2fe7692",
+    "value": "Оригинал"
+  },
+  "crop_aspect_ratio_square": {
+    "english": "fac98c66",
+    "value": "Квадрат"
+  },
+  "custom_date": {
+    "english": "4fa5924e",
+    "value": "Прилагођени датум"
+  },
+  "cutoff_date_description": {
+    "english": "630d14ec",
+    "value": "Задржи фотографије из последњег периода…"
+  },
+  "cutoff_day": {
+    "english": "81a7d567",
+    "value": "{count, plural, one {дан} other {дана}}"
+  },
+  "cutoff_year": {
+    "english": "8ac6cff9",
+    "value": "{count, plural, one {година} few {године} other {година}}"
+  },
+  "dark_theme": {
+    "english": "6d11d2b3",
+    "value": "Пређи на тамну тему"
+  },
+  "date": {
+    "english": "3b527379",
+    "value": "Датум"
+  },
+  "date_of_birth": {
+    "english": "96156047",
+    "value": "Датум рођења"
+  },
+  "date_time_original": {
+    "english": "ef9e70f6",
+    "value": "Оригинални датум/време"
+  },
+  "decline": {
+    "english": "58eaef39",
+    "value": "Одбиј"
+  },
+  "default_quality_subtitle": {
+    "english": "a351f35e",
+    "value": "Квалитет који се користи када додирнете дељење. Дуго притисните дугме за дељење да бисте сваки пут бирали квалитет."
+  },
+  "default_share_quality": {
+    "english": "c552b298",
+    "value": "Подразумевани квалитет дељења"
+  },
+  "delete_action_confirmation_message": {
+    "english": "fb46cf64",
+    "value": "Да ли сте сигурни да желите да избришете ову датотеку? Датотека ће бити премештена у отпад на серверу, а затим ћете бити упитани да ли желите да је избришете и локално"
+  },
+  "delete_action_prompt": {
+    "english": "d1168479",
+    "value": "{count} обрисано"
+  },
+  "delete_dialog_alert_local_ios": {
+    "english": "f71b98be",
+    "value": "Ове ставке ће бити обрисане из апликације Фотографије, али ће и даље бити доступне на серверу Immich. Остаће 30 дана у албуму „Недавно обрисано“."
+  },
+  "delete_local_action_prompt": {
+    "english": "54ae2691",
+    "value": "{count} обрисано локално"
+  },
+  "delete_passkey": {
+    "english": "83e99bd6",
+    "value": "Обриши приступни кључ"
+  },
+  "delete_passkey_prompt": {
+    "english": "ff1cf663",
+    "value": "Да ли сте сигурни да желите да обришете овај приступни кључ?"
+  },
+  "delete_permanently": {
+    "english": "d8100383",
+    "value": "Трајно обриши"
+  },
+  "delete_permanently_action_prompt": {
+    "english": "b1e564dc",
+    "value": "{count} трајно обрисано"
+  },
+  "deselect_all": {
+    "english": "e042f6fd",
+    "value": "Поништи избор"
+  },
+  "disable": {
+    "english": "fe508d03",
+    "value": "Онемогући"
+  },
+  "discovered_devices": {
+    "english": "86fac7f8",
+    "value": "Откривени уређаји"
+  },
+  "download_original": {
+    "english": "af27c160",
+    "value": "Преузми оригинал"
+  },
+  "downloading_archive_filename_size": {
+    "english": "ff182303",
+    "value": "Преузимање архиве {filename} (приближно {size})"
+  },
+  "downloading_filename": {
+    "english": "362edcfe",
+    "value": "Преузимање датотеке {filename}"
+  },
+  "downloading_from_icloud": {
+    "english": "3dfb8f67",
+    "value": "Преузимање са услуге iCloud"
+  },
+  "drag_to_reorder": {
+    "english": "fce503d3",
+    "value": "Превуците да бисте променили редослед"
+  },
+  "duplicate": {
+    "english": "fc330336",
+    "value": "Дуплирај"
+  },
+  "duplicate_workflow": {
+    "english": "1a264023",
+    "value": "Дуплирај радни ток"
+  },
+  "edit_birthday": {
+    "english": "2dc82bc2",
+    "value": "Уреди датум рођења"
+  },
+  "edit_date_and_time_action_prompt": {
+    "english": "61cff1c3",
+    "value": "Датум и време измењени: {count}"
+  },
+  "edit_date_and_time_by_offset": {
+    "english": "c246f72b",
+    "value": "Промени датум за помак"
+  },
+  "edit_location_action_prompt": {
+    "english": "0432250c",
+    "value": "Локација измењена: {count}"
+  },
+  "edit_passkey": {
+    "english": "bddee91d",
+    "value": "Уреди приступни кључ"
+  },
+  "edit_person": {
+    "english": "fd2210be",
+    "value": "Уреди особу"
+  },
+  "edit_workflow": {
+    "english": "41f6264a",
+    "value": "Уреди радни ток"
+  },
+  "editor_discard_edits_confirm": {
+    "english": "f7471734",
+    "value": "Одбаци измене"
+  },
+  "editor_discard_edits_prompt": {
+    "english": "072f8898",
+    "value": "Имате несачуване измене. Да ли сте сигурни да желите да их одбаците?"
+  },
+  "editor_discard_edits_title": {
+    "english": "4fe94651",
+    "value": "Одбацити измене?"
+  },
+  "editor_edits_applied_error": {
+    "english": "b869ef94",
+    "value": "Примена измена није успела"
+  },
+  "editor_edits_applied_success": {
+    "english": "b9ffcaf0",
+    "value": "Измене су успешно примењене"
+  },
+  "editor_flip_horizontal": {
+    "english": "d54edc1e",
+    "value": "Обрни хоризонтално"
+  },
+  "editor_flip_vertical": {
+    "english": "d7048ef8",
+    "value": "Обрни вертикално"
+  },
+  "editor_handle_corner": {
+    "english": "a2f4128c",
+    "value": "Ручица: {corner, select, top_left {горњи леви угао} top_right {горњи десни угао} bottom_left {доњи леви угао} bottom_right {доњи десни угао} other {угао}}"
+  },
+  "editor_handle_edge": {
+    "english": "38f1874c",
+    "value": "Ручица: {edge, select, top {горња ивица} bottom {доња ивица} left {лева ивица} right {десна ивица} other {ивица}}"
+  },
+  "editor_orientation": {
+    "english": "c551d9c1",
+    "value": "Оријентација"
+  },
+  "editor_reset_all_changes": {
+    "english": "178b11b1",
+    "value": "Поништи промене"
+  },
+  "editor_rotate_left": {
+    "english": "6b7fb5d9",
+    "value": "Ротирај 90° улево"
+  },
+  "editor_rotate_right": {
+    "english": "57ec1eeb",
+    "value": "Ротирај 90° удесно"
+  },
+  "enable_backup": {
+    "english": "7e40da9c",
+    "value": "Омогући резервне копије"
+  },
+  "enable_biometric_auth_description": {
+    "english": "ae8f5b0e",
+    "value": "Унесите свој ПИН код да бисте омогућили биометријску аутентификацију"
+  },
+  "enter_your_pin_code": {
+    "english": "ec479d78",
+    "value": "Унесите свој ПИН код"
+  },
+  "enter_your_pin_code_subtitle": {
+    "english": "b4d1ce50",
+    "value": "Унесите свој ПИН код да бисте приступили закључаној фасцикли"
+  },
+  "error_loading_albums": {
+    "english": "5b5d58df",
+    "value": "Грешка при учитавању албума"
+  },
+  "error_loading_partners": {
+    "english": "eae79be2",
+    "value": "Грешка при учитавању партнера: {error}"
+  },
+  "error_retrieving_asset_information": {
+    "english": "920a453a",
+    "value": "Грешка при преузимању информација о датотеци"
+  },
+  "error_tag_face_bounding_box": {
+    "english": "02c2e18b",
+    "value": "Грешка при означавању лица – није могуће добити координате оквира"
+  },
+  "error_while_navigating": {
+    "english": "2f99bf7d",
+    "value": "Грешка при преласку на датотеку"
+  },
+  "errors.failed_to_load_database_backups": {
+    "english": "081d806f",
+    "value": "Учитавање резервних копија базе података није успело"
+  },
+  "errors.failed_to_reset_pin_code": {
+    "english": "6343704a",
+    "value": "Ресетовање ПИН кода није успело"
+  },
+  "errors.failed_to_tag_assets": {
+    "english": "5b81e1be",
+    "value": "Означавање датотека није успело"
+  },
+  "errors.library_folder_already_exists": {
+    "english": "9a1a333f",
+    "value": "Ова путања за увоз већ постоји."
+  },
+  "errors.page_not_found": {
+    "english": "7e991d37",
+    "value": "Страница није пронађена"
+  },
+  "errors.something_went_wrong": {
+    "english": "76fc465e",
+    "value": "Нешто је пошло наопако"
+  },
+  "errors.unable_to_change_description": {
+    "english": "314759f3",
+    "value": "Није могуће променити опис"
+  },
+  "errors.unable_to_create": {
+    "english": "bedd2dc6",
+    "value": "Није могуће направити радни ток"
+  },
+  "errors.unable_to_delete_workflow": {
+    "english": "80838ca7",
+    "value": "Није могуће обрисати радни ток"
+  },
+  "errors.unable_to_leave_cluster_group": {
+    "english": "bf9cf641",
+    "value": "Није могуће напустити групу за препознавање особа"
+  },
+  "errors.unable_to_load_apprise_tags": {
+    "english": "92b18f94",
+    "value": "Није могуће учитати Apprise ознаке"
+  },
+  "errors.unable_to_load_cluster_group": {
+    "english": "c54a9d58",
+    "value": "Није могуће учитати групу за препознавање особа"
+  },
+  "errors.unable_to_load_map": {
+    "english": "50012453",
+    "value": "Није могуће учитати мапу"
+  },
+  "errors.unable_to_load_map_description": {
+    "english": "a78100fc",
+    "value": "За исправан рад мапе потребан је WebGL."
+  },
+  "errors.unable_to_set_rating": {
+    "english": "ae3e5754",
+    "value": "Није могуће поставити оцену"
+  },
+  "errors.unable_to_update_workflow": {
+    "english": "7eccb5e1",
+    "value": "Није могуће ажурирати радни ток"
+  },
+  "errors_text": {
+    "english": "e9ed60a6",
+    "value": "Грешке"
+  },
+  "exclusion_pattern": {
+    "english": "c4b9fe8d",
+    "value": "Образац изузимања"
+  },
+  "exif_bottom_sheet_description_error": {
+    "english": "ba1cee93",
+    "value": "Грешка при ажурирању описа"
+  },
+  "exif_bottom_sheet_no_description": {
+    "english": "9c7619b0",
+    "value": "Нема описа"
+  },
+  "expand": {
+    "english": "e7d05501",
+    "value": "Прошири"
+  },
+  "export_database": {
+    "english": "202795a4",
+    "value": "Извези базу података"
+  },
+  "export_database_description": {
+    "english": "af3c8c51",
+    "value": "Извезите SQLite базу података"
+  },
+  "exposure_time": {
+    "english": "3cd52c59",
+    "value": "Време експозиције"
+  },
+  "f_number": {
+    "english": "d4471eed",
+    "value": "F-број"
+  },
+  "failed_count": {
+    "english": "885cce81",
+    "value": "Неуспело: {count}"
+  },
+  "failed_to_authenticate": {
+    "english": "2a1c2756",
+    "value": "Аутентификација није успела"
+  },
+  "failed_to_delete_file": {
+    "english": "b1bdce12",
+    "value": "Брисање датотеке није успело"
+  },
+  "favorite_action_prompt": {
+    "english": "4f9fbfea",
+    "value": "{count} додато у фаворите"
+  },
+  "file_name_text": {
+    "english": "b0672212",
+    "value": "Име датотеке"
+  },
+  "file_size": {
+    "english": "d98edd68",
+    "value": "Величина датотеке"
+  },
+  "filter_by": {
+    "english": "39d80644",
+    "value": "Филтрирај по"
+  },
+  "filter_tags": {
+    "english": "ce14fc30",
+    "value": "Филтрирај ознаке"
+  },
+  "filters": {
+    "english": "0b3aa6ec",
+    "value": "Филтери"
+  },
+  "focal_length": {
+    "english": "ae7c52ce",
+    "value": "Жижна даљина"
+  },
+  "forgot_pin_code_question": {
+    "english": "987a959b",
+    "value": "Заборавили сте ПИН?"
+  },
+  "free_up_space": {
+    "english": "ff981ab2",
+    "value": "Ослободи простор"
+  },
+  "free_up_space_description": {
+    "english": "30436f9e",
+    "value": "Преместите фотографије и видео записе који имају резервну копију у отпад уређаја да бисте ослободили простор. Копије на серверу остају безбедне."
+  },
+  "free_up_space_settings_subtitle": {
+    "english": "851d2577",
+    "value": "Ослободите простор на уређају"
+  },
+  "full_path": {
+    "english": "288ac8a8",
+    "value": "Пуна путања: {path}"
+  },
+  "full_path_or_folder": {
+    "english": "f5ec4514",
+    "value": "Пуна путања или фасцикла"
+  },
+  "gcast_enabled_description": {
+    "english": "0e40f2d2",
+    "value": "Ова функција учитава спољне ресурсе компаније Google да би радила."
+  },
+  "geolocation_instruction_location": {
+    "english": "2a24754d",
+    "value": "Кликните на датотеку са ГПС координатама да бисте користили њену локацију или изаберите локацију директно на мапи"
+  },
+  "gps_missing": {
+    "english": "58b354f6",
+    "value": "Нема ГПС података"
+  },
+  "hash_asset": {
+    "english": "261568b5",
+    "value": "Хеширај датотеку"
+  },
+  "hashed_assets": {
+    "english": "59ceab11",
+    "value": "Хеширане датотеке"
+  },
+  "height": {
+    "english": "1bd13562",
+    "value": "Висина"
+  },
+  "hidden": {
+    "english": "3c2dfe59",
+    "value": "Скривено"
+  },
+  "hide_asset_owners": {
+    "english": "3963a94f",
+    "value": "Сакриј власнике датотека"
+  },
+  "hide_schema": {
+    "english": "960f0598",
+    "value": "Сакриј шему"
+  },
+  "hide_text_recognition": {
+    "english": "dfa9854f",
+    "value": "Сакриј препознавање текста"
+  },
+  "in_year": {
+    "english": "553ad311",
+    "value": "У {year}. години"
+  },
+  "in_year_selector": {
+    "english": "40e8c8be",
+    "value": "У години"
+  },
+  "integrity_checks": {
+    "english": "9edd1c5d",
+    "value": "Провере интегритета"
+  },
+  "iso": {
+    "english": "dfe3f42e",
+    "value": "ISO"
+  },
+  "keep_albums": {
+    "english": "3e9668ac",
+    "value": "Задржи албуме"
+  },
+  "keep_albums_count": {
+    "english": "00b3a6c3",
+    "value": "Задржава се {count} {count, plural, one {албум} other {албума}}"
+  },
+  "keep_description": {
+    "english": "2cb09a6f",
+    "value": "Изаберите шта остаје на уређају када ослобађате простор."
+  },
+  "keep_favorites": {
+    "english": "ef0a1c15",
+    "value": "Задржи фаворите"
+  },
+  "keep_on_device": {
+    "english": "95c81039",
+    "value": "Задржи на уређају"
+  },
+  "keep_on_device_hint": {
+    "english": "e414e716",
+    "value": "Изаберите ставке које желите да задржите на овом уређају"
+  },
+  "keeping": {
+    "english": "0ddc41f8",
+    "value": "Задржава се: {items}"
+  },
+  "language_no_results_subtitle": {
+    "english": "3f163ca0",
+    "value": "Покушајте са другим појмом за претрагу"
+  },
+  "language_no_results_title": {
+    "english": "e830b8e9",
+    "value": "Није пронађен ниједан језик"
+  },
+  "language_search_hint": {
+    "english": "546b1018",
+    "value": "Претражи језике..."
+  },
+  "large_files": {
+    "english": "baba921b",
+    "value": "Велике датотеке"
+  },
+  "last_months": {
+    "english": "c9f629ac",
+    "value": "{count, plural, =1 {Последњи месец} one {Последњи # месец} few {Последња # месеца} other {Последњих # месеци}}"
+  },
+  "last_used": {
+    "english": "1c0a5cda",
+    "value": "Последњи пут коришћено"
+  },
+  "latitude_longitude": {
+    "english": "8f0eaf92",
+    "value": "географска ширина, географска дужина"
+  },
+  "leave_album": {
+    "english": "52b2dbaf",
+    "value": "Напусти албум"
+  },
+  "leave_group": {
+    "english": "f299bc23",
+    "value": "Напусти групу"
+  },
+  "leave_group_description": {
+    "english": "b774a7c9",
+    "value": "Особе се више неће препознавати на фотографијама свих чланова групе. Да ли сте сигурни да желите да наставите?"
+  },
+  "less": {
+    "english": "a197a3d8",
+    "value": "Мање"
+  },
+  "library_add_folder": {
+    "english": "de73bb88",
+    "value": "Додај фасциклу"
+  },
+  "library_edit_folder": {
+    "english": "3bd99627",
+    "value": "Уреди фасциклу"
+  },
+  "light_theme": {
+    "english": "11da010b",
+    "value": "Пређи на светлу тему"
+  },
+  "link": {
+    "english": "8e08e589",
+    "value": "Веза"
+  },
+  "link_to_docs": {
+    "english": "d3587e62",
+    "value": "Више информација потражите у <link>документацији</link>."
+  },
+  "live": {
+    "english": "881c63cf",
+    "value": "Уживо"
+  },
+  "load_more": {
+    "english": "aba8e45e",
+    "value": "Учитај још"
+  },
+  "local_asset_cast_failed": {
+    "english": "ef349c98",
+    "value": "Није могуће послати на уређај датотеку која није отпремљена на сервер"
+  },
+  "local_assets": {
+    "english": "4bf6bb91",
+    "value": "Локалне датотеке"
+  },
+  "local_id": {
+    "english": "11c62d45",
+    "value": "Локални ИД"
+  },
+  "local_media_summary": {
+    "english": "ad2cf2ec",
+    "value": "Преглед локалних медија"
+  },
+  "location": {
+    "english": "5bc08dc6",
+    "value": "Локација"
+  },
+  "log_detail_title": {
+    "english": "2f562c52",
+    "value": "Детаљи евиденције"
+  },
+  "logged_in_as": {
+    "english": "9cff2913",
+    "value": "Пријављени сте као {user}"
+  },
+  "login_form_server_redirect": {
+    "english": "82191c1b",
+    "value": "Адреса коју сте унели, „{from}“, преусмерава на „{to}“. Желите ли да се повежете са овим новим URL-ом?"
+  },
+  "login_with_passkey": {
+    "english": "012fc8de",
+    "value": "Пријави се приступним кључем"
+  },
+  "maintenance_action_restore": {
+    "english": "c9aee36b",
+    "value": "Враћање базе података"
+  },
+  "maintenance_action_rollback": {
+    "english": "808725d0",
+    "value": "Враћање из резервне копије"
+  },
+  "maintenance_description": {
+    "english": "afdf9e32",
+    "value": "Immich је пребачен у <link>режим одржавања</link>."
+  },
+  "maintenance_end": {
+    "english": "59f6575c",
+    "value": "Заврши режим одржавања"
+  },
+  "maintenance_logged_in_as": {
+    "english": "d1c13dfd",
+    "value": "Тренутно сте пријављени као {user}"
+  },
+  "maintenance_restore_from_backup": {
+    "english": "ce1fe2b7",
+    "value": "Врати из резервне копије"
+  },
+  "maintenance_restore_latest_backup_description": {
+    "english": "627da114",
+    "value": "База података ће бити враћена из најновије резервне копије. Можете изабрати и неку другу."
+  },
+  "maintenance_restore_library": {
+    "english": "6b3216db",
+    "value": "Вратите своју библиотеку"
+  },
+  "maintenance_restore_library_confirm": {
+    "english": "9538c12d",
+    "value": "Ако ово изгледа исправно, наставите на враћање резервне копије!"
+  },
+  "maintenance_restore_library_description": {
+    "english": "c9aee36b",
+    "value": "Враћање базе података"
+  },
+  "maintenance_restore_library_folder_has_files": {
+    "english": "63d6a83e",
+    "value": "Број фасцикли у {folder}: {count}"
+  },
+  "maintenance_restore_library_folder_no_files": {
+    "english": "49b5397f",
+    "value": "У фасцикли {folder} недостају датотеке!"
+  },
+  "maintenance_restore_library_folder_pass": {
+    "english": "4df06560",
+    "value": "читање и писање су могући"
+  },
+  "maintenance_restore_library_folder_read_fail": {
+    "english": "0070071a",
+    "value": "читање није могуће"
+  },
+  "maintenance_restore_library_folder_write_fail": {
+    "english": "03b64a6a",
+    "value": "писање није могуће"
+  },
+  "maintenance_restore_library_hint_missing_files": {
+    "english": "1264c557",
+    "value": "Можда вам недостају важне датотеке"
+  },
+  "maintenance_restore_library_hint_regenerate_later": {
+    "english": "4cec638d",
+    "value": "Можете их касније поново генерисати у подешавањима"
+  },
+  "maintenance_restore_library_hint_storage_template_missing_files": {
+    "english": "f6774373",
+    "value": "Користите шаблон за складиштење? Можда вам недостају датотеке"
+  },
+  "maintenance_restore_library_loading": {
+    "english": "ddb13527",
+    "value": "Учитавање провера интегритета и хеуристике…"
+  },
+  "maintenance_restore_loading_backups": {
+    "english": "6b525080",
+    "value": "Учитавање резервних копија…"
+  },
+  "maintenance_restore_no_backups": {
+    "english": "8aa8542a",
+    "value": "Нема резервних копија базе података."
+  },
+  "maintenance_restore_select_another": {
+    "english": "f7f21a34",
+    "value": "Изабери другу резервну копију"
+  },
+  "maintenance_restore_source_database_backup": {
+    "english": "eff7fbe6",
+    "value": "Резервна копија базе података"
+  },
+  "maintenance_restore_source_title": {
+    "english": "6303bc61",
+    "value": "Одакле желите да вратите податке?"
+  },
+  "maintenance_restore_upload_backup": {
+    "english": "5c8bef07",
+    "value": "Отпреми резервну копију"
+  },
+  "maintenance_task_backup": {
+    "english": "81b6df09",
+    "value": "Прављење резервне копије постојеће базе података…"
+  },
+  "maintenance_task_migrations": {
+    "english": "9023b74a",
+    "value": "Извршавање миграција базе података…"
+  },
+  "maintenance_task_restore": {
+    "english": "142cc1d3",
+    "value": "Враћање изабране резервне копије…"
+  },
+  "maintenance_task_rollback": {
+    "english": "c1453135",
+    "value": "Враћање није успело, враћа се стање са тачке враћања…"
+  },
+  "maintenance_title": {
+    "english": "f92be2cd",
+    "value": "Привремено недоступно"
+  },
+  "manage_geolocation": {
+    "english": "0e3cbde1",
+    "value": "Управљај локацијом"
+  },
+  "manage_media_access_rationale": {
+    "english": "01f13cf8",
+    "value": "Ова дозвола је потребна за исправно премештање датотека у отпад и њихово враћање из њега."
+  },
+  "manage_media_access_settings": {
+    "english": "1336b4d6",
+    "value": "Отвори подешавања"
+  },
+  "manage_media_access_subtitle": {
+    "english": "c6410b8e",
+    "value": "Дозволите апликацији Immich да управља медијским датотекама и премешта их."
+  },
+  "manage_media_access_title": {
+    "english": "bf8b7558",
+    "value": "Приступ за управљање медијима"
+  },
+  "manage_oauth_account": {
+    "english": "9f37dbf6",
+    "value": "Управљај OAuth налогом"
+  },
+  "manage_people": {
+    "english": "45586b01",
+    "value": "Управљај особама"
+  },
+  "manage_people_access_description_v2": {
+    "english": "1ac4390a",
+    "value": "Дајте другим корисницима приступ {count, plural, =1 {овој особи} other {вашим особама}} ради прегледа или управљања у ваше име. Овом радњом се не деле никакве датотеке."
+  },
+  "manage_person_access": {
+    "english": "eb89c704",
+    "value": "Управљај приступом"
+  },
+  "manage_sharing_with_other_users": {
+    "english": "f7330c3c",
+    "value": "Управљајте дељењем са другим корисницима"
+  },
+  "manage_your_passkeys": {
+    "english": "fbd5ade6",
+    "value": "Управљајте својим приступним кључевима"
+  },
+  "map_assets_in_bounds": {
+    "english": "e3ef6ade",
+    "value": "{count, plural, =0 {Нема фотографија у овој области} one {# фотографија} few {# фотографије} other {# фотографија}}"
+  },
+  "map_marker_for_image": {
+    "english": "3e4f8fb4",
+    "value": "Ознака на мапи за слику снимљену у {city}, {country}"
+  },
+  "matching_assets": {
+    "english": "46bb9f5b",
+    "value": "Подударне датотеке"
+  },
+  "media": {
+    "english": "d10fcaa3",
+    "value": "Медији"
+  },
+  "media_chrome.auto": {
+    "english": "126befb6",
+    "value": "Аутоматски"
+  },
+  "media_chrome.captions": {
+    "english": "6ae821c2",
+    "value": "Титлови"
+  },
+  "media_chrome.captions_off": {
+    "english": "0dc6b4aa",
+    "value": "Искључено"
+  },
+  "media_chrome.closed_captions": {
+    "english": "92a3e2f4",
+    "value": "титлови за особе оштећеног слуха"
+  },
+  "media_chrome.decode_error": {
+    "english": "690e0569",
+    "value": "Грешка при декодирању"
+  },
+  "media_chrome.disable_captions": {
+    "english": "90a63d9e",
+    "value": "Искључи титлове"
+  },
+  "media_chrome.enable_captions": {
+    "english": "311c6665",
+    "value": "Укључи титлове"
+  },
+  "media_chrome.enter_fullscreen_mode": {
+    "english": "de7179d1",
+    "value": "Пређи на цео екран"
+  },
+  "media_chrome.exit_fullscreen_mode": {
+    "english": "be7748d9",
+    "value": "Изађи из целог екрана"
+  },
+  "media_chrome.loop": {
+    "english": "6095fd8b",
+    "value": "Понављај"
+  },
+  "media_chrome.media_error_description": {
+    "english": "66c4b567",
+    "value": "Репродукција је прекинута због грешке медија. Датотека је можда оштећена или ваш прегледач не подржава овај формат."
+  },
+  "media_chrome.media_loading": {
+    "english": "1226ef0b",
+    "value": "учитавање медија"
+  },
+  "media_chrome.mute": {
+    "english": "3f609f74",
+    "value": "Искључи звук"
+  },
+  "media_chrome.network_error": {
+    "english": "a6af608f",
+    "value": "Грешка на мрежи"
+  },
+  "media_chrome.network_error_description": {
+    "english": "5775ff1d",
+    "value": "Преузимање медија није успело због грешке на мрежи."
+  },
+  "media_chrome.not_supported_error": {
+    "english": "4995e7f7",
+    "value": "Извор није подржан"
+  },
+  "media_chrome.playback_rate": {
+    "english": "a1eb80b6",
+    "value": "Брзина репродукције"
+  },
+  "media_chrome.playback_rate_current": {
+    "english": "250e9953",
+    "value": "тренутна брзина репродукције"
+  },
+  "media_chrome.playback_rate_value": {
+    "english": "57640c93",
+    "value": "Брзина репродукције {playbackRate}"
+  },
+  "media_chrome.playback_time": {
+    "english": "bf0c0ea5",
+    "value": "време репродукције"
+  },
+  "media_chrome.quality": {
+    "english": "cb7fbec6",
+    "value": "Квалитет"
+  },
+  "media_chrome.second": {
+    "english": "abf8d4dd",
+    "value": "секунда"
+  },
+  "media_chrome.seconds": {
+    "english": "66b6cdea",
+    "value": "секунди"
+  },
+  "media_chrome.time_value_of_total_time": {
+    "english": "f6c296a1",
+    "value": "{currentTime} од {totalTime}"
+  },
+  "media_chrome.time_value_remaining": {
+    "english": "95654ab6",
+    "value": "преостало {time}"
+  },
+  "media_chrome.unmute": {
+    "english": "bb6972bb",
+    "value": "Укључи звук"
+  },
+  "media_chrome.unsupported_error_description": {
+    "english": "98419410",
+    "value": "Дошло је до неподржане грешке. Сервер или мрежа нису радили исправно или ваш прегледач не подржава овај формат."
+  },
+  "media_chrome.video_not_loaded_unknown_time": {
+    "english": "f569e05d",
+    "value": "видео није учитан, време непознато."
+  },
+  "media_chrome.video_player": {
+    "english": "5ccb2879",
+    "value": "видео плејер"
+  },
+  "media_chrome.volume": {
+    "english": "2ee0698f",
+    "value": "јачина звука"
+  },
+  "media_type_description": {
+    "english": "eb8bb066",
+    "value": "Прикажи само фотографије или само видео записе из библиотеке."
+  },
+  "memories_current": {
+    "english": "b3d0c37a",
+    "value": "Тренутна"
+  },
+  "memories_show_upcoming": {
+    "english": "48ec1611",
+    "value": "Прикажи предстојећа сећања"
+  },
+  "memories_upcoming": {
+    "english": "ff276823",
+    "value": "Предстојећа"
+  },
+  "minFaces": {
+    "english": "1a46338d",
+    "value": "Најмањи број лица"
+  },
+  "minFaces_description": {
+    "english": "789b840c",
+    "value": "Најмањи број препознатих лица потребан да би се особа приказала"
+  },
+  "mobile_app": {
+    "english": "0b6e3dbc",
+    "value": "Мобилна апликација"
+  },
+  "mobile_app_download_onboarding_note": {
+    "english": "56b0051b",
+    "value": "Преузмите пратећу мобилну апликацију на један од следећих начина"
+  },
+  "modify_date": {
+    "english": "43d57615",
+    "value": "Датум измене"
+  },
+  "modify_tags_confirmation": {
+    "english": "f5c2b2c3",
+    "value": "Да ли сте сигурни да желите да измените ознаке изабраних датотека ({count})?"
+  },
+  "motion": {
+    "english": "aad07647",
+    "value": "Покрет"
+  },
+  "move_off_locked_folder": {
+    "english": "6a08dd83",
+    "value": "Премести из закључане фасцикле"
+  },
+  "move_to": {
+    "english": "ef356dd5",
+    "value": "Премести у"
+  },
+  "move_to_device_trash": {
+    "english": "a5ca116b",
+    "value": "Премести у отпад уређаја"
+  },
+  "move_to_lock_folder_action_prompt": {
+    "english": "c932e34e",
+    "value": "{count} додато у закључану фасциклу"
+  },
+  "move_to_lock_folder_partial_prompt": {
+    "english": "3ff709fd",
+    "value": "{count} додато у закључану фасциклу, неке локалне копије су задржане"
+  },
+  "move_to_locked_folder": {
+    "english": "744c6c6f",
+    "value": "Премести у закључану фасциклу"
+  },
+  "move_to_locked_folder_confirmation": {
+    "english": "17cc0e64",
+    "value": "Ове фотографије и видео записи биће уклоњени из свих албума и моћи ће да се виде само у закључаној фасцикли"
+  },
+  "my_immich_description": {
+    "english": "dcdb034e",
+    "value": "Копирај тренутну страницу као My Immich везу"
+  },
+  "my_immich_title": {
+    "english": "a78a2c62",
+    "value": "My Immich веза"
+  },
+  "name_plus_more_people": {
+    "english": "600420ea",
+    "value": "{name} + {count, plural, one {# особа} few {# особе} other {# особа}}"
+  },
+  "name_required": {
+    "english": "446a223b",
+    "value": "Име је обавезно"
+  },
+  "navigate_to_time": {
+    "english": "9982fe44",
+    "value": "Иди на време"
+  },
+  "network_requirement_photos_upload": {
+    "english": "8984e1f4",
+    "value": "Користи мобилне податке за резервне копије фотографија"
+  },
+  "network_requirement_videos_upload": {
+    "english": "190ff9b9",
+    "value": "Користи мобилне податке за резервне копије видео записа"
+  },
+  "network_requirements": {
+    "english": "34ef818b",
+    "value": "Мрежни захтеви"
+  },
+  "network_requirements_updated": {
+    "english": "11a23d13",
+    "value": "Мрежни захтеви су промењени, ред за резервне копије се ресетује"
+  },
+  "new_feature": {
+    "english": "45f7e2c7",
+    "value": "Нова функција"
+  },
+  "new_passkey": {
+    "english": "1e72ca1d",
+    "value": "Нови приступни кључ"
+  },
+  "new_passkey_prompt": {
+    "english": "8f0c9ed9",
+    "value": "Подесите приступни кључ у прегледачу"
+  },
+  "new_pin_code_subtitle": {
+    "english": "fab5da65",
+    "value": "Први пут приступате закључаној фасцикли. Направите ПИН код за безбедан приступ овој страници"
+  },
+  "new_update": {
+    "english": "9753cc62",
+    "value": "Ново ажурирање"
+  },
+  "no_albums_found": {
+    "english": "5a65448a",
+    "value": "Није пронађен ниједан албум"
+  },
+  "no_cast_devices_found": {
+    "english": "fe0bf4b2",
+    "value": "Није пронађен ниједан уређај за слање"
+  },
+  "no_checksum_local": {
+    "english": "5588ebfc",
+    "value": "Контролна сума није доступна – није могуће преузети локалне датотеке"
+  },
+  "no_checksum_remote": {
+    "english": "0416968e",
+    "value": "Контролна сума није доступна – није могуће преузети удаљену датотеку"
+  },
+  "no_devices": {
+    "english": "e9bdb488",
+    "value": "Нема овлашћених уређаја"
+  },
+  "no_filter": {
+    "english": "55232128",
+    "value": "Без филтера"
+  },
+  "no_gps": {
+    "english": "58b354f6",
+    "value": "Нема ГПС података"
+  },
+  "no_local_assets_found": {
+    "english": "0c81e6c1",
+    "value": "Нема локалних датотека са овом контролном сумом"
+  },
+  "no_locked_photos_message": {
+    "english": "9f75abf9",
+    "value": "Фотографије и видео записи у закључаној фасцикли су скривени и неће се појављивати док прегледате или претражујете библиотеку."
+  },
+  "no_remote_assets_found": {
+    "english": "b12e61f4",
+    "value": "Нема удаљених датотека са овом контролном сумом"
+  },
+  "no_steps": {
+    "english": "b84a6bf1",
+    "value": "Још нема додатих корака"
+  },
+  "none": {
+    "english": "304ff7fb",
+    "value": "Нема"
+  },
+  "not_allowed": {
+    "english": "89af3e62",
+    "value": "Није дозвољено"
+  },
+  "not_set": {
+    "english": "d7958fc6",
+    "value": "Није подешено"
+  },
+  "nothing_here_yet": {
+    "english": "c652a1ba",
+    "value": "Овде још нема ничега"
+  },
+  "notification_backup_reliability": {
+    "english": "3eec76a5",
+    "value": "Омогућите обавештења да бисте побољшали поузданост прављења резервних копија у позадини"
+  },
+  "notification_enabled_list_tile_content": {
+    "english": "3766f969",
+    "value": "Immich користи обавештења за прављење резервних копија у позадини. Управљајте њима у подешавањима уређаја."
+  },
+  "notification_enabled_list_tile_open_button": {
+    "english": "1336b4d6",
+    "value": "Отвори подешавања"
+  },
+  "notification_enabled_list_tile_title": {
+    "english": "760aaee6",
+    "value": "Обавештења су омогућена"
+  },
+  "obtainium_configurator": {
+    "english": "92e3354a",
+    "value": "Obtainium конфигуратор"
+  },
+  "obtainium_configurator_instructions": {
+    "english": "55b5dbc3",
+    "value": "Користите Obtainium да инсталирате и ажурирате Android апликацију директно из Immich издања на GitHub-у. Направите АПИ кључ и изаберите варијанту да бисте добили везу за Obtainium конфигурацију"
+  },
+  "ocr": {
+    "english": "f421768f",
+    "value": "OCR"
+  },
+  "ocr_body": {
+    "english": "f8bd0e05",
+    "value": "Immich сада чита текст на вашим фотографијама, па можете да их тражите по ономе што на њима пише."
+  },
+  "ocr_title": {
+    "english": "852395bb",
+    "value": "Претражите текст на фотографијама"
+  },
+  "onboarding_locale_description": {
+    "english": "d15c6e91",
+    "value": "Изаберите жељени језик. Касније га можете променити у подешавањима."
+  },
+  "onboarding_server_welcome_description": {
+    "english": "2aab9171",
+    "value": "Подесимо ваш сервер помоћу неколико уобичајених подешавања."
+  },
+  "onboarding_user_welcome_description": {
+    "english": "c2128aa9",
+    "value": "Почнимо!"
+  },
+  "open_calendar": {
+    "english": "563a1e09",
+    "value": "Отвори календар"
+  },
+  "open_in_browser": {
+    "english": "e219a7b0",
+    "value": "Отвори у прегледачу"
+  },
+  "open_in_immich_body": {
+    "english": "7fc478eb",
+    "value": "Подесите Immich као галерију на Android уређају да бисте фотографије отварали директно из других апликација."
+  },
+  "open_in_immich_title": {
+    "english": "a900886c",
+    "value": "Отварајте фотографије у апликацији Immich"
+  },
+  "organize_into_albums": {
+    "english": "e8d78646",
+    "value": "Распореди у албуме"
+  },
+  "organize_into_albums_description": {
+    "english": "91a96a87",
+    "value": "Распоредите постојеће фотографије у албуме према тренутним подешавањима синхронизације"
+  },
+  "orientation": {
+    "english": "c551d9c1",
+    "value": "Оријентација"
+  },
+  "page": {
+    "english": "e83d9196",
+    "value": "Страница"
+  },
+  "partners_description": {
+    "english": "04e0648f",
+    "value": "Делите своје фотографије и видео записе са другим корисницима"
+  },
+  "passkeys": {
+    "english": "8349e7a7",
+    "value": "{count, plural, =1 {Приступни кључ} other {Приступни кључеви}}"
+  },
+  "passkeys_not_supported": {
+    "english": "bb482762",
+    "value": "Овај прегледач не подржава приступне кључеве"
+  },
+  "passkeys_on_server": {
+    "english": "b2524081",
+    "value": "Приступни кључеви регистровани на серверу Immich"
+  },
+  "passkeys_on_server_description": {
+    "english": "45ae981c",
+    "value": "Напомена: Уклањање приступног кључа са сервера Immich не уклања га са вашег уређаја"
+  },
+  "people_cluster_group": {
+    "english": "a9e4e957",
+    "value": "Група за препознавање особа"
+  },
+  "people_count": {
+    "english": "2e9e7320",
+    "value": "{count, plural, one {# особа} few {# особе} other {# особа}}"
+  },
+  "people_search_description": {
+    "english": "944177fb",
+    "value": "Изаберите једну или више особа да бисте пронашли фотографије на којима се појављују."
+  },
+  "permission_empty": {
+    "english": "99834e33",
+    "value": "Дозвола не би требало да буде празна"
+  },
+  "person_age_months": {
+    "english": "01fae5fa",
+    "value": "Старост: {months, plural, one {# месец} few {# месеца} other {# месеци}}"
+  },
+  "person_age_year_months": {
+    "english": "29eb029e",
+    "value": "Старост: 1 година, {months, plural, one {# месец} few {# месеца} other {# месеци}}"
+  },
+  "person_age_years": {
+    "english": "3f878cc5",
+    "value": "Старост: {years, plural, one {# година} few {# године} other {# година}}"
+  },
+  "person_edit_only_change_for_me": {
+    "english": "e0c6539c",
+    "value": "Промени само за мене"
+  },
+  "person_edit_only_change_for_me_description": {
+    "english": "b07142c2",
+    "value": "Означите да би се промене примениле само на вашег корисника"
+  },
+  "person_recognized": {
+    "english": "fa107b6c",
+    "value": "Особа је препозната"
+  },
+  "person_share_no_users": {
+    "english": "6c4124fc",
+    "value": "Сви корисници у вашој групи за препознавање особа већ имају приступ овој особи."
+  },
+  "person_update_strategy": {
+    "english": "cffe57d7",
+    "value": "Примени промене за"
+  },
+  "person_update_strategy_description": {
+    "english": "872c5f11",
+    "value": "Које особе треба ажурирати када промените име или датум рођења"
+  },
+  "person_update_strategy_everyone": {
+    "english": "a619cc35",
+    "value": "Све са дељеним приступом"
+  },
+  "person_update_strategy_self": {
+    "english": "d9d30f77",
+    "value": "Само мене"
+  },
+  "pick_custom_range": {
+    "english": "1ad98857",
+    "value": "Прилагођени период"
+  },
+  "pick_date_range": {
+    "english": "656ad963",
+    "value": "Изаберите период"
+  },
+  "pin_album": {
+    "english": "c285409b",
+    "value": "Закачи албум"
+  },
+  "pin_verification": {
+    "english": "d5f929b4",
+    "value": "Провера ПИН кода"
+  },
+  "pinned_album": {
+    "english": "dccb2054",
+    "value": "Закачен албум"
+  },
+  "play_original_video": {
+    "english": "2673dda9",
+    "value": "Пусти оригинални видео"
+  },
+  "play_original_video_setting_description": {
+    "english": "276c6016",
+    "value": "Радије пуштај оригиналне видео записе него транскодиране. Ако оригинална датотека није компатибилна, можда се неће исправно репродуковати."
+  },
+  "play_transcoded_video": {
+    "english": "5806216b",
+    "value": "Пусти транскодирани видео"
+  },
+  "please_auth_to_access": {
+    "english": "771900c9",
+    "value": "Потврдите идентитет да бисте приступили"
+  },
+  "plugin_method_filter_type": {
+    "english": "f4a9c097",
+    "value": "Филтер"
+  },
+  "plugin_method_filter_type_description": {
+    "english": "da70b62e",
+    "value": "Ова метода може да филтрира догађаје и условно спречи извршавање наредних корака"
+  },
+  "prepared_archives": {
+    "english": "2b860dbf",
+    "value": "Припремљене архиве"
+  },
+  "profile_drawer_readonly_mode": {
+    "english": "90743bf9",
+    "value": "Режим само за читање је омогућен. Дуго притисните икону аватара корисника да бисте изашли."
+  },
+  "projection_type": {
+    "english": "5dd42908",
+    "value": "Тип пројекције"
+  },
+  "purchase_product_key_description": {
+    "english": "55dfd9fe",
+    "value": "Кључеви производа подржавају развој апликације Immich и доносе вам значку подршке."
+  },
+  "purchase_product_key_excludes_backups": {
+    "english": "4462eeef",
+    "value": "Кључеви производа не обухватају FUTO Backups."
+  },
+  "query_asset_id": {
+    "english": "7f9524c0",
+    "value": "Упит за ИД датотеке"
+  },
+  "queue_status": {
+    "english": "2101ff2b",
+    "value": "Стављање у ред {count}/{total}"
+  },
+  "rate_asset": {
+    "english": "61aab53b",
+    "value": "Оцени датотеку"
+  },
+  "rate_asset_description": {
+    "english": "f81b48c7",
+    "value": "Тастерима од 1 до 5 брзо оцените датотеку, а тастером 0 обришите оцену"
+  },
+  "readonly_mode_disabled": {
+    "english": "5868b58f",
+    "value": "Режим само за читање је онемогућен"
+  },
+  "readonly_mode_enabled": {
+    "english": "67244664",
+    "value": "Режим само за читање је омогућен"
+  },
+  "ready_for_upload": {
+    "english": "f5ce6670",
+    "value": "Спремно за отпремање"
+  },
+  "recently_added_body": {
+    "english": "361e366f",
+    "value": "На посебној страници одмах погледајте све што сте недавно додали."
+  },
+  "recently_added_description": {
+    "english": "e2cb5b70",
+    "value": "Прегледајте датотеке поређане према времену отпремања на Immich"
+  },
+  "recently_added_title": {
+    "english": "5bbd0ec3",
+    "value": "Недавно додато"
+  },
+  "remote_assets": {
+    "english": "bca7d4ec",
+    "value": "Удаљене датотеке"
+  },
+  "remote_media_summary": {
+    "english": "ce193b93",
+    "value": "Преглед удаљених медија"
+  },
+  "remove_filter": {
+    "english": "9e8bba61",
+    "value": "Уклони филтер"
+  },
+  "remove_from_album_action_prompt": {
+    "english": "9a348810",
+    "value": "{count} уклоњено из албума"
+  },
+  "remove_from_lock_folder_action_prompt": {
+    "english": "8b1e009d",
+    "value": "{count} уклоњено из закључане фасцикле"
+  },
+  "remove_from_locked_folder": {
+    "english": "5633fab5",
+    "value": "Уклони из закључане фасцикле"
+  },
+  "remove_from_locked_folder_confirmation": {
+    "english": "e1d73278",
+    "value": "Да ли сте сигурни да желите да преместите ове фотографије и видео записе из закључане фасцикле? Биће видљиви у вашој библиотеци."
+  },
+  "remove_tag": {
+    "english": "a038e50d",
+    "value": "Уклони ознаку"
+  },
+  "removed_from_stack": {
+    "english": "51c17f79",
+    "value": "Датотека је уклоњена из групе"
+  },
+  "removed_passkey": {
+    "english": "79928ea0",
+    "value": "Уклоњен приступни кључ: {name}"
+  },
+  "request_received_description": {
+    "english": "dbb02fe8",
+    "value": "Позвани сте у другу групу"
+  },
+  "reset_pin_code_description": {
+    "english": "950d216a",
+    "value": "Ако сте заборавили ПИН код, обратите се администратору сервера да га ресетује"
+  },
+  "reset_pin_code_with_password": {
+    "english": "d921982b",
+    "value": "ПИН код увек можете да ресетујете помоћу своје лозинке"
+  },
+  "reset_sqlite": {
+    "english": "282f5ac9",
+    "value": "Ресетуј SQLite базу података"
+  },
+  "reset_sqlite_clear_app_data": {
+    "english": "9fc113e6",
+    "value": "Обриши податке"
+  },
+  "reset_sqlite_confirmation": {
+    "english": "e86dd75e",
+    "value": "Да ли сте сигурни да желите да обришете податке апликације? Ово ће уклонити сва подешавања и одјавити вас."
+  },
+  "reset_sqlite_confirmation_note": {
+    "english": "a11a0721",
+    "value": "Напомена: После брисања ћете морати поново да покренете апликацију."
+  },
+  "reset_sqlite_done": {
+    "english": "a55a7580",
+    "value": "Подаци апликације су обрисани. Поново покрените Immich и пријавите се."
+  },
+  "reset_sqlite_error_hint": {
+    "english": "3434c96a",
+    "value": "Нешто је пошло наопако, ресетујте локалну базу података помоћу дугмета испод"
+  },
+  "reset_sqlite_success": {
+    "english": "cbf76649",
+    "value": "SQLite база података је успешно ресетована"
+  },
+  "resolution": {
+    "english": "aee818af",
+    "value": "Резолуција"
+  },
+  "result": {
+    "english": "504af044",
+    "value": "Резултат"
+  },
+  "resume_paused_jobs": {
+    "english": "ad1ce57e",
+    "value": "Настави {count, plural, one {# паузирани посао} few {# паузирана посла} other {# паузираних послова}}"
+  },
+  "retry": {
+    "english": "8036af59",
+    "value": "Покушај поново"
+  },
+  "review_large_files": {
+    "english": "de9b62ad",
+    "value": "Прегледај велике датотеке"
+  },
+  "rotate_api_key_prompt": {
+    "english": "35c92484",
+    "value": "Да ли сте сигурни да желите да замените овај АПИ кључ новим? Тренутни кључ ће одмах престати да ради."
+  },
+  "rotate_key": {
+    "english": "7039fe25",
+    "value": "Замени кључ"
+  },
+  "save_tags": {
+    "english": "ac192221",
+    "value": "Сачувај ознаке"
+  },
+  "saved": {
+    "english": "8a6979e4",
+    "value": "Сачувано"
+  },
+  "scaffold_body_error_unrecoverable": {
+    "english": "89d26e60",
+    "value": "Дошло је до непоправљиве грешке. Поделите грешку и траг стека на Discord-у или GitHub-у да бисмо могли да помогнемо. Ако вам то буде саветовано, податке апликације можете да обришете испод."
+  },
+  "scan": {
+    "english": "6d148508",
+    "value": "Скенирај"
+  },
+  "scanning": {
+    "english": "96ca474e",
+    "value": "Скенирање"
+  },
+  "screencast_mode_description": {
+    "english": "cd11fcad",
+    "value": "Прикажи на екрану индикаторе притисака на тастатуру и миша"
+  },
+  "screencast_mode_title": {
+    "english": "f0a6cd27",
+    "value": "Укључи/искључи режим снимања екрана"
+  },
+  "search_by_context_example": {
+    "english": "2059351a",
+    "value": "Опишите фотографију коју желите да пронађете, нпр. „Деца скачу на трамболини“"
+  },
+  "search_by_full_path": {
+    "english": "364cc209",
+    "value": "Претрага по пуној путањи или фасцикли"
+  },
+  "search_by_full_path_example": {
+    "english": "4b08def8",
+    "value": "/John/Projects/3D_Printing/2026-07-01 - можете да тражите Projects, 3D, Printing, 2026 итд."
+  },
+  "search_by_ocr": {
+    "english": "d31be1ea",
+    "value": "Претрага по тексту (OCR)"
+  },
+  "search_by_ocr_example": {
+    "english": "1ccb8481",
+    "value": "Latte"
+  },
+  "search_camera_lens_model": {
+    "english": "377c0bd4",
+    "value": "Претражи модел објектива..."
+  },
+  "search_filter_date_custom": {
+    "english": "9525b78e",
+    "value": "Прилагођено"
+  },
+  "search_filter_date_description": {
+    "english": "99d42ef1",
+    "value": "Филтрирајте према времену снимања фотографија, уз понуђени или прилагођени период."
+  },
+  "search_filter_date_last_30_days": {
+    "english": "d0778b33",
+    "value": "Последњих 30 дана"
+  },
+  "search_filter_date_last_year": {
+    "english": "50bb0cae",
+    "value": "Прошла година"
+  },
+  "search_filter_date_this_year": {
+    "english": "74433976",
+    "value": "Ова година"
+  },
+  "search_filter_location_description": {
+    "english": "817a915d",
+    "value": "Тражите фотографије снимљене у одређеном граду, држави или на одређеној локацији."
+  },
+  "search_filter_star_rating": {
+    "english": "1fb22afa",
+    "value": "Оцена звездица"
+  },
+  "search_filter_tags_description": {
+    "english": "e1ee2304",
+    "value": "Филтрирајте по ознакама које сте додали да бисте уредили библиотеку."
+  },
+  "search_filter_tags_title": {
+    "english": "1c68476a",
+    "value": "Изаберите ознаке"
+  },
+  "search_type_description": {
+    "english": "a72473da",
+    "value": "Изаберите како Immich тумачи вашу претрагу: по визуелном садржају, подацима о датотеци или уграђеном тексту."
+  },
+  "select_album": {
+    "english": "c5a3ba0e",
+    "value": "Изабери албум"
+  },
+  "select_albums": {
+    "english": "9dbe92c7",
+    "value": "Изабери албуме"
+  },
+  "select_count": {
+    "english": "0a3f317c",
+    "value": "{count, plural, other {Изабери #}}"
+  },
+  "select_cutoff_date": {
+    "english": "2472fba2",
+    "value": "Изаберите гранични датум"
+  },
+  "select_people": {
+    "english": "5c09cc6c",
+    "value": "Изабери особе"
+  },
+  "select_person": {
+    "english": "bbad7c9a",
+    "value": "Изабери особу"
+  },
+  "select_quality": {
+    "english": "80f8addc",
+    "value": "Изабери квалитет"
+  },
+  "selected_gps_location": {
+    "english": "7c47179b",
+    "value": "Изабрана локација"
+  },
+  "server_restarting_description": {
+    "english": "213c324c",
+    "value": "Ова страница ће се ускоро освежити."
+  },
+  "server_restarting_title": {
+    "english": "a6e7c9cf",
+    "value": "Сервер се поново покреће"
+  },
+  "server_update_available": {
+    "english": "795065e6",
+    "value": "Доступно је ажурирање сервера"
+  },
+  "setting_image_navigation_enable_subtitle": {
+    "english": "e6d3d178",
+    "value": "Ако је омогућено, на претходну или следећу слику прелазите додиром на крајњу леву или десну четвртину екрана."
+  },
+  "setting_image_navigation_enable_title": {
+    "english": "99c12a6a",
+    "value": "Додирните за кретање"
+  },
+  "setting_image_navigation_title": {
+    "english": "0a02b904",
+    "value": "Кретање кроз слике"
+  },
+  "setting_video_viewer_auto_play_subtitle": {
+    "english": "8db44611",
+    "value": "Аутоматски почни репродукцију када се видео запис отвори"
+  },
+  "setting_video_viewer_auto_play_title": {
+    "english": "03255c44",
+    "value": "Аутоматски пуштај видео записе"
+  },
+  "share_back": {
+    "english": "4a590653",
+    "value": "Узврати дељење"
+  },
+  "share_everyone": {
+    "english": "ebda1539",
+    "value": "Подели све особе"
+  },
+  "share_everyone_description": {
+    "english": "787f5222",
+    "value": "Дајте кориснику {user} приступ свим својим особама."
+  },
+  "share_logs": {
+    "english": "08027b6b",
+    "value": "Подели евиденцију"
+  },
+  "share_original": {
+    "english": "68a0288d",
+    "value": "Користи оригинал (велики)"
+  },
+  "share_preview": {
+    "english": "3b3d845a",
+    "value": "Користи преглед (мали)"
+  },
+  "share_quality_body": {
+    "english": "e046e7c0",
+    "value": "Притисните и задржите дугме за дељење да бисте пре дељења изабрали квалитет слике."
+  },
+  "share_quality_title": {
+    "english": "85287dcd",
+    "value": "Изаберите квалитет дељења"
+  },
+  "share_with": {
+    "english": "744c1c4a",
+    "value": "Подели приступ са"
+  },
+  "shared_by_me": {
+    "english": "2763e3a5",
+    "value": "Моја дељења"
+  },
+  "shared_link_custom_url_description": {
+    "english": "7340df7c",
+    "value": "Приступајте овој дељеној вези помоћу прилагођеног URL-а"
+  },
+  "shared_link_custom_url_title": {
+    "english": "71a7a4f3",
+    "value": "Прилагођени URL"
+  },
+  "shared_link_custom_url_warning": {
+    "english": "fea64cff",
+    "value": "Упозорење: прилагођени URL са косом цртом се можда неће понашати како очекујете."
+  },
+  "shared_link_password_description": {
+    "english": "ab500d58",
+    "value": "Захтевај лозинку за приступ овој дељеној вези"
+  },
+  "shared_with": {
+    "english": "e0d94934",
+    "value": "Дељено са"
+  },
+  "shared_with_count": {
+    "english": "be033ce6",
+    "value": "Дељено ({count})"
+  },
+  "show_asset_panel_on_map": {
+    "english": "290799b6",
+    "value": "Подразумевано прикажи панел са датотекама"
+  },
+  "show_less": {
+    "english": "4043bfcd",
+    "value": "Прикажи мање"
+  },
+  "show_more_fields": {
+    "english": "ab16c78f",
+    "value": "{count, plural, one {Прикажи још # поље} few {Прикажи још # поља} other {Прикажи још # поља}}"
+  },
+  "show_photos_in_area": {
+    "english": "6978aa8d",
+    "value": "Прикажи фотографије у овој области"
+  },
+  "show_schema": {
+    "english": "56a3cc6f",
+    "value": "Прикажи шему"
+  },
+  "show_slideshow_metadata_overlay": {
+    "english": "a310e0c3",
+    "value": "Прикажи информације преко слике"
+  },
+  "show_text_recognition": {
+    "english": "9048d194",
+    "value": "Прикажи препознавање текста"
+  },
+  "show_text_search_menu": {
+    "english": "86fe3c30",
+    "value": "Прикажи мени за претрагу текста"
+  },
+  "skip": {
+    "english": "c197c7e2",
+    "value": "Прескочи"
+  },
+  "slideshow_body": {
+    "english": "adcecd90",
+    "value": "Опустите се и гледајте своје фотографије у пројекцији слајдова преко целог екрана."
+  },
+  "slideshow_metadata_overlay_mode": {
+    "english": "69592d1e",
+    "value": "Садржај приказан преко слике"
+  },
+  "slideshow_metadata_overlay_mode_description_only": {
+    "english": "ab4b9785",
+    "value": "Само опис"
+  },
+  "slideshow_metadata_overlay_mode_full": {
+    "english": "7fa5ff5c",
+    "value": "Све"
+  },
+  "slideshow_repeat": {
+    "english": "2a914eb6",
+    "value": "Понављај пројекцију слајдова"
+  },
+  "slideshow_repeat_description": {
+    "english": "42a67f56",
+    "value": "Врати се на почетак када се пројекција слајдова заврши"
+  },
+  "slideshow_title": {
+    "english": "0d3a774b",
+    "value": "Пројекција слајдова"
+  },
+  "smart_album": {
+    "english": "9fdc2a45",
+    "value": "Паметни албум"
+  },
+  "some_assets_already_have_a_location_warning": {
+    "english": "57fb6773",
+    "value": "Неке од изабраних датотека већ имају локацију"
+  },
+  "stack_created": {
+    "english": "c7b53bf3",
+    "value": "Група је направљена"
+  },
+  "start_date_before_end_date": {
+    "english": "887ec5f5",
+    "value": "Датум почетка мора бити пре датума завршетка"
+  },
+  "step_delete": {
+    "english": "0b3d58ac",
+    "value": "Обриши корак"
+  },
+  "step_delete_confirm": {
+    "english": "3da627f1",
+    "value": "Да ли сте сигурни да желите да обришете овај корак?"
+  },
+  "step_details": {
+    "english": "36fdcdcd",
+    "value": "Детаљи корака"
+  },
+  "steps": {
+    "english": "d46b8bd4",
+    "value": "Кораци"
+  },
+  "stop_casting": {
+    "english": "a9c8c0a8",
+    "value": "Заустави слање на уређај"
+  },
+  "stop_sharing_person_with_user": {
+    "english": "c983ca3b",
+    "value": "Престани да делиш ову особу са овим корисником"
+  },
+  "storage_usage_unlimited": {
+    "english": "172070ff",
+    "value": "Користи се {used}"
+  },
+  "support_ensure_latest": {
+    "english": "eb1c4bb9",
+    "value": "Пре него што се обратите званичним Immich каналима подршке, проверите да ли користите <link>најновију верзију</link> апликације Immich."
+  },
+  "supporter": {
+    "english": "b84de1ff",
+    "value": "Подржавалац"
+  },
+  "sync_local": {
+    "english": "104a5b95",
+    "value": "Синхронизуј локално"
+  },
+  "sync_remote": {
+    "english": "e143a9bc",
+    "value": "Синхронизуј удаљено"
+  },
+  "sync_status": {
+    "english": "bee4d0d0",
+    "value": "Статус синхронизације"
+  },
+  "sync_status_subtitle": {
+    "english": "2ab0af87",
+    "value": "Погледајте систем синхронизације и управљајте њиме"
+  },
+  "system_theme": {
+    "english": "141bdee1",
+    "value": "Тема система"
+  },
+  "system_theme_command_description": {
+    "english": "7018be15",
+    "value": "Користи тему система ({value})"
+  },
+  "tag_add_edit": {
+    "english": "d2283de2",
+    "value": "Додај/уреди ознаке"
+  },
+  "tag_face": {
+    "english": "b823c9b0",
+    "value": "Означи лице"
+  },
+  "tag_full_path": {
+    "english": "0be642c9",
+    "value": "Пуна путања: {tag}"
+  },
+  "tag_name": {
+    "english": "e96325c2",
+    "value": "Назив ознаке"
+  },
+  "tag_not_found_question": {
+    "english": "f423119d",
+    "value": "Не можете да пронађете ознаку? <link>Направите нову ознаку.</link>"
+  },
+  "tag_on_all_selected_assets": {
+    "english": "9cfe38cb",
+    "value": "Ознака је на свим изабраним датотекама ({total})"
+  },
+  "tag_on_some_selected_assets": {
+    "english": "f8521178",
+    "value": "Ознака је на {count} од {total} изабраних датотека"
+  },
+  "tag_plus_more_tags": {
+    "english": "588414ac",
+    "value": "{tag} + {count, plural, one {# ознака} few {# ознаке} other {# ознака}}"
+  },
+  "tap_to_run_job": {
+    "english": "bc11a88d",
+    "value": "Додирните да покренете посао"
+  },
+  "text_recognition": {
+    "english": "8eb49741",
+    "value": "Препознавање текста"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_subtitle": {
+    "english": "a4964911",
+    "value": "При превлачењу клизача померај приказ непрекидно уместо да скаче са месеца на месец"
+  },
+  "theme_setting_asset_list_smooth_scrubbing_title": {
+    "english": "18ad8cef",
+    "value": "Глатко померање временске линије"
+  },
+  "then": {
+    "english": "654f3596",
+    "value": "Онда"
+  },
+  "time": {
+    "english": "dfe4e404",
+    "value": "Време"
+  },
+  "time_based_memories_duration": {
+    "english": "fddebe25",
+    "value": "Број секунди за приказ сваке слике."
+  },
+  "to_multi_select": {
+    "english": "5f2e2504",
+    "value": "за вишеструки избор"
+  },
+  "to_select": {
+    "english": "1eef38b4",
+    "value": "за избор"
+  },
+  "toggle_theme_description": {
+    "english": "8a1231d0",
+    "value": "Промени тему"
+  },
+  "trash_action_prompt": {
+    "english": "343c2dc6",
+    "value": "{count} премештено у отпад"
+  },
+  "trigger": {
+    "english": "a5ea0da3",
+    "value": "Окидач"
+  },
+  "trigger_asset_metadata_extraction": {
+    "english": "5ac24545",
+    "value": "Издвајање метаподатака датотеке"
+  },
+  "trigger_asset_metadata_extraction_description": {
+    "english": "d619e722",
+    "value": "Покреће се када се издвоје EXIF метаподаци датотеке"
+  },
+  "trigger_asset_ocr_extraction": {
+    "english": "eb9f7e14",
+    "value": "Издвајање OCR текста датотеке"
+  },
+  "trigger_asset_ocr_extraction_description": {
+    "english": "429f3360",
+    "value": "Покреће се када се издвоји OCR текст датотеке"
+  },
+  "trigger_asset_tagged": {
+    "english": "578afe31",
+    "value": "Датотека је означена"
+  },
+  "trigger_asset_tagged_description": {
+    "english": "8ed2ee15",
+    "value": "Покреће се када се датотеци дода ознака"
+  },
+  "trigger_asset_uploaded": {
+    "english": "972b15e8",
+    "value": "Отпремање датотеке"
+  },
+  "trigger_asset_uploaded_description": {
+    "english": "1bf360bb",
+    "value": "Покреће се када се отпреми нова датотека"
+  },
+  "trigger_person_recognized": {
+    "english": "3870218c",
+    "value": "Особа је препозната"
+  },
+  "trigger_person_recognized_description": {
+    "english": "69d7ee66",
+    "value": "Покреће се када се препозна особа"
+  },
+  "unable_to_check_version": {
+    "english": "75e8718c",
+    "value": "Није могуће проверити верзију апликације или сервера"
+  },
+  "unarchive_action_prompt": {
+    "english": "25ead196",
+    "value": "{count} уклоњено из архиве"
+  },
+  "unfavorite_action_prompt": {
+    "english": "2f1c4595",
+    "value": "{count} уклоњено из фаворита"
+  },
+  "unknown_date": {
+    "english": "6888dd2f",
+    "value": "Непознат датум"
+  },
+  "unknown_schema": {
+    "english": "9de2698c",
+    "value": "Непозната шема"
+  },
+  "unpin_album": {
+    "english": "f13481ca",
+    "value": "Откачи албум"
+  },
+  "unsupported_field_type": {
+    "english": "04eaddfc",
+    "value": "Неподржан тип поља"
+  },
+  "unsupported_file_type": {
+    "english": "71acc67c",
+    "value": "Датотека {file} не може да се отпреми јер њен тип {type} није подржан."
+  },
+  "update_location_action_prompt": {
+    "english": "e319a480",
+    "value": "Ажурирај локацију изабраних датотека ({count}) на:"
+  },
+  "upload_day_count": {
+    "english": "705b9b1d",
+    "value": "{date}: {count, plural, one {# отпремање} few {# отпремања} other {# отпремања}}"
+  },
+  "upload_details": {
+    "english": "afaf0922",
+    "value": "Детаљи отпремања"
+  },
+  "upload_error_with_count": {
+    "english": "09263aed",
+    "value": "Грешка при отпремању {count, plural, one {# датотеке} few {# датотеке} other {# датотека}}"
+  },
+  "upload_finished": {
+    "english": "0cb25962",
+    "value": "Отпремање је завршено"
+  },
+  "upload_to_album_body": {
+    "english": "54ad13f8",
+    "value": "Чак и ако не користите ручно отпремање, сада можете да додате локалне фотографије директно у албум док их отпремате. Више не морате прво да их отпремите, а тек касније да их додате у албум."
+  },
+  "upload_to_album_title": {
+    "english": "a1b83d8d",
+    "value": "Отпремајте директно у албум"
+  },
+  "uploading_media": {
+    "english": "ebdd9b18",
+    "value": "Отпремање медија"
+  },
+  "uploads": {
+    "english": "6485049d",
+    "value": "Отпремања"
+  },
+  "uploads_count": {
+    "english": "2a2834cb",
+    "value": "{count, plural, one {# отпремање} few {# отпремања} other {# отпремања}}"
+  },
+  "use_browser_locale": {
+    "english": "3d2e41b6",
+    "value": "Користи регионална подешавања прегледача"
+  },
+  "use_browser_locale_description": {
+    "english": "6cf3f1fd",
+    "value": "Приказуј датуме, време и бројеве према регионалним подешавањима прегледача"
+  },
+  "use_template": {
+    "english": "f2f4f786",
+    "value": "Користи шаблон"
+  },
+  "user_has_been_deleted": {
+    "english": "f85b6caf",
+    "value": "Овај корисник је обрисан."
+  },
+  "users_added_to_album_count": {
+    "english": "ea1e435e",
+    "value": "Додато {count, plural, one {# корисник} few {# корисника} other {# корисника}} у албум"
+  },
+  "video_quality": {
+    "english": "d0231605",
+    "value": "Квалитет видеа"
+  },
+  "view_asset_owners": {
+    "english": "46502434",
+    "value": "Прикажи власнике датотека"
+  },
+  "view_details": {
+    "english": "e2c15a0e",
+    "value": "Прикажи детаље"
+  },
+  "view_group": {
+    "english": "2c0a5ccb",
+    "value": "Прикажи групу"
+  },
+  "view_more": {
+    "english": "aef0a3d9",
+    "value": "Прикажи још"
+  },
+  "view_similar_photos": {
+    "english": "e004e062",
+    "value": "Прикажи сличне фотографије"
+  },
+  "visibility": {
+    "english": "4cb08905",
+    "value": "Видљивост"
+  },
+  "visual": {
+    "english": "3be50b99",
+    "value": "Визуелно"
+  },
+  "waiting_count": {
+    "english": "a781e935",
+    "value": "На чекању: {count}"
+  },
+  "waiting_for_passkey": {
+    "english": "ad9195f1",
+    "value": "Чека се приступни кључ…"
+  },
+  "whats_new": {
+    "english": "091ebd33",
+    "value": "Шта је ново"
+  },
+  "whats_new_settings_subtitle": {
+    "english": "9e6050f4",
+    "value": "Погледајте шта доноси нова верзија апликације Immich"
+  },
+  "whats_new_version": {
+    "english": "d7f94491",
+    "value": "Верзија {version}"
+  },
+  "when": {
+    "english": "021e3a39",
+    "value": "Када"
+  },
+  "width": {
+    "english": "3b42dfbf",
+    "value": "Ширина"
+  },
+  "workflow": {
+    "english": "fe3110c8",
+    "value": "Радни ток"
+  },
+  "workflow_delete_prompt": {
+    "english": "2953ec88",
+    "value": "Да ли сте сигурни да желите да обришете овај радни ток?"
+  },
+  "workflow_deleted": {
+    "english": "cca291c5",
+    "value": "Радни ток је обрисан"
+  },
+  "workflow_description": {
+    "english": "edce5e32",
+    "value": "Опис радног тока"
+  },
+  "workflow_info": {
+    "english": "981f1e64",
+    "value": "Информације о радном току"
+  },
+  "workflow_json": {
+    "english": "09e8e73a",
+    "value": "JSON радног тока"
+  },
+  "workflow_json_help": {
+    "english": "3b8540cc",
+    "value": "Уредите конфигурацију радног тока у JSON формату. Промене ће се синхронизовати са визуелним уређивачем."
+  },
+  "workflow_logging_completed": {
+    "english": "ec88aab2",
+    "value": "Завршено"
+  },
+  "workflow_logging_disable": {
+    "english": "428021ea",
+    "value": "Онемогући евидентирање"
+  },
+  "workflow_logging_disabled_description": {
+    "english": "fe2ce110",
+    "value": "Евидентирање је тренутно онемогућено за овај радни ток."
+  },
+  "workflow_logging_enable": {
+    "english": "32cb177b",
+    "value": "Омогући евидентирање"
+  },
+  "workflow_logging_error_step": {
+    "english": "2419b143",
+    "value": "Грешка у кораку #{step}"
+  },
+  "workflow_logging_halted": {
+    "english": "f70b35ab",
+    "value": "Заустављено"
+  },
+  "workflow_logging_halted_step": {
+    "english": "adba73d5",
+    "value": "Заустављено у кораку #{step}"
+  },
+  "workflow_name": {
+    "english": "df3e2a9b",
+    "value": "Назив радног тока"
+  },
+  "workflow_navigation_prompt": {
+    "english": "5b314575",
+    "value": "Да ли сте сигурни да желите да изађете без чувања промена?"
+  },
+  "workflow_summary": {
+    "english": "ca9861b0",
+    "value": "Преглед радног тока"
+  },
+  "workflow_templates": {
+    "english": "2d19bca3",
+    "value": "Шаблони радних токова"
+  },
+  "workflow_update_success": {
+    "english": "189d6544",
+    "value": "Радни ток је успешно ажуриран"
+  },
+  "workflows": {
+    "english": "e23d5661",
+    "value": "Радни токови"
+  },
+  "workflows_help_text": {
+    "english": "96ed5abc",
+    "value": "Радни токови аутоматизују радње над вашим датотекама на основу окидача и филтера"
+  },
+  "wrong_pin_code": {
+    "english": "cd1c55e2",
+    "value": "Погрешан ПИН код"
+  },
+  "x_of_total": {
+    "english": "7468c3ba",
+    "value": "{x}/{total}"
+  },
+  "you": {
+    "english": "b5bdd13c",
+    "value": "Ви"
+  }
+}
