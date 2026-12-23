@@ -83,6 +83,31 @@ else
   echo "ok   retry: gave up after $(wc -l < "$counter" | tr -d ' ') attempts"
 fi
 
+docker() {
+  echo x >> "$counter"
+  if [[ $(wc -l < "$counter") -ge "$TAG_FRESH_AT" ]]; then
+    echo '{"digest":"sha256:new"}'
+  else
+    echo '{"digest":"sha256:old"}'
+  fi
+}
+check_readback() {
+  local name=$1 fresh_at=$2 attempts=$3 expected_status=$4 expected_output=$5 expected_reads=$6 output status=0
+  : > "$counter"
+  output=$(TAG_FRESH_AT=$fresh_at TAG_READ_ATTEMPTS=$attempts RETRY_DELAY=0 expect_tag_digest image:latest sha256:new 2> /dev/null) || status=$?
+  local reads
+  reads=$(wc -l < "$counter" | tr -d ' ')
+  if [[ "$status" == "$expected_status" && "$output" == "$expected_output" && "$reads" == "$expected_reads" ]]; then
+    echo "ok   expect_tag_digest ${name}: ${reads} read(s), '${output}'"
+  else
+    echo "FAIL expect_tag_digest ${name}: status ${status}, ${reads} read(s), '${output}'"
+    failures=$((failures + 1))
+  fi
+}
+check_readback 'tag already moved' 1 '' 0 'image:latest -> sha256:new' 1
+check_readback 'registry answers late' 3 '' 0 'image:latest -> sha256:new' 3
+check_readback 'tag never moves' 99 3 1 '::error::image:latest points at sha256:old, expected sha256:new.' 3
+
 if [[ "$failures" -gt 0 ]]; then
   echo "${failures} case(s) failed"
   exit 1
