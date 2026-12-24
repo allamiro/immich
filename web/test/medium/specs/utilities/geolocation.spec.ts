@@ -178,6 +178,27 @@ test.describe('geolocation', () => {
 
     await expect(app.geolocation.selectedLocation).toContainText('Tokyo, Japan');
   });
+
+  for (const width of [1024, 820, 390, 360]) {
+    test(`keeps every button on a ${width}px screen`, async ({ page, data, app }) => {
+      const asset = factory.asset();
+      data.addAssets(asset);
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(Route.geolocationUtility());
+      await app.timeline.thumbnail(asset).click();
+
+      for (const button of [
+        app.geolocation.allButton,
+        app.geolocation.noGpsButton,
+        app.geolocation.chooseOnMapButton,
+        app.geolocation.unselectAllButton,
+        app.geolocation.applyButton,
+      ]) {
+        await expect(button).toBeInViewport({ ratio: 1 });
+      }
+      await expect(app.geolocation.applyButton).toHaveText('apply_count');
+    });
+  }
 });
 
 const pickLocation = async (app: App, latitude: string, longitude: string) => {
