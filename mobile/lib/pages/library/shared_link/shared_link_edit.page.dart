@@ -288,6 +288,11 @@ class SharedLinkEditPage extends HookConsumerWidget {
       );
     }
 
+    Future<void> shareLink(BuildContext buttonContext, String link) {
+      final button = buttonContext.findRenderObject()! as RenderBox;
+      return Share.share(link, sharePositionOrigin: button.localToGlobal(Offset.zero) & button.size);
+    }
+
     Widget buildLinkCopyField(String link) {
       return TextFormField(
         readOnly: true,
@@ -296,7 +301,10 @@ class SharedLinkEditPage extends HookConsumerWidget {
         decoration: InputDecoration(
           border: const OutlineInputBorder(),
           enabledBorder: themeData.inputDecorationTheme.focusedBorder,
-          suffixIcon: IconButton(onPressed: () => Share.share(link), icon: const Icon(Icons.share)),
+          suffixIcon: Builder(
+            builder: (buttonContext) =>
+                IconButton(onPressed: () => shareLink(buttonContext, link), icon: const Icon(Icons.share)),
+          ),
         ),
       );
     }
