@@ -76,6 +76,20 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | `upstream PR 34404` | `f8b0bde19` | Mobile: after a sync reset or a new login, backup albums are linked again to the server album with the same name, so new photos are added to it again | none | 22 December 2026 |
 | `upstream PR 34403` | `1ed808e53` | Mobile: a city in Places no longer shows photos of a former partner or of a shared album you left | none | 22 December 2026 |
 | `upstream PR 34292` | `40a926ebe` | Mobile: the login screen no longer says the server version is incompatible when it could not read the version | none | 22 December 2026 |
+| `upstream PR 32860` | `0fd92de2f` | Server: a job whose handler throws is marked as failed, so it is listed and can be retried instead of counting as completed | none | 24 December 2026 |
+| `upstream PR 33495` | `9eaf76723` | Server: clearing the failed jobs of a queue removes all of them, not only the first 1,000 | none | 24 December 2026 |
+| `upstream PR 33270` | `d7ef56649` | Server: person thumbnails follow the rotation and mirroring made in the photo editor | none | 24 December 2026 |
+| `upstream PR 33776` | `cb8e5e203` | Server: the edits of a photo are always applied in the order they were made | none | 24 December 2026 |
+| `upstream PR 33834` | `85bc8f0ff` | Server: saving a face embedding that already exists replaces it instead of failing the face detection job | none | 24 December 2026 |
+| `upstream PR 34160` | `6aa68f4b5` | Server: an empty file that is rejected on upload no longer stays in the upload folder | none | 24 December 2026 |
+| `upstream PR 34218` | `3934c3005` | Server: a new version of a plugin replaces the installed one instead of failing | none | 24 December 2026 |
+| `upstream PR 34156` | `3fbf021d5` | Server: workflow number fields without a precision are no longer sent to clients with a precision of 1 | none | 24 December 2026 |
+| `upstream PR 34185` | `48a9aced2` | Server: software transcoding names its video encoder, so FFmpeg cannot pick a different one for the codec | none | 24 December 2026 |
+| `upstream PR 34182` | `aaff82a6c` | Server: duplicate detection no longer rewrites every photo of a duplicate group when another photo joins it | none | 24 December 2026 |
+| `upstream PR 34476` | `ca99c08a4` | Server: a video whose AAC profile FFmpeg does not know no longer fails to be saved | none | 24 December 2026 |
+| `upstream PR 34164` | `b30fdb510` | Server: when a file of a watched external library disappears, its asset goes to the trash as offline instead of being deleted for good. Adapted to this line together with `upstream PR 34243` | none | 24 December 2026 |
+| `upstream PR 34243` | `4c79f18ed` | Server: an offline asset of a watched external library comes back when its file does. An asset that was already in the trash stays there | none | 24 December 2026 |
+| `upstream PR 34466` | `182600190` | Server: files downloaded through the asset files API are sent with their own content security policy. Adapted to this line with the decorator from `upstream PR 33344` | none | 24 December 2026 |
 
 The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 

@@ -26,6 +26,7 @@ export const VECTORCHORD_VERSION_RANGE = '>=0.3 <2';
 export const VECTOR_VERSION_RANGE = '>=0.5 <1';
 
 export const JOBS_ASSET_PAGINATION_SIZE = 1000;
+export const JOBS_CLEAN_BATCH_SIZE = 1000;
 export const JOBS_LIBRARY_PAGINATION_SIZE = 10_000;
 
 export const EXTENSION_NAMES: Record<DatabaseExtension, string> = {
@@ -221,6 +222,13 @@ export const AUDIO_ENCODER: Record<AudioCodec, string> = {
   [AudioCodec.Mp3]: 'mp3',
   [AudioCodec.Opus]: 'libopus',
   [AudioCodec.PcmS16le]: 'pcm_s16le',
+};
+
+export const SOFTWARE_VIDEO_ENCODER: Record<VideoCodec, string> = {
+  [VideoCodec.H264]: 'libx264',
+  [VideoCodec.Hevc]: 'libx265',
+  [VideoCodec.Vp9]: 'libvpx-vp9',
+  [VideoCodec.Av1]: 'libsvtav1',
 };
 
 export const SUPPORTED_HWA_CODECS: Record<TranscodeHardwareAcceleration, VideoCodec[]> = {

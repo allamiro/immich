@@ -1745,6 +1745,33 @@ describe(MediaService.name, () => {
       });
     });
 
+    it('should apply rotate/mirror edits to the face crop and ignore the editor crop', async () => {
+      const person = PersonFactory.create();
+
+      mocks.person.getDataForThumbnailGenerationJob.mockResolvedValue(personThumbnailStub.editedThumbnailMiddle);
+      mocks.media.generateThumbnail.mockResolvedValue();
+      const bitmap = { data: Buffer.from(''), info: { width: 400, height: 500 } as OutputInfo };
+      mocks.media.decodeImage.mockResolvedValue(bitmap);
+
+      await expect(
+        sut.handleGeneratePersonThumbnail({ ownerId: person.ownerId, personGroupId: person.personGroupId }),
+      ).resolves.toBe(JobStatus.Success);
+
+      expect(mocks.media.generateThumbnail).toHaveBeenCalledWith(
+        bitmap,
+        expect.objectContaining({
+          edits: [
+            {
+              action: AssetEditAction.Crop,
+              parameters: expect.objectContaining({ x: expect.any(Number), y: expect.any(Number) }),
+            },
+            { action: AssetEditAction.Rotate, parameters: { angle: 90 } },
+          ],
+        }),
+        expect.any(String),
+      );
+    });
+
     it('should use preview path if video', async () => {
       const person = PersonFactory.create();
 
@@ -2507,7 +2534,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264', '-c:a', 'copy']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libx264', '-c:a', 'copy']),
           twoPass: false,
         }),
       );
@@ -2581,7 +2608,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264', '-maxrate', '4500k', '-bufsize', '9000k']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libx264', '-maxrate', '4500k', '-bufsize', '9000k']),
           twoPass: false,
         }),
       );
@@ -2596,7 +2623,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264', '-maxrate', '4500k', '-bufsize', '9000k']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libx264', '-maxrate', '4500k', '-bufsize', '9000k']),
           twoPass: false,
         }),
       );
@@ -2613,7 +2640,7 @@ describe(MediaService.name, () => {
           inputOptions: expect.any(Array),
           outputOptions: expect.arrayContaining([
             '-c:v',
-            'h264',
+            'libx264',
             '-b:v',
             '3104k',
             '-minrate',
@@ -2635,7 +2662,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264', '-c:a', 'copy']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libx264', '-c:a', 'copy']),
           twoPass: false,
         }),
       );
@@ -2692,7 +2719,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-cpu-used', '2']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libvpx-vp9', '-cpu-used', '2']),
           twoPass: false,
         }),
       );
@@ -2769,7 +2796,7 @@ describe(MediaService.name, () => {
           inputOptions: expect.any(Array),
           outputOptions: expect.arrayContaining([
             '-c:v',
-            'hevc',
+            'libx265',
             '-threads',
             '1',
             '-x265-params',
@@ -3714,7 +3741,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libx264']),
           twoPass: false,
         }),
       );
@@ -3733,7 +3760,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libx264']),
           twoPass: false,
         }),
       );
@@ -3979,7 +4006,7 @@ describe(MediaService.name, () => {
           inputOptions: expect.any(Array),
           outputOptions: expect.arrayContaining([
             '-c:v',
-            'h264',
+            'libx264',
             '-c:a',
             'copy',
             '-vf',
@@ -4001,7 +4028,7 @@ describe(MediaService.name, () => {
           inputOptions: expect.any(Array),
           outputOptions: expect.arrayContaining([
             '-c:v',
-            'h264',
+            'libx264',
             '-c:a',
             'copy',
             '-vf',
@@ -4021,7 +4048,7 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264', '-c:a', 'copy', '-vf', 'format=yuv420p']),
+          outputOptions: expect.arrayContaining(['-c:v', 'libx264', '-c:a', 'copy', '-vf', 'format=yuv420p']),
           twoPass: false,
         }),
       );
@@ -4036,7 +4063,14 @@ describe(MediaService.name, () => {
         expect.any(String),
         expect.objectContaining({
           inputOptions: expect.any(Array),
-          outputOptions: expect.arrayContaining(['-c:v', 'h264', '-c:a', 'copy', '-vf', 'scale=-2:720,format=yuv420p']),
+          outputOptions: expect.arrayContaining([
+            '-c:v',
+            'libx264',
+            '-c:a',
+            'copy',
+            '-vf',
+            'scale=-2:720,format=yuv420p',
+          ]),
           twoPass: false,
         }),
       );
