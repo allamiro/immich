@@ -82,34 +82,40 @@
     <ActionButton action={Close} />
   </div>
 
-  <div
-    class="dark pointer-events-auto -m-1 flex items-center gap-2 overflow-x-auto p-1 *:shrink-0"
-    data-testid="asset-viewer-navbar-actions"
-  >
-    {#if assetViewerManager.isImageLoading}
-      <Tooltip text={$t('loading')}>
-        {#snippet child({ props })}
-          <div {...props} role="status" aria-label={$t('loading')}>
-            <LoadingDots class="me-1" />
-          </div>
-        {/snippet}
-      </Tooltip>
-    {/if}
-    <ActionButton action={Cast} />
-    <ActionButton action={Actions.Share} />
-    <ActionButton action={Actions.Offline} />
-    <ActionButton action={Actions.ZoomIn} />
-    <ActionButton action={Actions.ZoomOut} />
-    <ActionButton action={Actions.PlayMotionPhoto} />
-    <ActionButton action={Actions.StopMotionPhoto} />
-    <ActionButton action={Actions.Copy} />
-    <ActionButton action={Actions.SharedLinkDownload} />
-    <ActionButton action={Actions.Info} />
-    <ActionButton action={Actions.Favorite} />
-    <ActionButton action={Actions.Unfavorite} />
-    <ActionButton action={Actions.Edit} />
-    <ActionButton action={Actions.Trash} />
-    <ActionButton action={Actions.PermanentlyDelete} />
+  <div class="dark pointer-events-auto flex min-w-0 items-center gap-1 sm:gap-2">
+    <div
+      class="-m-1 flex min-w-0 items-center gap-1 overflow-x-auto p-1 *:shrink-0 sm:gap-2"
+      data-testid="asset-viewer-navbar-actions"
+    >
+      {#if assetViewerManager.isImageLoading}
+        <Tooltip text={$t('loading')}>
+          {#snippet child({ props })}
+            <div {...props} role="status" aria-label={$t('loading')}>
+              <LoadingDots class="me-1" />
+            </div>
+          {/snippet}
+        </Tooltip>
+      {/if}
+      <ActionButton action={Cast} />
+      <ActionButton action={Actions.Share} />
+      <ActionButton action={Actions.Offline} />
+      <div class={sharedLink ? 'contents' : 'hidden sm:contents'}>
+        <ActionButton action={Actions.ZoomIn} />
+        <ActionButton action={Actions.ZoomOut} />
+      </div>
+      <ActionButton action={Actions.PlayMotionPhoto} />
+      <ActionButton action={Actions.StopMotionPhoto} />
+      <div class={sharedLink ? 'contents' : 'hidden sm:contents'}>
+        <ActionButton action={Actions.Copy} />
+        <ActionButton action={Actions.SharedLinkDownload} />
+      </div>
+      <ActionButton action={Actions.Info} />
+      <ActionButton action={Actions.Favorite} />
+      <ActionButton action={Actions.Unfavorite} />
+      <ActionButton action={Actions.Edit} />
+      <ActionButton action={Actions.Trash} />
+      <ActionButton action={Actions.PermanentlyDelete} />
+    </div>
 
     {#if !sharedLink}
       <ButtonContextMenu direction="left" align="top-right" color="secondary" title={$t('more')} icon={mdiDotsVertical}>
@@ -117,6 +123,7 @@
 
         <ActionMenuItem action={Actions.Download} />
         <ActionMenuItem action={Actions.DownloadOriginal} />
+        <ActionMenuItem action={Actions.Copy} />
         <ActionMenuItem action={Actions.Restore} />
 
         <ActionMenuItem action={Actions.AddToAlbum} />
