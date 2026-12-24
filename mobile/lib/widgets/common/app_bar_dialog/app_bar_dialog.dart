@@ -279,6 +279,7 @@ class ImmichAppBarDialog extends HookConsumerWidget {
       child: Dialog(
         clipBehavior: Clip.hardEdge,
         alignment: Alignment.topCenter,
+        constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
         insetPadding: EdgeInsets.only(
           top: isHorizontal ? 20 : 40,
           left: horizontalPadding,
