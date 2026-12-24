@@ -33,6 +33,8 @@
   let isLoading = $state(false);
   let point = $state.raw<LatLng>();
   let locationUpdated = $state(false);
+  let headerWidth = $state(0);
+  const hasControlRow = $derived(headerWidth < 960);
   let assetPlace = $state.raw<Place>();
 
   let timelineManager = $state<TimelineManager>() as TimelineManager;
@@ -158,10 +160,68 @@
 
 <svelte:document onkeydown={onKeyDown} onkeyup={onKeyUp} />
 
+{#snippet locationControls()}
+  <div class="flex min-w-0 items-center justify-end gap-1 *:shrink-0 sm:gap-2">
+    <div
+      class="flex min-w-0 shrink! place-content-center place-items-center rounded-2xl border bg-primary/10 px-2 py-1"
+    >
+      <Text class="mr-5 ml-2 hidden shrink-0 font-mono whitespace-nowrap md:inline-block" color="muted" size="tiny">
+        {$t('selected_gps_location')}
+      </Text>
+      <Text
+        title={selectedPlaceName && point ? formatPoint(point) : $t('latitude_longitude')}
+        class="truncate rounded-3xl px-2 py-1 font-mono text-sm text-primary transition-all duration-100 ease-in-out {locationUpdated
+          ? 'scale-105 bg-primary/90 font-semibold text-light'
+          : ''}"
+      >
+        {#if point}
+          {selectedPlaceName || formatPoint(point)}
+        {:else}
+          {$t('none')}
+        {/if}
+      </Text>
+    </div>
+
+    <Button
+      aria-label={$t('location_picker_choose_on_map')}
+      leadingIcon={mdiPencilOutline}
+      size="small"
+      color="secondary"
+      variant="ghost"
+      onclick={handlePickPoint}
+    >
+      <Text class="hidden sm:inline-block">{$t('location_picker_choose_on_map')}</Text>
+    </Button>
+    <Button
+      aria-label={$t('unselect_all')}
+      leadingIcon={mdiSelectRemove}
+      size="small"
+      color="secondary"
+      variant="ghost"
+      disabled={!assetMultiSelectManager.selectionActive}
+      onclick={() => assetMultiSelectManager.clear()}
+    >
+      <Text class="hidden sm:inline-block">{$t('unselect_all')}</Text>
+    </Button>
+    <Button
+      leadingIcon={mdiMapMarkerMultipleOutline}
+      size="small"
+      color="primary"
+      disabled={assetMultiSelectManager.assets.length === 0}
+      onclick={() => handleUpdate()}
+    >
+      {$t('apply_count', { values: { count: assetMultiSelectManager.assets.length } })}
+    </Button>
+  </div>
+{/snippet}
+
 <UserPageLayout title={data.meta.title} scrollbar={true}>
   {#snippet buttons()}
-    <div class="flex place-items-center justify-end gap-2">
-      <div class="flex overflow-hidden rounded-full bg-gray-200 p-1 text-sm font-medium dark:bg-gray-700">
+    <div
+      class={['flex flex-1 place-items-center justify-end gap-2', { 'min-w-0': !hasControlRow }]}
+      bind:clientWidth={headerWidth}
+    >
+      <div class="flex shrink-0 overflow-hidden rounded-full bg-gray-200 p-1 text-sm font-medium dark:bg-gray-700">
         <Button
           size="small"
           shape="round"
@@ -181,49 +241,11 @@
           {$t('no_gps')}
         </Button>
       </div>
-      <div class="flex place-content-center place-items-center rounded-2xl border bg-primary/10 px-2 py-1">
-        <Text class="mr-5 ml-2 hidden font-mono md:inline-block" color="muted" size="tiny">
-          {$t('selected_gps_location')}
-        </Text>
-        <Text
-          title={selectedPlaceName && point ? formatPoint(point) : $t('latitude_longitude')}
-          class="rounded-3xl px-2 py-1 font-mono text-sm text-primary transition-all duration-100 ease-in-out {locationUpdated
-            ? 'scale-105 bg-primary/90 font-semibold text-light'
-            : ''}"
-        >
-          {#if point}
-            {selectedPlaceName || formatPoint(point)}
-          {:else}
-            {$t('none')}
-          {/if}
-        </Text>
-      </div>
-
-      <Button size="small" color="secondary" variant="ghost" leadingIcon={mdiPencilOutline} onclick={handlePickPoint}>
-        <Text class="hidden sm:inline-block">{$t('location_picker_choose_on_map')}</Text>
-      </Button>
-      <Button
-        leadingIcon={mdiSelectRemove}
-        size="small"
-        color="secondary"
-        variant="ghost"
-        disabled={!assetMultiSelectManager.selectionActive}
-        onclick={() => assetMultiSelectManager.clear()}
-      >
-        {$t('unselect_all')}
-      </Button>
-      <Button
-        leadingIcon={mdiMapMarkerMultipleOutline}
-        size="small"
-        color="primary"
-        disabled={assetMultiSelectManager.assets.length === 0}
-        onclick={() => handleUpdate()}
-      >
-        <Text class="hidden sm:inline-block">
-          {$t('apply_count', { values: { count: assetMultiSelectManager.assets.length } })}
-        </Text>
-      </Button>
+      {#if !hasControlRow}
+        {@render locationControls()}
+      {/if}
       <IconButton
+        class="shrink-0"
         shape="round"
         color="secondary"
         variant="ghost"
@@ -241,31 +263,42 @@
     </div>
   {/if}
 
-  <Timeline
-    isSelectionMode={true}
-    enableRouting={true}
-    bind:timelineManager
-    {options}
-    assetInteraction={assetMultiSelectManager}
-    withStacked
-    onThumbnailClick={handleThumbnailClick}
-  >
-    {#snippet customThumbnailLayout(asset: TimelineAsset)}
-      {#if !isOwnAsset(asset)}
-        <div class="pointer-events-none absolute inset-0 rounded-sm bg-black/40"></div>
-      {/if}
-      {#if hasGps(asset)}
-        <div class="absolute inset-e-3 bottom-1 rounded-xl bg-success px-4 py-1 text-xs text-black transition-colors">
-          {formatPlace(asset) || $t('gps')}
-        </div>
-      {:else}
-        <div class="absolute inset-e-3 bottom-1 rounded-xl bg-danger px-4 py-1 text-xs text-light transition-colors">
-          {$t('gps_missing')}
-        </div>
-      {/if}
-    {/snippet}
-    {#snippet empty()}
-      <EmptyPlaceholder text={$t('no_assets_message')} onClick={() => {}} class="mx-auto mt-10" />
-    {/snippet}
-  </Timeline>
+  <div class="flex h-full flex-col gap-2">
+    {#if hasControlRow}
+      {@render locationControls()}
+    {/if}
+    <div class="min-h-0 flex-1">
+      <Timeline
+        isSelectionMode={true}
+        enableRouting={true}
+        bind:timelineManager
+        {options}
+        assetInteraction={assetMultiSelectManager}
+        withStacked
+        onThumbnailClick={handleThumbnailClick}
+      >
+        {#snippet customThumbnailLayout(asset: TimelineAsset)}
+          {#if !isOwnAsset(asset)}
+            <div class="pointer-events-none absolute inset-0 rounded-sm bg-black/40"></div>
+          {/if}
+          {#if hasGps(asset)}
+            <div
+              class="absolute inset-e-3 bottom-1 rounded-xl bg-success px-4 py-1 text-xs text-black transition-colors"
+            >
+              {formatPlace(asset) || $t('gps')}
+            </div>
+          {:else}
+            <div
+              class="absolute inset-e-3 bottom-1 rounded-xl bg-danger px-4 py-1 text-xs text-light transition-colors"
+            >
+              {$t('gps_missing')}
+            </div>
+          {/if}
+        {/snippet}
+        {#snippet empty()}
+          <EmptyPlaceholder text={$t('no_assets_message')} onClick={() => {}} class="mx-auto mt-10" />
+        {/snippet}
+      </Timeline>
+    </div>
+  </div>
 </UserPageLayout>
