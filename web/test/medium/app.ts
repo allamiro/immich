@@ -123,6 +123,12 @@ export const createApp = (page: Page, data: MockData) => {
 
     timeline: createTimeline(page, data),
 
+    geolocation: {
+      thumbnail: (asset: Asset) => page.locator(`[data-asset="${asset.id}"]`),
+      applyButton: button('apply_count'),
+      unselectAllButton: button('unselect_all'),
+    },
+
     duplicates: {
       viewButton: button('view'),
     },
@@ -257,6 +263,13 @@ const createTimeline = (page: Page, data: MockData) => {
 
     expectAtTop: (asset: Asset) => alignedWith(asset, 'top'),
     expectAtBottom: (asset: Asset) => alignedWith(asset, 'bottom'),
+    memoryLane: page.locator('#virtual-timeline').getByTestId('memory-card').first(),
+    waitForLayout: () =>
+      page.evaluate(async () => {
+        for (let frame = 0; frame < 3; frame++) {
+          await new Promise(requestAnimationFrame);
+        }
+      }),
   };
 };
 
@@ -332,6 +345,12 @@ const createViewer = (page: Page) => {
 
     faceEditor: createFaceEditor(page),
 
+    editor: {
+      openButton: page.getByRole('button', { name: 'editor', exact: true }),
+      rotateRightButton: page.getByLabel('editor_rotate_right', { exact: true }),
+      closeButton: root.getByRole('button', { name: 'close', exact: true }),
+    },
+
     waitForAsset: (asset: Asset) => expect(media(asset)).toBeVisible(),
 
     openSlideshow: () => moreMenuItem('slideshow'),
@@ -343,6 +362,8 @@ const createViewer = (page: Page) => {
       await page.getByLabel('permanently_delete', { exact: true }).click();
       await page.getByRole('dialog').getByRole('button', { name: 'delete', exact: true }).click();
     },
+
+    personThumbnail: (name: string) => detailPanel.getByRole('img', { name, exact: true }),
 
     openDetailPanel: async () => {
       await expect(root).toBeVisible();

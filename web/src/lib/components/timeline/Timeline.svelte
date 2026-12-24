@@ -71,7 +71,8 @@
     isSelectionMode = false,
     singleSelect = false,
     enableRouting,
-    timelineManager = $bindable(),
+    // eslint-disable-next-line no-useless-assignment
+    timelineManager: boundTimelineManager = $bindable(),
     options,
     assetInteraction,
     removeAction = null,
@@ -89,7 +90,9 @@
     onThumbnailClick,
   }: Props = $props();
 
-  timelineManager = new TimelineManager();
+  const timelineManager = new TimelineManager();
+  // eslint-disable-next-line no-useless-assignment
+  boundTimelineManager = timelineManager;
   onDestroy(() => timelineManager.destroy());
   $effect(() => options && void timelineManager.updateOptions(options));
 
@@ -213,16 +216,16 @@
     }
     const scrollTarget = assetViewerManager.gridScrollTarget?.at;
     const scrolled = scrollTarget ? await scrollAndLoadAsset(scrollTarget) : false;
-    if (scrolled && scrollTarget) {
-      await tick();
-      focusAsset(scrollTarget);
-    } else if (scrollTarget) {
-      timelineManager.scrollTo(lastVisibleScrollTop);
-    } else {
-      timelineManager.scrollTo(0);
+    if (!scrolled) {
+      timelineManager.scrollTo(scrollTarget ? lastVisibleScrollTop : 0);
     }
 
     invisible = false;
+
+    if (scrolled && scrollTarget) {
+      await tick();
+      focusAsset(scrollTarget);
+    }
   };
 
   // note: only modified once in afterNavigate()
@@ -232,6 +235,12 @@
   // The layout sets `display: none` on this subtree while the viewer is open.
   // Browsers drop the scroll offset of a hidden element.
   let lastVisibleScrollTop = 0;
+
+  const setTopSectionHeight = (height: number) => {
+    if (!assetViewerManager.isViewing) {
+      timelineManager.topSectionHeight = height;
+    }
+  };
 
   // beforeNavigate is only called AFTER a svelte route has already been loaded
   // and a new route is being navigated to. It will never be called on direct
@@ -654,7 +663,7 @@
 >
   <section id="virtual-timeline" class:invisible style:height={timelineManager.totalViewerHeight + 'px'}>
     <section
-      bind:clientHeight={timelineManager.topSectionHeight}
+      bind:clientHeight={null, setTopSectionHeight}
       class:invisible
       style:position="absolute"
       style:left="0"

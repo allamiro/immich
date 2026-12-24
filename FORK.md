@@ -90,6 +90,16 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | `upstream PR 34164` | `b30fdb510` | Server: when a file of a watched external library disappears, its asset goes to the trash as offline instead of being deleted for good. Adapted to this line together with `upstream PR 34243` | none | 24 December 2026 |
 | `upstream PR 34243` | `4c79f18ed` | Server: an offline asset of a watched external library comes back when its file does. An asset that was already in the trash stays there | none | 24 December 2026 |
 | `upstream PR 34466` | `182600190` | Server: files downloaded through the asset files API are sent with their own content security policy. Adapted to this line with the decorator from `upstream PR 33344` | none | 24 December 2026 |
+| `upstream PR 33047` | `ce21de370` | Web: the city filter in search offers Unknown, to find photos without a city | none | 24 December 2026 |
+| `upstream PR 33258` | `dd937c55a` | Web: submitting the change password page saves the new password instead of reloading the page | none | 24 December 2026 |
+| `upstream PR 33517` | `6cb9719f3` | Web: when saving a location in the geolocation utility fails, an error is shown and the selection is kept | none | 24 December 2026 |
+| `upstream PR 33519` | `1082e2fd6` | Web: a photo deleted in another tab or on another device disappears from the open folder | none | 24 December 2026 |
+| `upstream PR 33543` | `122f4db44` | Web: after closing a photo, keyboard focus returns to its thumbnail in the timeline | none | 24 December 2026 |
+| `upstream PR 33542` | `ce18fd962` | Web: closing a photo returns to its place in the timeline when the memories row is shown, instead of being off by the height of that row | none | 24 December 2026 |
+| `upstream PR 33299` | `a51a43856` | Web: pressing Escape in the photo editor with unsaved changes asks for confirmation first | none | 24 December 2026 |
+| `upstream PR 33984` | `4adb1502a` | Web: the timeline of a person keeps loading after switching from another person | none | 24 December 2026 |
+| `upstream PR 33985` | `741262be6` | Web: a timeline that is closed while it is still loading no longer keeps listening for changes | none | 24 December 2026 |
+| `upstream PR 34168` | `84e0dfc23` | Web: photos in the timeline can be clicked again after closing a photo that was opened before the timeline had a width | none | 24 December 2026 |
 
 The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
 

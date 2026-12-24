@@ -38,6 +38,7 @@ import {
 
 export type TimelineFilter = {
   albumId?: string;
+  personId?: string;
   isFavorite?: boolean;
   isTrashed?: boolean;
   visibility?: AssetVisibility;
@@ -178,6 +179,7 @@ export class MockData {
       .filter(
         (asset) =>
           (members === undefined || members.has(asset.id)) &&
+          (filter.personId === undefined || asset.people?.some(({ id }) => id === filter.personId)) &&
           (filter.visibility === undefined
             ? !hiddenVisibilities.has(asset.visibility)
             : asset.visibility === filter.visibility) &&
@@ -497,6 +499,8 @@ export class MockData {
       livePhotoVideoId: bucket.map((asset) => asset.livePhotoVideoId ?? null),
       city: bucket.map((asset) => asset.exifInfo?.city ?? null),
       country: bucket.map((asset) => asset.exifInfo?.country ?? null),
+      latitude: bucket.map((asset) => asset.exifInfo?.latitude ?? null),
+      longitude: bucket.map((asset) => asset.exifInfo?.longitude ?? null),
       visibility: bucket.map((asset) => asset.visibility),
       stack: bucket.map((asset) => (asset.stack ? [asset.stack.id, String(asset.stack.assetCount)] : null)),
     };
