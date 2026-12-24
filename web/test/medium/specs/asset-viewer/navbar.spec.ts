@@ -108,3 +108,40 @@ test.describe('asset viewer navbar for the owner', () => {
     await expect(page).toHaveURL(Route.photos({ at: asset.id }));
   });
 });
+
+test.describe('asset viewer navbar on a phone', () => {
+  for (const width of [390, 360, 320]) {
+    test(`keeps every button on a ${width}px screen`, async ({ page, data, app }) => {
+      const asset = factory.asset();
+      data.addAssets(asset);
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(Route.viewAsset(asset));
+      await app.viewer.waitForAsset(asset);
+
+      for (const button of [
+        app.viewer.backButton,
+        app.viewer.shareButton,
+        app.viewer.infoButton,
+        app.viewer.favoriteButton,
+        app.viewer.editor.openButton,
+        app.viewer.deleteButton,
+        app.viewer.moreButton,
+      ]) {
+        await expect(button).toBeInViewport({ ratio: 1 });
+      }
+    });
+  }
+
+  test('offers the buttons that do not fit in the menu', async ({ page, data, app }) => {
+    const asset = factory.asset();
+    data.addAssets(asset);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(Route.viewAsset(asset));
+    await app.viewer.waitForAsset(asset);
+
+    await app.viewer.moreButton.click();
+
+    await expect(app.viewer.menuItem('copy_image')).toBeVisible();
+    await expect(app.viewer.menuItem('download')).toBeVisible();
+  });
+});
