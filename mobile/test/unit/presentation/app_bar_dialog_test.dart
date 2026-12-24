@@ -64,7 +64,7 @@ void main() {
     await context.dispose();
   });
 
-  testWidgets('the GitHub link opens the source repository of this build', (tester) async {
+  Future<void> openDialog(WidgetTester tester) async {
     await tester.pumpTestWidget(
       context,
       Builder(
@@ -82,9 +82,34 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('the GitHub link opens the source repository of this build', (tester) async {
+    await openDialog(tester);
+
     await tester.tap(find.text('GitHub'));
     await tester.pumpAndSettle();
 
     expect(launchedUrls, ['https://github.com/allamiro/immich']);
   });
+
+  for (final (window, expectedWidth) in [
+    (const Size(675, 834), 475.0),
+    (const Size(834, 1210), 560.0),
+    (const Size(1376, 1032), 560.0),
+  ]) {
+    testWidgets('the dialog is $expectedWidth wide in a ${window.width} wide window', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = window;
+      addTearDown(tester.view.reset);
+
+      await openDialog(tester);
+
+      final dialog = tester.getRect(
+        find.descendant(of: find.byType(Dialog), matching: find.byType(SingleChildScrollView)),
+      );
+      expect(dialog.width, expectedWidth);
+      expect(dialog.center.dx, window.width / 2);
+    });
+  }
 }
