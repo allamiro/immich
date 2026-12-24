@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:http/http.dart';
 import 'package:immich_mobile/domain/models/store.model.dart';
 import 'package:immich_mobile/entities/store.entity.dart';
 import 'package:immich_mobile/infrastructure/repositories/network.repository.dart';
@@ -100,7 +101,19 @@ class ApiService {
   ///  port   - optional (default: based on schema)
   ///  path   - optional
   Future<String> resolveEndpoint(String serverUrl) async {
-    String url = normalizeServerUrl(serverUrl);
+    final url = normalizeServerUrl(serverUrl);
+    try {
+      return await _resolveEndpoint(url);
+    } on ServerRedirectException catch (redirect) {
+      if (!redirect.isHttpsUpgrade) {
+        rethrow;
+      }
+      return _resolveEndpoint(Uri.parse(url).replace(scheme: 'https').toString());
+    }
+  }
+
+  Future<String> _resolveEndpoint(String baseUrl) async {
+    String url = baseUrl;
 
     // Check for /.well-known/immich
     final wellKnownEndpoint = await _getWellKnownEndpoint(url);
@@ -137,9 +150,7 @@ class ApiService {
 
   Future<String> _getWellKnownEndpoint(String baseUrl) async {
     try {
-      final res = await NetworkRepository.client
-          .get(Uri.parse("$baseUrl/.well-known/immich"))
-          .timeout(const Duration(seconds: 5));
+      final res = await _getWithinOrigin(Uri.parse("$baseUrl/.well-known/immich")).timeout(const Duration(seconds: 5));
 
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
@@ -151,11 +162,32 @@ class ApiService {
         }
         return endpoint;
       }
+    } on ServerRedirectException {
+      rethrow;
     } catch (e) {
       dPrint(() => "Could not locate /.well-known/immich at $baseUrl");
     }
 
     return "";
+  }
+
+  Future<Response> _getWithinOrigin(Uri url, {int redirectsLeft = 5}) async {
+    final request = Request('GET', url)..followRedirects = false;
+    final res = await NetworkRepository.client.send(request).then(Response.fromStream);
+
+    final location = res.headers['location'];
+    if (!res.isRedirect || location == null) {
+      return res;
+    }
+
+    final destination = url.resolve(location);
+    if (destination.origin != url.origin) {
+      throw ServerRedirectException(url, destination);
+    }
+    if (redirectsLeft == 0) {
+      throw ClientException('Too many redirects', url);
+    }
+    return _getWithinOrigin(destination, redirectsLeft: redirectsLeft - 1);
   }
 
   Future<void> setDeviceInfoHeader() async {
@@ -199,4 +231,13 @@ class ApiService {
   }
 
   ApiClient get apiClient => _apiClient;
+}
+
+class ServerRedirectException implements Exception {
+  final Uri from;
+  final Uri to;
+
+  const ServerRedirectException(this.from, this.to);
+
+  bool get isHttpsUpgrade => from.isScheme('http') && to == from.replace(scheme: 'https', userInfo: '');
 }
