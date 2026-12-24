@@ -76,8 +76,23 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | `upstream PR 34404` | `f8b0bde19` | Mobile: after a sync reset or a new login, backup albums are linked again to the server album with the same name, so new photos are added to it again | none | 22 December 2026 |
 | `upstream PR 34403` | `1ed808e53` | Mobile: a city in Places no longer shows photos of a former partner or of a shared album you left | none | 22 December 2026 |
 | `upstream PR 34292` | `40a926ebe` | Mobile: the login screen no longer says the server version is incompatible when it could not read the version | none | 22 December 2026 |
+| `upstream PR 32965` | `810807420` | Mobile: signing out also deletes the app's cookies | none | 24 December 2026 |
+| `upstream PR 32989` | `34fe11d5d` | Mobile: files left over from sharing, when the app was closed with the share sheet open, are deleted at the next start | none | 24 December 2026 |
+| `upstream PR 33034` | `87ef89504` | Mobile: a link to a photo in the trash opens it with the trash actions, and a link to a locked photo opens nothing | none | 24 December 2026 |
+| `upstream PR 32966` | `f47772202` | Mobile: a value that was removed from the app's store is also removed from its cache | none | 24 December 2026 |
+| `upstream PR 33107` | `b5218a0a4` | Mobile: the Android app no longer caches error and redirect answers, so a photo that failed once loads when it is available again | none | 24 December 2026 |
+| `upstream PR 33196` | `6053fe60a` | Mobile: a redirect to a relative address no longer crashes the Android app | none | 24 December 2026 |
+| `upstream PR 33442` | `f005e0ce4` | Mobile: background work that reuses a worker reads the current store instead of a closed one | none | 24 December 2026 |
+| `upstream PR 33242` | `557c85448` | Mobile: photos stay selected when their upload finishes | none | 24 December 2026 |
+| `upstream PR 33489` | `77f829bdb` | Mobile: trimming the app log keeps the newest entries instead of deleting all of them | none | 24 December 2026 |
+| `upstream PR 33477` | `e62681c82` | Mobile: the login screen asks before it follows a server address that redirects to another one, and changes from http to https by itself | none | 24 December 2026 |
+| `upstream PR 33596` | `2b6cfc2a9` | Mobile: the date and time editor uses the time zone offset of the picked date, for example summer time in July, instead of today's | none | 24 December 2026 |
+| `upstream PR 33981` | `e93845690` | Mobile: decode big originals that are on the device one at a time on iOS | none | 24 December 2026 |
+| `upstream PR 34014` | `e1aee9043` | Mobile: the Android app applies a changed backup delay to its background backup | none | 24 December 2026 |
 
-The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) is not merged upstream yet and is not included.
+The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) was added later and builds on them.
+
+`upstream PR 34014` raises the version of the app's stored settings from 28 to 29. Upstream v4.0.1 uses the same number for the same step, so a later update to it does not skip or repeat anything.
 
 ## Container image
 
