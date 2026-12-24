@@ -97,3 +97,38 @@ test.describe('asset viewer navbar for the owner', () => {
     await expect(app.viewer.deleteButton).toHaveCount(0);
   });
 });
+
+test.describe('asset viewer navbar on a phone', () => {
+  for (const width of [390, 360, 320]) {
+    test(`keeps every button on a ${width}px screen`, async ({ page, data, app }) => {
+      const asset = factory.asset();
+      data.addAssets(asset);
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(Route.viewAsset({ id: asset.id }));
+      await app.viewer.waitForAsset(asset);
+
+      for (const button of [
+        app.viewer.backButton,
+        ...['share', 'info', 'to_favorite', 'editor', 'delete'].map((name) =>
+          app.viewer.navbarActions.getByLabel(name, { exact: true }),
+        ),
+        app.viewer.moreButton,
+      ]) {
+        await expect(button).toBeInViewport({ ratio: 1 });
+      }
+    });
+  }
+
+  test('offers the buttons that do not fit in the menu', async ({ page, data, app }) => {
+    const asset = factory.asset();
+    data.addAssets(asset);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(Route.viewAsset({ id: asset.id }));
+    await app.viewer.waitForAsset(asset);
+
+    await app.viewer.moreButton.click();
+
+    await expect(page.getByRole('menuitem', { name: 'copy_image', exact: true })).toBeVisible();
+    await expect(page.getByRole('menuitem', { name: 'download', exact: true })).toBeVisible();
+  });
+});
