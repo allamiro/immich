@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/domain/models/events.model.dart';
 import 'package:immich_mobile/domain/models/timeline.model.dart';
@@ -83,20 +84,32 @@ class Timeline extends ConsumerWidget {
             ),
             if (readOnly) readonlyModeProvider.overrideWith(() => _AlwaysReadOnlyNotifier()),
           ],
-          child: _SliverTimeline(
-            topSliverWidget: topSliverWidget,
-            topSliverWidgetHeight: topSliverWidgetHeight,
-            bottomSliverWidget: bottomSliverWidget,
-            appBar: appBar,
-            bottomSheet: bottomSheet,
-            withScrubber: withScrubber,
-            persistentBottomBar: persistentBottomBar,
-            snapToMonth: snapToMonth,
-            maxWidth: constraints.maxWidth,
-            loadingWidget: loadingWidget,
+          child: AnnotatedRegion(
+            value: _systemOverlayStyle(context),
+            child: _SliverTimeline(
+              topSliverWidget: topSliverWidget,
+              topSliverWidgetHeight: topSliverWidgetHeight,
+              bottomSliverWidget: bottomSliverWidget,
+              appBar: appBar,
+              bottomSheet: bottomSheet,
+              withScrubber: withScrubber,
+              persistentBottomBar: persistentBottomBar,
+              snapToMonth: snapToMonth,
+              maxWidth: constraints.maxWidth,
+              loadingWidget: loadingWidget,
+            ),
           ),
         );
       },
+    );
+  }
+
+  SystemUiOverlayStyle _systemOverlayStyle(BuildContext context) {
+    final iconBrightness = context.isDarkTheme ? Brightness.light : Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarBrightness: Theme.of(context).brightness,
+      statusBarIconBrightness: iconBrightness,
+      systemNavigationBarIconBrightness: iconBrightness,
     );
   }
 }
