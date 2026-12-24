@@ -89,6 +89,7 @@ This line follows upstream's `release/v3.4`. The fixes below are merged on upstr
 | `upstream PR 33596` | `2b6cfc2a9` | Mobile: the date and time editor uses the time zone offset of the picked date, for example summer time in July, instead of today's | none | 24 December 2026 |
 | `upstream PR 33981` | `e93845690` | Mobile: decode big originals that are on the device one at a time on iOS | none | 24 December 2026 |
 | `upstream PR 34014` | `e1aee9043` | Mobile: the Android app applies a changed backup delay to its background backup | none | 24 December 2026 |
+| `upstream PR 33006` | `a066b56f2` | Mobile: the app is built with Flutter 3.47.9 instead of 3.47.2 | none | 24 December 2026 |
 
 The six mobile fixes for the iOS crash on very large originals depend on each other and were applied in this order. Upstream's follow-up `upstream PR 33981` (big local originals) was added later and builds on them.
 
