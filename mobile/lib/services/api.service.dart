@@ -150,16 +150,7 @@ class ApiService {
 
   Future<String> _getWellKnownEndpoint(String baseUrl) async {
     try {
-      final request = Request('GET', Uri.parse("$baseUrl/.well-known/immich"))..followRedirects = false;
-      final res = await NetworkRepository.client
-          .send(request)
-          .then(Response.fromStream)
-          .timeout(const Duration(seconds: 5));
-
-      final location = res.headers['location'];
-      if (res.isRedirect && location != null) {
-        throw ServerRedirectException(request.url, request.url.resolve(location));
-      }
+      final res = await _getWithinOrigin(Uri.parse("$baseUrl/.well-known/immich")).timeout(const Duration(seconds: 5));
 
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
@@ -178,6 +169,25 @@ class ApiService {
     }
 
     return "";
+  }
+
+  Future<Response> _getWithinOrigin(Uri url, {int redirectsLeft = 5}) async {
+    final request = Request('GET', url)..followRedirects = false;
+    final res = await NetworkRepository.client.send(request).then(Response.fromStream);
+
+    final location = res.headers['location'];
+    if (!res.isRedirect || location == null) {
+      return res;
+    }
+
+    final destination = url.resolve(location);
+    if (destination.origin != url.origin) {
+      throw ServerRedirectException(url, destination);
+    }
+    if (redirectsLeft == 0) {
+      throw ClientException('Too many redirects', url);
+    }
+    return _getWithinOrigin(destination, redirectsLeft: redirectsLeft - 1);
   }
 
   Future<void> setDeviceInfoHeader() async {
